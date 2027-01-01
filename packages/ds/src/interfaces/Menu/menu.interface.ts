@@ -143,5 +143,11 @@ export interface IMenuSlots {
      * Content of the menu.
      ********************************************************/
     default?: () => any
+    /*********************************************************
+     * append
+     *
+     * @description
+     * Content after the menu content.
+     ********************************************************/
     append?: () => any
 }

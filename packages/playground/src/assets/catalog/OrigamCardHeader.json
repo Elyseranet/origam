@@ -1050,12 +1050,14 @@
       "name": "prepend",
       "label": "prepend",
       "slotPropsType": "any",
+      "description": "Content before the component.",
       "source": "types"
     },
     {
       "name": "append",
       "label": "append",
       "slotPropsType": "any",
+      "description": "Content after the component.",
       "source": "types"
     }
   ],

@@ -122,6 +122,7 @@ export type TAnchor =
  * @description
  * An anchor split into its side and its alignment.
  * @value { side: "left" | "right"; align: "center" | "top" | "bottom"; } :: Anchor on the left or right side, with its vertical alignment.
+ * @value { side: "top" | "bottom"; align: "center" | "left" | "right"; } :: Anchor on the top or bottom side, with its horizontal alignment.
  ********************************************************/
 export type TParsedAnchor =
     /*********************************************************

@@ -1365,18 +1365,21 @@
       "name": "prependInner",
       "label": "prependInner",
       "slotPropsType": "any",
+      "description": "Content inside the field, before the value.",
       "source": "types"
     },
     {
       "name": "appendInner",
       "label": "appendInner",
       "slotPropsType": "any",
+      "description": "Content inside the field, after the value.",
       "source": "types"
     },
     {
       "name": "clear",
       "label": "clear",
       "slotPropsType": "any",
+      "description": "Content of the control that clears the value.",
       "source": "types"
     }
   ],

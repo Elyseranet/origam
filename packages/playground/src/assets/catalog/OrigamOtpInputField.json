@@ -1631,13 +1631,14 @@
       "name": "field",
       "label": "field",
       "slotPropsType": "{ id: string; isDisabled: boolean; isDirty: boolean; isValid: boolean | undefined; isReadonly: boolean; }",
-      "description": "Replaces the input of a cell.",
+      "description": "Replaces all the cells.",
       "source": "types"
     },
     {
       "name": "clear",
       "label": "clear",
       "slotPropsType": "any",
+      "description": "Content of the control that clears the value.",
       "source": "types"
     },
     {
@@ -1679,12 +1680,14 @@
       "name": "prependInner",
       "label": "prependInner",
       "slotPropsType": "any",
+      "description": "Content inside the field, before the value.",
       "source": "types"
     },
     {
       "name": "appendInner",
       "label": "appendInner",
       "slotPropsType": "any",
+      "description": "Content inside the field, after the value.",
       "source": "types"
     },
     {

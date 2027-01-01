@@ -1,7 +1,7 @@
 {
   "kind": "enum",
-  "exportedAt": "2027-01-01T17:39:29.227Z",
-  "sourceCommit": "584e14454",
+  "exportedAt": "2027-01-01T21:56:20.689Z",
+  "sourceCommit": "bc3ec2a4c",
   "entryCount": 144,
   "entries": [
     {
@@ -501,19 +501,19 @@
           "value": "BG_FG_ROLE.DEFAULT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Resting state."
         },
         {
           "value": "BG_FG_ROLE.HOVER",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pointer over the element."
         },
         {
           "value": "BG_FG_ROLE.ACTIVE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pressed or selected element."
         }
       ],
       "params": [],
@@ -850,13 +850,13 @@
           "value": "BORDER_LOGICAL_AXIS.BLOCK",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block axis: both `border-block` sides."
         },
         {
           "value": "BORDER_LOGICAL_AXIS.INLINE",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline axis: both `border-inline` sides."
         }
       ],
       "params": [],
@@ -1233,19 +1233,19 @@
           "value": "BRACKET_ROUND_SIDE.WINNER",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Round of the winners tree."
         },
         {
           "value": "BRACKET_ROUND_SIDE.LOSER",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Round of the losers tree."
         },
         {
           "value": "BRACKET_ROUND_SIDE.GRAND_FINAL",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Grand final round."
         }
       ],
       "params": [],
@@ -1466,19 +1466,19 @@
           "value": "CALENDAR_NAVIGATE.PREV",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Previous period."
         },
         {
           "value": "CALENDAR_NAVIGATE.NEXT",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Next period."
         },
         {
           "value": "CALENDAR_NAVIGATE.TODAY",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The period that holds today."
         }
       ],
       "params": [],
@@ -1601,13 +1601,13 @@
           "value": "CALENDAR_TIME_FORMAT.H12",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "12-hour clock."
         },
         {
           "value": "CALENDAR_TIME_FORMAT.H24",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "24-hour clock."
         }
       ],
       "params": [],
@@ -1651,25 +1651,25 @@
           "value": "CALENDAR_VIEW.MONTH",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Month grid."
         },
         {
           "value": "CALENDAR_VIEW.WEEK",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One week with a time axis."
         },
         {
           "value": "CALENDAR_VIEW.DAY",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One day with a time axis."
         },
         {
           "value": "CALENDAR_VIEW.AGENDA",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "List of events by date."
         }
       ],
       "params": [],
@@ -1713,25 +1713,25 @@
           "value": "CARD_CONTENT_DISPLAY.BLOCK",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`display: block`."
         },
         {
           "value": "CARD_CONTENT_DISPLAY.CONTENTS",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`display: contents`."
         },
         {
           "value": "CARD_CONTENT_DISPLAY.FLEX",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`display: flex`."
         },
         {
           "value": "CARD_CONTENT_DISPLAY.GRID",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`display: grid`."
         }
       ],
       "params": [],
@@ -2211,19 +2211,19 @@
           "value": "CHART_SMOOTHING.NONE",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Straight segments."
         },
         {
           "value": "CHART_SMOOTHING.CURVE",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Smoothed curve."
         },
         {
           "value": "CHART_SMOOTHING.MONOTONE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Smoothed curve that does not overshoot the data points."
         }
       ],
       "params": [],
@@ -2465,19 +2465,19 @@
           "value": "CHART_SUNBURST_LABEL_MODE.INLINE",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Label inside its arc."
         },
         {
           "value": "CHART_SUNBURST_LABEL_MODE.ROTATED",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Label rotated to follow its arc."
         },
         {
           "value": "CHART_SUNBURST_LABEL_MODE.LEADER",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Label outside, joined to the arc by a leader line."
         }
       ],
       "params": [],
@@ -2863,31 +2863,31 @@
           "value": "CHIP_VARIANT.FLAT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Filled chip."
         },
         {
           "value": "CHIP_VARIANT.TONAL",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light tint of the colour."
         },
         {
           "value": "CHIP_VARIANT.OUTLINED",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Border without fill."
         },
         {
           "value": "CHIP_VARIANT.TEXT",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text only, without fill or border."
         },
         {
           "value": "CHIP_VARIANT.STATUS",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Typography preset for a status label."
         }
       ],
       "params": [],
@@ -3205,19 +3205,19 @@
           "value": "COLOR_MODE.AUTO",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Follows the closest ancestor, then the system preference."
         },
         {
           "value": "COLOR_MODE.LIGHT",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light mode."
         },
         {
           "value": "COLOR_MODE.DARK",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Dark mode."
         }
       ],
       "params": [],
@@ -3483,19 +3483,19 @@
           "value": "CONTROLS_SOURCE.CUSTOM",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Origam controls."
         },
         {
           "value": "CONTROLS_SOURCE.NATIVE",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Browser controls."
         },
         {
           "value": "CONTROLS_SOURCE.NONE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No controls."
         }
       ],
       "params": [],
@@ -3697,13 +3697,13 @@
           "value": "DATA_LIST_MODE.AVATAR",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Title above text rows."
         },
         {
           "value": "DATA_LIST_MODE.KV",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Table with the key on the left and the value on the right."
         }
       ],
       "params": [],
@@ -3822,19 +3822,19 @@
           "value": "DATATABLE_SKELETON_CELL.TEXT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bar from the start edge."
         },
         {
           "value": "DATATABLE_SKELETON_CELL.END",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Shorter bar against the end edge, for numbers and amounts."
         },
         {
           "value": "DATATABLE_SKELETON_CELL.CONTROL",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Small square, for a checkbox or an expand chevron."
         }
       ],
       "params": [],
@@ -4411,19 +4411,19 @@
           "value": "FETCH_PRIORITY.HIGH",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fetched with a high priority."
         },
         {
           "value": "FETCH_PRIORITY.LOW",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fetched with a low priority."
         },
         {
           "value": "FETCH_PRIORITY.AUTO",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The browser decides."
         }
       ],
       "params": [],
@@ -4467,19 +4467,19 @@
           "value": "FILE_FIELD_DISPLAY.LIST",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One line per file."
         },
         {
           "value": "FILE_FIELD_DISPLAY.CHIPS",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One chip per file."
         },
         {
           "value": "FILE_FIELD_DISPLAY.COUNTER",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Number of selected files."
         }
       ],
       "params": [],
@@ -4755,25 +4755,25 @@
           "value": "FONT_FAMILY.SANS",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sans-serif stack."
         },
         {
           "value": "FONT_FAMILY.MONO",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Monospace stack."
         },
         {
           "value": "FONT_FAMILY.SERIF",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Serif stack."
         },
         {
           "value": "FONT_FAMILY.DISPLAY",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Display stack, for headings."
         }
       ],
       "params": [],
@@ -4817,55 +4817,55 @@
           "value": "FONT_SIZE.XS",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.625rem."
         },
         {
           "value": "FONT_SIZE.SM",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.75rem."
         },
         {
           "value": "FONT_SIZE.MD",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.875rem."
         },
         {
           "value": "FONT_SIZE.LG",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1rem."
         },
         {
           "value": "FONT_SIZE.XL",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.125rem."
         },
         {
           "value": "FONT_SIZE.XL_2",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.25rem."
         },
         {
           "value": "FONT_SIZE.XL_3",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.5rem."
         },
         {
           "value": "FONT_SIZE.XL_4",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.875rem."
         },
         {
           "value": "FONT_SIZE.XL_5",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "2.25rem."
         }
       ],
       "params": [],
@@ -4909,37 +4909,37 @@
           "value": "FONT_WEIGHT.REGULAR",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 400."
         },
         {
           "value": "FONT_WEIGHT.MEDIUM",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 500."
         },
         {
           "value": "FONT_WEIGHT.SEMIBOLD",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 600."
         },
         {
           "value": "FONT_WEIGHT.BOLD",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 700."
         },
         {
           "value": "FONT_WEIGHT.EXTRABOLD",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 800."
         },
         {
           "value": "FONT_WEIGHT.BLACK",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 900."
         }
       ],
       "params": [],
@@ -4983,25 +4983,25 @@
           "value": "GRID_AUTO_FLOW.ROW",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fills row by row."
         },
         {
           "value": "GRID_AUTO_FLOW.COLUMN",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fills column by column."
         },
         {
           "value": "GRID_AUTO_FLOW.ROW_DENSE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fills row by row and backfills holes."
         },
         {
           "value": "GRID_AUTO_FLOW.COLUMN_DENSE",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fills column by column and backfills holes."
         }
       ],
       "params": [],
@@ -5515,55 +5515,55 @@
           "value": "INTENT.NEUTRAL",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Neutral colours, without a particular meaning."
         },
         {
           "value": "INTENT.PRIMARY",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Primary action colour."
         },
         {
           "value": "INTENT.SECONDARY",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Secondary action colour."
         },
         {
           "value": "INTENT.ACCENT",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Accent colour."
         },
         {
           "value": "INTENT.GHOST",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ghost action colour."
         },
         {
           "value": "INTENT.SUCCESS",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Success feedback."
         },
         {
           "value": "INTENT.WARNING",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Warning feedback."
         },
         {
           "value": "INTENT.DANGER",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Error or destructive action."
         },
         {
           "value": "INTENT.INFO",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Information feedback."
         }
       ],
       "params": [],
@@ -5700,19 +5700,19 @@
           "value": "KBD_VARIANT.FILLED",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Filled background."
         },
         {
           "value": "KBD_VARIANT.OUTLINED",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Border without fill."
         },
         {
           "value": "KBD_VARIANT.TONAL",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light tint."
         }
       ],
       "params": [],
@@ -6142,31 +6142,31 @@
           "value": "LETTER_SPACING.TIGHT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "-0.025em."
         },
         {
           "value": "LETTER_SPACING.NORMAL",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0em."
         },
         {
           "value": "LETTER_SPACING.WIDE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0094em."
         },
         {
           "value": "LETTER_SPACING.WIDER",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0125em."
         },
         {
           "value": "LETTER_SPACING.WIDEST",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0893em."
         }
       ],
       "params": [],
@@ -6210,37 +6210,37 @@
           "value": "LINE_HEIGHT.NONE",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1."
         },
         {
           "value": "LINE_HEIGHT.TIGHT",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.25."
         },
         {
           "value": "LINE_HEIGHT.SNUG",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.375."
         },
         {
           "value": "LINE_HEIGHT.NORMAL",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.5."
         },
         {
           "value": "LINE_HEIGHT.RELAXED",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.625."
         },
         {
           "value": "LINE_HEIGHT.LOOSE",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 2."
         }
       ],
       "params": [],
@@ -6371,7 +6371,7 @@
           "value": "LIST_ITEM_ROLE.MENUITEM",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Row of a menu."
         }
       ],
       "params": [],
@@ -6510,7 +6510,7 @@
           "value": "LIST_ROLE.GROUP",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Group of related rows."
         }
       ],
       "params": [],
@@ -6573,19 +6573,19 @@
           "value": "LOADER_KIND.LINE",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Linear progress bar."
         },
         {
           "value": "LOADER_KIND.CIRCULAR",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circular spinner."
         },
         {
           "value": "LOADER_KIND.SKELETON",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Skeleton placeholder."
         }
       ],
       "params": [],
@@ -6728,25 +6728,25 @@
           "value": "MASK_TOKEN_KIND.DIGIT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`#`: consumes one digit."
         },
         {
           "value": "MASK_TOKEN_KIND.LETTER",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`A`: consumes one letter."
         },
         {
           "value": "MASK_TOKEN_KIND.ANY",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`*`: consumes any character."
         },
         {
           "value": "MASK_TOKEN_KIND.LITERAL",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Character written as is."
         }
       ],
       "params": [],
@@ -6790,13 +6790,13 @@
           "value": "MASONRY_ALIGN.TOP",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Items start at the top of their column."
         },
         {
           "value": "MASONRY_ALIGN.CENTER",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Items centred in their column, with the JavaScript layout."
         }
       ],
       "params": [],
@@ -50914,13 +50914,13 @@
           "value": "NUMBER_FORMAT_COMPACT_DISPLAY.SHORT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Short suffix, such as 1.2K."
         },
         {
           "value": "NUMBER_FORMAT_COMPACT_DISPLAY.LONG",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Full word, such as 1.2 thousand."
         }
       ],
       "params": [],
@@ -50964,25 +50964,25 @@
           "value": "NUMBER_FORMAT_CURRENCY_DISPLAY.SYMBOL",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Localised symbol, such as €."
         },
         {
           "value": "NUMBER_FORMAT_CURRENCY_DISPLAY.NARROW_SYMBOL",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Narrow symbol, such as $ instead of US$."
         },
         {
           "value": "NUMBER_FORMAT_CURRENCY_DISPLAY.CODE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "ISO currency code."
         },
         {
           "value": "NUMBER_FORMAT_CURRENCY_DISPLAY.NAME",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Currency name."
         }
       ],
       "params": [],
@@ -51026,43 +51026,43 @@
           "value": "NUMBER_FORMAT_FORMAT.DECIMAL",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Plain number."
         },
         {
           "value": "NUMBER_FORMAT_FORMAT.CURRENCY",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Amount with a currency."
         },
         {
           "value": "NUMBER_FORMAT_FORMAT.PERCENT",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Percentage."
         },
         {
           "value": "NUMBER_FORMAT_FORMAT.UNIT",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Number with a unit."
         },
         {
           "value": "NUMBER_FORMAT_FORMAT.COMPACT",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Compact notation, such as 1.2K."
         },
         {
           "value": "NUMBER_FORMAT_FORMAT.SCIENTIFIC",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Scientific notation."
         },
         {
           "value": "NUMBER_FORMAT_FORMAT.ENGINEERING",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Engineering notation."
         }
       ],
       "params": [],
@@ -51106,25 +51106,25 @@
           "value": "NUMBER_FORMAT_NOTATION.STANDARD",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Plain notation."
         },
         {
           "value": "NUMBER_FORMAT_NOTATION.COMPACT",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Compact notation."
         },
         {
           "value": "NUMBER_FORMAT_NOTATION.SCIENTIFIC",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Scientific notation."
         },
         {
           "value": "NUMBER_FORMAT_NOTATION.ENGINEERING",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Engineering notation."
         }
       ],
       "params": [],
@@ -51168,31 +51168,31 @@
           "value": "NUMBER_FORMAT_SIGN_DISPLAY.AUTO",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sign on negative numbers only."
         },
         {
           "value": "NUMBER_FORMAT_SIGN_DISPLAY.ALWAYS",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sign on every number."
         },
         {
           "value": "NUMBER_FORMAT_SIGN_DISPLAY.EXCEPT_ZERO",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sign on every number but zero."
         },
         {
           "value": "NUMBER_FORMAT_SIGN_DISPLAY.NEGATIVE",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sign on negative numbers, without negative zero."
         },
         {
           "value": "NUMBER_FORMAT_SIGN_DISPLAY.NEVER",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Never a sign."
         }
       ],
       "params": [],
@@ -51236,19 +51236,19 @@
           "value": "NUMBER_FORMAT_UNIT_DISPLAY.SHORT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Short unit, such as 16 l."
         },
         {
           "value": "NUMBER_FORMAT_UNIT_DISPLAY.LONG",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Full unit, such as 16 litres."
         },
         {
           "value": "NUMBER_FORMAT_UNIT_DISPLAY.NARROW",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Narrowest unit, such as 16l."
         }
       ],
       "params": [],
@@ -51292,19 +51292,19 @@
           "value": "NUMBER_FORMAT_USE_GROUPING.ALWAYS",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Always groups thousands."
         },
         {
           "value": "NUMBER_FORMAT_USE_GROUPING.AUTO",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The locale decides."
         },
         {
           "value": "NUMBER_FORMAT_USE_GROUPING.MIN_2",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Groups when the leading group has at least two digits."
         }
       ],
       "params": [],
@@ -51838,13 +51838,13 @@
           "value": "PARALLAX_ORIGIN.VIEWPORT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Progress measured from the viewport."
         },
         {
           "value": "PARALLAX_ORIGIN.PAGE_TOP",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Progress measured from the top of the page."
         }
       ],
       "params": [],
@@ -51888,25 +51888,25 @@
           "value": "PASSWORD_STRENGTH_LEVEL.WEAK",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weak password."
         },
         {
           "value": "PASSWORD_STRENGTH_LEVEL.FAIR",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fair password."
         },
         {
           "value": "PASSWORD_STRENGTH_LEVEL.GOOD",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Good password."
         },
         {
           "value": "PASSWORD_STRENGTH_LEVEL.STRONG",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Strong password."
         }
       ],
       "params": [],
@@ -52126,25 +52126,25 @@
           "value": "QR_CODE_ERROR_CORRECTION_LEVEL.L",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Low error correction."
         },
         {
           "value": "QR_CODE_ERROR_CORRECTION_LEVEL.M",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Medium error correction."
         },
         {
           "value": "QR_CODE_ERROR_CORRECTION_LEVEL.Q",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Quartile error correction."
         },
         {
           "value": "QR_CODE_ERROR_CORRECTION_LEVEL.H",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "High error correction."
         }
       ],
       "params": [],
@@ -52428,49 +52428,49 @@
           "value": "ROUNDED_TOKEN.NONE",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No radius."
         },
         {
           "value": "ROUNDED_TOKEN.XS",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra small radius."
         },
         {
           "value": "ROUNDED_TOKEN.SM",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Small radius."
         },
         {
           "value": "ROUNDED_TOKEN.MD",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Medium radius."
         },
         {
           "value": "ROUNDED_TOKEN.LG",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Large radius."
         },
         {
           "value": "ROUNDED_TOKEN.XL",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra large radius."
         },
         {
           "value": "ROUNDED_TOKEN.XL2",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`2xl` radius, above `xl`."
         },
         {
           "value": "ROUNDED_TOKEN.FULL",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circle or pill."
         }
       ],
       "params": [],
@@ -52774,25 +52774,25 @@
           "value": "SECTION_LAYOUT.HERO",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hero section."
         },
         {
           "value": "SECTION_LAYOUT.SPLIT",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Two columns."
         },
         {
           "value": "SECTION_LAYOUT.CENTERED",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Centred content."
         },
         {
           "value": "SECTION_LAYOUT.FULL_BLEED",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content across the full width."
         }
       ],
       "params": [],
@@ -53018,25 +53018,25 @@
           "value": "SHEET_SNAP_ID.CLOSED",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Closed sheet, height 0."
         },
         {
           "value": "SHEET_SNAP_ID.PEEK",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Preview height, 120px by default."
         },
         {
           "value": "SHEET_SNAP_ID.HALF",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Half height, 50vh by default."
         },
         {
           "value": "SHEET_SNAP_ID.FULL",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Full height, 90vh by default."
         }
       ],
       "params": [],
@@ -53197,19 +53197,19 @@
           "value": "SKELETON_ANIMATION.PULSE",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Calm opacity breath."
         },
         {
           "value": "SKELETON_ANIMATION.WAVE",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Shimmer sweeping across the block."
         },
         {
           "value": "SKELETON_ANIMATION.NONE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Static placeholder."
         }
       ],
       "params": [],
@@ -53253,25 +53253,25 @@
           "value": "SKELETON_SHAPE.TEXT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line of text."
         },
         {
           "value": "SKELETON_SHAPE.RECTANGULAR",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Rectangle."
         },
         {
           "value": "SKELETON_SHAPE.CIRCULAR",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circle."
         },
         {
           "value": "SKELETON_SHAPE.PILL",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pill."
         }
       ],
       "params": [],
@@ -53400,13 +53400,13 @@
           "value": "SNACKBAR_GROUP_DIRECTION.TOP_DOWN",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Stacks from top to bottom."
         },
         {
           "value": "SNACKBAR_GROUP_DIRECTION.BOTTOM_UP",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Stacks from bottom to top."
         }
       ],
       "params": [],
@@ -53450,49 +53450,49 @@
           "value": "SNACKBAR_GROUP_LOCATION.TOP_LEFT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top left corner."
         },
         {
           "value": "SNACKBAR_GROUP_LOCATION.TOP_RIGHT",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top right corner."
         },
         {
           "value": "SNACKBAR_GROUP_LOCATION.TOP_CENTER",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top edge, centred."
         },
         {
           "value": "SNACKBAR_GROUP_LOCATION.BOTTOM_LEFT",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom left corner."
         },
         {
           "value": "SNACKBAR_GROUP_LOCATION.BOTTOM_RIGHT",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom right corner."
         },
         {
           "value": "SNACKBAR_GROUP_LOCATION.BOTTOM_CENTER",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom edge, centred."
         },
         {
           "value": "SNACKBAR_GROUP_LOCATION.TOP",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top edge."
         },
         {
           "value": "SNACKBAR_GROUP_LOCATION.BOTTOM",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom edge."
         }
       ],
       "params": [],
@@ -53905,25 +53905,25 @@
           "value": "STEPPER_ITEM_STATUS.PENDING",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Step not reached yet."
         },
         {
           "value": "STEPPER_ITEM_STATUS.ACTIVE",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Current step."
         },
         {
           "value": "STEPPER_ITEM_STATUS.DONE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Completed step."
         },
         {
           "value": "STEPPER_ITEM_STATUS.ERROR",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Step in error."
         }
       ],
       "params": [],
@@ -54042,19 +54042,19 @@
           "value": "TEXT_ALIGN.LEFT",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Left aligned."
         },
         {
           "value": "TEXT_ALIGN.CENTER",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Centred."
         },
         {
           "value": "TEXT_ALIGN.RIGHT",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Right aligned."
         }
       ],
       "params": [],
@@ -54679,25 +54679,25 @@
           "value": "TEXT_MASK_ANIMATION.PAN",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The background moves across the text."
         },
         {
           "value": "TEXT_MASK_ANIMATION.ROTATE",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The background rotates."
         },
         {
           "value": "TEXT_MASK_ANIMATION.PULSE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The background pulses."
         },
         {
           "value": "TEXT_MASK_ANIMATION.ZOOM",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The background zooms."
         }
       ],
       "params": [],
@@ -54741,25 +54741,25 @@
           "value": "TEXT_TRANSFORM.NONE",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text as written."
         },
         {
           "value": "TEXT_TRANSFORM.UPPERCASE",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "All capitals."
         },
         {
           "value": "TEXT_TRANSFORM.LOWERCASE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "All lowercase."
         },
         {
           "value": "TEXT_TRANSFORM.CAPITALIZE",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "First letter of each word in capitals."
         }
       ],
       "params": [],
@@ -54803,19 +54803,19 @@
           "value": "TIMELINE_SIDE.START",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content on the start side of the track."
         },
         {
           "value": "TIMELINE_SIDE.END",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content on the end side of the track."
         },
         {
           "value": "TIMELINE_SIDE.ALTERNATING",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Alternates by item index: even at the start, odd at the end."
         }
       ],
       "params": [],
@@ -55049,13 +55049,13 @@
           "value": "TREEVIEW_SELECTABLE_NODES.LEAF",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Only nodes without children can be selected."
         },
         {
           "value": "TREEVIEW_SELECTABLE_NODES.ALL",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Branch nodes can be selected too."
         }
       ],
       "params": [],
@@ -55099,19 +55099,19 @@
           "value": "TREEVIEW_SELECT_MODE.SINGLE",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One selected node at a time."
         },
         {
           "value": "TREEVIEW_SELECT_MODE.MULTIPLE",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any number of selected nodes."
         },
         {
           "value": "TREEVIEW_SELECT_MODE.NONE",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No selection."
         }
       ],
       "params": [],
@@ -55498,25 +55498,25 @@
           "value": "VIDEO_TRACK_KIND.CAPTIONS",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Captions: dialogue and sounds."
         },
         {
           "value": "VIDEO_TRACK_KIND.SUBTITLES",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Subtitles, usually a translation."
         },
         {
           "value": "VIDEO_TRACK_KIND.DESCRIPTIONS",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text description of the picture."
         },
         {
           "value": "VIDEO_TRACK_KIND.CHAPTERS",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Chapter titles, for navigation."
         }
       ],
       "params": [],

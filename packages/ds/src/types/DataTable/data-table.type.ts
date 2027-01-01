@@ -66,6 +66,7 @@ export type TDataTableRow<T> =
  * @description
  * Attributes of a cell: an object, or a function of the row and column
  * returning one.
+ * @value (data: Pick<IDataTableItemKey<T>, "value" | "column" | "index" | "item" | "internalItem">) => Record<string, any> :: Function returning the attributes of each cell.
  ********************************************************/
 export type TDataTableCell<T> =
     /*********************************************************

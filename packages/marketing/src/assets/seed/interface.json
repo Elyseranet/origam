@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2027-01-01T17:39:29.273Z",
-  "sourceCommit": "584e14454",
+  "exportedAt": "2027-01-01T21:56:20.731Z",
+  "sourceCommit": "bc3ec2a4c",
   "entryCount": 1040,
   "entries": [
     {
@@ -79318,7 +79318,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Slot signatures for `<OrigamMenu>`. `activator` only forwards the merged `props` bag (not the inner overlay's `isActive`) — matches the template's `v-bind=\"{props}\"` (destructured from `#activator=\"{props}\"`).",
-        "definition": "export interface IMenuSlots {\n    activator?: (data: { props: Record<string, unknown> }) => any\n    default?: () => any\n}",
+        "definition": "export interface IMenuSlots {\n    activator?: (data: { props: Record<string, unknown> }) => any\n    default?: () => any\n    append?: () => any\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -79358,6 +79358,18 @@
           "default_value": null,
           "description_key": null,
           "description_fallback": "Content of the menu."
+        },
+        {
+          "name": "append",
+          "type_label": "() => any",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 2,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": "Content after the menu content."
         }
       ],
       "values": [],
@@ -82411,7 +82423,7 @@
         "icon": null,
         "description_key": "",
         "description_fallback": "Slots of `<OrigamOtpInputField>`: those of the field and of the input.",
-        "definition": "export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default'> {\n    default?: () => any\n    field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any\n}",
+        "definition": "export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default' | 'prepend' | 'append'> {\n    default?: () => any\n    field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -82450,7 +82462,7 @@
           "position": 1,
           "default_value": null,
           "description_key": null,
-          "description_fallback": "Replaces the input of a cell."
+          "description_fallback": "Replaces all the cells."
         }
       ],
       "values": [],
@@ -103150,7 +103162,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_switch_track_slots.description",
         "description_fallback": "Slot signatures for <OrigamSwitchTrack> — exposes track.true and track.false half-label slots plus an overlay slot for absolute-positioned decorations (e.g. a loading bar).",
-        "definition": "export interface ISwitchTrackSlots extends ICommonsComponentSlots {\n    'track.true'?: (props: ISwitchTrackSlotsProps) => any\n    'track.false'?: (props: ISwitchTrackSlotsProps) => any\n    overlay?: (props: ISwitchTrackSlotsProps) => any\n}",
+        "definition": "export interface ISwitchTrackSlots {\n    'track.true'?: (props: ISwitchTrackSlotsProps) => any\n    'track.false'?: (props: ISwitchTrackSlotsProps) => any\n    overlay?: (props: ISwitchTrackSlotsProps) => any\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -103221,16 +103233,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "i-commons-component-slots",
-          "to_name": "ICommonsComponentSlots",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
         {
           "rel_type": "used_by",
           "to_kind": "component",
@@ -106050,8 +106052,8 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": "`<OrigamTextareaFieldRichToolbar>` renders its own fixed button row (plus the link popover) — no `<slot>` in its template.",
-        "definition": "export interface ITextareaFieldRichToolbarSlots {}",
+        "description_fallback": "`#toolbar-item` replaces each button of the row; the link popover stays.",
+        "definition": "export interface ITextareaFieldRichToolbarSlots {\n    'toolbar-item'?: (data: {\n        command: TTextareaToolbarCommand\n        label: string\n        icon: string\n        isActive: boolean\n        onClick: () => void\n    }) => any\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -106067,7 +106069,20 @@
         "svg_desc_fallback": null,
         "edited_by_user": false
       },
-      "props": [],
+      "props": [
+        {
+          "name": "'toolbar-item'",
+          "type_label": "(data: {\n        command: TTextareaToolbarCommand\n        label: string\n        icon: string\n        isActive: boolean\n        onClick: () => void\n    }) => any",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": "Replaces one toolbar button. `icon` is the button's SVG path."
+        }
+      ],
       "values": [],
       "params": [],
       "returns": [],
