@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 
@@ -55,6 +55,15 @@ describe('generate-build-stats', () => {
     it('échoue si une source a changé de forme', () => {
         const root = fixture('moved', r => writeFileSync(join(r, 'packages/tests/e2e-bench/_support/a11y-scenes.json'), ''))
         expect(() => measure(root)).toThrow(/a11y-scenes/)
+    })
+
+    it('chaque source lue sous packages/tests est copiée dans l\'image Docker', () => {
+        const marketing = join(__dirname, '../../../marketing')
+        const script = readFileSync(join(marketing, 'scripts/generate-build-stats.mjs'), 'utf8')
+        const copied = [...readFileSync(join(marketing, 'Dockerfile'), 'utf8').matchAll(/^COPY (packages\/tests\/\S+)/gm)].map(m => m[1])
+        const sources = [...script.matchAll(/'(packages\/tests\/[^']+)'/g)].map(m => m[1])
+        expect(sources.length).toBeGreaterThan(0)
+        expect(sources.filter(rel => !copied.some(c => rel === c || rel.startsWith(`${ c }/`)))).toEqual([])
     })
 
     it('render produit un module typé portant les valeurs mesurées', () => {

@@ -73,6 +73,7 @@ COPY packages/tests/TU packages/tests/TU
 COPY packages/tests/e2e packages/tests/e2e
 COPY packages/tests/a11y packages/tests/a11y
 COPY packages/tests/e2e-bench/_support/a11y-scenes.json packages/tests/e2e-bench/_support/a11y-scenes.json
+COPY packages/tests/e2e-bench/a11y-components.spec.ts packages/tests/e2e-bench/a11y-components.spec.ts
 
 # --- Tools stage: deps + source + tsx, WITHOUT the heavy lib/nuxt build.
 #     Consumed by the docker-compose `migrate` service to run the TypeORM
