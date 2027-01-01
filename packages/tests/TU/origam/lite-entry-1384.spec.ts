@@ -22,7 +22,8 @@ import { createFixtureApp } from '../fixtures/lite-entry/app'
 
 const FIXTURE = resolve(dirname(fileURLToPath(import.meta.url)), '../fixtures/lite-entry')
 const KIB = 1024
-const BUDGET_JS_GZ = 105 * KIB
+// 107 722 bytes gz measured with #2100: +207 for the SVG paths of the four status icons (#2098).
+const BUDGET_JS_GZ = 106 * KIB
 const BUDGET_CSS_GZ = 10 * KIB
 
 interface IAsset { fileName: string, text: string, gz: number }
@@ -49,7 +50,7 @@ describe('createOrigamCore — build de la fixture (#1384)', () => {
 
     const total = (list: IAsset[]) => list.reduce((n, a) => n + a.gz, 0)
 
-    it('JS client <= 105 Kio gzip', () => {
+    it('JS client <= 106 Kio gzip', () => {
         expect(js.length).toBeGreaterThan(0)
         expect(total(js), `JS gz = ${(total(js) / KIB).toFixed(1)} Kio`).toBeLessThanOrEqual(BUDGET_JS_GZ)
     })
