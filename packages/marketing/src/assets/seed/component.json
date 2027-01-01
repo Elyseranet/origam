@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2026-12-30T17:28:46.739Z",
-  "sourceCommit": "e9f8fb6b8",
+  "exportedAt": "2027-01-01T16:21:15.296Z",
+  "sourceCommit": "b365e18de",
   "entryCount": 220,
   "entries": [
     {
@@ -28592,19 +28592,6 @@
           "default_value": "undefined",
           "description_key": "components.card.props.title.description",
           "description_fallback": "Card title rendered in OrigamCardHeader. Can be overridden via the #header.title slot."
-        },
-        {
-          "name": "type",
-          "type_label": "TCardType",
-          "type_slug": "card-type",
-          "type_kind": "type",
-          "optional": false,
-          "required": false,
-          "position": 8,
-          "declared_in": "ICardProps",
-          "default_value": "undefined",
-          "description_key": "components.card.props.type.description",
-          "description_fallback": "Semantic card type hint (e.g. \"article\", \"product\", \"profile\"). Consumed by OrigamCardHeader for specific layout adjustments."
         },
         {
           "name": "titleId",
@@ -114263,19 +114250,6 @@
           "description_fallback": "Dialog title rendered in the card header. Referenced by aria-labelledby for accessible naming."
         },
         {
-          "name": "type",
-          "type_label": "TCardType",
-          "type_slug": null,
-          "type_kind": null,
-          "optional": false,
-          "required": false,
-          "position": 51,
-          "declared_in": "ICardProps",
-          "default_value": null,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "name": "titleId",
           "type_label": "string",
           "type_slug": null,
@@ -116647,19 +116621,6 @@
           "default_value": "undefined",
           "description_key": "components.dialog_confirmation.props.title.description",
           "description_fallback": "Dialog title forwarded to the inner OrigamDialog header."
-        },
-        {
-          "name": "type",
-          "type_label": "TCardType",
-          "type_slug": null,
-          "type_kind": null,
-          "optional": false,
-          "required": false,
-          "position": 54,
-          "declared_in": "ICardProps",
-          "default_value": null,
-          "description_key": null,
-          "description_fallback": null
         },
         {
           "name": "titleId",
@@ -139614,6 +139575,12 @@
               "type": "Ref<boolean>",
               "descriptionKey": "components.infinite_scroll.exposed.is_loaded",
               "descriptionFallback": "True once the style sheet has been injected into the DOM."
+            },
+            {
+              "name": "reset",
+              "type": "() => void",
+              "descriptionKey": "components.infinite_scroll.exposed.reset",
+              "descriptionFallback": "Forgets the empty or error answer of both sides. Call it when the list is emptied or filtered."
             }
           ],
           "playground": {

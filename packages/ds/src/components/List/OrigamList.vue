@@ -203,7 +203,12 @@
 			density: wasPropPassed('density') ? props.density : undefined,
 			size: wasPropPassed('size') ? props.size : undefined,
 			color: wasPropPassed('color') ? props.color : undefined,
-			bgColor: wasPropPassed('bgColor') ? props.bgColor : undefined
+			bgColor: wasPropPassed('bgColor') ? props.bgColor : undefined,
+			lines: wasPropPassed('lines') ? props.lines : undefined
+		}),
+		'origam-list-group': omitUndefined({
+			expandIcon: wasPropPassed('expandIcon') ? props.expandIcon : undefined,
+			collapseIcon: wasPropPassed('collapseIcon') ? props.collapseIcon : undefined
 		})
 	}))
 

@@ -48,6 +48,10 @@ function mountInfiniteScroll (props: Record<string, unknown> = {}, locale?: stri
     })
 }
 
+// `done` travels in the `load` payload.
+const answer = (wrapper: { emitted: (e: string) => unknown[][] | undefined }, status: 'ok' | 'empty' | 'error') =>
+    (wrapper.emitted('load')!.at(-1)![0] as { done: (s: string) => void }).done(status)
+
 describe('OrigamInfiniteScroll — fontSize prop (BEM-child: __loader surface)', () => {
     it('emits no font-size override when fontSize is unset', () => {
         const wrapper = mountInfiniteScroll()
@@ -85,31 +89,63 @@ describe('OrigamInfiniteScroll — #423 end-side gate (hasStartIntersect vs hasE
     // configuration NEITHER `__side` div rendered any content: the top one is
     // itself gated by `hasStartIntersect` (false for side="end"), and the
     // bottom one inherited the same (wrong) condition.
-    it('side="end" (the default) renders the bottom #empty slot content', () => {
-        const wrapper = mountInfiniteScroll({ side: INFINITE_SCROLL_SIDE.END })
-        const sides = wrapper.findAll('[role="status"]')
-        expect(sides).toHaveLength(2)
-        expect(sides[1].text()).toContain('No more')
+    // Since #2104 `empty` needs a load that answered `empty`: each side is asked in turn.
+    const emptied = async (side: INFINITE_SCROLL_SIDE) => {
+        const wrapper = mountInfiniteScroll({ side, mode: INFINITE_SCROLL_MODE.MANUAL })
+        for (const button of wrapper.findAllComponents({ name: 'OrigamBtn' })) {
+            await button.trigger('click')
+            answer(wrapper, 'empty')
+            await wrapper.vm.$nextTick()
+        }
+        return wrapper.findAll('[role="status"]').map(s => s.text())
+    }
+
+    it('side="end" (the default) renders the bottom #empty slot content, nothing on top', async () => {
+        expect(await emptied(INFINITE_SCROLL_SIDE.END)).toEqual(['', 'No more'])
     })
 
-    it('side="end" renders NOTHING in the top #empty slot (start-only content)', () => {
-        const wrapper = mountInfiniteScroll({ side: INFINITE_SCROLL_SIDE.END })
-        const sides = wrapper.findAll('[role="status"]')
-        expect(sides[0].text()).toBe('')
+    it('side="start" renders the top #empty slot content, and nothing at the bottom', async () => {
+        expect(await emptied(INFINITE_SCROLL_SIDE.START)).toEqual(['No more', ''])
     })
 
-    it('side="start" renders the top #empty slot content, and nothing at the bottom', () => {
-        const wrapper = mountInfiniteScroll({ side: INFINITE_SCROLL_SIDE.START })
-        const sides = wrapper.findAll('[role="status"]')
-        expect(sides[0].text()).toContain('No more')
-        expect(sides[1].text()).toBe('')
+    it('side="both" renders the #empty slot content on both sides', async () => {
+        expect(await emptied(INFINITE_SCROLL_SIDE.BOTH)).toEqual(['No more', 'No more'])
+    })
+})
+
+describe('OrigamInfiniteScroll — #2104 status gates the side content', () => {
+    const mountManual = () => mount(OrigamInfiniteScroll, {
+        props: { mode: INFINITE_SCROLL_MODE.MANUAL },
+        slots: { error: '<b data-cy="err">ERR</b>' },
+        global: { plugins: [createOrigam()] }
+    })
+    const load = async (wrapper: ReturnType<typeof mountManual>, status: 'ok' | 'empty' | 'error') => {
+        await wrapper.findComponent({ name: 'OrigamBtn' }).trigger('click')
+        answer(wrapper, status)
+        await wrapper.vm.$nextTick()
+    }
+    const end = (wrapper: ReturnType<typeof mountManual>) => wrapper.findAll('[role="status"]')[1].text()
+
+    it('shows neither error nor empty before a load answers', () => {
+        expect(end(mountManual())).toBe('Load more')
     })
 
-    it('side="both" renders the #empty slot content on both sides', () => {
-        const wrapper = mountInfiniteScroll({ side: INFINITE_SCROLL_SIDE.BOTH })
-        const sides = wrapper.findAll('[role="status"]')
-        expect(sides[0].text()).toContain('No more')
-        expect(sides[1].text()).toContain('No more')
+    it('shows error on `error`, keeps Load more, and a retry clears it', async () => {
+        const wrapper = mountManual()
+        await load(wrapper, 'error')
+        expect(end(wrapper)).toBe('ERRLoad more')
+        await load(wrapper, 'ok')
+        expect(end(wrapper)).toBe('Load more')
+        expect(wrapper.emitted('load')).toHaveLength(2)
+    })
+
+    it('shows empty on `empty`, without Load more, until reset()', async () => {
+        const wrapper = mountManual()
+        await load(wrapper, 'empty')
+        expect(end(wrapper)).toBe('No more')
+        ;(wrapper.vm as unknown as { reset: () => void }).reset()
+        await wrapper.vm.$nextTick()
+        expect(end(wrapper)).toBe('Load more')
     })
 })
 
