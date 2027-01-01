@@ -1091,6 +1091,11 @@
         }
       }
 
+      // An SVG icon is 1em tall: keep the line box a font icon has (#2098).
+      > .origam-file-field__dropzone-icon {
+        min-height: 1lh;
+      }
+
       &-error {
         @at-root :global(#{&}) {
         	color: var(--origam-file-field__dropzone--error---fg, var(--origam-color__feedback--danger---fgSubtle));

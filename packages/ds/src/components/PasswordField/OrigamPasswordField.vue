@@ -859,6 +859,12 @@
 				font: inherit;
 				color: inherit;
 			}
+
+			// An SVG icon is 1em tall: keep the line box a font icon has (#2098).
+			> .origam-icon {
+				min-height: 1lh;
+				vertical-align: top;
+			}
 		}
 
 		&__details {

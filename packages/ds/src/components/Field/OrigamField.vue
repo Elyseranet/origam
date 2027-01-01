@@ -1121,6 +1121,8 @@
 			padding-inline: var(--origam-field---padding-start) var(--origam-field---padding-end);
 
 			> .origam-icon {
+				// An SVG icon is 1em tall: keep the line box a font icon has (#2098).
+				min-height: 1lh;
 				opacity: 0.7;
 			}
 		}
