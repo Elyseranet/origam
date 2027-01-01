@@ -13,7 +13,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "centerAffix",
+      "description": "Vertically centers the inner icons and clear button, and the resting label\n(default `true`).",
       "source": "types"
     },
     {
@@ -24,7 +24,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "dirty",
+      "description": "Marks the field as holding a value: it turns active and the clear button\nbecomes available.",
       "source": "types"
     },
     {
@@ -48,7 +48,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "error",
+      "description": "Puts the field in error state; a string is also used as the message by\nfields that display it.",
       "source": "types"
     },
     {
@@ -59,7 +59,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "inline",
+      "description": "Borderless compact style: hides the outline and the label.",
       "source": "types"
     },
     {
@@ -80,7 +80,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prefix",
+      "description": "Text shown before the input value.",
       "source": "types"
     },
     {
@@ -91,7 +91,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "suffix",
+      "description": "Text shown after the input value.",
       "source": "types"
     },
     {
@@ -102,7 +102,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "persistentClear",
+      "description": "Keeps the clear button visible when the field is not focused.",
       "source": "types"
     },
     {
@@ -113,7 +113,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "singleLine",
+      "description": "Disables the floating label.",
       "source": "types"
     },
     {
@@ -124,7 +124,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "required",
+      "description": "Sets `aria-required` on the input.",
       "source": "types"
     },
     {
@@ -135,7 +135,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -179,7 +179,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "loading",
+      "description": "Shows a loading state: `true`, a progress number from 0 to 100, or an object\nchoosing a line or circular loader and its props.",
       "source": "types"
     },
     {
@@ -190,7 +190,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "loadingText",
+      "description": "Accessible label of the loading indicator.",
       "source": "types"
     },
     {
@@ -201,7 +201,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -216,7 +216,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -242,7 +242,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendInnerAvatar",
+      "description": "Image of an avatar shown at the end, inside the field.",
       "source": "types"
     },
     {
@@ -258,7 +258,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendInnerIcon",
+      "description": "Icon shown at the end, inside the field.",
       "source": "types"
     },
     {
@@ -269,7 +269,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependInnerAvatar",
+      "description": "Image of an avatar shown at the start, inside the field.",
       "source": "types"
     },
     {
@@ -285,7 +285,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependInnerIcon",
+      "description": "Icon shown at the start, inside the field.",
       "source": "types"
     },
     {
@@ -302,7 +302,7 @@
       "defaultValue": "M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22C17.53,22 22,17.53 22,12C22,6.47 17.53,2 12,2M14.59,8L12,10.59L9.41,8L8,9.41L10.59,12L8,14.59L9.41,16L12,13.41L14.59,16L16,14.59L13.41,12L16,9.41L14.59,8Z",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "clearIcon",
+      "description": "Icon of the clear button.",
       "source": "types"
     },
     {
@@ -313,7 +313,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "clearable",
+      "description": "Shows a button that empties the value.",
       "source": "types"
     },
     {
@@ -324,7 +324,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependInnerAriaLabel",
+      "description": "Accessible name of the icon or avatar at the start of the field.",
       "source": "types"
     },
     {
@@ -335,7 +335,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendInnerAriaLabel",
+      "description": "Accessible name of the icon or avatar at the end of the field.",
       "source": "types"
     },
     {
@@ -351,7 +351,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "border",
+      "description": "Border of the component: `'none'`, `'thin'`, `'thick'`, `true` for thin, a width\nin pixels, a `\"width style color\"` string, or one side name to draw only that\nside.",
       "source": "types"
     },
     {
@@ -366,7 +366,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderTop",
+      "description": "Border of the top side: `true` for thin, a width in pixels, or a `\"width style\ncolor\"` string.",
       "source": "types"
     },
     {
@@ -381,7 +381,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderLeft",
+      "description": "Border of the left side: `true` for thin, a width in pixels, or a `\"width style\ncolor\"` string.",
       "source": "types"
     },
     {
@@ -396,7 +396,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBottom",
+      "description": "Border of the bottom side: `true` for thin, a width in pixels, or a `\"width\nstyle color\"` string.",
       "source": "types"
     },
     {
@@ -411,7 +411,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderRight",
+      "description": "Border of the right side: `true` for thin, a width in pixels, or a `\"width style\ncolor\"` string.",
       "source": "types"
     },
     {
@@ -426,7 +426,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlock",
+      "description": "Border of both block sides (top and bottom in horizontal writing), with the same\nvalues as `borderTop`. It overrides `border`; a side prop such as `borderTop`\noverrides it.",
       "source": "types"
     },
     {
@@ -441,7 +441,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInline",
+      "description": "Border of both inline sides (left and right in horizontal writing), with the\nsame values and precedence as `borderBlock`.",
       "source": "types"
     },
     {
@@ -456,7 +456,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInlineStart",
+      "description": "Border of the inline-start side: left in left-to-right text, right in\nright-to-left. Same values as `borderTop`; a physical side prop such as\n`borderLeft` still overrides it.",
       "source": "types"
     },
     {
@@ -471,7 +471,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInlineEnd",
+      "description": "Border of the inline-end side: right in left-to-right text, left in\nright-to-left. Same values as `borderTop`; a physical side prop still overrides\nit.",
       "source": "types"
     },
     {
@@ -486,7 +486,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlockStart",
+      "description": "Border of the block-start side (top in horizontal writing). Same values as\n`borderTop`, which overrides it.",
       "source": "types"
     },
     {
@@ -501,7 +501,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlockEnd",
+      "description": "Border of the block-end side (bottom in horizontal writing). Same values as\n`borderTop`; `borderBottom` overrides it.",
       "source": "types"
     },
     {
@@ -512,7 +512,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderColor",
+      "description": "CSS colour of the whole border. Without it, the component keeps its own border\ncolour.",
       "source": "types"
     },
     {
@@ -523,7 +523,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderStyle",
+      "description": "CSS line style of the border, such as `solid` or `dashed`.",
       "source": "types"
     },
     {
@@ -538,7 +538,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderTopColor",
+      "description": "Colour of the top side: an intent name or a CSS colour. It overrides\n`borderColor` and any colour written in `borderTop`. Gradients are ignored.",
       "source": "types"
     },
     {
@@ -553,7 +553,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderRightColor",
+      "description": "Colour of the right side: an intent name or a CSS colour. It overrides\n`borderColor` for that side.",
       "source": "types"
     },
     {
@@ -568,7 +568,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBottomColor",
+      "description": "Colour of the bottom side: an intent name or a CSS colour. It overrides\n`borderColor` for that side.",
       "source": "types"
     },
     {
@@ -583,7 +583,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderLeftColor",
+      "description": "Colour of the left side: an intent name or a CSS colour. It overrides\n`borderColor` for that side.",
       "source": "types"
     },
     {
@@ -598,7 +598,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInlineStartColor",
+      "description": "Colour of the inline-start side: an intent name or a CSS colour. A physical side\ncolour such as `borderLeftColor` overrides it. Gradients are ignored.",
       "source": "types"
     },
     {
@@ -613,7 +613,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInlineEndColor",
+      "description": "Colour of the inline-end side: an intent name or a CSS colour. A physical side\ncolour such as `borderRightColor` overrides it.",
       "source": "types"
     },
     {
@@ -628,7 +628,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlockStartColor",
+      "description": "Colour of the block-start side: an intent name or a CSS colour. `borderTopColor`\noverrides it.",
       "source": "types"
     },
     {
@@ -643,7 +643,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlockEndColor",
+      "description": "Colour of the block-end side: an intent name or a CSS colour.\n`borderBottomColor` overrides it.",
       "source": "types"
     },
     {
@@ -654,7 +654,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "focused",
+      "description": "Forces the focused state.",
       "source": "types"
     },
     {
@@ -671,7 +671,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     },
     {
@@ -682,7 +682,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "text",
+      "description": "Text of the label.",
       "source": "types"
     },
     {
@@ -693,7 +693,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "floating",
+      "description": "Renders the floating variant of the label.",
       "source": "types"
     },
     {
@@ -704,7 +704,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "name",
+      "description": "`name` attribute, set only on elements that accept it.",
       "source": "types"
     },
     {
@@ -824,7 +824,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-side margin — rung 3 (issue #1013)",
+      "description": "One WRITING-MODE-RELATIVE edge each, emitted as the native logical\nlonghands (`margin-inline-start`, …) so the browser flips them under\nRTL and in vertical writing modes.\n`marginInlineStart` — left in LTR, **right in RTL**.\n`marginInlineEnd` — right in LTR, **left in RTL**.\n`marginBlockStart` — top in horizontal-tb.\n`marginBlockEnd` — bottom in horizontal-tb.\nSame vocabulary as `margin`, the `auto` keyword included — and that\nis their best argument: `marginInlineStart=\"auto\"` pushes an element\nto the far end of its line in BOTH reading directions, where\n`marginLeft=\"auto\"` pushes it the wrong way under RTL.\nEach overrides `margin` and its axis prop for the one edge it\ntargets, and is beaten by the matching PHYSICAL prop.",
       "source": "types"
     },
     {
@@ -839,7 +839,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginInlineEnd",
+      "description": "Margin of the inline-end side: right in left-to-right text, left in\nright-to-left. Overrides `margin` and `marginInline`; `marginRight` overrides\nit.",
       "source": "types"
     },
     {
@@ -854,7 +854,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginBlockStart",
+      "description": "Margin of the block-start side (top in horizontal writing). Overrides `margin`\nand `marginBlock`; `marginTop` overrides it.",
       "source": "types"
     },
     {
@@ -869,7 +869,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginBlockEnd",
+      "description": "Margin of the block-end side (bottom in horizontal writing). Overrides `margin`\nand `marginBlock`; `marginBottom` overrides it.",
       "source": "types"
     },
     {
@@ -989,7 +989,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-side padding — rung 3 (issue #1013)",
+      "description": "One WRITING-MODE-RELATIVE edge each. They emit the native logical\nlonghands (`padding-inline-start`, …), so the browser flips them\nunder RTL and in vertical writing modes for you.\n`paddingInlineStart` — left in LTR, **right in RTL**.\n`paddingInlineEnd` — right in LTR, **left in RTL**.\n`paddingBlockStart` — top in horizontal-tb.\n`paddingBlockEnd` — bottom in horizontal-tb.\nSame vocabulary as `padding` (`16`, `\"4\"`, `\"8px\"`, `\"var(…)\"`,\n`\"calc(…)\"`). Each overrides `padding` and its axis prop for the one\nedge it targets, and is in turn beaten by the matching PHYSICAL prop\n(`paddingLeft` & co) — see the precedence note above.\nPrefer these over the physical four whenever the value is a\nreading-order offset — an indent, a gutter beside an accent rule —\nrather than a genuinely physical one.",
       "source": "types"
     },
     {
@@ -1004,7 +1004,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingInlineEnd",
+      "description": "Padding of the inline-end side: right in left-to-right text, left in\nright-to-left. Overrides `padding` and `paddingInline`; `paddingRight` overrides\nit.",
       "source": "types"
     },
     {
@@ -1019,7 +1019,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingBlockStart",
+      "description": "Padding of the block-start side (top in horizontal writing). Overrides `padding`\nand `paddingBlock`; `paddingTop` overrides it.",
       "source": "types"
     },
     {
@@ -1034,7 +1034,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingBlockEnd",
+      "description": "Padding of the block-end side (bottom in horizontal writing). Overrides\n`padding` and `paddingBlock`; `paddingBottom` overrides it.",
       "source": "types"
     },
     {
@@ -1124,7 +1124,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartStart",
+      "description": "Radius of the block-start, inline-start corner: top left in left-to-right text.\nThe name reads block then inline. Overrides `rounded`; `roundedTopLeft`\noverrides it.",
       "source": "types"
     },
     {
@@ -1139,7 +1139,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartEnd",
+      "description": "Radius of the block-start, inline-end corner: top right in left-to-right text.\nOverrides `rounded`; `roundedTopRight` overrides it.",
       "source": "types"
     },
     {
@@ -1154,7 +1154,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndStart",
+      "description": "Radius of the block-end, inline-start corner: bottom left in left-to-right text.\nOverrides `rounded`; `roundedBottomLeft` overrides it.",
       "source": "types"
     },
     {
@@ -1169,7 +1169,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndEnd",
+      "description": "Radius of the block-end, inline-end corner: bottom right in left-to-right text.\nOverrides `rounded`; `roundedBottomRight` overrides it.",
       "source": "types"
     },
     {
@@ -1180,7 +1180,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     },
     {
@@ -1238,7 +1238,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "activeClass",
+      "description": "CSS class added while the component is active.",
       "source": "types"
     },
     {
@@ -1257,7 +1257,7 @@
         "plain"
       ],
       "control": "select",
-      "description": "variant",
+      "description": "Field style: `underlined`, `filled`, `solo`, `outlined` or `plain`.",
       "source": "types"
     },
     {
@@ -1271,7 +1271,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "elevation",
+      "description": "Shadow depth: a shadow step, a number or a CSS `box-shadow` value.",
       "source": "types"
     },
     {
@@ -1282,7 +1282,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "size",
+      "description": "Size of the component: `x-small`, `small`, `default`, `large`, `x-large`, or a\nnumber of pixels.",
       "source": "types"
     }
   ],
@@ -1323,42 +1323,42 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "{ class?: string | string[] | undefined; } & IFieldDefaultSlotProps",
-      "description": "default",
+      "description": "Content of the field control; receives the field state and the class to\nput on the control.",
       "source": "types"
     },
     {
       "name": "loader",
       "label": "loader",
       "slotPropsType": "any",
-      "description": "loader",
+      "description": "Replaces the loading indicator of the field.",
       "source": "types"
     },
     {
       "name": "label",
       "label": "label",
       "slotPropsType": "ILabelProps",
-      "description": "label",
+      "description": "Replaces the label; receives the label props.",
       "source": "types"
     },
     {
       "name": "floatingLabel",
       "label": "floatingLabel",
       "slotPropsType": "ILabelProps",
-      "description": "floatingLabel",
+      "description": "Replaces the floating label; receives the label props.",
       "source": "types"
     },
     {
       "name": "prefix",
       "label": "prefix",
       "slotPropsType": "any",
-      "description": "prefix",
+      "description": "Replaces the prefix text.",
       "source": "types"
     },
     {
       "name": "suffix",
       "label": "suffix",
       "slotPropsType": "any",
-      "description": "suffix",
+      "description": "Replaces the suffix text.",
       "source": "types"
     },
     {

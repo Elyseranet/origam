@@ -75,7 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -119,7 +119,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -148,7 +148,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "height",
+      "description": "Height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -162,7 +162,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxHeight",
+      "description": "Maximum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -176,7 +176,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxWidth",
+      "description": "Maximum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -190,7 +190,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minHeight",
+      "description": "Minimum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -204,7 +204,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minWidth",
+      "description": "Minimum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -218,7 +218,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "width",
+      "description": "Width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -230,7 +230,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -246,7 +246,7 @@
         "vertical"
       ],
       "control": "select",
-      "description": "direction",
+      "description": "Layout direction: `horizontal` or `vertical`.",
       "source": "types"
     },
     {
@@ -257,7 +257,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     }
   ],
@@ -274,35 +274,35 @@
       "name": "error",
       "label": "error",
       "slotPropsType": "IInfiniteScrollSideSlotProps",
-      "description": "error",
+      "description": "Custom content in each active side area; rendered whatever the load\nstatus.",
       "source": "types"
     },
     {
       "name": "empty",
       "label": "empty",
       "slotPropsType": "IInfiniteScrollSideSlotProps",
-      "description": "empty",
+      "description": "Replaces the `emptyText` message of each active side area; rendered\nwhatever the load status.",
       "source": "types"
     },
     {
       "name": "loading",
       "label": "loading",
       "slotPropsType": "IInfiniteScrollSideSlotProps",
-      "description": "loading",
+      "description": "Replaces the loading spinner in `manual` mode.",
       "source": "types"
     },
     {
       "name": "loadMore",
       "label": "loadMore",
       "slotPropsType": "IInfiniteScrollSideSlotProps",
-      "description": "loadMore",
+      "description": "Replaces the load more button in `manual` mode.",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Scrollable content.",
       "source": "types"
     }
   ],

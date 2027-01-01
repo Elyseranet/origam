@@ -15,7 +15,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "transition",
+      "description": "Transition of the component: `false` disables it, a string names a CSS\ntransition, an object picks a component and its props.",
       "source": "types"
     },
     {
@@ -39,7 +39,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -79,7 +79,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "eager",
+      "description": "Renders the content at once and keeps it, instead of waiting for the first\nopening.",
       "source": "types"
     },
     {
@@ -90,7 +90,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "value",
+      "description": "Value of the item in the group `v-model`.",
       "source": "types"
     },
     {
@@ -101,7 +101,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Prevents the item from being selected.",
       "source": "types"
     },
     {
@@ -112,7 +112,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "selectedClass",
+      "description": "CSS class put on the item when it is selected.",
       "source": "types"
     }
   ],
@@ -129,7 +129,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Content of the slide.",
       "source": "types"
     }
   ],

@@ -13,7 +13,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -62,7 +62,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -107,7 +107,7 @@
         "vertical"
       ],
       "control": "select",
-      "description": "direction",
+      "description": "Layout direction: `horizontal` or `vertical`.",
       "source": "types"
     },
     {
@@ -124,7 +124,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     },
     {
@@ -214,7 +214,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartStart",
+      "description": "Radius of the block-start, inline-start corner: top left in left-to-right text.\nThe name reads block then inline. Overrides `rounded`; `roundedTopLeft`\noverrides it.",
       "source": "types"
     },
     {
@@ -229,7 +229,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartEnd",
+      "description": "Radius of the block-start, inline-end corner: top right in left-to-right text.\nOverrides `rounded`; `roundedTopRight` overrides it.",
       "source": "types"
     },
     {
@@ -244,7 +244,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndStart",
+      "description": "Radius of the block-end, inline-start corner: bottom left in left-to-right text.\nOverrides `rounded`; `roundedBottomLeft` overrides it.",
       "source": "types"
     },
     {
@@ -259,7 +259,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndEnd",
+      "description": "Radius of the block-end, inline-end corner: bottom right in left-to-right text.\nOverrides `rounded`; `roundedBottomRight` overrides it.",
       "source": "types"
     },
     {
@@ -274,7 +274,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -300,7 +300,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Disables every item of the group.",
       "source": "types"
     },
     {
@@ -311,7 +311,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "modelValue",
+      "description": "Selected value or values (`v-model`).",
       "source": "types"
     },
     {
@@ -322,7 +322,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "multiple",
+      "description": "Allows several items to be selected.",
       "source": "types"
     },
     {
@@ -334,7 +334,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "mandatory",
+      "description": "Keeps at least one item selected.",
       "source": "types"
     },
     {
@@ -345,7 +345,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "max",
+      "description": "Largest number of items that can be selected.",
       "source": "types"
     },
     {
@@ -357,7 +357,7 @@
       "defaultValue": "origam-tab--active",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "selectedClass",
+      "description": "CSS class put on selected items.",
       "source": "types"
     }
   ],
@@ -374,7 +374,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "ITabsSlotProps",
-      "description": "default",
+      "description": "Tabs of the list; receives the selection API of the group.",
       "source": "types"
     }
   ],

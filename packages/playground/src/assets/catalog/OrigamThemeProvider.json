@@ -42,7 +42,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "HTML tag for the wrapper. Default `div`. Use `section`/`article`/etc.\nwhen the wrapper carries semantic meaning.",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     }
   ],
@@ -52,7 +52,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Content of the themed sub-tree.",
       "source": "types"
     }
   ],

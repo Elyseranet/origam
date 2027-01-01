@@ -48,7 +48,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "mouseX",
+      "description": "Pointer amplitude in px: how far the layer slides when the pointer goes\nfrom the host centre to its edge. Needs a fine pointer and no\nreduced-motion preference. Unset, it follows `speed` when the host has\n`direction=\"both\"`, otherwise the layer ignores the pointer.",
       "source": "types"
     },
     {
@@ -59,7 +59,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "mouseY",
+      "description": "Vertical pointer amplitude in px, with the same conditions as `mouseX`.\nUnset, the pointer does not move the layer vertically.",
       "source": "types"
     },
     {
@@ -81,7 +81,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -122,7 +122,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     }
   ],
@@ -132,7 +132,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Content of the layer.",
       "source": "types"
     }
   ],

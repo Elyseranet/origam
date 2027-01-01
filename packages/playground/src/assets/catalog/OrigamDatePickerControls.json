@@ -28,7 +28,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Disables the controls.",
       "source": "types"
     },
     {
@@ -39,7 +39,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabledMonth",
+      "description": "Disables the month button.",
       "source": "types"
     },
     {
@@ -50,7 +50,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabledYear",
+      "description": "Disables the year button.",
       "source": "types"
     },
     {
@@ -61,7 +61,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabledNext",
+      "description": "Disables the next button.",
       "source": "types"
     },
     {
@@ -72,7 +72,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabledPrev",
+      "description": "Disables the previous button.",
       "source": "types"
     },
     {
@@ -89,7 +89,7 @@
       "defaultValue": "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "nextIcon",
+      "description": "Icon of the next button.",
       "source": "types"
     },
     {
@@ -106,7 +106,7 @@
       "defaultValue": "M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prevIcon",
+      "description": "Icon of the previous button.",
       "source": "types"
     },
     {
@@ -123,7 +123,7 @@
       "defaultValue": "M18,9V10.5L12,16.5L6,10.5V9H18M12,13.67L14.67,11H9.33L12,13.67Z",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "modeIcon",
+      "description": "Icon of the button that switches the view.",
       "source": "types"
     },
     {
@@ -134,7 +134,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "text",
+      "description": "Text of the month button.",
       "source": "types"
     },
     {
@@ -145,7 +145,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "yearText",
+      "description": "Text of the year button.",
       "source": "types"
     },
     {
@@ -162,7 +162,7 @@
         "years"
       ],
       "control": "select",
-      "description": "viewMode",
+      "description": "View currently shown.",
       "source": "types"
     },
     {
@@ -173,7 +173,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {

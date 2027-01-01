@@ -25,7 +25,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -65,7 +65,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendAvatar",
+      "description": "Image of an avatar shown after the content.",
       "source": "types"
     },
     {
@@ -81,7 +81,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendIcon",
+      "description": "Icon shown after the content.",
       "source": "types"
     },
     {
@@ -92,7 +92,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependAvatar",
+      "description": "Image of an avatar shown before the content.",
       "source": "types"
     },
     {
@@ -108,7 +108,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependIcon",
+      "description": "Icon shown before the content.",
       "source": "types"
     },
     {
@@ -119,7 +119,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependAriaLabel",
+      "description": "Accessible name of the prepended icon or avatar.",
       "source": "types"
     },
     {
@@ -130,7 +130,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendAriaLabel",
+      "description": "Accessible name of the appended icon or avatar.",
       "source": "types"
     },
     {
@@ -146,7 +146,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     },
     {
@@ -266,7 +266,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-side margin — rung 3 (issue #1013)",
+      "description": "One WRITING-MODE-RELATIVE edge each, emitted as the native logical\nlonghands (`margin-inline-start`, …) so the browser flips them under\nRTL and in vertical writing modes.\n`marginInlineStart` — left in LTR, **right in RTL**.\n`marginInlineEnd` — right in LTR, **left in RTL**.\n`marginBlockStart` — top in horizontal-tb.\n`marginBlockEnd` — bottom in horizontal-tb.\nSame vocabulary as `margin`, the `auto` keyword included — and that\nis their best argument: `marginInlineStart=\"auto\"` pushes an element\nto the far end of its line in BOTH reading directions, where\n`marginLeft=\"auto\"` pushes it the wrong way under RTL.\nEach overrides `margin` and its axis prop for the one edge it\ntargets, and is beaten by the matching PHYSICAL prop.",
       "source": "types"
     },
     {
@@ -281,7 +281,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginInlineEnd",
+      "description": "Margin of the inline-end side: right in left-to-right text, left in\nright-to-left. Overrides `margin` and `marginInline`; `marginRight` overrides\nit.",
       "source": "types"
     },
     {
@@ -296,7 +296,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginBlockStart",
+      "description": "Margin of the block-start side (top in horizontal writing). Overrides `margin`\nand `marginBlock`; `marginTop` overrides it.",
       "source": "types"
     },
     {
@@ -311,7 +311,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginBlockEnd",
+      "description": "Margin of the block-end side (bottom in horizontal writing). Overrides `margin`\nand `marginBlock`; `marginBottom` overrides it.",
       "source": "types"
     },
     {
@@ -431,7 +431,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-side padding — rung 3 (issue #1013)",
+      "description": "One WRITING-MODE-RELATIVE edge each. They emit the native logical\nlonghands (`padding-inline-start`, …), so the browser flips them\nunder RTL and in vertical writing modes for you.\n`paddingInlineStart` — left in LTR, **right in RTL**.\n`paddingInlineEnd` — right in LTR, **left in RTL**.\n`paddingBlockStart` — top in horizontal-tb.\n`paddingBlockEnd` — bottom in horizontal-tb.\nSame vocabulary as `padding` (`16`, `\"4\"`, `\"8px\"`, `\"var(…)\"`,\n`\"calc(…)\"`). Each overrides `padding` and its axis prop for the one\nedge it targets, and is in turn beaten by the matching PHYSICAL prop\n(`paddingLeft` & co) — see the precedence note above.\nPrefer these over the physical four whenever the value is a\nreading-order offset — an indent, a gutter beside an accent rule —\nrather than a genuinely physical one.",
       "source": "types"
     },
     {
@@ -446,7 +446,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingInlineEnd",
+      "description": "Padding of the inline-end side: right in left-to-right text, left in\nright-to-left. Overrides `padding` and `paddingInline`; `paddingRight` overrides\nit.",
       "source": "types"
     },
     {
@@ -461,7 +461,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingBlockStart",
+      "description": "Padding of the block-start side (top in horizontal writing). Overrides `padding`\nand `paddingBlock`; `paddingTop` overrides it.",
       "source": "types"
     },
     {
@@ -476,7 +476,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingBlockEnd",
+      "description": "Padding of the block-end side (bottom in horizontal writing). Overrides\n`padding` and `paddingBlock`; `paddingBottom` overrides it.",
       "source": "types"
     },
     {
@@ -491,7 +491,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -529,7 +529,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Replaces the text of the data text.",
       "source": "types"
     },
     {

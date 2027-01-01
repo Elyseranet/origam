@@ -52,7 +52,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -96,7 +96,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -110,7 +110,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "height",
+      "description": "Height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -124,7 +124,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxHeight",
+      "description": "Maximum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -138,7 +138,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxWidth",
+      "description": "Maximum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -152,7 +152,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minHeight",
+      "description": "Minimum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -166,7 +166,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minWidth",
+      "description": "Minimum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -180,7 +180,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "width",
+      "description": "Width: a number in pixels or any CSS value.",
       "source": "types"
     }
   ],
@@ -197,7 +197,7 @@
       "name": "month",
       "label": "month",
       "slotPropsType": "IDatePickerMonthsSlot",
-      "description": "month",
+      "description": "Replaces each month tile.",
       "source": "types"
     }
   ],

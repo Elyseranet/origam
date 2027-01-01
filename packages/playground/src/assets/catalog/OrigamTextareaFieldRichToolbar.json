@@ -12,7 +12,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "json",
-      "description": "items",
+      "description": "Formatting commands to show, in order.",
       "source": "types"
     },
     {
@@ -23,7 +23,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "json",
-      "description": "active",
+      "description": "Formats active at the caret, used to mark the buttons as pressed.",
       "source": "types"
     },
     {
@@ -40,7 +40,7 @@
         "floating"
       ],
       "control": "select",
-      "description": "position",
+      "description": "Position of the toolbar. Defaults to `top`.",
       "source": "types"
     },
     {
@@ -52,7 +52,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Disables the toolbar buttons.",
       "source": "types"
     }
   ],

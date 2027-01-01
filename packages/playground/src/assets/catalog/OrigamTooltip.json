@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -63,7 +63,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "closeOnBack",
+      "description": "Closes the overlay on a browser back navigation.",
       "source": "types"
     },
     {
@@ -77,7 +77,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "contentClass",
+      "description": "CSS classes of the content element.",
       "source": "types"
     },
     {
@@ -88,7 +88,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "contentProps",
+      "description": "Attributes bound to the content element.",
       "source": "types"
     },
     {
@@ -99,7 +99,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Prevents the overlay from opening.",
       "source": "types"
     },
     {
@@ -110,7 +110,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "noClickAnimation",
+      "description": "Removes the bounce played on a click outside a persistent overlay.",
       "source": "types"
     },
     {
@@ -121,7 +121,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "modelValue",
+      "description": "Whether the overlay is open (`v-model`).",
       "source": "types"
     },
     {
@@ -135,7 +135,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "zIndex",
+      "description": "Base `z-index` of the overlay.",
       "source": "types"
     },
     {
@@ -149,7 +149,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "height",
+      "description": "Height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -163,7 +163,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxHeight",
+      "description": "Maximum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -177,7 +177,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxWidth",
+      "description": "Maximum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -191,7 +191,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minHeight",
+      "description": "Minimum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -206,7 +206,7 @@
       "defaultValue": 0,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minWidth",
+      "description": "Minimum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -220,7 +220,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "width",
+      "description": "Width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -231,7 +231,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "target",
+      "description": "Element the content is positioned against: `'parent'`, `'cursor'`, a CSS\nselector, an element, a component or `[x, y]` coordinates. Defaults to the\nactivator.",
       "source": "types"
     },
     {
@@ -242,7 +242,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "activator",
+      "description": "Element that opens the content, as an alternative to the `activator` slot:\n`'parent'`, a CSS selector, an element or a component.",
       "source": "types"
     },
     {
@@ -253,7 +253,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "activatorProps",
+      "description": "Extra attributes bound on the activator element.",
       "source": "types"
     },
     {
@@ -265,7 +265,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "openOnClick",
+      "description": "Opens on click. This is the default when neither `openOnHover` nor `openOnFocus`\nis on.",
       "source": "types"
     },
     {
@@ -276,7 +276,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "openOnContextMenu",
+      "description": "Opens on right click.",
       "source": "types"
     },
     {
@@ -288,7 +288,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "openOnHover",
+      "description": "Opens when the activator is hovered.",
       "source": "types"
     },
     {
@@ -299,7 +299,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "openOnFocus",
+      "description": "Opens when the activator gets visible focus. Follows `openOnHover` when not set.",
       "source": "types"
     },
     {
@@ -310,7 +310,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "closeOnContentClick",
+      "description": "Closes when the content is clicked.",
       "source": "types"
     },
     {
@@ -325,7 +325,7 @@
       "defaultValue": 250,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "closeDelay",
+      "description": "Delay before closing, in milliseconds.",
       "source": "types"
     },
     {
@@ -339,7 +339,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "openDelay",
+      "description": "Delay before opening, in milliseconds.",
       "source": "types"
     },
     {
@@ -351,7 +351,7 @@
       "defaultValue": "connected",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "locationStrategy",
+      "description": "How the floating content is positioned: a strategy name or a custom function.",
       "source": "types"
     },
     {
@@ -383,7 +383,7 @@
         "right center"
       ],
       "control": "select",
-      "description": "location",
+      "description": "Side of the target the content is placed on.",
       "source": "alias"
     },
     {
@@ -395,7 +395,7 @@
       "defaultValue": "auto",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "origin",
+      "description": "Point of the content that meets the target. `auto` picks the opposite of\n`location`, `overlap` the same point.",
       "source": "types"
     },
     {
@@ -411,7 +411,7 @@
       "defaultValue": 10,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "offset",
+      "description": "Distance in pixels between the content and the target; an array sets several\naxes.",
       "source": "types"
     },
     {
@@ -434,7 +434,7 @@
       "defaultValue": "reposition",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "scrollStrategy",
+      "description": "What the overlay does when the page scrolls: `none`, `close`, `block`,\n`reposition`, or a custom function.",
       "source": "types"
     },
     {
@@ -445,7 +445,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "contained",
+      "description": "Keeps the overlay inside its parent element instead of covering the viewport.",
       "source": "types"
     },
     {
@@ -457,7 +457,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "eager",
+      "description": "Renders the content at once and keeps it, instead of waiting for the first\nopening.",
       "source": "types"
     },
     {
@@ -473,7 +473,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "transition",
+      "description": "Transition of the component: `false` disables it, a string names a CSS\ntransition, an object picks a component and its props.",
       "source": "types"
     },
     {
@@ -488,7 +488,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "scrim",
+      "description": "Backdrop behind the content: `true`, `false` or a color.",
       "source": "types"
     },
     {
@@ -502,7 +502,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "attach",
+      "description": "`true` renders in place; unset or `false` uses `document.body`; a CSS selector\nor an element is used as the container. `null` selects the own default container\nof components that have one, such as the drawer.",
       "source": "types"
     },
     {
@@ -517,7 +517,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -543,7 +543,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     },
     {
@@ -582,7 +582,7 @@
       "name": "activator",
       "label": "activator",
       "slotPropsType": "{ props: Record<string, unknown>; }",
-      "description": "activator",
+      "description": "Element that opens the tooltip; bind the received `props` on it.",
       "source": "types"
     },
     {

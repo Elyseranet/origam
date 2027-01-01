@@ -12,7 +12,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "json",
-      "description": "column",
+      "description": "Column definition rendered by this header cell.",
       "source": "types"
     },
     {
@@ -23,7 +23,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "x",
+      "description": "Column index of the cell in the header grid.",
       "source": "types"
     },
     {
@@ -34,7 +34,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "y",
+      "description": "Header row index of the cell, used to offset sticky rows.",
       "source": "types"
     },
     {
@@ -45,7 +45,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -85,7 +85,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disableSort",
+      "description": "Disables sorting from the column headers.",
       "source": "types"
     },
     {
@@ -96,7 +96,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "headerProps",
+      "description": "Extra attributes bound on the header cells.",
       "source": "types"
     },
     {
@@ -107,7 +107,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "sticky",
+      "description": "Keeps the header cells visible while the table scrolls vertically.",
       "source": "types"
     },
     {
@@ -118,7 +118,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "multiSort",
+      "description": "Allows sorting by several columns at once and shows their sort order.",
       "source": "types"
     },
     {
@@ -134,7 +134,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "sortAscIcon",
+      "description": "Sort icon for an ascending column, also shown on unsorted sortable\ncolumns.",
       "source": "types"
     },
     {
@@ -150,7 +150,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "sortDescIcon",
+      "description": "Sort icon for a descending column.",
       "source": "types"
     },
     {
@@ -165,7 +165,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {

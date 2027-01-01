@@ -57,7 +57,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
-      "description": "transition",
+      "description": "Transition played when moving forward between months.",
       "source": "types"
     },
     {
@@ -68,7 +68,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
-      "description": "reverseTransition",
+      "description": "Transition played when moving backward between months.",
       "source": "types"
     },
     {
@@ -79,7 +79,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -123,7 +123,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -137,7 +137,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "allowedDates",
+      "description": "Selectable dates, as a list or a predicate; other dates are disabled.",
       "source": "types"
     },
     {
@@ -148,7 +148,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Disables every date.",
       "source": "types"
     },
     {
@@ -159,7 +159,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "displayValue",
+      "description": "Date that decides which month and year are first shown; falls back to the\nselected date, `min`, the first allowed date, then today.",
       "source": "types"
     },
     {
@@ -170,7 +170,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
-      "description": "date",
+      "description": "Selected date or dates (`v-model:date`).",
       "source": "types"
     },
     {
@@ -181,7 +181,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "month",
+      "description": "Month being shown (`v-model:month`).",
       "source": "types"
     },
     {
@@ -212,7 +212,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "showAdjacentMonths",
+      "description": "Shows the days of the previous and next months that complete the weeks.",
       "source": "types"
     },
     {
@@ -223,7 +223,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "year",
+      "description": "Year being shown (`v-model:year`).",
       "source": "types"
     },
     {
@@ -234,7 +234,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
-      "description": "weekdays",
+      "description": "Days of the week to display, as numbers from 0 to 6.",
       "source": "types"
     },
     {
@@ -250,7 +250,7 @@
         "static"
       ],
       "control": "select",
-      "description": "weeksInMonth",
+      "description": "`dynamic` shows only the weeks of the month; `static` always fills six\nweeks.",
       "source": "types"
     },
     {
@@ -261,7 +261,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "firstDayOfWeek",
+      "description": "First day of the week, as a number from 0 (Sunday) to 6.",
       "source": "types"
     }
   ],
@@ -290,7 +290,7 @@
       "name": "days",
       "label": "days",
       "slotPropsType": "IDatePickerMonthDaySlot",
-      "description": "days",
+      "description": "Replaces the rendering of each day cell.",
       "source": "types"
     }
   ],
