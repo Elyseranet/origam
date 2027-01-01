@@ -56,10 +56,13 @@ export type IChartStreamgraphEmits = IChartBaseEmits
 
 /** Slot signatures exposed by `<OrigamChartStreamgraph>`. */
 export interface IChartStreamgraphSlots extends IChartBaseSlots {
-    /**
+    /*********************************************************
+     * tooltip
+     *
+     * @description
      * Replaces the tooltip body. Receives the hovered point, series and category, and
      * the values of all series at that position.
-     */
+     ********************************************************/
     tooltip?: (bindings: {
         point: IChartPoint | null
         series: IChartSeries | null
