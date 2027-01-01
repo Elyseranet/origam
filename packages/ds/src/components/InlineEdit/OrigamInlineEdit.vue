@@ -40,7 +40,7 @@
 					data-cy="origam-inline-edit-actions-display"
 			>
 				<origam-btn
-						:icon="'mdi:mdi-pencil-outline'"
+						:icon="INLINE_EDIT_PENCIL_OUTLINE_ICON"
 						class="origam-inline-edit__action-btn origam-inline-edit__action-btn--edit"
 						:disabled="disabled"
 						:aria-label="editActionLabel"
@@ -92,7 +92,7 @@
 								:is-pending="isPending"
 						>
 							<origam-btn
-									:icon="'mdi:mdi-check'"
+									:icon="INLINE_EDIT_CHECK_ICON"
 									class="origam-inline-edit__action-btn origam-inline-edit__action-btn--confirm"
 									:disabled="disabled || isPending"
 									:aria-label="confirmActionLabel"
@@ -105,7 +105,7 @@
 									@click="handleConfirm"
 							/>
 							<origam-btn
-									:icon="'mdi:mdi-close'"
+									:icon="INLINE_EDIT_CLOSE_ICON"
 									class="origam-inline-edit__action-btn origam-inline-edit__action-btn--cancel"
 									:disabled="disabled"
 									:aria-label="cancelActionLabel"
@@ -149,7 +149,7 @@
 								:is-pending="isPending"
 						>
 							<origam-btn
-									:icon="'mdi:mdi-check'"
+									:icon="INLINE_EDIT_CHECK_ICON"
 									class="origam-inline-edit__action-btn origam-inline-edit__action-btn--confirm"
 									:disabled="disabled || isPending"
 									:aria-label="confirmActionLabel"
@@ -162,7 +162,7 @@
 									@click="handleConfirm"
 							/>
 							<origam-btn
-									:icon="'mdi:mdi-close'"
+									:icon="INLINE_EDIT_CLOSE_ICON"
 									class="origam-inline-edit__action-btn origam-inline-edit__action-btn--cancel"
 									:disabled="disabled"
 									:aria-label="cancelActionLabel"
@@ -202,6 +202,11 @@
 		lang="ts"
 		setup
 >
+	import {
+		INLINE_EDIT_CHECK_ICON,
+		INLINE_EDIT_CLOSE_ICON,
+		INLINE_EDIT_PENCIL_OUTLINE_ICON
+	} from '../../consts/InlineEdit/inline-edit.const'
 	import {
 		computed,
 		nextTick,

@@ -26,3 +26,12 @@ export const MENU_WRAPPER_ARIA_RESET = {
 	'aria-expanded': undefined,
 	'aria-owns': undefined
 } as const
+
+/*********************************************************
+ * Default menu icons
+ *
+ * @description
+ * SVG paths from @mdi/js 7.4.47 (Apache-2.0), see ATTRIBUTION.md. Embedded so the
+ * icons show without the MDI font (#2098).
+ ********************************************************/
+export const MENU_CHEVRON_RIGHT_ICON = 'M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z'

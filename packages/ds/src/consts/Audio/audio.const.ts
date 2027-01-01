@@ -51,3 +51,13 @@ export const AUDIO_DEFAULTS = {
     waveform: false,
     waveformColor: 'currentColor'
 } as const
+
+/*********************************************************
+ * Default audio icons
+ *
+ * @description
+ * SVG paths from @mdi/js 7.4.47 (Apache-2.0), see ATTRIBUTION.md. Embedded so the
+ * icons show without the MDI font (#2098).
+ ********************************************************/
+export const AUDIO_ALERT_CIRCLE_ICON = 'M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z'
+export const AUDIO_LOADING_ICON = 'M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z'

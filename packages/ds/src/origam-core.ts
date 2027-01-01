@@ -69,8 +69,8 @@ function installOptionsApiMixin (app: App): void {
  * NEITHER the component/directive namespaces NOR the MDI stylesheet. Components
  * and directives are registered only when passed in `options.components` /
  * `options.directives`, so the bundler keeps what the app imports and nothing
- * else. Icons are opt-in: the app imports `@mdi/font/css/materialdesignicons.css`
- * itself (or passes SVG icons).
+ * else. The icons components set themselves are embedded SVG (#2098); to use your own
+ * `mdi-*` names, import `@mdi/font/css/materialdesignicons.css` (or pass SVG icons).
  * @description
  * `createOrigam` (origam.ts) is this function plus the full components,
  * directives and the MDI stylesheet as defaults.

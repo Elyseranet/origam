@@ -45,8 +45,8 @@ test.describe('OrigamAlert — status icon: single render, no duplicate, no empt
         await expect(alert.locator('i.origam-icon')).toHaveCount(1)
         await expect(alert.locator('.origam-alert__prepend i.origam-icon')).toHaveCount(1)
 
-        // the single icon is the resolved status icon (mdi-information for `info`)
-        expect(await alert.locator('.origam-alert__prepend i.origam-icon').first().getAttribute('class')).toContain('mdi-information')
+        // the single icon is the resolved status icon (an SVG path since #2098)
+        await expect(alert.locator('.origam-alert__prepend .origam-icon path')).toHaveAttribute('d', /^M13,9H11V7H13M13,17/)
 
         await expect(alert.locator('.origam-alert__header > i.origam-icon')).toHaveCount(0)
         await expect(alert.locator('.origam-alert__append i.origam-icon')).toHaveCount(0)

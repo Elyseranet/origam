@@ -47,6 +47,12 @@
 		lang="ts"
 		setup
 >
+	import {
+		MEDIA_VOLUME_CONTROL_VOLUME_HIGH_ICON,
+		MEDIA_VOLUME_CONTROL_VOLUME_LOW_ICON,
+		MEDIA_VOLUME_CONTROL_VOLUME_MEDIUM_ICON,
+		MEDIA_VOLUME_CONTROL_VOLUME_OFF_ICON
+	} from '../../consts/Media/media-volume-control.const'
 	import { computed, type StyleValue, toRef } from 'vue'
 
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
@@ -71,10 +77,10 @@
 	defineSlots<IMediaVolumeControlSlots>()
 
 	const ICONS = {
-		VOLUME_HIGH: 'mdi:mdi-volume-high',
-		VOLUME_MEDIUM: 'mdi:mdi-volume-medium',
-		VOLUME_LOW: 'mdi:mdi-volume-low',
-		VOLUME_OFF: 'mdi:mdi-volume-off'
+		VOLUME_HIGH: MEDIA_VOLUME_CONTROL_VOLUME_HIGH_ICON,
+		VOLUME_MEDIUM: MEDIA_VOLUME_CONTROL_VOLUME_MEDIUM_ICON,
+		VOLUME_LOW: MEDIA_VOLUME_CONTROL_VOLUME_LOW_ICON,
+		VOLUME_OFF: MEDIA_VOLUME_CONTROL_VOLUME_OFF_ICON
 	}
 
 	/*********************************************************

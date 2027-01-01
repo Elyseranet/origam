@@ -74,8 +74,6 @@
 					maxHeight: 480,
 					width: 640,
 					loading: false,
-					searchIcon: 'mdi:mdi-magnify',
-					loadingIcon: 'mdi:mdi-loading',
 					filter: true,
 					closeOnSelect: true,
 					closeOnEscape: true,

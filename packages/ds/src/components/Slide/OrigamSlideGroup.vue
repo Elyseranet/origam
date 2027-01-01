@@ -78,7 +78,11 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
-	import { ORIGAM_SLIDE_GROUP_KEY } from '../../consts/Slide/slide-group.const'
+	import {
+		ORIGAM_SLIDE_GROUP_KEY,
+		SLIDE_GROUP_CHEVRON_LEFT_ICON,
+		SLIDE_GROUP_CHEVRON_RIGHT_ICON
+	} from '../../consts/Slide/slide-group.const'
 
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 
@@ -105,8 +109,8 @@
 		direction: DIRECTION.HORIZONTAL,
 		// Affix icons were swapped: prev pointed RIGHT, next pointed LEFT.
 		// Reversed so the chevrons match the scroll direction they trigger.
-		prevIcon: 'mdi:mdi-chevron-left',
-		nextIcon: 'mdi:mdi-chevron-right',
+		prevIcon: SLIDE_GROUP_CHEVRON_LEFT_ICON,
+		nextIcon: SLIDE_GROUP_CHEVRON_RIGHT_ICON,
 		selectedClass: 'origam-slide-group-item--active'
 	})
 

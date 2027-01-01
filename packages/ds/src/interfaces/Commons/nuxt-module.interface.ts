@@ -129,7 +129,7 @@ export interface IOrigamNuxtModuleOptions {
      * @description
      * Build the app with `createOrigamCore` instead of `createOrigam`: no `import *` of the components and directives, no MDI stylesheet. Themes, PROPS-FIRST, locale, display and SSR styles are unchanged; components come from Nuxt's on-demand auto-import, so only the ones a template uses are bundled.
      * @description
-     * Icons become opt-in: add `@mdi/font/css/materialdesignicons.css` to `css` yourself, or pass SVG icons.
+     * The icons components set themselves are embedded SVG. To use your own `mdi-*` names, add `@mdi/font/css/materialdesignicons.css` to `css` yourself, or pass SVG icons.
      * @description
      * #1911 — the entry stylesheet carries only the baseline tokens (semantic, primitive, and the component tokens the utilities sheet reads); each origam component brings its own component tokens with it, found in its SFC and in the DS modules it imports.
      * @description

@@ -64,6 +64,11 @@
 		lang="ts"
 		setup
 >
+	import {
+		DATE_PICKER_CONTROLS_CHEVRON_LEFT_ICON,
+		DATE_PICKER_CONTROLS_CHEVRON_RIGHT_ICON,
+		DATE_PICKER_CONTROLS_MENU_DOWN_OUTLINE_ICON
+	} from '../../consts/DatePicker/date-picker-controls.const'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 	import OrigamBtnGroup from '../Btn/OrigamBtnGroup.vue'
 	import OrigamSpacer from '../Grids/OrigamSpacer.vue'
@@ -88,9 +93,9 @@
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<IDatePickerControlsProps>(), {
-		nextIcon: 'mdi:mdi-chevron-right',
-		prevIcon: 'mdi:mdi-chevron-left',
-		modeIcon: 'mdi:mdi-menu-down-outline',
+		nextIcon: DATE_PICKER_CONTROLS_CHEVRON_RIGHT_ICON,
+		prevIcon: DATE_PICKER_CONTROLS_CHEVRON_LEFT_ICON,
+		modeIcon: DATE_PICKER_CONTROLS_MENU_DOWN_OUTLINE_ICON,
 		viewMode: DATE_MODE.MONTH
 	})
 

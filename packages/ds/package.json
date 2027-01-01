@@ -115,7 +115,8 @@
     "dist/src/",
     "LICENSE",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "ATTRIBUTION.md"
   ],
   "scripts": {
     "build": "npm run styles:build && unbuild",
