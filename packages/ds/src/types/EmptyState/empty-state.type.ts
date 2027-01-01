@@ -55,8 +55,8 @@ export type TEmptyStateSize = Extract<TRoundedToken, 'sm' | 'md' | 'lg'>
  * @description
  * Element rendered for the title of `<OrigamEmptyState>`.
  * `div` is the default and keeps the historical (non-heading) markup.
- * `h2`..`h6` render a real heading, so the empty state keeps its place
- * in the document outline. `h1` is left out on purpose: a shared
- * component must not claim the page's single `h1`.
+ * `h1`..`h6` render a real heading, so the empty state keeps its place
+ * in the document outline. `h1` is for a page that is nothing but an empty
+ * state (#2097): the component never picks it on its own.
  ********************************************************/
-export type TEmptyStateTitleTag = 'div' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+export type TEmptyStateTitleTag = 'div' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
