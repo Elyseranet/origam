@@ -15,11 +15,47 @@ import type { TIcon } from '../../types/Icon/icon.type'
  * same contract as the existing `closeLabel` on Alert / Chip / Dialog.
  ********************************************************/
 export interface IAdjacentProps {
+    /*********************************************************
+     * appendAvatar
+     *
+     * @description
+     * Image of an avatar shown after the content.
+     ********************************************************/
     appendAvatar?: string
+    /*********************************************************
+     * appendIcon
+     *
+     * @description
+     * Icon shown after the content.
+     ********************************************************/
     appendIcon?: TIcon
+    /*********************************************************
+     * prependAvatar
+     *
+     * @description
+     * Image of an avatar shown before the content.
+     ********************************************************/
     prependAvatar?: string
+    /*********************************************************
+     * prependIcon
+     *
+     * @description
+     * Icon shown before the content.
+     ********************************************************/
     prependIcon?: TIcon
+    /*********************************************************
+     * prependAriaLabel
+     *
+     * @description
+     * Accessible name of the prepended icon or avatar.
+     ********************************************************/
     prependAriaLabel?: string
+    /*********************************************************
+     * appendAriaLabel
+     *
+     * @description
+     * Accessible name of the appended icon or avatar.
+     ********************************************************/
     appendAriaLabel?: string
 }
 
@@ -35,13 +71,61 @@ export interface IAdjacentProps {
  * accessible name, under exactly the contract described on `IAdjacentProps`.
  ********************************************************/
 export interface IAdjacentInnerProps {
+    /*********************************************************
+     * appendInnerAvatar
+     *
+     * @description
+     * Image of an avatar shown at the end, inside the field.
+     ********************************************************/
     appendInnerAvatar?: string
+    /*********************************************************
+     * appendInnerIcon
+     *
+     * @description
+     * Icon shown at the end, inside the field.
+     ********************************************************/
     appendInnerIcon?: TIcon
+    /*********************************************************
+     * prependInnerAvatar
+     *
+     * @description
+     * Image of an avatar shown at the start, inside the field.
+     ********************************************************/
     prependInnerAvatar?: string
+    /*********************************************************
+     * prependInnerIcon
+     *
+     * @description
+     * Icon shown at the start, inside the field.
+     ********************************************************/
     prependInnerIcon?: TIcon
+    /*********************************************************
+     * clearIcon
+     *
+     * @description
+     * Icon of the clear button.
+     ********************************************************/
     clearIcon?: TIcon
+    /*********************************************************
+     * clearable
+     *
+     * @description
+     * Shows a button that empties the value.
+     ********************************************************/
     clearable?: boolean
+    /*********************************************************
+     * prependInnerAriaLabel
+     *
+     * @description
+     * Accessible name of the icon or avatar at the start of the field.
+     ********************************************************/
     prependInnerAriaLabel?: string
+    /*********************************************************
+     * appendInnerAriaLabel
+     *
+     * @description
+     * Accessible name of the icon or avatar at the end of the field.
+     ********************************************************/
     appendInnerAriaLabel?: string
 }
 

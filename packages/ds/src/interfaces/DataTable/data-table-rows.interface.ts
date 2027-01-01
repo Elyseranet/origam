@@ -82,7 +82,19 @@ export interface IDataTableRowsSlots<T = any> {
      * Replaces the loading row.
      ****************************************************/
     loading?: () => any
+    /*********************************************************
+     * no-data
+     *
+     * @description
+     * Content shown when there is no row.
+     ********************************************************/
     'no-data'?: () => any
+    /*********************************************************
+     * group-header
+     *
+     * @description
+     * Replaces the header row of a group.
+     ********************************************************/
     'group-header'?: (props: IDataTableGroupHeaderSlot) => any
     /*****************************************************
      * item
@@ -91,6 +103,12 @@ export interface IDataTableRowsSlots<T = any> {
      * Replaces a whole data row; the content must be a `<tr>`.
      ****************************************************/
     item?: (props: IDataTableItemSlot<T>) => any
+    /*********************************************************
+     * expanded-row
+     *
+     * @description
+     * Content of an expanded row.
+     ********************************************************/
     'expanded-row'?: (props: IDataTableItemBaseSlot<T>) => any
     /*****************************************************
      * data-table-group

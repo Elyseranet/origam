@@ -108,7 +108,19 @@ export interface ISwitchTrackSlotsProps {
 }
 
 export interface ISwitchTrackSlots extends ICommonsComponentSlots {
+    /*********************************************************
+     * track.true
+     *
+     * @description
+     * Content of the track for the on state.
+     ********************************************************/
     'track.true'?: (props: ISwitchTrackSlotsProps) => any
+    /*********************************************************
+     * track.false
+     *
+     * @description
+     * Content of the track for the off state.
+     ********************************************************/
     'track.false'?: (props: ISwitchTrackSlotsProps) => any
     /**
      * Free-form overlay rendered inside the track AFTER the

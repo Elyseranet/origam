@@ -192,7 +192,19 @@ export interface IDataTableSlots<T = any> {
      * Replaces the default header rows.
      ****************************************************/
     header?: (props: IDataTableHeadersSlotProps) => any
+    /*********************************************************
+     * header.mobile
+     *
+     * @description
+     * Replaces the mobile header.
+     ********************************************************/
     'header.mobile'?: (props: IDataTableHeadersSlotProps) => any
+    /*********************************************************
+     * header.loader
+     *
+     * @description
+     * Replaces the loading bar of the header.
+     ********************************************************/
     'header.loader'?: () => any
     /*****************************************************
      * thead

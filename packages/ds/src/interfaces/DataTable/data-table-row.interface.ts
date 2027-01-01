@@ -48,7 +48,19 @@ export interface IDataTableRowEmits {
  *  explicitly for IDE discoverability — both already satisfy the
  *  `item.${string}` pattern. */
 export interface IDataTableRowSlots {
+    /*********************************************************
+     * item.data-table-select
+     *
+     * @description
+     * Replaces the selection cell of the row.
+     ********************************************************/
     'item.data-table-select'?: (props: IDataTableItemKey) => any
+    /*********************************************************
+     * item.data-table-expand
+     *
+     * @description
+     * Replaces the expand cell of the row.
+     ********************************************************/
     'item.data-table-expand'?: (props: IDataTableItemKey) => any
     [key: `item.${string}`]: ((props: IDataTableItemKey) => any) | undefined
     [key: `header.${string}`]: ((props: IDataTableHeaderCellColumnSlot) => any) | undefined

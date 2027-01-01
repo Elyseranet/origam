@@ -36,6 +36,12 @@ export interface ITextareaFieldProps extends ICommonsComponentProps, IColorProps
     autoGrow?: boolean
     autofocus?: boolean
     counter?: boolean | number | string
+    /*********************************************************
+     * counterValue
+     *
+     * @description
+     * Number shown by the counter, or a function that computes it from the value.
+     ********************************************************/
     counterValue?: number | ((e: any) => number)
     persistentClear?: boolean
     prefix?: string
@@ -46,6 +52,12 @@ export interface ITextareaFieldProps extends ICommonsComponentProps, IColorProps
     rows?: number | string
     maxRows?: number | string
     suffix?: string
+    /*********************************************************
+     * modelModifiers
+     *
+     * @description
+     * Modifiers of the `v-model`, such as `trim`.
+     ********************************************************/
     modelModifiers?: string | boolean
     /**
      * Render mode. `'plain'` (default) keeps the legacy `<textarea>` element.
@@ -109,6 +121,12 @@ export interface ITextareaFieldEmits extends IFocusEmits, IAdjacentInnerEmits, I
  */
 export interface ITextareaFieldSlots extends IFieldSlots, Omit<IInputSlots, 'default'> {
     counter?: (data: { counter: string, max?: string | number, value: string | number }) => any
+    /*********************************************************
+     * field
+     *
+     * @description
+     * Replaces the textarea.
+     ********************************************************/
     field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any
     /** Replace the rich-text toolbar entirely (rich mode only). */
     toolbar?: (data: ITextareaToolbarSlotProps) => any

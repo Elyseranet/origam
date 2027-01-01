@@ -108,10 +108,40 @@ export interface IDialogSlots {
      * Replaces the card header.
      ****************************************************/
     header?: () => any
+    /*********************************************************
+     * header-append
+     *
+     * @description
+     * Content after the header text.
+     ********************************************************/
     'header-append'?: () => any
+    /*********************************************************
+     * header-prepend
+     *
+     * @description
+     * Content before the header text.
+     ********************************************************/
     'header-prepend'?: () => any
+    /*********************************************************
+     * header-title
+     *
+     * @description
+     * Title of the header; receives the id that labels the dialog.
+     ********************************************************/
     'header-title'?: (data: { titleId: string }) => any
+    /*********************************************************
+     * header-subtitle
+     *
+     * @description
+     * Subtitle of the header.
+     ********************************************************/
     'header-subtitle'?: () => any
+    /*********************************************************
+     * header-content
+     *
+     * @description
+     * Replaces the text block of the header.
+     ********************************************************/
     'header-content'?: () => any
     /*****************************************************
      * asset

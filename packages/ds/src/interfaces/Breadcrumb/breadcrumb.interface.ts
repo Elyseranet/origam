@@ -55,6 +55,12 @@ export interface IBreadcrumbSlots {
      * index.
      ********************************************************/
     item?: (data: { item: TBreadcrumbItem, index: number }) => any
+    /*********************************************************
+     * item.title
+     *
+     * @description
+     * Replaces the title of an item.
+     ********************************************************/
     'item.title'?: () => any
     [key: `divider.${number}`]: ((data: { divider: string | TIcon | undefined }) => any) | undefined
     /*********************************************************

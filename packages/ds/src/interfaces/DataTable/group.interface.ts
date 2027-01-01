@@ -141,7 +141,19 @@ export interface IDataTableGroupHeaderRowSelectSlot {
  * select-all checkbox.
  ********************************************************/
 export interface IDataTableGroupHeaderRowSlots<T = IDataTableGroup> {
+    /*********************************************************
+     * data-table-group
+     *
+     * @description
+     * Replaces the group cell of the group header row.
+     ********************************************************/
     'data-table-group'?: (props: IDataTableGroupHeaderRowGroupSlot<T>) => any
+    /*********************************************************
+     * data-table-select
+     *
+     * @description
+     * Replaces the selection cell of the group header row.
+     ********************************************************/
     'data-table-select'?: (props: IDataTableGroupHeaderRowSelectSlot) => any
 }
 

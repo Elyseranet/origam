@@ -10,6 +10,12 @@ export interface IOverlayScrimProps extends ICommonsComponentProps, ITagProps, I
 }
 
 export interface IScrimProps {
+    /*********************************************************
+     * scrim
+     *
+     * @description
+     * Backdrop behind the content: `true`, `false` or a color.
+     ********************************************************/
     scrim?: boolean | string
 }
 

@@ -28,21 +28,117 @@ import type { TIcon } from '../../types/Icon/icon.type'
  * any additional wiring.
  */
 export interface ISelectionControlProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IHoverProps, IDensityProps, IBorderProps, IRoundedProps, IElevationProps, IRippleProps, Pick<ITypographyProps, 'fontWeight'> {
+    /*********************************************************
+     * label
+     *
+     * @description
+     * Text of the label.
+     ********************************************************/
     label?: string
+    /*********************************************************
+     * trueValue
+     *
+     * @description
+     * Value of the model when checked.
+     ********************************************************/
     trueValue?: any
+    /*********************************************************
+     * falseValue
+     *
+     * @description
+     * Value of the model when unchecked.
+     ********************************************************/
     falseValue?: any
+    /*********************************************************
+     * value
+     *
+     * @description
+     * Value of the control, used to check it against the model.
+     ********************************************************/
     value?: any
+    /*********************************************************
+     * required
+     *
+     * @description
+     * Marks the input as required.
+     ********************************************************/
     required?: boolean
+    /*********************************************************
+     * disabled
+     *
+     * @description
+     * Disables the control.
+     ********************************************************/
     disabled?: boolean
+    /*********************************************************
+     * error
+     *
+     * @description
+     * Puts the control in the error state.
+     ********************************************************/
     error?: string | boolean
+    /*********************************************************
+     * name
+     *
+     * @description
+     * `name` attribute of the input.
+     ********************************************************/
     name?: string
+    /*********************************************************
+     * readonly
+     *
+     * @description
+     * Prevents the value from being changed.
+     ********************************************************/
     readonly?: boolean
+    /*********************************************************
+     * type
+     *
+     * @description
+     * `type` attribute of the input, such as `checkbox` or `radio`.
+     ********************************************************/
     type?: string
+    /*********************************************************
+     * modelValue
+     *
+     * @description
+     * Bound value (`v-model`).
+     ********************************************************/
     modelValue?: any
+    /*********************************************************
+     * valueComparator
+     *
+     * @description
+     * Function that tells whether two values are equal.
+     ********************************************************/
     valueComparator?: (a: any, b: any) => boolean
+    /*********************************************************
+     * falseIcon
+     *
+     * @description
+     * Icon shown when unchecked.
+     ********************************************************/
     falseIcon?: TIcon
+    /*********************************************************
+     * trueIcon
+     *
+     * @description
+     * Icon shown when checked.
+     ********************************************************/
     trueIcon?: TIcon
+    /*********************************************************
+     * multiple
+     *
+     * @description
+     * Binds the model as a list of values.
+     ********************************************************/
     multiple?: boolean
+    /*********************************************************
+     * inline
+     *
+     * @description
+     * Lays the control out inline.
+     ********************************************************/
     inline?: boolean
 }
 

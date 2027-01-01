@@ -95,12 +95,42 @@ export interface IBracketMatchEmits extends IActiveEmits, IHoverEmits {
  *  `competitor` is `null` for a not-yet-determined participant (renders
  *  "TBD" by default). */
 export interface IBracketMatchCompetitorSlot {
+    /*********************************************************
+     * competitor
+     *
+     * @description
+     * Competitor of the row, or `null` when the slot is still empty.
+     ********************************************************/
     competitor: IBracketCompetitor | null
+    /*********************************************************
+     * match
+     *
+     * @description
+     * Match the row belongs to.
+     ********************************************************/
     match: IBracketMatch
+    /*********************************************************
+     * isWinner
+     *
+     * @description
+     * Whether this competitor won the match.
+     ********************************************************/
     isWinner: boolean
+    /*********************************************************
+     * side
+     *
+     * @description
+     * Side of the match the row is on: `'A'` or `'B'`.
+     ********************************************************/
     side: 'A' | 'B'
 }
 
 export interface IBracketMatchSlots {
+    /*********************************************************
+     * competitor
+     *
+     * @description
+     * Replaces one competitor row of the match.
+     ********************************************************/
     competitor?: (props: IBracketMatchCompetitorSlot) => any
 }

@@ -46,6 +46,12 @@ export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgCo
     hideNoData?: boolean
     hideSelected?: boolean
     listProps?: IListProps
+    /*********************************************************
+     * itemType
+     *
+     * @description
+     * Property of an item that gives its type, such as a divider or a subheader.
+     ********************************************************/
     itemType?: string
     menu?: boolean
     menuIcon?: TIcon

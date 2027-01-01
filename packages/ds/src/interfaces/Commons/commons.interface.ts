@@ -30,8 +30,20 @@ import { TSSROptions } from '../../types/Commons/display.type'
  * the element as `_contrastTimers`.
  ********************************************************/
 export interface IContrastScheduled {
+    /*********************************************************
+     * timeout
+     *
+     * @description
+     * Identifier of the pending timer.
+     ********************************************************/
     timeout?: number
 
+    /*********************************************************
+     * cancelled
+     *
+     * @description
+     * Set when the scheduled work must no longer run.
+     ********************************************************/
     cancelled?: boolean
 }
 
@@ -48,12 +60,36 @@ export interface IContrastScheduled {
  * first use.
  ********************************************************/
 export interface IContrastBatch {
+    /*********************************************************
+     * styles
+     *
+     * @description
+     * Computed style of each element already read.
+     ********************************************************/
     styles: Map<Element, CSSStyleDeclaration>
 
+    /*********************************************************
+     * backgrounds
+     *
+     * @description
+     * Painted background already resolved for each element.
+     ********************************************************/
     backgrounds: Map<Element, { r: number, g: number, b: number, a: number } | null | false>
 
+    /*********************************************************
+     * writes
+     *
+     * @description
+     * DOM writes to apply once every element has been measured.
+     ********************************************************/
     writes: Array<() => void>
 
+    /*********************************************************
+     * transitions
+     *
+     * @description
+     * Color transitions running on each target.
+     ********************************************************/
     transitions?: Map<Element, Animation[]>
 }
 
@@ -99,6 +135,12 @@ export interface IOrigamOptions {
      */
     themes?: IOrigamTheme[]
 
+    /*********************************************************
+     * code
+     *
+     * @description
+     * Options of the code components.
+     ********************************************************/
     code?: ICodeOptions
 }
 
@@ -114,8 +156,26 @@ export interface IBlueprint extends Omit<IOrigamOptions, 'blueprint'> {
 }
 
 export interface ICommonsComponentProps {
+    /*********************************************************
+     * id
+     *
+     * @description
+     * `id` attribute of the component.
+     ********************************************************/
     id?: string,
+    /*********************************************************
+     * class
+     *
+     * @description
+     * CSS classes added to the root element.
+     ********************************************************/
     class?: string | Array<string> | object,
+    /*********************************************************
+     * style
+     *
+     * @description
+     * Inline styles added to the root element.
+     ********************************************************/
     style?: string | Array<string> | object | StyleValue
 }
 
@@ -158,6 +218,12 @@ export interface ICommonsComponentSlots {
 }
 
 export interface ITagProps {
+    /*********************************************************
+     * tag
+     *
+     * @description
+     * HTML element or component rendered as the root.
+     ********************************************************/
     tag?: string
 }
 
@@ -201,6 +267,12 @@ export interface IConfigurableDocument {
  * type-checked — without pulling `@nuxt/schema` into the type graph.
  */
 export interface INuxtAwareApp {
+    /*********************************************************
+     * $nuxt
+     *
+     * @description
+     * Nuxt instance, present when the application runs under Nuxt.
+     ********************************************************/
     $nuxt?: {
         hook: (name: string, callback: () => void) => void
     }

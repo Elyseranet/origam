@@ -12,6 +12,12 @@ import type { TIcon } from '../../types/Icon/icon.type'
 
 export interface ICheckboxBtnProps extends ICommonsComponentProps, ISelectionControlProps {
     indeterminate?: boolean
+    /*********************************************************
+     * indeterminateIcon
+     *
+     * @description
+     * Icon of the indeterminate state.
+     ********************************************************/
     indeterminateIcon?: TIcon
 }
 

@@ -53,11 +53,47 @@ import type { TOtpInputFieldInputProps, TOtpInputFieldType } from '../../types/O
  * measured PRESENT in the same sweep.
  ********************************************************/
 export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'fontWeight' | 'lineHeight' | 'letterSpacing'>, TOtpInputFieldInputProps, IInputVariantProps, Pick<ITypographyProps, 'fontSize'> {
+    /*********************************************************
+     * autofocus
+     *
+     * @description
+     * Focuses the first cell on mount.
+     ********************************************************/
     autofocus?: boolean
+    /*********************************************************
+     * divider
+     *
+     * @description
+     * Text shown between two cells.
+     ********************************************************/
     divider?: string
+    /*********************************************************
+     * focusAll
+     *
+     * @description
+     * Gives every cell the focused style while one has the focus.
+     ********************************************************/
     focusAll?: boolean
+    /*********************************************************
+     * length
+     *
+     * @description
+     * Number of cells.
+     ********************************************************/
     length?: number | string
+    /*********************************************************
+     * modelValue
+     *
+     * @description
+     * Code entered (`v-model`).
+     ********************************************************/
     modelValue?: number | string | null
+    /*********************************************************
+     * placeholder
+     *
+     * @description
+     * Placeholder of the cells.
+     ********************************************************/
     placeholder?: string
     /*********************************************************
      * role
@@ -71,6 +107,12 @@ export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'f
      * avec `'group'` pour défaut — la valeur qui était figée.
      ********************************************************/
     role?: string
+    /*********************************************************
+     * type
+     *
+     * @description
+     * Kind of characters accepted by the cells.
+     ********************************************************/
     type?: TOtpInputFieldType
 }
 
@@ -118,5 +160,11 @@ export interface IOtpInputFieldEmits extends ICommonsComponentEmits, IFocusEmits
 export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default'> {
     /** Generic slot — no slot props. */
     default?: () => any
+    /*********************************************************
+     * field
+     *
+     * @description
+     * Replaces the input of a cell.
+     ********************************************************/
     field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any
 }

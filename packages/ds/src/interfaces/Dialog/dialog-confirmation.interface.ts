@@ -59,6 +59,18 @@ export interface IDialogConfirmationEmits extends ICommonsComponentEmits {
  * d'`<OrigamDialog>`.
  ********************************************************/
 export interface IDialogConfirmationSlots extends Omit<IDialogSlots, 'default' | 'header-title'> {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Body of the dialog.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * header-title
+     *
+     * @description
+     * Title of the dialog header.
+     ********************************************************/
     'header-title'?: () => any
 }

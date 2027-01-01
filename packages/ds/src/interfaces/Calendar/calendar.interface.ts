@@ -224,6 +224,18 @@ export interface ICalendarTimeSlot {
  * fires when *no* event is in range.
  */
 export interface ICalendarAgendaEntry {
+    /*********************************************************
+     * date
+     *
+     * @description
+     * Day of the agenda entry.
+     ********************************************************/
     date: Date
+    /*********************************************************
+     * events
+     *
+     * @description
+     * Events of that day.
+     ********************************************************/
     events: Array<IEvent>
 }

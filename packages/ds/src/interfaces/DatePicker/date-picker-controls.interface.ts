@@ -12,16 +12,82 @@ export interface IDatePickerControlsProps extends ICommonsComponentProps {
      * `active?: boolean | IActiveState`) without TS2320.
      */
     active?: string | Array<string> | boolean | IActiveState
+    /*********************************************************
+     * disabled
+     *
+     * @description
+     * Disables the controls.
+     ********************************************************/
     disabled?: boolean
+    /*********************************************************
+     * disabledMonth
+     *
+     * @description
+     * Disables the month button.
+     ********************************************************/
     disabledMonth?: boolean
+    /*********************************************************
+     * disabledYear
+     *
+     * @description
+     * Disables the year button.
+     ********************************************************/
     disabledYear?: boolean
+    /*********************************************************
+     * disabledNext
+     *
+     * @description
+     * Disables the next button.
+     ********************************************************/
     disabledNext?: boolean
+    /*********************************************************
+     * disabledPrev
+     *
+     * @description
+     * Disables the previous button.
+     ********************************************************/
     disabledPrev?: boolean
+    /*********************************************************
+     * nextIcon
+     *
+     * @description
+     * Icon of the next button.
+     ********************************************************/
     nextIcon?: TIcon
+    /*********************************************************
+     * prevIcon
+     *
+     * @description
+     * Icon of the previous button.
+     ********************************************************/
     prevIcon?: TIcon
+    /*********************************************************
+     * modeIcon
+     *
+     * @description
+     * Icon of the button that switches the view.
+     ********************************************************/
     modeIcon?: TIcon
+    /*********************************************************
+     * text
+     *
+     * @description
+     * Text of the month button.
+     ********************************************************/
     text?: string,
+    /*********************************************************
+     * yearText
+     *
+     * @description
+     * Text of the year button.
+     ********************************************************/
     yearText?: string,
+    /*********************************************************
+     * viewMode
+     *
+     * @description
+     * View currently shown.
+     ********************************************************/
     viewMode?: TDateMode
 }
 

@@ -1,4 +1,10 @@
 export interface IFocusProps {
+    /*********************************************************
+     * focused
+     *
+     * @description
+     * Forces the focused state.
+     ********************************************************/
     focused?: boolean
 }
 

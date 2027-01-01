@@ -99,5 +99,11 @@ export interface IBgColorProps {
  * `src/utils/Commons/color.util.ts`. Removal targeted for v3.0.0.
  */
 export interface IAccentColorProps {
+    /*********************************************************
+     * accentColor
+     *
+     * @description
+     * Accent color of the component.
+     ********************************************************/
     accentColor?: TColor
 }

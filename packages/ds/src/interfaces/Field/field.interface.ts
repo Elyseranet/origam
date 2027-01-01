@@ -154,6 +154,12 @@ export interface IFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IActiveEm
  */
 export interface IFieldDefaultSlotProps {
     id: string
+    /*********************************************************
+     * aria-describedby
+     *
+     * @description
+     * Id of the element that describes the input.
+     ********************************************************/
     'aria-describedby': string
     isActive: boolean
     isFocused: boolean | undefined

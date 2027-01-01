@@ -37,5 +37,11 @@ export interface ISheetEmits extends IActiveEmits, IHoverEmits {
 
 /** Slot signatures for `<OrigamSheet>`. */
 export interface ISheetSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content of the sheet.
+     ********************************************************/
     default?: () => any
 }

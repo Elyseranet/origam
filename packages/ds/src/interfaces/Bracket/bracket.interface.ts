@@ -125,7 +125,19 @@ export interface IBracketEmits {
  *  match cards (single/double-elimination only; round-robin has no
  *  connectors). Overriding it replaces the default `<path>` render. */
 export interface IBracketConnectorSlot {
+    /*********************************************************
+     * from
+     *
+     * @description
+     * Start point of the connector path.
+     ********************************************************/
     from: TBracketConnectorPath['from']
+    /*********************************************************
+     * to
+     *
+     * @description
+     * End point of the connector path.
+     ********************************************************/
     to: TBracketConnectorPath['to']
 }
 
@@ -135,8 +147,32 @@ export interface IBracketConnectorSlot {
  *  exist here so a consumer can override deeply-nested match/competitor
  *  rendering without dropping down to the round component directly. */
 export interface IBracketSlots {
+    /*********************************************************
+     * connector
+     *
+     * @description
+     * Replaces a connector between two matches.
+     ********************************************************/
     connector?: (props: IBracketConnectorSlot) => any
+    /*********************************************************
+     * round-title
+     *
+     * @description
+     * Replaces a round title.
+     ********************************************************/
     'round-title'?: (props: IBracketRoundTitleSlot) => any
+    /*********************************************************
+     * match
+     *
+     * @description
+     * Replaces one match.
+     ********************************************************/
     match?: (props: IBracketRoundMatchSlot) => any
+    /*********************************************************
+     * competitor
+     *
+     * @description
+     * Replaces one competitor row.
+     ********************************************************/
     competitor?: (props: IBracketMatchCompetitorSlot) => any
 }

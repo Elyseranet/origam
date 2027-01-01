@@ -87,6 +87,12 @@ export interface IVirtualScrollSlots {
      * `index`.
      ********************************************************/
     item?: (data: IVirtualScrollFallbackItemSlotProps) => any
+    /*********************************************************
+     * item.renderless
+     *
+     * @description
+     * Renders an item without a wrapper element.
+     ********************************************************/
     'item.renderless'?: (data: IVirtualScrollRenderlessFallbackItemSlotProps) => any
     [key: `item.${number}`]: ((data: IVirtualScrollItemSlotProps) => any) | undefined
     [key: `item.renderless.${number}`]: ((data: IVirtualScrollRenderlessItemSlotProps) => any) | undefined

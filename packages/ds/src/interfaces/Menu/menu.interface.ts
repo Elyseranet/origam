@@ -86,6 +86,18 @@ export interface IMenuEmits extends ICommonsComponentEmits {
  *  the template's `v-bind="{props}"` (destructured from
  *  `#activator="{props}"`). */
 export interface IMenuSlots {
+    /*********************************************************
+     * activator
+     *
+     * @description
+     * Element that opens the menu; bind it the `props` it receives.
+     ********************************************************/
     activator?: (data: { props: Record<string, unknown> }) => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content of the menu.
+     ********************************************************/
     default?: () => any
 }

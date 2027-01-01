@@ -102,9 +102,33 @@ export interface IDataListSlots {
      * Replaces one row in `avatar` mode.
      ****************************************************/
     item?: (data: { item: IDataItem, index: number }) => any
+    /*********************************************************
+     * item.title
+     *
+     * @description
+     * Title of an item.
+     ********************************************************/
     'item.title'?: (data: Record<string, unknown>) => any
+    /*********************************************************
+     * item.title.append
+     *
+     * @description
+     * Content after the title of an item.
+     ********************************************************/
     'item.title.append'?: () => any
+    /*********************************************************
+     * item.title.prepend
+     *
+     * @description
+     * Content before the title of an item.
+     ********************************************************/
     'item.title.prepend'?: () => any
+    /*********************************************************
+     * item.text
+     *
+     * @description
+     * Text of an item.
+     ********************************************************/
     'item.text'?: () => any
     /*****************************************************
      * item.text.append
