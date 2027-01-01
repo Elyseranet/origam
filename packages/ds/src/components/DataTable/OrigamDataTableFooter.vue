@@ -33,7 +33,7 @@
 						v-model:model-value="currentPage"
 						:density="DENSITY.COMPACT"
 						:length="length"
-						:total-visible="showCurrentPage ? 0 : 1"
+						:total-visible="showCurrentPage ? 1 : 0"
 						rounded
 						show-first-last-page
 						v-bind="paginationProps"
