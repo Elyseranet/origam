@@ -16,6 +16,48 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.55.0] - 2027-01-01
+
+### ⚠️ BREAKING — les icônes par défaut sont des SVG intégrés
+
+Les icônes que les composants posent eux-mêmes (chevrons, croix, statuts…) s'affichent sans la police MDI, mode lite compris (#2098). Redéfinir le jeu `icons.sets.mdi` ou cibler `.mdi-*` en CSS n'agit plus sur elles. Pour en remplacer une :
+
+- par prop : `<origam-select menu-icon="mdi-menu-down" />` ;
+- par thème : `components: { 'origam-select': { menuIcon: 'mdi-menu-down' } }` ;
+- pour les statuts : `icons: { aliases: { success: '…' } }`.
+
+Une icône donnée par prop ou par thème marche comme avant.
+
+### ⚠️ BREAKING — props et slots sans effet retirés
+
+- `OrigamCard` : la prop `type`, `TCardType` et `CARD_TYPE` (#2106).
+- `OrigamSwitchTrack` : le slot `default`. `OrigamOtpInputField` : les slots `prepend` et `append`. Ils étaient typés mais ne s'affichaient pas (#2109).
+
+### Changed
+
+- `OrigamDataTable` : le pied affiche le numéro de page par défaut. `:show-current-page="false"` le masque ; avant, c'était l'inverse (#2103).
+- `OrigamInfiniteScroll` : « No more » n'apparaît qu'après `done('empty')`, et le slot `error` qu'après `done('error')`, du côté concerné. Après `empty`, le bouton « Load more » disparaît (#2104).
+- `OrigamList` : `lines`, `expandIcon` et `collapseIcon`, posés sur la liste, atteignent les éléments et les groupes (#2105).
+- `OrigamBtnGroup` : `--origam-btn-group---height` s'applique depuis une classe ou un ancêtre. Un projet qui la posait sans effet verra sa valeur appliquée (#2095).
+
+### Added
+
+- `OrigamBtnGroup` : `--origam-btn-group__btn---border-radius` règle le rayon des segments (#2095).
+- `OrigamInfiniteScroll` : `reset()`, exposé, relance une liste vidée ou filtrée (#2104).
+- `OrigamMenu` : slot `append`, après les éléments (#2109).
+- Dix slots déjà typés s'affichent enfin : `field` et `toolbar-item` d'`OrigamTextareaField`, `configExtra` d'`OrigamMediaController`, `field`, `message`, `messages` et `details` d'`OrigamOtpInputField`, `slice-label`, `node-label` et `tile-label` des graphiques Pyramid, Sankey et Treemap (#2109).
+
+### Fixed
+
+- `OrigamBottomNav` : l'élément sélectionné est annoncé aux lecteurs d'écran avec `aria-current="page"` (#2093).
+- `OrigamParallax` : une limite de déplacement à `0` est respectée (#2102).
+- `OrigamEmptyState` : `titleTag="h1"` est accepté par les types (#2097).
+- `OrigamTextareaField` : les boutons de la barre du champ riche affichent leur icône (#2098).
+- Mode lite : un bouton ne charge plus les jetons CSS de Blockquote, Chip, Field et Kbd (#2081).
+- Types : un projet en `skipLibCheck: false` n'a plus 316 erreurs venant d'Origam (#2088).
+- Module Nuxt : plus d'avertissement « same name » pour chaque composant (#2099).
+- Documentation dans l'éditeur : chaque prop et chaque événement de composant a une description, et `bgColor` et `active` d'`OrigamBtn` disent ce que fait l'état actif (#1687, #2096).
+
 ## [2.54.3] - 2027-01-01
 
 ### Fixed

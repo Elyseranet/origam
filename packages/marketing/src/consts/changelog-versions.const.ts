@@ -18,6 +18,23 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.55.0',
+        date: '2027-01-01',
+        type: 'minor',
+        breaking: true,
+        summaryKey: 'changelog.versions.v2550.summary',
+        summaryFallback: '4 additions, 4 changes, 8 fixes and 2 breaking or removed items. See the full changelog for detail.',
+        highlights: [
+            { type: 'deprecated', textKey: 'changelog.versions.v2550.h1', textFallback: 'les icônes par défaut sont des SVG intégrés' },
+            { type: 'deprecated', textKey: 'changelog.versions.v2550.h2', textFallback: 'props et slots sans effet retirés' },
+            { type: 'changed', textKey: 'changelog.versions.v2550.h3', textFallback: 'OrigamDataTable : le pied affiche le numéro de page par défaut. :show-current-page="false" le masque ; avant, c\'était l\'inverse (#2103).' },
+            { type: 'added', textKey: 'changelog.versions.v2550.h4', textFallback: 'OrigamBtnGroup : --origam-btn-group__btn---border-radius règle le rayon des segments (#2095).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2550.h5', textFallback: 'OrigamBottomNav : l\'élément sélectionné est annoncé aux lecteurs d\'écran avec aria-current="page" (#2093).' },
+            { type: 'changed', textKey: 'changelog.versions.v2550.h6', textFallback: 'OrigamInfiniteScroll : « No more » n\'apparaît qu\'après done(\'empty\'), et le slot error qu\'après done(\'error\'), du côté concerné.' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.54.3',
         date: '2027-01-01',
         type: 'patch',
