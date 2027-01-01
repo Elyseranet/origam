@@ -1,8 +1,8 @@
 {
   "kind": "type",
-  "exportedAt": "2026-12-30T17:28:47.037Z",
-  "sourceCommit": "e9f8fb6b8",
-  "entryCount": 558,
+  "exportedAt": "2027-01-01T16:21:15.658Z",
+  "sourceCommit": "b365e18de",
+  "entryCount": 557,
   "entries": [
     {
       "entry": {
@@ -2857,77 +2857,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": []
-    },
-    {
-      "entry": {
-        "kind": "type",
-        "slug": "card-type",
-        "name": "TCardType",
-        "category": "Data Display",
-        "domain": null,
-        "icon": null,
-        "description_key": "types.catalog.card_type.description",
-        "description_fallback": "Layout variant for a Card used inside a collection: grid (fixed-size tiles) or list (full-width rows).",
-        "definition": "export type TCardType = `${CARD_TYPE}`\n\n// Where CARD_TYPE is:\nexport enum CARD_TYPE {\n    GRID = 'grid',\n    LIST = 'list'\n}",
-        "signature": null,
-        "tag": null,
-        "value": null,
-        "source_file": "packages/ds/src/types/Card/card.type.ts",
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": {
-          "typeKind": "type"
-        },
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [
-        {
-          "value": "grid",
-          "position": 0,
-          "description_key": "types.detail.card_type.grid",
-          "description_fallback": "Fixed-size tile layout — all cards have equal dimensions and are arranged in a CSS grid."
-        },
-        {
-          "value": "list",
-          "position": 1,
-          "description_key": "types.detail.card_type.list",
-          "description_fallback": "Full-width row layout — cards stack vertically and span the container width."
-        }
-      ],
-      "params": [],
-      "returns": [],
-      "emits": [],
-      "slots": [],
-      "examples": [
-        {
-          "position": 0,
-          "title_key": "types.detail.card_type.example",
-          "title_fallback": "Card in grid vs list layout",
-          "code": "<origam-card type=\"grid\" title=\"Grid card\" text=\"Fixed tile\" />\n<origam-card type=\"list\"  title=\"List card\" text=\"Full-width row\" />",
-          "lang": "html"
-        }
-      ],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "card",
-          "to_name": "Card",
-          "prop_name": "type",
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
     },
     {
       "entry": {

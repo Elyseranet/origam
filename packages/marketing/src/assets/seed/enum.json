@@ -1,8 +1,8 @@
 {
   "kind": "enum",
-  "exportedAt": "2026-12-30T17:28:46.921Z",
-  "sourceCommit": "e9f8fb6b8",
-  "entryCount": 145,
+  "exportedAt": "2027-01-01T16:21:15.540Z",
+  "sourceCommit": "b365e18de",
+  "entryCount": 144,
   "entries": [
     {
       "entry": {
@@ -1742,75 +1742,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": []
-    },
-    {
-      "entry": {
-        "kind": "enum",
-        "slug": "card-type",
-        "name": "CARD_TYPE",
-        "category": "Data Display",
-        "domain": null,
-        "icon": null,
-        "description_key": "enums.catalog.card_type.description",
-        "description_fallback": "TypeScript enum for the layout type of a Card inside a collection (grid, list).",
-        "definition": "export enum CARD_TYPE {\n    GRID = 'grid',\n    LIST = 'list'\n}",
-        "signature": null,
-        "tag": null,
-        "value": null,
-        "source_file": "packages/ds/src/enums/Card/card.enum.ts",
-        "package_note": null,
-        "note_key": null,
-        "note_fallback": null,
-        "parent_slug": null,
-        "kind_extra": null,
-        "svg_title_key": null,
-        "svg_title_fallback": null,
-        "svg_desc_key": null,
-        "svg_desc_fallback": null,
-        "edited_by_user": false
-      },
-      "props": [],
-      "values": [
-        {
-          "value": "CARD_TYPE.GRID",
-          "position": 0,
-          "description_key": "enums.detail.card_type.grid",
-          "description_fallback": "Grid layout — card rendered in a multi-column grid with equal-height tiles."
-        },
-        {
-          "value": "CARD_TYPE.LIST",
-          "position": 1,
-          "description_key": "enums.detail.card_type.list",
-          "description_fallback": "List layout — card rendered in a single-column list with horizontal content flow."
-        }
-      ],
-      "params": [],
-      "returns": [],
-      "emits": [],
-      "slots": [],
-      "examples": [
-        {
-          "position": 0,
-          "title_key": "enums.detail.card_type.example",
-          "title_fallback": "Using the enum in script setup",
-          "code": "import { CARD_TYPE } from 'origam'\n\nconst type: CARD_TYPE = CARD_TYPE.GRID",
-          "lang": "typescript"
-        }
-      ],
-      "directiveArgs": [],
-      "directiveModifiers": [],
-      "relations": [
-        {
-          "rel_type": "used_by",
-          "to_kind": "component",
-          "to_slug": "card",
-          "to_name": "Card",
-          "prop_name": "type",
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        }
-      ]
     },
     {
       "entry": {

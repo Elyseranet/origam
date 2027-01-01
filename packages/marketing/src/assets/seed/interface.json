@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2026-12-30T17:28:46.982Z",
-  "sourceCommit": "e9f8fb6b8",
+  "exportedAt": "2027-01-01T16:21:15.605Z",
+  "sourceCommit": "b365e18de",
   "entryCount": 1040,
   "entries": [
     {
@@ -13591,7 +13591,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_card_props.description",
         "description_fallback": "Full prop surface for OrigamCard — extends the entire cross-cutting DS commons (tag, color, bgColor, border, density, dimension, elevation, loader, location, position, rounded, margin, padding, link, ripple, adjacent, active) plus card-specific props (disabled, flat, hover, image, link, subtitle, text, title, type).",
-        "definition": "export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, IDensityProps, IDimensionProps, IElevationProps, ILoaderProps, ILocationProps, IPositionProps, IRoundedProps, IMarginProps, IPaddingProps, ILinkProps, IRippleProps, IAdjacentProps, IActiveProps, IHoverProps, IContentProps {\n    disabled?: boolean\n    flat?: boolean\n    image?: string\n    link?: boolean\n    /*********************************************************\n     * stretchedLink (#1735)\n     *\n     * @description\n     * With `href`/`to`: the title becomes the card's single link and its\n     * clickable area covers the whole card, while interactive children\n     * (chips, buttons) stay clickable. The root is NOT an `<a>`.\n     ********************************************************/\n    stretchedLink?: boolean\n    subtitle?: string | number\n    text?: string | number\n    title?: string | number\n    type?: TCardType\n    /*********************************************************\n     * titleId\n     *\n     * @description\n     * Forwarded to the nested `<OrigamCardHeader>` as its own `titleId`\n     * (#412) — lets a consumer (e.g. `<OrigamDialog>`) give the rendered\n     * title element a stable DOM id to target with `aria-labelledby`,\n     * without overloading `id` (already the Card's own root/style id).\n     ********************************************************/\n    titleId?: string\n}",
+        "definition": "export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, IDensityProps, IDimensionProps, IElevationProps, ILoaderProps, ILocationProps, IPositionProps, IRoundedProps, IMarginProps, IPaddingProps, ILinkProps, IRippleProps, IAdjacentProps, IActiveProps, IHoverProps, IContentProps {\n    disabled?: boolean\n    flat?: boolean\n    image?: string\n    link?: boolean\n    /*********************************************************\n     * stretchedLink (#1735)\n     *\n     * @description\n     * With `href`/`to`: the title becomes the card's single link and its\n     * clickable area covers the whole card, while interactive children\n     * (chips, buttons) stay clickable. The root is NOT an `<a>`.\n     ********************************************************/\n    stretchedLink?: boolean\n    subtitle?: string | number\n    text?: string | number\n    title?: string | number\n    /*********************************************************\n     * titleId\n     *\n     * @description\n     * Forwarded to the nested `<OrigamCardHeader>` as its own `titleId`\n     * (#412) — lets a consumer (e.g. `<OrigamDialog>`) give the rendered\n     * title element a stable DOM id to target with `aria-labelledby`,\n     * without overloading `id` (already the Card's own root/style id).\n     ********************************************************/\n    titleId?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -13703,18 +13703,6 @@
           "default_value": null,
           "description_key": null,
           "description_fallback": "Headline text rendered in the built-in card header."
-        },
-        {
-          "name": "type",
-          "type_label": "TCardType",
-          "type_slug": null,
-          "type_kind": null,
-          "optional": true,
-          "required": false,
-          "position": 8,
-          "default_value": null,
-          "description_key": null,
-          "description_fallback": "Card type variant — controls layout and semantic role (e.g. outlined, tonal, elevated)."
         },
         {
           "name": "titleId",

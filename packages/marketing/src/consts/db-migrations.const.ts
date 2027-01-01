@@ -322,3 +322,18 @@ export const STRUCTURAL_TEXTS: ReadonlyArray<readonly [string, string]> = [
     ['Rendered only in field variant.', 'Rendered only with the field type.'],
     ['Visual variant inherited from the parent OrigamTabs. Controls indicator and pill rendering.', 'Mounts the underline bar of the active tab. Set by the parent OrigamTabs when its variant is underline.']
 ]
+
+/** #2106 — `OrigamCard.type` is removed with `TCardType` / `CARD_TYPE` (`RemoveCardTypeProp`). */
+export const CARD_TYPE_LABEL = 'TCardType'
+export const CARD_TYPE_ENTRY_SLUG = 'card-type'
+export const CARD_TYPE_ENTRY_KINDS: ReadonlyArray<string> = ['type', 'enum']
+/** The declaration inside `ICardProps.definition`. */
+export const CARD_TYPE_DEFINITION_PATTERN = '\\n[ \\t]*type\\?: TCardType,?'
+
+/** #2104 — `OrigamInfiniteScroll` now exposes `reset`: the `exposed` entry its catalogue row lacks (`AddInfiniteScrollResetExposed`). */
+export const INFINITE_SCROLL_RESET_EXPOSED = {
+    name: 'reset',
+    type: '() => void',
+    descriptionKey: 'components.infinite_scroll.exposed.reset',
+    descriptionFallback: 'Forgets the empty or error answer of both sides. Call it when the list is emptied or filtered.'
+} as const
