@@ -99,7 +99,7 @@
                 name="description"
                 v-bind="{ descriptionKey: view.item.descriptionKey, descriptionFallback: view.item.descriptionFallback }"
               >
-                <template v-if="view.description">{{ view.description }}</template>
+                <template v-if="view.description"><inline-code-text :text="view.description" /></template>
                 <span
                   v-else-if="!silentUndocumented"
                   class="prop-list__undocumented"

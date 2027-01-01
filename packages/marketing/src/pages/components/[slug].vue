@@ -69,7 +69,7 @@
           v-if="componentDescKey || componentDescFallback"
           #intro
         >
-          {{ t(componentDescKey, componentDescFallback) }}
+          <inline-code-text :text="t(componentDescKey, componentDescFallback)" />
         </template>
 
         <template #default>
@@ -298,7 +298,7 @@
                     </origam-btn>
                   </dt>
                   <dd class="prop-list__dd">
-                    <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
+                    <template v-if="rowDescription(item)"><inline-code-text :text="rowDescription(item)" /></template>
                     <span
                       v-else
                       class="prop-list__undocumented"
@@ -360,7 +360,7 @@
                   </origam-chip>
                 </dt>
                 <dd class="prop-list__dd">
-                  <template v-if="rowDescription(item)">{{ rowDescription(item) }}</template>
+                  <template v-if="rowDescription(item)"><inline-code-text :text="rowDescription(item)" /></template>
                     <span
                       v-else
                       class="prop-list__undocumented"
@@ -409,7 +409,7 @@
                 {{ t('components.detail.composable.title', 'Composable') }}
               </origam-title>
               <p class="component-subsection__desc">
-                {{ t(displayDoc?.composable?.descriptionKey ?? '', displayDoc?.composable?.descriptionFallback ?? '') }}
+                <inline-code-text :text="t(displayDoc?.composable?.descriptionKey ?? '', displayDoc?.composable?.descriptionFallback ?? '')" />
               </p>
             </header>
 
@@ -763,7 +763,7 @@
                         </div>
 
                         <p class="component-family__card-desc">
-                          {{ t(member.descriptionKey, member.descriptionFallback) }}
+                          <inline-code-text :text="t(member.descriptionKey, member.descriptionFallback)" />
                         </p>
                       </div>
                     </template>
@@ -847,7 +847,7 @@
                         </origam-title>
 
                         <p class="component-related__card-desc">
-                          {{ t(item.descriptionKey, item.descriptionFallback) }}
+                          <inline-code-text :text="t(item.descriptionKey, item.descriptionFallback)" />
                         </p>
                       </div>
                     </template>

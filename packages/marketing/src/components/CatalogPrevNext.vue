@@ -47,7 +47,7 @@
         <span
           v-if="entry.cell.description"
           class="catalog-prev-next__description"
-        >{{ entry.cell.description }}</span>
+        ><inline-code-text :text="entry.cell.description" /></span>
       </nuxt-link>
 
       <span

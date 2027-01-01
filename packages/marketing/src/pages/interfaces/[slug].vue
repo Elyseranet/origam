@@ -68,7 +68,7 @@
           v-if="interfaceDescKey || interfaceDescFb"
           #intro
         >
-          {{ t(interfaceDescKey, interfaceDescFb) }}
+          <inline-code-text :text="t(interfaceDescKey, interfaceDescFb)" />
         </template>
 
         <template #default>
