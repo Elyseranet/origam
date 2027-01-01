@@ -75,7 +75,8 @@ export interface IStateFlagReturn {
      * set
      *
      * @description
-     * Engages the state and emits the `v-model` update.
+     * Engages the state. Emits the `v-model` update, except when the prop is an object of
+     * overrides.
      *
      * @remarks
      * Writes through the `v-model` for a boolean or undefined prop, so a
@@ -86,7 +87,8 @@ export interface IStateFlagReturn {
      * unset
      *
      * @description
-     * Disengages the state and emits the `v-model` update.
+     * Disengages the state. Emits the `v-model` update, except when the prop is an object of
+     * overrides.
      ********************************************************/
     unset: () => void
     /*********************************************************
