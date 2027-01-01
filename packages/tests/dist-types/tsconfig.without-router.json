@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": { "vue-router": ["./vue-router-absent.d.ts"] }
+  },
+  "include": ["without-router.ts"]
+}
