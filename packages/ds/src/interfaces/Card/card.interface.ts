@@ -30,7 +30,6 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 
 import type { IContentProps } from '../Commons/content.interface'
 
-import type { TCardType } from '../../types/Card/card.type'
 
 // `IColorProps` exposes `color` / `bgColor` / hover / active colour
 // hooks. Pre-fix `ICardProps` did NOT extend it, so a consumer
@@ -61,7 +60,6 @@ export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderPr
     subtitle?: string | number
     text?: string | number
     title?: string | number
-    type?: TCardType
     /*********************************************************
      * titleId
      *
