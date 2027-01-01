@@ -37,7 +37,19 @@ import type { TLines } from '../../types/List/list.type'
 export interface IListProps extends ITagProps, ICommonsComponentProps, IElevationProps, IBorderProps, IDensityProps, ISizeProps, IRoundedProps, IDimensionProps, INestedProps, IItemProps, IColorProps, IBgColorProps, IPaddingProps, IMarginProps {
     activeClass?: string
     disabled?: boolean
+    /*********************************************************
+     * expandIcon
+     *
+     * @description
+     * Icon of a closed group of the list.
+     ********************************************************/
     expandIcon?: string
+    /*********************************************************
+     * collapseIcon
+     *
+     * @description
+     * Icon of an open group of the list.
+     ********************************************************/
     collapseIcon?: string
     /*****************************************************
      * lines

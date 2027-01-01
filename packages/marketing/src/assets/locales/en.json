@@ -1407,6 +1407,7 @@
     },
     "reference": {
         "row_list": {
+            "embedded_svg": "(embedded SVG)",
             "required": "required",
             "copy_label": "Copy",
             "copied_label": "Copied",

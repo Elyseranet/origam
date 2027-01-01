@@ -4,7 +4,7 @@
 import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 
-import { withoutComments } from '../../../marketing/scripts/extract.mjs'
+import { isIconPath, withoutComments } from '../../../marketing/scripts/extract.mjs'
 
 const strip = (source: string) => {
     const sf = ts.createSourceFile('a.ts', source, ts.ScriptTarget.Latest, true)
@@ -36,5 +36,19 @@ describe('withoutComments', () => {
         const source = 'export type A = \'https://x\' | \'/* kept */\' | `${string}//${number}/*` | `a${\n    // gone\n    string}// kept`'
 
         expect(strip(source)).toBe('export type A = \'https://x\' | \'/* kept */\' | `${string}//${number}/*` | `a${\n    string}// kept`')
+    })
+})
+
+describe('isIconPath (#2098)', () => {
+    const init = (source: string) => {
+        const sf = ts.createSourceFile('a.ts', `const A = ${source}`, ts.ScriptTarget.Latest, true)
+        return (sf.statements[0] as ts.VariableStatement).declarationList.declarations[0]!.initializer
+    }
+
+    it('écarte un tracé `_ICON`, garde les autres constantes `_ICON` et les autres noms', () => {
+        expect(isIconPath('ALERT_CLOSE_ICON', init('\'M12,2A10,10 0 0,0 2,12Z\''))).toBe(true)
+        expect(isIconPath('DEFAULT_ICON', init('\'mdi-close\''))).toBe(false)
+        expect(isIconPath('MAP_ICON', init('{ a: 1 }'))).toBe(false)
+        expect(isIconPath('OUTLINE', init('\'M12,2Z\''))).toBe(false)
     })
 })

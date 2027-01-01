@@ -21,7 +21,7 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import url from 'node:url'
 import { jsDocLede, parseJsDocBlock } from '../src/utils/jsdoc-block.util.ts'
-import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, COMPOSABLE_TEST_HOOK, DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE } from '../src/consts/doc-extract.const.ts'
+import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, COMPOSABLE_TEST_HOOK, DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE, EMBEDDED_SVG_NAMES, EMBEDDED_SVG_SUFFIX } from '../src/consts/doc-extract.const.ts'
 
 const require = createRequire(import.meta.url)
 /** @type {import('typescript')} */
@@ -225,6 +225,18 @@ export function withoutComments (sf, node) {
     return kept.join('\n')
 }
 
+const SVG_PATH = /^M[-0-9.,\sMmLlHhVvCcSsQqTtAaZz]+$/
+
+/** A value row names the icon instead of printing its path. */
+function readableSvg (constName, key, value) {
+    const name = EMBEDDED_SVG_NAMES[constName]?.[key]
+    return value.replace(/'M[-0-9][-0-9., A-Za-z]{20,}'/, `${name ? `'${name}'` : ''}${EMBEDDED_SVG_SUFFIX}`.trim())
+}
+
+export function isIconPath (name, init) {
+    return name.endsWith('_ICON') && !!init && ts.isStringLiteralLike(init) && SVG_PATH.test(init.text)
+}
+
 /**
  * One row of an interface table: a property, a method, or an event of an emits call signature
  * (`(e: 'name', value: T): void`). Their comments are no longer in the definition (#1687).
@@ -338,6 +350,8 @@ export function extractFile (domainKey, file, program, checker) {
                 const name = decl.name.text
                 // Only document SCREAMING_SNAKE constants (the catalog convention).
                 if (!/^[A-Z0-9_]+$/.test(name)) continue
+                // The traced paths behind the default icons are not API (#2098).
+                if (isIconPath(name, decl.initializer)) continue
                 // Verbatim: prefer the single-declaration text, but keep the
                 // `export const` keywords from the statement so the snippet is
                 // self-contained. DS consts are one declaration per statement.
@@ -350,7 +364,7 @@ export function extractFile (domainKey, file, program, checker) {
                 if (unwrapped && ts.isObjectLiteralExpression(unwrapped)) {
                     // Object literal → one copiable `key: value` member per property.
                     entry.values = unwrapped.properties.filter(ts.isPropertyAssignment).map(p => ({
-                        value: `${p.name.getText(sf)}: ${p.initializer.getText(sf).replace(/\s+/g, ' ')}`,
+                        value: readableSvg(name, p.name.getText(sf), `${p.name.getText(sf)}: ${p.initializer.getText(sf).replace(/\s+/g, ' ')}`),
                     }))
                 } else if (unwrapped && ts.isArrayLiteralExpression(unwrapped)) {
                     // Array literal → one copiable member per element (matches the

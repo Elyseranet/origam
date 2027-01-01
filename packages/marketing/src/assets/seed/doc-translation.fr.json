@@ -7860,8 +7860,8 @@
     "sourceHash": "c5aa340f7ece"
   },
   "components.btn_toggle.props.active.description": {
-    "value": "État actif : `true` le force, un objet surcharge des props tant qu'il est engagé. `bgColor` est assombrie dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte, tandis qu'une intention conserve sa nuance plus sombre.",
-    "sourceHash": "e8a029214aea"
+    "value": "État actif : `true` le force, un objet surcharge des props tant qu'il est engagé. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
   },
   "components.btn_toggle.props.backdrop_blur.description": {
     "value": "Rayon de flou appliqué à ce qui se trouve DERRIÈRE l'élément. Un nom de palier (`'md'`) est résolu en `blur(var(--origam-blur---md))` ; `true` désigne le palier par défaut ; un nombre est lu en `px` ; toute autre chaîne est émise telle quelle dans `blur(...)`.",
@@ -101000,7 +101000,7 @@
     "sourceHash": "23d44fa9a304"
   },
   "interfaces.i_list_props.props.collapse_icon.description": {
-    "value": "Icône affichée sur les activateurs de groupe quand le groupe est étendu.",
+    "value": "Icône affichée sur l'activateur d'un groupe quand le groupe est déplié.",
     "sourceHash": "720441462d1a"
   },
   "interfaces.i_list_props.props.columns.description": {
@@ -101012,7 +101012,7 @@
     "sourceHash": "7f3d1976ea38"
   },
   "interfaces.i_list_props.props.expand_icon.description": {
-    "value": "Icône affichée sur les activateurs de groupe quand le groupe est replié.",
+    "value": "Icône affichée sur l'activateur d'un groupe quand le groupe est replié.",
     "sourceHash": "aa095a2c7ac8"
   },
   "interfaces.i_list_props.props.expanded.description": {
@@ -101960,8 +101960,8 @@
     "sourceHash": "b229a3d03e58"
   },
   "interfaces.i_origam_nuxt_module_options.props.lite.description": {
-    "value": "Construit l'application avec `createOrigamCore` (par défaut `true`) : seuls les composants utilisés par les templates sont inclus dans le bundle, et chacun apporte ses propres tokens. Les icônes sont optionnelles, ajoutez donc la feuille de style MDI à `css` ou passez des icônes SVG. Le CSS de l'application qui lit le token d'un composant jamais rendu sur la page obtient son repli `var()`, sauf si la famille est listée dans `lite.includeTokens`. Mettez `false` pour enregistrer tous les composants et directives et charger la feuille de style MDI.",
-    "sourceHash": "a2218b96a99b"
+    "value": "Construit l'application avec `createOrigamCore` (par défaut `true`) : seuls les composants utilisés par les templates sont inclus dans le bundle, et chacun apporte ses propres tokens. Les icônes que les composants posent eux-mêmes sont des SVG intégrés ; pour utiliser vos propres noms `mdi-*`, ajoutez la feuille de style MDI à `css`. Le CSS de l'application qui lit le token d'un composant jamais rendu sur la page obtient son repli `var()`, sauf si la famille est listée dans `lite.includeTokens`. Mettez `false` pour enregistrer tous les composants et directives et charger la feuille de style MDI.",
+    "sourceHash": "a002aa47b722"
   },
   "interfaces.i_origam_nuxt_module_options.props.locale.description": {
     "value": "Locale des chaînes intégrées d'Origam (aria-labels, libellés de boutons, …), transmise à `createOrigam({ locale })` par les DEUX plugins (client et serveur) afin que le balisage SSR et le rendu d'hydratation concordent.",
@@ -120386,5 +120386,13 @@
   "interfaces.i_wizard_form_emits.props.submit.description": {
     "value": "L'assistant a été soumis ; transporte ses valeurs.",
     "sourceHash": "500c0161f100"
+  },
+  "components.contextual_menu.props.expand_icon.description": {
+    "value": "Icône d'un groupe fermé de la liste.",
+    "sourceHash": "0dcba5052924"
+  },
+  "components.menu.props.expand_icon.description": {
+    "value": "Icône d'un groupe fermé de la liste.",
+    "sourceHash": "0dcba5052924"
   }
 }

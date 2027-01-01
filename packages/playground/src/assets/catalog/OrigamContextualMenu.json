@@ -524,6 +524,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "expandIcon",
       "source": "types"
     },
     {

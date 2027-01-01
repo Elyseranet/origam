@@ -1,6 +1,6 @@
 /**
- * FixReferenceTexts — false or test texts of the API reference (#1687), and what `bgColor` / `active`
- * do on a button (#2096), for databases that already hold the rows (the fixtures carry the same
+ * FixReferenceTexts — false or test texts of the API reference (#1687), what `bgColor` / `active`
+ * do on a button (#2096) and the icon defaults (#2098), for databases that already hold the rows (the fixtures carry the same
  * texts for an EMPTY database). The re-sync never overwrites these curated columns, and some rows
  * are edited by hand, so the boot fixtures would skip them.
  *
@@ -12,6 +12,7 @@ import type { MigrationInterface, QueryRunner } from 'typeorm'
 
 import { DB_TABLES } from '../../../consts/db.const'
 import {
+    REFERENCE_ICON_DEFAULT_FIXES,
     REFERENCE_TEXT_DENSITY_EXAMPLE,
     REFERENCE_TEXT_DENSITY_VALUE,
     REFERENCE_TEXT_ENTRY_FIXES,
@@ -48,6 +49,16 @@ export class FixReferenceTexts1799000000001 implements MigrationInterface {
                  FROM ${entry} AS e
                  WHERE e.id = p.entry_id AND e.kind = 'component' AND e.slug = $1 AND p.name = $2
                    AND p.description_fallback IS NOT DISTINCT FROM $3`,
+                [slug, prop, old, next]
+            )
+        }
+
+        for (const [slug, prop, old, next] of REFERENCE_ICON_DEFAULT_FIXES) {
+            await q.query(
+                `UPDATE ${DB_TABLES.DOC_PROP} AS p SET default_value = $4
+                 FROM ${entry} AS e
+                 WHERE e.id = p.entry_id AND e.kind = 'component' AND e.slug = $1 AND p.name = $2
+                   AND p.default_value IS NOT DISTINCT FROM $3`,
                 [slug, prop, old, next]
             )
         }
