@@ -51,7 +51,7 @@
 						<slot name="header-append">
 							<origam-btn
 									size="small"
-									:icon="'mdi:mdi-close'"
+									:icon="DIALOG_CLOSE_ICON"
 									:rounded="0"
 									:aria-label="t(closeLabel)"
 									bg-color="transparent"
@@ -153,6 +153,7 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
+	import { DIALOG_CLOSE_ICON } from '../../consts/Dialog/dialog.const'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 	import type { IDialogProps, IDialogEmits, IDialogSlots } from '../../interfaces/Dialog/dialog.interface'

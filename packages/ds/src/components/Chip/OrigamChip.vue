@@ -157,6 +157,7 @@
 	import { useVariantPreset } from '../../composables/Commons/variantPreset.composable'
 
 	import { ORIGAM_CHIP_GROUP_KEY } from '../../consts/Chip/chip-group.const'
+	import { CHIP_CHECK_ICON, CHIP_CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Chip/chip.const'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
 	import vRipple from '../../directives/Ripple/ripple.directive'
@@ -178,8 +179,8 @@
 
 	const props = withDefaults(defineProps<IChipProps>(), {
 		tag: 'span',
-		closeIcon: 'mdi:mdi-close-circle-outline',
-		filterIcon: 'mdi:mdi-check',
+		closeIcon: CHIP_CLOSE_CIRCLE_OUTLINE_ICON,
+		filterIcon: CHIP_CHECK_ICON,
 		closeLabel: 'origam.close',
 		modelValue: true,
 		// Default size — without this `withDefaults` value, `useSize`

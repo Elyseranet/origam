@@ -1,0 +1,12 @@
+/*********************************************************
+ * Default snackbar item icons
+ *
+ * @description
+ * SVG paths from @mdi/js 7.4.47 (Apache-2.0), see ATTRIBUTION.md. Embedded so the
+ * icons show without the MDI font (#2098).
+ ********************************************************/
+export const SNACKBAR_ITEM_ALERT_CIRCLE_ICON = 'M13,13H11V7H13M13,17H11V15H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z'
+export const SNACKBAR_ITEM_ALERT_ICON = 'M13 14H11V9H13M13 18H11V16H13M1 21H23L12 2L1 21Z'
+export const SNACKBAR_ITEM_CHECK_CIRCLE_ICON = 'M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z'
+export const SNACKBAR_ITEM_CLOSE_ICON = 'M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z'
+export const SNACKBAR_ITEM_INFORMATION_ICON = 'M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z'

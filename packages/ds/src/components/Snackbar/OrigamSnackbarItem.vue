@@ -66,7 +66,7 @@
       rounded="var(--origam-snackbar-item__action---border-radius, 4px)"
       :aria-label="dismissLabel"
       :data-cy="`${dataCy}-dismiss`"
-      :icon="'mdi:mdi-close'"
+      :icon="SNACKBAR_ITEM_CLOSE_ICON"
       class="origam-snackbar-item__dismiss"
       size="x-small"
       variant="text"
@@ -79,6 +79,13 @@
   lang="ts"
   setup
 >
+  import {
+      SNACKBAR_ITEM_ALERT_CIRCLE_ICON,
+      SNACKBAR_ITEM_ALERT_ICON,
+      SNACKBAR_ITEM_CHECK_CIRCLE_ICON,
+      SNACKBAR_ITEM_CLOSE_ICON,
+      SNACKBAR_ITEM_INFORMATION_ICON
+  } from '../../consts/Snackbar/snackbar-item.const'
   import { StyleValue, computed, useSlots } from 'vue'
 
   import OrigamBtn from '../Btn/OrigamBtn.vue'
@@ -162,15 +169,15 @@
    * Intent helpers
    ********************************************************/
   const INTENT_ICONS: Record<TIntent, TIcon> = {
-    primary: 'mdi:mdi-information',
-    secondary: 'mdi:mdi-information',
-    accent: 'mdi:mdi-information',
-    ghost: 'mdi:mdi-information',
-    neutral: 'mdi:mdi-information',
-    success: 'mdi:mdi-check-circle',
-    warning: 'mdi:mdi-alert',
-    danger: 'mdi:mdi-alert-circle',
-    info: 'mdi:mdi-information'
+    primary: SNACKBAR_ITEM_INFORMATION_ICON,
+    secondary: SNACKBAR_ITEM_INFORMATION_ICON,
+    accent: SNACKBAR_ITEM_INFORMATION_ICON,
+    ghost: SNACKBAR_ITEM_INFORMATION_ICON,
+    neutral: SNACKBAR_ITEM_INFORMATION_ICON,
+    success: SNACKBAR_ITEM_CHECK_CIRCLE_ICON,
+    warning: SNACKBAR_ITEM_ALERT_ICON,
+    danger: SNACKBAR_ITEM_ALERT_CIRCLE_ICON,
+    info: SNACKBAR_ITEM_INFORMATION_ICON
   }
 
   const resolvedIcon = computed<TIcon | false>(() => {
