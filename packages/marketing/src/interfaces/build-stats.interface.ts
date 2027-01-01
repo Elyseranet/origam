@@ -4,7 +4,7 @@ export interface IBuildStats {
     componentFamilies: number
     /** Membres de l'enum CHART_TYPE. */
     chartTypes: number
-    /** Entrées de SWEPT_STORIES (stories balayées par axe-core). */
+    /** Scènes par défaut balayées par axe-core sur le banc (e2e-bench), hors scènes en attente de décision. */
     a11ySweptStories: number
     /** Fichiers *.spec.ts sous packages/tests/TU (fichiers, pas nombre de tests). */
     unitTestFiles: number

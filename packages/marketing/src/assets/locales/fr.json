@@ -373,7 +373,7 @@
             "count_filtered_of": "sur",
             "count_filtered_match": "composants correspondent",
             "phrase_placeholder": "un nom, un usage…",
-            "seal_caption": "familles de composants"
+            "seal_caption": "composants principaux"
         },
         "catalog": {
             "empty_title": "Aucun composant trouvé",
@@ -3297,7 +3297,7 @@
     "composables": {
         "meta": {
             "title": "Composables",
-            "description": "Parcourez 80+ composables regroupés par domaine. Chacun expose une signature documentée, des paramètres, des valeurs de retour et des exemples d'usage."
+            "description": "Parcourez les composables regroupés par domaine. Chacun expose une signature documentée, des paramètres, des valeurs de retour et des exemples d'usage."
         },
         "hero": {
             "title_line1": "Catalogue de",
@@ -3634,13 +3634,13 @@
     "home": {
         "meta": {
             "title": "Le design system Vue 3 qui se plie à votre marque",
-            "description": "97 familles de composants Vue 3, des formulaires aux graphiques. Un thème est un objet : vous réglez d'abord les props, puis les tokens. Licence MIT."
+            "description": "{families} familles de composants Vue 3, des formulaires aux graphiques. Un thème est un objet : vous réglez d'abord les props, puis les tokens. Licence MIT."
         },
         "hero": {
             "eyebrow": "DESIGN SYSTEM VUE 3",
             "title": "Le design system Vue 3 qui se plie à votre marque",
             "tagline": "Les props d'abord, le CSS ensuite.",
-            "description": "97 familles de composants, des formulaires aux graphiques, et un module Nuxt dans le même paquet. Un thème est un objet : une seule écriture pour tout le catalogue.",
+            "description": "{families} familles de composants, des formulaires aux graphiques, et un module Nuxt dans le même paquet. Un thème est un objet : une seule écriture pour tout le catalogue.",
             "cta_start": "Installer",
             "cta_github": "Voir sur GitHub",
             "ctas_label": "Appels à l'action du hero"
@@ -3649,7 +3649,7 @@
             "label": "Pourquoi Origam",
             "components": {
                 "title": "Un catalogue entier",
-                "description": "97 familles, dont 29 types de graphiques"
+                "description": "{families} familles, dont {charts} types de graphiques"
             },
             "theming": {
                 "title": "Thème par les props",
@@ -3657,7 +3657,7 @@
             },
             "accessibility": {
                 "title": "Accessibilité testée",
-                "description": "Testé automatiquement avec axe-core sur 220 stories"
+                "description": "{scenes} scènes de composants vérifiées automatiquement avec axe-core"
             },
             "ecosystem": {
                 "title": "Vue, Nuxt, SSR",
@@ -3673,7 +3673,7 @@
         "library": {
             "eyebrow": "Un catalogue complet",
             "title": "Du formulaire au graphique.",
-            "text": "97 familles de composants dans un seul paquet, graphiques compris : aucune bibliothèque à brancher à côté.",
+            "text": "{families} familles de composants dans un seul paquet, graphiques compris : aucune bibliothèque à brancher à côté.",
             "forms": "Formulaires",
             "navigation": "Navigation",
             "data": "Données",
@@ -3711,13 +3711,13 @@
             "intro": "Des chiffres mesurés dans le code, à chaque publication.",
             "families_label": "familles de composants",
             "charts_label": "types de graphiques",
-            "a11y_label": "stories testées avec axe-core",
+            "a11y_label": "scènes de composants testées avec axe-core",
             "unit_label": "fichiers de tests unitaires",
             "e2e_label": "fichiers de tests e2e",
             "license_label": "licence libre",
             "families_definition": "Un dossier de premier niveau de packages/ds/src/components.",
             "charts_definition": "Une valeur de l'énumération CHART_TYPE.",
-            "a11y_definition": "Une entrée de SWEPT_STORIES, balayée sur sa variante par défaut ; seules les violations serious et critical bloquent.",
+            "a11y_definition": "Une scène par défaut du balayage d'accessibilité sur le banc de test des composants ; seules les violations serious et critical bloquent.",
             "unit_definition": "Un fichier *.spec.ts sous packages/tests/TU : des fichiers, pas un nombre de tests.",
             "e2e_definition": "Un fichier *.spec.ts sous packages/tests/e2e : des fichiers, pas un nombre de tests.",
             "license_definition": "Le champ license du paquet publié."
@@ -3726,13 +3726,13 @@
     "installation": {
         "meta": {
             "title": "Installation",
-            "description": "Installez origam avec npm i origam, enregistrez le plugin et affichez votre premier composant. 97 familles Vue 3, module Nuxt inclus."
+            "description": "Installez origam avec npm i origam, enregistrez le plugin et affichez votre premier composant. {families} familles Vue 3, module Nuxt inclus."
         },
         "hero": {
             "badge": "npm install origam",
             "title_line1": "Prêt à tourner",
             "title_line2": "en quelques minutes.",
-            "subtitle": "Installez origam, enregistrez le plugin et construisez avec 97 familles de composants Vue 3."
+            "subtitle": "Installez origam, enregistrez le plugin et construisez avec {families} familles de composants Vue 3."
         },
         "steps": {
             "eyebrow": "ÉTAPE PAR ÉTAPE",
@@ -4477,7 +4477,7 @@
             "components": "familles de composants",
             "composables": "composables",
             "directives": "directives",
-            "stories": "stories interactives"
+            "stories": "scènes testées avec axe-core"
         },
         "phases": {
             "eyebrow": "LA SUITE",
@@ -5184,8 +5184,8 @@
                 "eyebrow": "Catalogue"
             },
             "a11y": {
-                "title": "Testé avec axe-core sur {count} stories",
-                "description": "Un balayage axe-core parcourt chaque story du catalogue, sur sa variante par défaut, à chaque CI ; seules les violations serious et critical bloquent. C'est un contrôle automatisé, pas un audit de conformité WCAG.",
+                "title": "Testé avec axe-core sur {count} scènes de composants",
+                "description": "Un balayage axe-core ouvre les scènes par défaut des composants sur le banc de test, à chaque CI ; seules les violations serious et critical bloquent. Quelques sous-composants ne sont pas balayés. C'est un contrôle automatisé, pas un audit de conformité WCAG.",
                 "eyebrow": "Accessibilité"
             },
             "css": {

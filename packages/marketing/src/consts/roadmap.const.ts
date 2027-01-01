@@ -4,7 +4,7 @@ import { BUILD_STATS } from '~/consts/build-stats.const'
 /**
  * Delivered overview stats (#1545, #1648). Every value comes from BUILD_STATS,
  * measured in the repository at build time (definitions in
- * build-stats.interface.ts; « stories » = entries of SWEPT_STORIES), and every
+ * build-stats.interface.ts; « stories » = default scenes of the a11y sweep), and every
  * label names its unit. Two structural figures that were typed by hand
  * (« 2 base themes », « 3 token tiers ») left with the redesign: nothing
  * measured them.

@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import { BUILD_STATS } from '~/consts/build-stats.const'
 import { useT } from '~/composables/useT'
 
 const { t } = useT()
@@ -38,9 +39,9 @@ definePageMeta({ ctaSurface: 'sunken' })
 
 useSeoMeta({
     title: () => t('home.meta.title', 'The Vue 3 design system that folds to your brand'),
-    description: () => t('home.meta.description', '97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed.'),
+    description: () => t('home.meta.description', `${ BUILD_STATS.componentFamilies } Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed.`, { families: BUILD_STATS.componentFamilies }),
     ogTitle: () => t('home.meta.title', 'The Vue 3 design system that folds to your brand'),
-    ogDescription: () => t('home.meta.description', '97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed.')
+    ogDescription: () => t('home.meta.description', `${ BUILD_STATS.componentFamilies } Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed.`, { families: BUILD_STATS.componentFamilies })
 })
 </script>
 
