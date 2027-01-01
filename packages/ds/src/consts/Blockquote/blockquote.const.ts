@@ -47,8 +47,26 @@ export const QUOTE_MARKS_BY_LANG: Record<Exclude<TBlockquoteLang, 'auto'>, { ope
  * consumers can reference them when authoring their own wrappers.
  */
 export const BLOCKQUOTE_DEFAULTS = {
+    /*********************************************************
+     * variant
+     *
+     * @description
+     * Default visual variant: default.
+     ********************************************************/
     variant: 'default' as TBlockquoteVariant,
+    /*********************************************************
+     * lang
+     *
+     * @description
+     * Default quote language: auto, detected from the document.
+     ********************************************************/
     lang: 'auto' as TBlockquoteLang,
+    /*********************************************************
+     * align
+     *
+     * @description
+     * Default text alignment: left.
+     ********************************************************/
     align: 'left' as TBlockquoteAlign,
     tag: 'blockquote'
 } as const
@@ -83,10 +101,22 @@ export const BLOCKQUOTE_DEFAULTS = {
  * sheets, so a brand can change that rule width.
  ********************************************************/
 export const BLOCKQUOTE_VARIANT_PRESETS: TVariantPresets<TBlockquoteVariant, IBlockquoteProps> = {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Props for the default variant: accent rule on the inline start and matching padding.
+     ********************************************************/
     default: {
         borderInlineStart: 'var(--origam-blockquote__accent---width, 4px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',
         paddingInlineStart: 'calc(var(--origam-blockquote---padding-inline, 24px) + var(--origam-blockquote__accent---width, 4px))'
     },
+    /*********************************************************
+     * elegant
+     *
+     * @description
+     * Props for the elegant variant: italic serif in a large size, loose line height and accent rule.
+     ********************************************************/
     elegant: {
         fontFamily: 'serif',
         fontSize: 'xl',
@@ -96,10 +126,22 @@ export const BLOCKQUOTE_VARIANT_PRESETS: TVariantPresets<TBlockquoteVariant, IBl
         borderInlineStart: 'var(--origam-blockquote__accent---width, 4px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',
         paddingInlineStart: 'calc(var(--origam-blockquote---padding-inline, 24px) + var(--origam-blockquote__accent---width, 4px))'
     },
+    /*********************************************************
+     * quoted
+     *
+     * @description
+     * Props for the quoted variant: shows the quote mark and adds top padding for the glyph.
+     ********************************************************/
     quoted: {
         quoteMark: true,
         paddingTop: 'calc(var(--origam-blockquote---padding-block, 16px) + var(--origam-blockquote--quoted---glyph-padding-extra, 1rem))'
     },
+    /*********************************************************
+     * minimal
+     *
+     * @description
+     * Props for the minimal variant: medium italic text with a thin accent rule and tight padding.
+     ********************************************************/
     minimal: {
         fontSize: 'md',
         fontStyle: 'var(--origam-blockquote__minimal---font-style, italic)',
@@ -108,6 +150,12 @@ export const BLOCKQUOTE_VARIANT_PRESETS: TVariantPresets<TBlockquoteVariant, IBl
         borderInlineStart: 'var(--origam-blockquote__minimal---accent-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)',
         paddingInlineStart: 'calc(var(--origam-blockquote__minimal---padding-inline, 12px) + var(--origam-blockquote__minimal---accent-width, 2px))'
     },
+    /*********************************************************
+     * pull
+     *
+     * @description
+     * Props for the pull variant: large centered serif text between two horizontal rules.
+     ********************************************************/
     pull: {
         fontFamily: 'serif',
         fontSize: '3xl',

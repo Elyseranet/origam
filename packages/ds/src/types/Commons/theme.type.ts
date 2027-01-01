@@ -16,7 +16,14 @@ import type { TAnyString } from './commons.type'
  * - any other string is treated as a custom theme (e.g. `'brand-a'`) — the
  *   matching CSS file must be loaded by the consumer.
  */
-export type TTheme = `${COLOR_MODE}` | TAnyString
+export type TTheme = `${COLOR_MODE}` |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Name of a custom theme.
+     ********************************************************/
+    TAnyString
 
 /**
  * Concrete (resolved) theme — what `data-theme` actually equals after

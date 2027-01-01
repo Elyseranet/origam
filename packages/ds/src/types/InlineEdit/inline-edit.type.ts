@@ -19,4 +19,32 @@ export type TOrigamInlineEdit = InstanceType<typeof OrigamInlineEdit>
  * Narrows the shared `TEXT_FIELD_TYPE` vocabulary rather than declaring
  * a second, near-identical enum of HTML input types.
  */
-export type TInlineEditInputType = Extract<TTextFieldType, 'text' | 'number' | 'email' | 'tel'>
+export type TInlineEditInputType = Extract<TTextFieldType,
+    /*********************************************************
+     * 'text'
+     *
+     * @description
+     * Text input.
+     ********************************************************/
+    'text' |
+    /*********************************************************
+     * 'number'
+     *
+     * @description
+     * Number input.
+     ********************************************************/
+    'number' |
+    /*********************************************************
+     * 'email'
+     *
+     * @description
+     * Email input.
+     ********************************************************/
+    'email' |
+    /*********************************************************
+     * 'tel'
+     *
+     * @description
+     * Telephone input.
+     ********************************************************/
+    'tel'>

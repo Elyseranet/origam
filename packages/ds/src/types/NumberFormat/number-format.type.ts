@@ -67,7 +67,14 @@ export type TNumberFormatSignDisplay = `${NUMBER_FORMAT_SIGN_DISPLAY}`
  * The boolean is the original `Intl.NumberFormat` form, the strings the
  * newer one.
  ********************************************************/
-export type TNumberFormatUseGrouping = boolean | `${NUMBER_FORMAT_USE_GROUPING}`
+export type TNumberFormatUseGrouping =
+    /*********************************************************
+     * boolean
+     *
+     * @description
+     * Turns digit grouping on or off.
+     ********************************************************/
+    boolean | `${NUMBER_FORMAT_USE_GROUPING}`
 
 /*********************************************************
  * TNumberFormatLocale
@@ -77,4 +84,18 @@ export type TNumberFormatUseGrouping = boolean | `${NUMBER_FORMAT_USE_GROUPING}`
  * `Intl.NumberFormat`. `'auto'` uses the page language, then the browser
  * language, then `en-US`.
  ********************************************************/
-export type TNumberFormatLocale = string | string[]
+export type TNumberFormatLocale =
+    /*********************************************************
+     * string
+     *
+     * @description
+     * A locale tag, such as fr-FR.
+     ********************************************************/
+    string |
+    /*********************************************************
+     * string[]
+     *
+     * @description
+     * Locale tags in order of preference.
+     ********************************************************/
+    string[]

@@ -111,9 +111,33 @@ export const BORDER_REGEX = new RegExp(
  * nothing to translate.
  ********************************************************/
 export const BORDER_POSITION_MAP = [
+    /*********************************************************
+     * {side: BLOCK.TOP, widthProp: 'borderTop', colorProp: 'borderTopColor'}
+     *
+     * @description
+     * Top side and its border width and color props.
+     ********************************************************/
     {side: BLOCK.TOP, widthProp: 'borderTop', colorProp: 'borderTopColor'},
+    /*********************************************************
+     * {side: INLINE.RIGHT, widthProp: 'borderRight', colorProp: 'borderRightColor'}
+     *
+     * @description
+     * Right side and its border width and color props.
+     ********************************************************/
     {side: INLINE.RIGHT, widthProp: 'borderRight', colorProp: 'borderRightColor'},
+    /*********************************************************
+     * {side: BLOCK.BOTTOM, widthProp: 'borderBottom', colorProp: 'borderBottomColor'}
+     *
+     * @description
+     * Bottom side and its border width and color props.
+     ********************************************************/
     {side: BLOCK.BOTTOM, widthProp: 'borderBottom', colorProp: 'borderBottomColor'},
+    /*********************************************************
+     * {side: INLINE.LEFT, widthProp: 'borderLeft', colorProp: 'borderLeftColor'}
+     *
+     * @description
+     * Left side and its border width and color props.
+     ********************************************************/
     {side: INLINE.LEFT, widthProp: 'borderLeft', colorProp: 'borderLeftColor'},
 ] as const
 
@@ -135,7 +159,19 @@ export const BORDER_POSITION_MAP = [
  * physical versus logical.
  ********************************************************/
 export const BORDER_LOGICAL_AXIS_MAP: ReadonlyArray<{ axis: TBorderLogicalAxis, widthProp: 'borderBlock' | 'borderInline' }> = [
+    /*********************************************************
+     * {axis: BORDER_LOGICAL_AXIS.BLOCK, widthProp: 'borderBlock'}
+     *
+     * @description
+     * Block axis and its border prop.
+     ********************************************************/
     {axis: BORDER_LOGICAL_AXIS.BLOCK, widthProp: 'borderBlock'},
+    /*********************************************************
+     * {axis: BORDER_LOGICAL_AXIS.INLINE, widthProp: 'borderInline'}
+     *
+     * @description
+     * Inline axis and its border prop.
+     ********************************************************/
     {axis: BORDER_LOGICAL_AXIS.INLINE, widthProp: 'borderInline'},
 ] as const
 
@@ -165,9 +201,33 @@ export const BORDER_LOGICAL_SIDE_MAP: ReadonlyArray<{
     widthProp: 'borderBlockStart' | 'borderBlockEnd' | 'borderInlineStart' | 'borderInlineEnd',
     colorProp: 'borderBlockStartColor' | 'borderBlockEndColor' | 'borderInlineStartColor' | 'borderInlineEndColor'
 }> = [
+    /*********************************************************
+     * {side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.START}`, widthProp: 'borderBlockStart', colorProp: 'borderBlockStartColor'}
+     *
+     * @description
+     * Block start edge and its border width and color props.
+     ********************************************************/
     {side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.START}`, widthProp: 'borderBlockStart', colorProp: 'borderBlockStartColor'},
+    /*********************************************************
+     * {side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.END}`, widthProp: 'borderBlockEnd', colorProp: 'borderBlockEndColor'}
+     *
+     * @description
+     * Block end edge and its border width and color props.
+     ********************************************************/
     {side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.END}`, widthProp: 'borderBlockEnd', colorProp: 'borderBlockEndColor'},
+    /*********************************************************
+     * {side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.START}`, widthProp: 'borderInlineStart', colorProp: 'borderInlineStartColor'}
+     *
+     * @description
+     * Inline start edge and its border width and color props.
+     ********************************************************/
     {side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.START}`, widthProp: 'borderInlineStart', colorProp: 'borderInlineStartColor'},
+    /*********************************************************
+     * {side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.END}`, widthProp: 'borderInlineEnd', colorProp: 'borderInlineEndColor'}
+     *
+     * @description
+     * Inline end edge and its border width and color props.
+     ********************************************************/
     {side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.END}`, widthProp: 'borderInlineEnd', colorProp: 'borderInlineEndColor'},
 ] as const
 
@@ -187,26 +247,152 @@ export const BORDER_LOGICAL_SIDE_MAP: ReadonlyArray<{
  * silently bring the defect back for that value.
  ********************************************************/
 export const BORDER_PROP_KEYS = [
+    /*********************************************************
+     * 'border'
+     *
+     * @description
+     * The border prop, part of the border prop set.
+     ********************************************************/
     'border',
+    /*********************************************************
+     * 'borderTop'
+     *
+     * @description
+     * The borderTop prop, part of the border prop set.
+     ********************************************************/
     'borderTop',
+    /*********************************************************
+     * 'borderRight'
+     *
+     * @description
+     * The borderRight prop, part of the border prop set.
+     ********************************************************/
     'borderRight',
+    /*********************************************************
+     * 'borderBottom'
+     *
+     * @description
+     * The borderBottom prop, part of the border prop set.
+     ********************************************************/
     'borderBottom',
+    /*********************************************************
+     * 'borderLeft'
+     *
+     * @description
+     * The borderLeft prop, part of the border prop set.
+     ********************************************************/
     'borderLeft',
+    /*********************************************************
+     * 'borderBlock'
+     *
+     * @description
+     * The borderBlock prop, part of the border prop set.
+     ********************************************************/
     'borderBlock',
+    /*********************************************************
+     * 'borderInline'
+     *
+     * @description
+     * The borderInline prop, part of the border prop set.
+     ********************************************************/
     'borderInline',
+    /*********************************************************
+     * 'borderBlockStart'
+     *
+     * @description
+     * The borderBlockStart prop, part of the border prop set.
+     ********************************************************/
     'borderBlockStart',
+    /*********************************************************
+     * 'borderBlockEnd'
+     *
+     * @description
+     * The borderBlockEnd prop, part of the border prop set.
+     ********************************************************/
     'borderBlockEnd',
+    /*********************************************************
+     * 'borderInlineStart'
+     *
+     * @description
+     * The borderInlineStart prop, part of the border prop set.
+     ********************************************************/
     'borderInlineStart',
+    /*********************************************************
+     * 'borderInlineEnd'
+     *
+     * @description
+     * The borderInlineEnd prop, part of the border prop set.
+     ********************************************************/
     'borderInlineEnd',
+    /*********************************************************
+     * 'borderColor'
+     *
+     * @description
+     * The borderColor prop, part of the border prop set.
+     ********************************************************/
     'borderColor',
+    /*********************************************************
+     * 'borderStyle'
+     *
+     * @description
+     * The borderStyle prop, part of the border prop set.
+     ********************************************************/
     'borderStyle',
+    /*********************************************************
+     * 'borderTopColor'
+     *
+     * @description
+     * The borderTopColor prop, part of the border prop set.
+     ********************************************************/
     'borderTopColor',
+    /*********************************************************
+     * 'borderRightColor'
+     *
+     * @description
+     * The borderRightColor prop, part of the border prop set.
+     ********************************************************/
     'borderRightColor',
+    /*********************************************************
+     * 'borderBottomColor'
+     *
+     * @description
+     * The borderBottomColor prop, part of the border prop set.
+     ********************************************************/
     'borderBottomColor',
+    /*********************************************************
+     * 'borderLeftColor'
+     *
+     * @description
+     * The borderLeftColor prop, part of the border prop set.
+     ********************************************************/
     'borderLeftColor',
+    /*********************************************************
+     * 'borderBlockStartColor'
+     *
+     * @description
+     * The borderBlockStartColor prop, part of the border prop set.
+     ********************************************************/
     'borderBlockStartColor',
+    /*********************************************************
+     * 'borderBlockEndColor'
+     *
+     * @description
+     * The borderBlockEndColor prop, part of the border prop set.
+     ********************************************************/
     'borderBlockEndColor',
+    /*********************************************************
+     * 'borderInlineStartColor'
+     *
+     * @description
+     * The borderInlineStartColor prop, part of the border prop set.
+     ********************************************************/
     'borderInlineStartColor',
+    /*********************************************************
+     * 'borderInlineEndColor'
+     *
+     * @description
+     * The borderInlineEndColor prop, part of the border prop set.
+     ********************************************************/
     'borderInlineEndColor',
 ] as const
 
@@ -224,7 +410,25 @@ export const BORDER_PROP_KEYS = [
  * whatever the sheet order.
  ********************************************************/
 export const BORDER_KEYWORD_WIDTH: Readonly<Record<TBorderWidthKeyword, string>> = {
+    /*********************************************************
+     * none
+     *
+     * @description
+     * Zero border width.
+     ********************************************************/
     none: 'var(--origam-border__width---0)',
+    /*********************************************************
+     * thin
+     *
+     * @description
+     * Thin border width.
+     ********************************************************/
     thin: 'var(--origam-border__width---thin)',
+    /*********************************************************
+     * thick
+     *
+     * @description
+     * Thick border width.
+     ********************************************************/
     thick: 'var(--origam-border__width---2)'
 } as const

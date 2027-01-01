@@ -27,4 +27,25 @@ export type TBorderLogicalAxis = `${BORDER_LOGICAL_AXIS}`
  * Keep the union narrow: a `value is string` guard would subtract every
  * string, directions and free-form values included, from the other branch.
  ********************************************************/
-export type TBorderWidthKeyword = 'none' | 'thin' | 'thick'
+export type TBorderWidthKeyword =
+    /*********************************************************
+     * 'none'
+     *
+     * @description
+     * No border width.
+     ********************************************************/
+    'none' |
+    /*********************************************************
+     * 'thin'
+     *
+     * @description
+     * Thin border.
+     ********************************************************/
+    'thin' |
+    /*********************************************************
+     * 'thick'
+     *
+     * @description
+     * Thick border.
+     ********************************************************/
+    'thick'

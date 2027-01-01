@@ -11,6 +11,18 @@ export const OPPOSITE_MAP = {
 }
 
 export const LOCATION_STRATEGIES = {
+    /*********************************************************
+     * static
+     *
+     * @description
+     * Places the content at a fixed viewport position, usually centered.
+     ********************************************************/
     static: staticLocationStrategy, // specific viewport position, usually centered
+    /*********************************************************
+     * connected
+     *
+     * @description
+     * Places the content next to the element it is connected to.
+     ********************************************************/
     connected: connectedLocationStrategy // connected to a certain element
 }

@@ -9,4 +9,18 @@
  * `tokenPathToCssVar`. Keep it plain JSON so a theme export
  * round-trips without loss.
  ********************************************************/
-export type TSemanticLeaf = string | number
+export type TSemanticLeaf =
+    /*********************************************************
+     * string
+     *
+     * @description
+     * A text value of a theme token.
+     ********************************************************/
+    string |
+    /*********************************************************
+     * number
+     *
+     * @description
+     * A numeric value of a theme token.
+     ********************************************************/
+    number
