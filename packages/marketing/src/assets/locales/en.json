@@ -373,7 +373,7 @@
             "count_filtered_of": "of",
             "count_filtered_match": "components match",
             "phrase_placeholder": "a name, a use…",
-            "seal_caption": "component families"
+            "seal_caption": "main components"
         },
         "catalog": {
             "empty_title": "No components found"
@@ -774,7 +774,7 @@
     "composables": {
         "meta": {
             "title": "Composables",
-            "description": "Browse 80+ composables grouped by domain. Each exposes a documented signature, parameters, return values and usage examples."
+            "description": "Browse the composables grouped by domain. Each exposes a documented signature, parameters, return values and usage examples."
         },
         "hero": {
             "title_line1": "Composable",
@@ -1111,13 +1111,13 @@
     "home": {
         "meta": {
             "title": "The Vue 3 design system that folds to your brand",
-            "description": "97 Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed."
+            "description": "{families} Vue 3 component families, from forms to charts. A theme is one object: you set props first, then tokens. MIT licensed."
         },
         "hero": {
             "eyebrow": "VUE 3 DESIGN SYSTEM",
             "title": "The Vue 3 design system that folds to your brand",
             "tagline": "Props first, CSS second.",
-            "description": "97 component families, from forms to charts, and a Nuxt module in the same package. A theme is one object: written once, applied to the whole catalogue.",
+            "description": "{families} component families, from forms to charts, and a Nuxt module in the same package. A theme is one object: written once, applied to the whole catalogue.",
             "cta_start": "Install",
             "cta_github": "View on GitHub",
             "ctas_label": "Hero calls to action"
@@ -1126,7 +1126,7 @@
             "label": "Why Origam",
             "components": {
                 "title": "A whole catalogue",
-                "description": "97 families, including 29 chart types"
+                "description": "{families} families, including {charts} chart types"
             },
             "theming": {
                 "title": "Theming by props",
@@ -1134,7 +1134,7 @@
             },
             "accessibility": {
                 "title": "Tested accessibility",
-                "description": "Tested automatically with axe-core on 220 stories"
+                "description": "{scenes} component scenes checked automatically with axe-core"
             },
             "ecosystem": {
                 "title": "Vue, Nuxt, SSR",
@@ -1150,7 +1150,7 @@
         "library": {
             "eyebrow": "A complete catalogue",
             "title": "From form to chart.",
-            "text": "97 component families in one package, charts included: no separate library to wire in.",
+            "text": "{families} component families in one package, charts included: no separate library to wire in.",
             "forms": "Forms",
             "navigation": "Navigation",
             "data": "Data",
@@ -1188,13 +1188,13 @@
             "intro": "Figures measured in the code, at every release.",
             "families_label": "component families",
             "charts_label": "chart types",
-            "a11y_label": "stories tested with axe-core",
+            "a11y_label": "component scenes tested with axe-core",
             "unit_label": "unit test files",
             "e2e_label": "e2e test files",
             "license_label": "open source licence",
             "families_definition": "A top-level folder of packages/ds/src/components.",
             "charts_definition": "A value of the CHART_TYPE enum.",
-            "a11y_definition": "An entry of SWEPT_STORIES, swept on its default variant; only serious and critical violations block.",
+            "a11y_definition": "A default scene of the accessibility sweep on the component test bench; only serious and critical violations block.",
             "unit_definition": "A *.spec.ts file under packages/tests/TU: files, not a number of tests.",
             "e2e_definition": "A *.spec.ts file under packages/tests/e2e: files, not a number of tests.",
             "license_definition": "The license field of the published package."
@@ -1203,13 +1203,13 @@
     "installation": {
         "meta": {
             "title": "Installation",
-            "description": "Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included."
+            "description": "Install origam with npm i origam, register the plugin and render your first component. {families} Vue 3 families, Nuxt module included."
         },
         "hero": {
             "badge": "npm install origam",
             "title_line1": "Up and running",
             "title_line2": "in minutes.",
-            "subtitle": "Install origam, register the plugin and build with 97 Vue 3 component families."
+            "subtitle": "Install origam, register the plugin and build with {families} Vue 3 component families."
         },
         "steps": {
             "eyebrow": "STEP BY STEP",
@@ -1954,7 +1954,7 @@
             "components": "component families",
             "composables": "composables",
             "directives": "directives",
-            "stories": "interactive stories"
+            "stories": "scenes tested with axe-core"
         },
         "phases": {
             "eyebrow": "WHAT'S NEXT",
@@ -2661,8 +2661,8 @@
                 "eyebrow": "Catalogue"
             },
             "a11y": {
-                "title": "Tested with axe-core on {count} stories",
-                "description": "An axe-core sweep runs over every story in the catalogue, on its default variant, on every CI run; only serious and critical violations block. It is an automated check, not a WCAG conformance audit.",
+                "title": "Tested with axe-core on {count} component scenes",
+                "description": "An axe-core sweep opens the default scenes of the components on the test bench, on every CI run; only serious and critical violations block. A few sub-components are not swept. It is an automated check, not a WCAG conformance audit.",
                 "eyebrow": "Accessibility"
             },
             "css": {

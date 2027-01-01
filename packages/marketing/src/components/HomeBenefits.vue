@@ -35,7 +35,7 @@
           </origam-title>
 
           <p class="home-benefits__description">
-            {{ t(benefit.descriptionKey, benefit.descriptionKey) }}
+            {{ t(benefit.descriptionKey, benefit.descriptionKey, benefit.descriptionParams) }}
           </p>
         </origam-col>
       </origam-row>

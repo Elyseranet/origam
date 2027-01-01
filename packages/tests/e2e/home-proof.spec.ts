@@ -120,3 +120,24 @@ test.describe('HomeProof — section « preuves »', () => {
         expect(blocking, JSON.stringify(blocking.map(v => v.id))).toHaveLength(0)
     })
 })
+
+// #2089 — un décompte affiché ailleurs que dans les preuves vient de la même mesure
+test.describe('décomptes du site', () => {
+    const PAGES: Array<[string, number[]]> = [
+        ['/', [STATS.componentFamilies, STATS.chartTypes, STATS.a11ySweptStories]],
+        ['/installation', [STATS.componentFamilies]]
+    ]
+
+    for (const prefix of ['', '/fr']) {
+        for (const [path, counts] of PAGES) {
+            test(`${ prefix }${ path } : texte et méta portent les nombres mesurés`, async ({ page }) => {
+                await page.goto(`${ prefix }${ path }`)
+                const meta = await page.locator('meta[name="description"]').getAttribute('content')
+                const body = await page.locator('main').innerText()
+                expect(meta).toContain(String(STATS.componentFamilies))
+                for (const count of counts) expect(body).toContain(String(count))
+                expect(`${ meta } ${ body }`).not.toMatch(/\{\w+\}|\b(97|220)\s+(famil|component|composant|stor|sc[eè]ne)/)
+            })
+        }
+    }
+})

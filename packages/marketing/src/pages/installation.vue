@@ -26,7 +26,7 @@
       </template>
 
       <template #intro>
-        {{ t('installation.hero.subtitle', 'Install origam, register the plugin and build with 97 Vue 3 component families.') }}
+        {{ t('installation.hero.subtitle', `Install origam, register the plugin and build with ${ BUILD_STATS.componentFamilies } Vue 3 component families.`, { families: BUILD_STATS.componentFamilies }) }}
       </template>
     </enso-page-header>
 
@@ -214,6 +214,7 @@
 </template>
 
 <script setup lang="ts">
+import { BUILD_STATS } from '~/consts/build-stats.const'
 import { computed, reactive } from 'vue'
 import { useLocaleHref } from '~/composables/useLocaleHref'
 import { useT } from '~/composables/useT'
@@ -248,9 +249,9 @@ const breadcrumbItems = computed(() => [
  ********************************************************/
 useSeoMeta({
     title: () => t('installation.meta.title', 'Installation'),
-    description: () => t('installation.meta.description', 'Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included.'),
+    description: () => t('installation.meta.description', `Install origam with npm i origam, register the plugin and render your first component. ${ BUILD_STATS.componentFamilies } Vue 3 families, Nuxt module included.`, { families: BUILD_STATS.componentFamilies }),
     ogTitle: () => t('installation.meta.title', 'Installation'),
-    ogDescription: () => t('installation.meta.description', 'Install origam with npm i origam, register the plugin and render your first component. 97 Vue 3 families, Nuxt module included.')
+    ogDescription: () => t('installation.meta.description', `Install origam with npm i origam, register the plugin and render your first component. ${ BUILD_STATS.componentFamilies } Vue 3 families, Nuxt module included.`, { families: BUILD_STATS.componentFamilies })
 })
 
 /*********************************************************

@@ -7,7 +7,7 @@
     title-id="components-title"
     data-cy="components"
     :placeholder="t('components.hero.phrase_placeholder', 'a name, a use…')"
-    :seal-caption="t('components.hero.seal_caption', 'component families')"
+    :seal-caption="t('components.hero.seal_caption', 'main components')"
     :empty-title="t('components.catalog.empty_title', 'No components found')"
   />
 </template>

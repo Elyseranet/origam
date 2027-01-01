@@ -63,7 +63,10 @@ export function measure (root = defaultRoot, now = new Date()) {
     } catch (e) {
         throw new Error(`a11y-scenes.json illisible : ${e.message}`)
     }
-    const a11ySweptStories = Object.keys(scenes).filter(k => k.endsWith('::default')).length
+    // les scènes en attente de décision sont sautées (test.fixme) : elles ne comptent pas
+    const spec = read(root, 'packages/tests/e2e-bench/a11y-components.spec.ts')
+    const pending = block(spec, 'const PENDING_DECISION', '[', ']', 'PENDING_DECISION').match(/'[^']+'/g) ?? []
+    const a11ySweptStories = Object.keys(scenes).filter(k => k.endsWith('::default') && !pending.includes(`'${ k }'`)).length
 
     // garde exécuté = entrée du tableau GUARDS de run-all.mjs
     const guardsBody = block(read(root, `${ds}/scripts/guards/run-all.mjs`), 'const GUARDS', '[', ']', 'GUARDS')
