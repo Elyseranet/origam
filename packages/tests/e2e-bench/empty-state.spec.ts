@@ -322,7 +322,7 @@ test.describe('OrigamEmptyState', () => {
             await open(page, {})
             const before = await read()
             expect(before.tag).toBe('DIV')
-            for (const tag of ['h2', 'h3', 'h6']) {
+            for (const tag of ['h1', 'h2', 'h3', 'h6']) {
                 await open(page, { titleTag: tag })
                 const after = await read()
                 expect(after.tag).toBe(tag.toUpperCase())

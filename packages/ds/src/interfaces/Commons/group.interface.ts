@@ -28,10 +28,10 @@ import type { ComponentInternalInstance, ComputedRef, Ref } from 'vue'
  * ItemGroupItem, WindowItem) are unaffected.
  ********************************************************/
 /*********************************************************
- * isToggle (IGroupProvide)
+ * itemAria (IGroupProvide)
  *
  * @description
- * The items are toggle buttons: each one announces its selection through `aria-pressed`.
+ * How an item announces its selection: a toggle gives `aria-pressed`, a navigation `aria-current`.
  ********************************************************/
 export interface IGroupProvide {
     register: (item: IGroupItem, cmp: ComponentInternalInstance) => void
@@ -58,12 +58,12 @@ export interface IGroupProvide {
      ********************************************************/
     getItemElement: (id: number) => HTMLElement | undefined
     /*********************************************************
-     * isToggle
+     * itemAria
      *
      * @description
-     * Whether the group behaves as a toggle.
+     * How an item announces its selection: a toggle gives `aria-pressed`, a navigation `aria-current`.
      ********************************************************/
-    isToggle?: boolean
+    itemAria?: (selected: boolean, tag: unknown) => Record<string, unknown> | undefined
 }
 
 export interface IGroupItem {
