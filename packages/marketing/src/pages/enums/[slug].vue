@@ -250,6 +250,7 @@ import { useT } from '~/composables/useT'
 import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useReferenceDoc } from '~/composables/useApiReference'
 import { useLocaleHref } from '~/composables/useLocaleHref'
+import { stripInlineCode } from '~/utils/inline-code.util'
 import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
@@ -316,9 +317,9 @@ const tocSections = computed(() => {
 
 useSeoMeta({
     title: () => t('enums.detail.meta.title', `${enumName.value} · API enums`, { name: enumName.value }),
-    description: () => t(enumDescKey.value, enumDescFallback.value),
+    description: () => stripInlineCode(t(enumDescKey.value, enumDescFallback.value)),
     ogTitle: () => t('enums.detail.meta.title', `${enumName.value} · API enums`, { name: enumName.value }),
-    ogDescription: () => t(enumDescKey.value, enumDescFallback.value),
+    ogDescription: () => stripInlineCode(t(enumDescKey.value, enumDescFallback.value)),
 })
 </script>
 

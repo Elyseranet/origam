@@ -233,6 +233,7 @@ import { useT } from '~/composables/useT'
 import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useReferenceDoc } from '~/composables/useApiReference'
 import { useLocaleHref } from '~/composables/useLocaleHref'
+import { stripInlineCode } from '~/utils/inline-code.util'
 import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
@@ -302,9 +303,9 @@ const tocSections = computed(() => {
 
 useSeoMeta({
     title: () => t('types.detail.meta.title', `${typeName.value} · API types`, { name: typeName.value }),
-    description: () => t(typeDescKey.value, typeDescFallback.value),
+    description: () => stripInlineCode(t(typeDescKey.value, typeDescFallback.value)),
     ogTitle: () => t('types.detail.meta.title', `${typeName.value} · API types`, { name: typeName.value }),
-    ogDescription: () => t(typeDescKey.value, typeDescFallback.value),
+    ogDescription: () => stripInlineCode(t(typeDescKey.value, typeDescFallback.value)),
 })
 </script>
 

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import InlineCodeText from '~/components/InlineCodeText.vue'
 import { sanitizeAnatomyHtml } from '~/utils/anatomy-slot.util'
+import { stripInlineCode } from '~/utils/inline-code.util'
 
 const render = (text: string) => mount({ components: { InlineCodeText }, props: ['text'], template: '<p><InlineCodeText :text="text" /></p>' }, { props: { text } })
 
@@ -25,5 +26,11 @@ describe('InlineCodeText', () => {
 
     it('does the same in the anatomy legend, on escaped markup only', () => {
         expect(sanitizeAnatomyHtml('the `<img>` slot')).toBe('the <code>&lt;img></code> slot')
+    })
+})
+
+describe('stripInlineCode (#2125)', () => {
+    it('drops the backticks for meta tags, without markup', () => {
+        expect(stripInlineCode('the `variant` of `<OrigamChip>` and a ` alone')).toBe('the variant of <OrigamChip> and a ` alone')
     })
 })
