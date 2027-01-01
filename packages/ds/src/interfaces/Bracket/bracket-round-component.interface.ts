@@ -40,9 +40,9 @@ export interface IBracketRoundProps extends ICommonsComponentProps, ITagProps, I
  *  `<OrigamBracketMatch>` renders (or from a custom `match` / `competitor`
  *  slot render that wires the same handlers back up). */
 export interface IBracketRoundEmits {
-    (e: 'match-click', match: IBracketMatch, event: MouseEvent): void
-    (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, side: 'A' | 'B', event: MouseEvent | KeyboardEvent): void
-    (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, event: MouseEvent | KeyboardEvent): void
+    (e: 'match-click', match: IBracketMatch, domEvent: MouseEvent): void
+    (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, side: 'A' | 'B', domEvent: MouseEvent | KeyboardEvent): void
+    (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
 }
 
 /** Scope for the `round-title` slot. */

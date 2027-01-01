@@ -42,8 +42,8 @@ export interface IDialogConfirmationProps extends IDialogProps {
  * Emits fired by `<OrigamDialogConfirmation>` — confirm/cancel buttons.
  ********************************************************/
 export interface IDialogConfirmationEmits extends ICommonsComponentEmits {
-    (e: 'validate', event?: MouseEvent): void
-    (e: 'cancel', event?: MouseEvent): void
+    (e: 'validate', domEvent?: MouseEvent): void
+    (e: 'cancel', domEvent?: MouseEvent): void
 }
 
 /*********************************************************

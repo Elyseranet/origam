@@ -47,8 +47,8 @@ export interface IAdjacentInnerProps {
 
 /** Click events emitted when the user clicks the prepend/append slots. */
 export interface IAdjacentEmits {
-    (e: 'click:append', event: MouseEvent): void
-    (e: 'click:prepend', event: MouseEvent): void
+    (e: 'click:append', domEvent: MouseEvent): void
+    (e: 'click:prepend', domEvent: MouseEvent): void
 }
 
 /** Slot signatures for adjacent prepend/append content. */
@@ -63,9 +63,9 @@ export interface IAdjacentSlots {
  * rather than from the outer prepend/append slots.
  */
 export interface IAdjacentInnerEmits {
-    (e: 'click:appendInner', event: MouseEvent): void
-    (e: 'click:prependInner', event: MouseEvent): void
-    (e: 'click:clear', event: MouseEvent): void
+    (e: 'click:appendInner', domEvent: MouseEvent): void
+    (e: 'click:prependInner', domEvent: MouseEvent): void
+    (e: 'click:clear', domEvent: MouseEvent): void
 }
 
 /** Slot signatures for inner adjacent content (renders inside the input). */

@@ -1107,19 +1107,19 @@
     {
       "name": "match-click",
       "label": "match-click",
-      "payloadType": "[match: IBracketMatch, round: IBracketRound, event: MouseEvent]",
+      "payloadType": "[match: IBracketMatch, round: IBracketRound, domEvent: MouseEvent]",
       "source": "types"
     },
     {
       "name": "winner-click",
       "label": "winner-click",
-      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, event: MouseEvent | KeyboardEvent]",
+      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent]",
       "source": "types"
     },
     {
       "name": "competitor-click",
       "label": "competitor-click",
-      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, event: MouseEvent | KeyboardEvent]",
+      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent]",
       "source": "types"
     }
   ],

@@ -1,3 +1,5 @@
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference -- an import would ship at runtime
+/// <reference path="./assets/css/mdi-font.d.ts" preserve="true" />
 import * as origamComponents from './components'
 import * as origamDirectives from './directives'
 

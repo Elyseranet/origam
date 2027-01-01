@@ -32,10 +32,10 @@ export interface IDatePickerControlsProps extends ICommonsComponentProps {
  *  `event` is optional: the click handlers call `emits('click:prev')`
  *  etc. without forwarding the originating MouseEvent. */
 export interface IDatePickerControlsEmits {
-    (e: 'click:year', event?: MouseEvent): void
-    (e: 'click:month', event?: MouseEvent): void
-    (e: 'click:prev', event?: MouseEvent): void
-    (e: 'click:next', event?: MouseEvent): void
+    (e: 'click:year', domEvent?: MouseEvent): void
+    (e: 'click:month', domEvent?: MouseEvent): void
+    (e: 'click:prev', domEvent?: MouseEvent): void
+    (e: 'click:next', domEvent?: MouseEvent): void
 }
 
 /*********************************************************

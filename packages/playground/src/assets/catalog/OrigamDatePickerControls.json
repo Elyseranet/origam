@@ -198,25 +198,25 @@
     {
       "name": "click:year",
       "label": "click:year",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     },
     {
       "name": "click:month",
       "label": "click:month",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     },
     {
       "name": "click:prev",
       "label": "click:prev",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     },
     {
       "name": "click:next",
       "label": "click:next",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     }
   ],

@@ -121,23 +121,23 @@ export interface ICommonsComponentProps {
 
 /** Default v-model emit shape shared by every input-style component. */
 export interface ICommonsComponentEmits {
-    (e: 'update:modelValue', event: any): void
+    (e: 'update:modelValue', value: any): void
 }
 
 /** Generic `click` emit — bubbles the native MouseEvent. */
 export interface IClickEmits {
-    (e: 'click', event: MouseEvent): void
+    (e: 'click', domEvent: MouseEvent): void
 }
 
 /** `click:close` emit — surface for dismissable surfaces (Alert, Snackbar, …). */
 export interface IClickCloseEmits {
-    (e: 'click:close', event: MouseEvent): void
+    (e: 'click:close', domEvent: MouseEvent): void
 }
 
 /** `click:label` emit — fires when the user clicks the associated <label>
  *  rather than the input chrome itself. Used by selection controls. */
 export interface IClickLabelEmits {
-    (e: 'click:label', event: MouseEvent): void
+    (e: 'click:label', domEvent: MouseEvent): void
 }
 
 /** `update:indeterminate` emit — companion to `update:modelValue` for

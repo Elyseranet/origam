@@ -595,7 +595,7 @@
     {
       "name": "click",
       "label": "click",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     }
   ],

@@ -21,7 +21,7 @@ export interface ILabelProps extends ICommonsComponentProps, IMarginProps, IPadd
 }
 
 export interface ILabelEmits {
-    (e: 'click', event: MouseEvent): void
+    (e: 'click', domEvent: MouseEvent): void
 }
 
 export interface ILabelSlots extends ICommonsComponentSlots {

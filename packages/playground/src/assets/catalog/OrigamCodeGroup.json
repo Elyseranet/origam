@@ -805,7 +805,7 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any] | [value: string]",
+      "payloadType": "[value: any] | [value: string]",
       "source": "types"
     },
     {

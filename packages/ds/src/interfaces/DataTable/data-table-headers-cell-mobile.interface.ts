@@ -33,7 +33,7 @@ export interface IDataTableHeadersCellMobileProps extends ICommonsComponentProps
 /** Emits fired by `<OrigamDataTableHeadersCellMobile>` — clear button +
  *  prepend / append slot clicks. */
 export interface IDataTableHeadersCellMobileEmits extends IAdjacentEmits {
-    (e: 'click:clear', event: MouseEvent): void
+    (e: 'click:clear', domEvent: MouseEvent): void
 }
 
 /** Scope forwarded on the `select.chip` slot — the underlying list item

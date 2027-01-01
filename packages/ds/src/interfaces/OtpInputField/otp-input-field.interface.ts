@@ -105,8 +105,8 @@ export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'f
  ********************************************************/
 export interface IOtpInputFieldEmits extends ICommonsComponentEmits, IFocusEmits, IAdjacentInnerEmits {
     (e: 'finish', value: string): void
-    (e: 'click:control', event: MouseEvent): void
-    (e: 'mousedown:control', event: MouseEvent): void
+    (e: 'click:control', domEvent: MouseEvent): void
+    (e: 'mousedown:control', domEvent: MouseEvent): void
 }
 
 export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default'> {

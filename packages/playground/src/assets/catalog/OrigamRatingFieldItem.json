@@ -1035,31 +1035,31 @@
     {
       "name": "click",
       "label": "click",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     },
     {
       "name": "mouseenter",
       "label": "mouseenter",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     },
     {
       "name": "mouseleave",
       "label": "mouseleave",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     },
     {
       "name": "keydown",
       "label": "keydown",
-      "payloadType": "[event: KeyboardEvent]",
+      "payloadType": "[domEvent: KeyboardEvent]",
       "source": "types"
     },
     {
       "name": "change",
       "label": "change",
-      "payloadType": "[event: Event]",
+      "payloadType": "[domEvent: Event]",
       "source": "types"
     }
   ],

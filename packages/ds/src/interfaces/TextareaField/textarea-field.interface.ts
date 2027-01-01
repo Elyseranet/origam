@@ -87,8 +87,8 @@ export interface ITextareaFieldProps extends ICommonsComponentProps, IColorProps
  */
 export interface ITextareaFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
     (e: 'update:height', height: number): void
-    (e: 'click:control', event: MouseEvent): void
-    (e: 'mousedown:control', event: MouseEvent): void
+    (e: 'click:control', domEvent: MouseEvent): void
+    (e: 'mousedown:control', domEvent: MouseEvent): void
     /**
      * Emitted when a rich-text toolbar command is applied — either via a
      * toolbar click or a keyboard shortcut. `value` carries the URL for

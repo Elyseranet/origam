@@ -1197,7 +1197,7 @@
     {
       "name": "event-click",
       "label": "event-click",
-      "payloadType": "[event: IEvent, originalDOMEvent: MouseEvent]",
+      "payloadType": "[calendarEvent: IEvent, originalDOMEvent: MouseEvent]",
       "source": "types"
     },
     {

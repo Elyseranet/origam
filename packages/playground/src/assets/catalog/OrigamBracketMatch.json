@@ -1087,25 +1087,25 @@
     {
       "name": "update:active",
       "label": "update:active",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {
       "name": "winner-click",
       "label": "winner-click",
-      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, event: MouseEvent | KeyboardEvent]",
+      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent]",
       "source": "types"
     },
     {
       "name": "competitor-click",
       "label": "competitor-click",
-      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, side: \"B\" | \"A\", event: MouseEvent | KeyboardEvent]",
+      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, side: \"B\" | \"A\", domEvent: MouseEvent | KeyboardEvent]",
       "source": "types"
     },
     {
       "name": "click",
       "label": "click",
-      "payloadType": "[match: IBracketMatch, event: MouseEvent]",
+      "payloadType": "[match: IBracketMatch, domEvent: MouseEvent]",
       "source": "types"
     }
   ],

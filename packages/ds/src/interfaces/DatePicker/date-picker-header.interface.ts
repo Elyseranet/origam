@@ -16,7 +16,7 @@ export interface IDatePickerHeaderProps extends ICommonsComponentProps, IColorPr
 /** Emits fired by `<OrigamDatePickerHeader>` — click on the header text.
  *  `event` is optional: the handler calls `emits('click')` without forwarding
  *  the originating MouseEvent. */
-export type IDatePickerHeaderEmits = (e: 'click', event?: MouseEvent) => void
+export type IDatePickerHeaderEmits = (e: 'click', domEvent?: MouseEvent) => void
 
 /** Slot signatures for `<OrigamDatePickerHeader>` — `prepend` / `append`
  *  render with no scope (avatar/icon slots), same contract as
