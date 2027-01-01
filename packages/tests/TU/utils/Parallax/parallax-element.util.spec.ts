@@ -24,6 +24,14 @@ describe('elementMovement', () => {
         expect(result).toHaveProperty('target')
     })
 
+    // #2102 — movement is ±10 here: a limit of 0 must stop it
+    it.each([
+        ['maxX', 'x', 2], ['maxY', 'y', 2], ['minX', 'x', 0], ['minY', 'y', 0]
+    ] as const)('applies %s = 0', (limit, axis, pointer) => {
+        const result = elementMovement({ x: pointer, y: pointer, strength: 10, event: null, [limit]: 0 })
+        expect(result[axis]).toBe(0)
+    })
+
     it('returns target from the input action', () => {
         const target = { top: 0, left: 0, width: 100, height: 100, right: 100, bottom: 100 } as DOMRect
         const result = elementMovement({ ...base, target })

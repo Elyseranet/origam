@@ -5,8 +5,8 @@ import type { IParallaxElementCicle, IParallaxElementMovement } from '../../inte
 import type { TPoint } from '../../types/Commons/point.type'
 
 function clampMovement (movement: number, min?: number, max?: number): number {
-    if (max && movement > max) return max
-    if (min && movement < min) return min
+    if (max !== undefined && movement > max) return max
+    if (min !== undefined && movement < min) return min
     return movement
 }
 
