@@ -89,5 +89,11 @@ export interface IGroupItemProvide {
 
 /** Emit signature for components that are part of a selectable group. */
 export interface IGroupEmits {
+    /*********************************************************
+     * group:selected
+     *
+     * @description
+     * The item was selected or unselected in its group.
+     ********************************************************/
     (e: 'group:selected', value: { value: boolean }): void
 }

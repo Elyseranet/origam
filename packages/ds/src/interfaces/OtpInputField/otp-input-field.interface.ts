@@ -106,6 +106,12 @@ export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'f
 export interface IOtpInputFieldEmits extends ICommonsComponentEmits, IFocusEmits, IAdjacentInnerEmits {
     (e: 'finish', value: string): void
     (e: 'click:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * mousedown:control
+     *
+     * @description
+     * The mouse button was pressed on the field control.
+     ********************************************************/
     (e: 'mousedown:control', domEvent: MouseEvent): void
 }
 

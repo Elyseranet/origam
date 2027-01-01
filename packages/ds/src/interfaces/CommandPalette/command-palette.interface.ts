@@ -78,7 +78,19 @@ export interface ICommandPaletteProps extends ICommonsComponentProps, Pick<ITypo
 }
 
 export interface ICommandPaletteEmits {
+    /*********************************************************
+     * update:modelValue
+     *
+     * @description
+     * The palette was opened or closed.
+     ********************************************************/
     (e: 'update:modelValue', value: boolean): void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * A command was chosen.
+     ********************************************************/
     (e: 'select', command: ICommand): void
     (e: 'query', text: string): void
 }

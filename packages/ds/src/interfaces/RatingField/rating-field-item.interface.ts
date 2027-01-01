@@ -50,7 +50,19 @@ export interface IRatingFieldItemProps extends ICommonsComponentProps, ITagProps
 export interface IRatingFieldItemEmits extends IClickEmits {
     (e: 'mouseenter', domEvent: MouseEvent): void
     (e: 'mouseleave', domEvent: MouseEvent): void
+    /*********************************************************
+     * change
+     *
+     * @description
+     * The value of the rating input changed.
+     ********************************************************/
     (e: 'change', domEvent: Event): void
+    /*********************************************************
+     * keydown
+     *
+     * @description
+     * A key was pressed.
+     ********************************************************/
     (e: 'keydown', domEvent: KeyboardEvent): void
 }
 

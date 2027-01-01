@@ -91,5 +91,11 @@ export interface IHoverHtmlElementHover {
 
 /** Emit signature for components that propagate their hover state. */
 export interface IHoverEmits {
+    /*********************************************************
+     * update:hover
+     *
+     * @description
+     * The hover state changed.
+     ********************************************************/
     (e: 'update:hover', value: boolean): void
 }

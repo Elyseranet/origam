@@ -369,7 +369,19 @@ export interface IAudioEmits {
     (e: 'ended'): void
     (e: 'timeupdate', domEvent: Event): void
     (e: 'volumechange', domEvent: Event): void
+    /*********************************************************
+     * loadedmetadata
+     *
+     * @description
+     * The media metadata was loaded.
+     ********************************************************/
     (e: 'loadedmetadata', domEvent: Event): void
+    /*********************************************************
+     * error
+     *
+     * @description
+     * The media failed.
+     ********************************************************/
     (e: 'error', payload: Event | MediaError | Error): void
     /** Two-way binding for the playback rate. The component DOES NOT
      *  set this in response to the consumer's prop changes — only

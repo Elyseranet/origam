@@ -111,6 +111,12 @@ export interface IListEmits {
     (e: 'update:selected', value: Array<unknown>): void
     (e: 'update:opened', value: Array<unknown>): void
     (e: 'click:open', value: { id: unknown, value: boolean, path: Array<unknown> }): void
+    /*********************************************************
+     * update:expanded
+     *
+     * @description
+     * The expanded state changed.
+     ********************************************************/
     (e: 'update:expanded', value: boolean): void
     (e: 'click:select', value: { id: unknown, value: boolean, path: Array<unknown> }): void
 }

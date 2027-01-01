@@ -125,9 +125,27 @@ export interface IDataTableEmits extends ICommonsComponentEmits {
     (e: 'update:itemsPerPage', value: number): void
     (e: 'update:sortBy', value: UnwrapRef<IDataTableProvideSort['sortBy']>): void
     (e: 'update:options', value: Record<string, unknown>): void
+    /*********************************************************
+     * update:expanded
+     *
+     * @description
+     * The set of expanded rows changed.
+     ********************************************************/
     (e: 'update:expanded', value: ReadonlySet<unknown>): void
     (e: 'update:currentItems', value: Array<IDataTableItem>): void
+    /*********************************************************
+     * expand
+     *
+     * @description
+     * A row was expanded or collapsed.
+     ********************************************************/
     (e: 'expand', payload?: { item: IDataTableItem, value: boolean }): void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * A row was selected or unselected.
+     ********************************************************/
     (e: 'select', payload?: { item: IDataTableItem, value: boolean }): void
 }
 

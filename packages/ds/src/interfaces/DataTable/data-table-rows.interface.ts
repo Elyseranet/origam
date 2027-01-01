@@ -123,6 +123,18 @@ export interface IDataTableRowsSlots<T = any> {
  * `expand` / `select` are row events only this component can carry up.
  ********************************************************/
 export interface IDataTableRowsEmits {
+    /*********************************************************
+     * expand
+     *
+     * @description
+     * A row was expanded or collapsed.
+     ********************************************************/
     (e: 'expand', payload?: { item: IDataTableItem, value: boolean }): void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * A row was selected or unselected.
+     ********************************************************/
     (e: 'select', payload?: { item: IDataTableItem, value: boolean }): void
 }

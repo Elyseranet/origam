@@ -58,8 +58,20 @@ export interface ITreeviewProps extends ICommonsComponentProps, IColorProps, IBg
 /** Emits fired by `<OrigamTreeview>` — v-model echoes (selection,
  *  expansion) and node select/toggle lifecycle. */
 export interface ITreeviewEmits {
+    /*********************************************************
+     * update:modelValue
+     *
+     * @description
+     * The bound value changed.
+     ********************************************************/
     (e: 'update:modelValue', value: string[] | string): void
     (e: 'update:expandedValue', value: string[]): void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * A node was selected; carries its id.
+     ********************************************************/
     (e: 'select', id: string): void
     (e: 'toggle', id: string, expanded: boolean): void
 }

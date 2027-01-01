@@ -101,6 +101,12 @@ export interface IFormSlots extends ICommonsComponentSlots {
  * $attrs, ou inheritAttrs le pose sur l'element <form> racine.
  ********************************************************/
 export interface IFormEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * submit
+     *
+     * @description
+     * The form was submitted.
+     ********************************************************/
     (e: 'submit', value: any): void
     (e: 'reset', value: any): void
 }

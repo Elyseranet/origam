@@ -51,6 +51,12 @@ export interface ITextareaFieldRichToolbarProps {
  * and, for link insertion, the URL the user typed.
  */
 export interface ITextareaFieldRichToolbarEmits {
+    /*********************************************************
+     * format
+     *
+     * @description
+     * A toolbar formatting command was chosen.
+     ********************************************************/
     (e: 'format', command: TTextareaToolbarCommand, value?: string): void
 }
 

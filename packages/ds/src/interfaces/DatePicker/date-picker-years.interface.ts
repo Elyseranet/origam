@@ -12,6 +12,12 @@ export interface IDatePickerYearsProps extends ICommonsComponentProps, IColorPro
 
 /** Emits fired by `<OrigamDatePickerYears>` — click on a year tile. */
 export interface IDatePickerYearsEmits {
+    /*********************************************************
+     * update:year
+     *
+     * @description
+     * The displayed year changed.
+     ********************************************************/
     (e: 'update:year', value: number): void
 }
 

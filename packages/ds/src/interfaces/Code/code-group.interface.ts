@@ -209,7 +209,19 @@ export interface ICodeGroupProps extends ICommonsComponentProps, ITagProps, IBor
  * code of the tab that was copied.
  ********************************************************/
 export interface ICodeGroupEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * update:modelValue
+     *
+     * @description
+     * The bound value changed.
+     ********************************************************/
     (e: 'update:modelValue', value: string): void
+    /*********************************************************
+     * copy
+     *
+     * @description
+     * The code was copied to the clipboard; carries the copied text.
+     ********************************************************/
     (e: 'copy', code: string): void
 }
 

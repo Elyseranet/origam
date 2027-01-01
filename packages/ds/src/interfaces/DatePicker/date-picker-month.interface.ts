@@ -91,9 +91,27 @@ export interface IDatePickerMonthSlots {
  * The emits come from `useVModel` in `useDatePickerCalendar`.
  ********************************************************/
 export interface IDatePickerMonthEmits {
+    /*********************************************************
+     * update:date
+     *
+     * @description
+     * The selected dates changed.
+     ********************************************************/
     (e: 'update:date', value: ReadonlyArray<unknown> | Array<unknown>): void
 
+    /*********************************************************
+     * update:month
+     *
+     * @description
+     * The displayed month changed.
+     ********************************************************/
     (e: 'update:month', value: number): void
 
+    /*********************************************************
+     * update:year
+     *
+     * @description
+     * The displayed year changed.
+     ********************************************************/
     (e: 'update:year', value: number): void
 }

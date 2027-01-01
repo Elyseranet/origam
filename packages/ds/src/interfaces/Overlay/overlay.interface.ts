@@ -30,6 +30,12 @@ export interface IOverlayProps extends ICommonsComponentProps, IDimensionProps, 
 export interface IOverlayEmits extends ICommonsComponentEmits, IClickOutsideEmits {
     (e: 'afterEnter'): void
     (e: 'afterLeave'): void
+    /*********************************************************
+     * keydown
+     *
+     * @description
+     * A key was pressed.
+     ********************************************************/
     (e: 'keydown', domEvent: KeyboardEvent): void
 }
 

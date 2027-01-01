@@ -13,6 +13,12 @@ export interface IDatePickerMonthsProps extends ICommonsComponentProps, IColorPr
 
 /** Emits fired by `<OrigamDatePickerMonths>` — click on a month tile. */
 export interface IDatePickerMonthsEmits {
+    /*********************************************************
+     * update:month
+     *
+     * @description
+     * The displayed month changed.
+     ********************************************************/
     (e: 'update:month', value: number): void
 }
 

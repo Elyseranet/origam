@@ -168,7 +168,7 @@ function emitSignatures (checker, entry) {
             const d = p.valueDeclaration
             return oneLine(d?.type ? d.type.getText() : checker.typeToString(checker.getTypeOfSymbolAtLocation(p, entry.decl)))
         })
-        out.push({ event: first.type.literal.text, payload: payload.join(', ') || NO_PAYLOAD })
+        out.push({ event: first.type.literal.text, payload: payload.join(', ') || NO_PAYLOAD, jsdoc: jsDocOf(sig.declaration) })
     }
     return out
 }

@@ -47,8 +47,26 @@ export interface IWizardFormProps extends
  * `submit` fires once every step is valid.
  ********************************************************/
 export interface IWizardFormEmits {
+    /*********************************************************
+     * update:modelValue
+     *
+     * @description
+     * The bound value changed.
+     ********************************************************/
     (e: 'update:modelValue', value: TWizardFormValues): void
+    /*********************************************************
+     * update:step
+     *
+     * @description
+     * The current step changed.
+     ********************************************************/
     (e: 'update:step', value: number): void
+    /*********************************************************
+     * submit
+     *
+     * @description
+     * The wizard was submitted; carries its values.
+     ********************************************************/
     (e: 'submit', value: TWizardFormValues): void
 }
 

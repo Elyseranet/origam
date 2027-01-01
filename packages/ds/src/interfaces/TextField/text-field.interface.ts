@@ -230,6 +230,12 @@ export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, ID
  */
 export interface ITextFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
     (e: 'click:control', value: MouseEvent): void
+    /*********************************************************
+     * mousedown:control
+     *
+     * @description
+     * The mouse button was pressed on the field control.
+     ********************************************************/
     (e: 'mousedown:control', value: MouseEvent): void
     /**
      * Emitted on every input/paste when a mask is active.

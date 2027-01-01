@@ -31,7 +31,19 @@ export interface IDatePickerProps extends ICommonsComponentProps, IColorProps, I
 /** Emits fired by `<OrigamDatePicker>` — main v-model + the three navigation
  *  channels (month / year / viewMode) the controls and tables push up. */
 export interface IDatePickerEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * update:month
+     *
+     * @description
+     * The displayed month changed.
+     ********************************************************/
     (e: 'update:month', value: number): void
+    /*********************************************************
+     * update:year
+     *
+     * @description
+     * The displayed year changed.
+     ********************************************************/
     (e: 'update:year', value: number): void
     (e: 'update:viewMode', value: TDateMode): void
 }

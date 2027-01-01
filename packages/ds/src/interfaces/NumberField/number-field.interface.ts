@@ -73,7 +73,19 @@ export interface INumberFieldProps extends IFieldProps, IInputProps, IInputVaria
  ********************************************************/
 export interface INumberFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
     (e: 'click:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * mousedown:control
+     *
+     * @description
+     * The mouse button was pressed on the field control.
+     ********************************************************/
     (e: 'mousedown:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * click:clear
+     *
+     * @description
+     * The clear button was clicked.
+     ********************************************************/
     (e: 'click:clear', domEvent: MouseEvent): void
     (e: 'increment', value: number | null): void
     (e: 'decrement', value: number | null): void

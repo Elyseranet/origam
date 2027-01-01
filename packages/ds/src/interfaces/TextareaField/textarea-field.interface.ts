@@ -88,6 +88,12 @@ export interface ITextareaFieldProps extends ICommonsComponentProps, IColorProps
 export interface ITextareaFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
     (e: 'update:height', height: number): void
     (e: 'click:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * mousedown:control
+     *
+     * @description
+     * The mouse button was pressed on the field control.
+     ********************************************************/
     (e: 'mousedown:control', domEvent: MouseEvent): void
     /**
      * Emitted when a rich-text toolbar command is applied — either via a

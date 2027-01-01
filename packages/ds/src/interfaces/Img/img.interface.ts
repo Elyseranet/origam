@@ -99,6 +99,12 @@ export interface ISrcObject {
 export interface IImgEmits {
     (e: 'loadstart', value: { src: string }): void
     (e: 'load', value: { src: string }): void
+    /*********************************************************
+     * error
+     *
+     * @description
+     * The image failed to load; carries its source.
+     ********************************************************/
     (e: 'error', value: { src: string }): void
 }
 

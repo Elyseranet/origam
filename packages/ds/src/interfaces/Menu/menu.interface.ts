@@ -72,6 +72,12 @@ export interface IMenuProps extends TMenuOverlayProps, TMenuListProps, TMenuList
 export interface IMenuEmits extends ICommonsComponentEmits {
     (e: 'contextmenu', domEvent: MouseEvent): void
 
+    /*********************************************************
+     * select
+     *
+     * @description
+     * An item of the menu was chosen.
+     ********************************************************/
     (e: 'select', item: IListItemProps): void
 }
 

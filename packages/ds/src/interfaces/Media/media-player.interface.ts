@@ -93,7 +93,19 @@ export interface IMediaPlayerEmits {
     (e: 'ended'): void
     (e: 'timeupdate', currentTime: number): void
     (e: 'volumechange', volume: number): void
+    /*********************************************************
+     * loadedmetadata
+     *
+     * @description
+     * The media metadata was loaded.
+     ********************************************************/
     (e: 'loadedmetadata', payload: { duration: number }): void
+    /*********************************************************
+     * error
+     *
+     * @description
+     * The media failed.
+     ********************************************************/
     (e: 'error', err: MediaError | Error): void
     /** Two-way binding for the playback rate. The component DOES NOT
      *  set this in response to the consumer's prop changes — only when

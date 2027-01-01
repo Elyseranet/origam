@@ -30,5 +30,11 @@ export interface IActiveProps {
 
 /** Emit signature for components that propagate their active state. */
 export interface IActiveEmits {
+    /*********************************************************
+     * update:active
+     *
+     * @description
+     * The active state changed.
+     ********************************************************/
     (e: 'update:active', value: any): void
 }

@@ -24,7 +24,19 @@ export interface IDataTableRowProps extends ICommonsComponentProps, IDisplayProp
 
 /** Emits fired by `<OrigamDataTableRow>` — row-level expand / select. */
 export interface IDataTableRowEmits {
+    /*********************************************************
+     * expand
+     *
+     * @description
+     * A row was expanded or collapsed.
+     ********************************************************/
     (e: 'expand', payload?: { item: IDataTableItem, value: boolean }): void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * A row was selected or unselected.
+     ********************************************************/
     (e: 'select', payload?: { item: IDataTableItem, value: boolean }): void
 }
 

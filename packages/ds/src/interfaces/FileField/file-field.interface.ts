@@ -118,8 +118,20 @@ export interface IFileFieldProps extends ICommonsComponentProps, IColorProps, ID
  ********************************************************/
 export interface IFileFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
     (e: 'click:control', value: MouseEvent): void
+    /*********************************************************
+     * mousedown:control
+     *
+     * @description
+     * The mouse button was pressed on the field control.
+     ********************************************************/
     (e: 'mousedown:control', value: MouseEvent): void
     (e: 'click:remove', value: { file: File, index: number }): void
+    /*********************************************************
+     * click:download
+     *
+     * @description
+     * The download button of a file was clicked.
+     ********************************************************/
     (e: 'click:download', value: { file: File, index: number }): void
     (e: 'drop', value: { files: Array<File>, event: DragEvent }): void
     (e: 'error:max-size', value: { files: Array<File>, maxFileSize: number, message: Array<string> }): void

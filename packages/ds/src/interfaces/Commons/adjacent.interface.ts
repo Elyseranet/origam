@@ -47,7 +47,19 @@ export interface IAdjacentInnerProps {
 
 /** Click events emitted when the user clicks the prepend/append slots. */
 export interface IAdjacentEmits {
+    /*********************************************************
+     * click:append
+     *
+     * @description
+     * The appended icon or avatar was clicked.
+     ********************************************************/
     (e: 'click:append', domEvent: MouseEvent): void
+    /*********************************************************
+     * click:prepend
+     *
+     * @description
+     * The prepended icon or avatar was clicked.
+     ********************************************************/
     (e: 'click:prepend', domEvent: MouseEvent): void
 }
 
@@ -63,8 +75,26 @@ export interface IAdjacentSlots {
  * rather than from the outer prepend/append slots.
  */
 export interface IAdjacentInnerEmits {
+    /*********************************************************
+     * click:appendInner
+     *
+     * @description
+     * The appended icon or avatar inside the field was clicked.
+     ********************************************************/
     (e: 'click:appendInner', domEvent: MouseEvent): void
+    /*********************************************************
+     * click:prependInner
+     *
+     * @description
+     * The prepended icon or avatar inside the field was clicked.
+     ********************************************************/
     (e: 'click:prependInner', domEvent: MouseEvent): void
+    /*********************************************************
+     * click:clear
+     *
+     * @description
+     * The clear button was clicked.
+     ********************************************************/
     (e: 'click:clear', domEvent: MouseEvent): void
 }
 

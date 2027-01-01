@@ -121,6 +121,12 @@ export interface ICommonsComponentProps {
 
 /** Default v-model emit shape shared by every input-style component. */
 export interface ICommonsComponentEmits {
+    /*********************************************************
+     * update:modelValue
+     *
+     * @description
+     * The bound value changed.
+     ********************************************************/
     (e: 'update:modelValue', value: any): void
 }
 

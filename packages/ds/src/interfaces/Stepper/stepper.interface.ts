@@ -77,6 +77,12 @@ export interface IStepperProvide {
 
 /** Emits fired by `<OrigamStepper>` — v-model echo for the active step. */
 export interface IStepperEmits {
+    /*********************************************************
+     * update:modelValue
+     *
+     * @description
+     * The bound value changed.
+     ********************************************************/
     (e: 'update:modelValue', value: number): void
 }
 

@@ -196,6 +196,12 @@ export interface ICodeOptions {
 
 /** Emits fired by `<OrigamCode>` — copy-to-clipboard confirmation. */
 export interface ICodeEmits {
+    /*********************************************************
+     * copy
+     *
+     * @description
+     * The code was copied to the clipboard; carries the copied text.
+     ********************************************************/
     (e: 'copy', code: string): void
 }
 
