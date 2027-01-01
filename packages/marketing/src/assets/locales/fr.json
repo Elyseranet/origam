@@ -1676,7 +1676,9 @@
                 "whisker": "Lignes verticales des moustaches, de Q1/Q3 jusqu'aux bornes min/max, plus les segments de capuchon.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-box-plot&gt;</code> — 5 parties visuelles par catégorie : racine ①, boîte interquartile ②, ligne médiane ③, moustaches ④, points aberrants ⑤.",
                 "svg_title": "Anatomie de OrigamChartBoxPlot",
-                "svg_desc": "Schéma montrant une boîte, des moustaches et un point aberrant."
+                "svg_desc": "Schéma montrant une boîte, des moustaches et un point aberrant.",
+                "header": "En-tête au-dessus du graphique. Affiche `title` et `subtitle` ; le slot `#title` remplace les deux.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_bullet": {
@@ -1689,7 +1691,8 @@
                 "target": "<line> SVG qui représente le repère de cible/objectif. stroke-linecap: round.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-bullet&gt;</code> — 6 parties internes. Chaque ligne contient des bandes qualitatives empilées, une barre de valeur réelle et un repère de cible.",
                 "svg_title": "Anatomie de OrigamChartBullet",
-                "svg_desc": "Schéma du composant ChartBullet avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartBullet avec 7 parties internes numérotées.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_candlestick": {
@@ -1740,7 +1743,8 @@
                 "y_label": "Libellés des lignes de l'axe Y (à gauche). Masqués lorsque showAxis=false.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-heatmap&gt;</code> — 6 parties internes. La couleur des cellules est interpolée via <code>color-mix(in srgb, …)</code> en CSS.",
                 "svg_title": "Anatomie de OrigamChartHeatmap",
-                "svg_desc": "Schéma du composant ChartHeatmap avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartHeatmap avec 7 parties internes numérotées.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_honeycomb": {
@@ -1752,7 +1756,8 @@
                 "tile_active": "Modificateur BEM appliqué au survol/focus : ajoute un filtre de luminosité.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-honeycomb&gt;</code> — 5 parties internes. Les points des hexagones sont calculés en JavaScript à partir de <code>tileSize</code> et <code>orientation</code>.",
                 "svg_title": "Anatomie de OrigamChartHoneycomb",
-                "svg_desc": "Schéma du composant ChartHoneycomb avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartHoneycomb avec 6 parties internes numérotées.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_legend": {
@@ -1777,7 +1782,9 @@
                 "route": "Arc de Bézier quadratique en mode routes aériennes (M x1,y1 Q cx,cy x2,y2). Épaisseur du trait pilotée par log(value + 1) × 1.5.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-map&gt;</code> — 7 parties internes. Canevas SVG : projection de Mercator 1000 × 500. Deux modes : dégradé choroplèthe ou arcs de Bézier de routes aériennes.",
                 "svg_title": "Anatomie de OrigamChartMap",
-                "svg_desc": "Schéma du composant ChartMap avec 7 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartMap avec 9 parties internes numérotées.",
+                "header": "En-tête au-dessus du graphique. Affiche `title` et `subtitle` ; le slot `#title` remplace les deux.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_pareto": {
@@ -1792,7 +1799,9 @@
                 "root": "Enveloppe racine. Grille CSS avec les rangées header / body / legend.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-pareto&gt;</code> — 8 parties internes. Le SVG occupe <code>__body</code> ; les barres ④, la ligne ⑤ et les points ⑥ sont des enfants du SVG. Les axes ⑦⑧ encadrent la zone de tracé.",
                 "svg_title": "Anatomie de OrigamChartPareto",
-                "svg_desc": "Schéma du composant ChartPareto avec 8 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartPareto avec 10 parties internes numérotées.",
+                "legend": "Légende sous le graphique, une entrée par élément. Le slot `#legend-item` remplace chaque entrée.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_pictorial": {
@@ -1806,7 +1815,9 @@
                 "value_label": "Texte de la valeur formatée, affiché à côté de la colonne lorsque showLabel=true.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-pictorial&gt;</code> — 7 parties internes. Le SVG héberge des colonnes ④ qui contiennent des éléments <code>&lt;use&gt;</code> d'icônes vides ⑤ et remplies ⑥, ainsi que des libellés de valeur optionnels ⑦.",
                 "svg_title": "Anatomie de OrigamChartPictorial",
-                "svg_desc": "Schéma du composant ChartPictorial avec 7 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartPictorial avec 9 parties internes numérotées.",
+                "legend": "Légende sous le graphique, une entrée par élément. Le slot `#legend-item` remplace chaque entrée.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_polar": {
@@ -1831,7 +1842,9 @@
                 "wedge": "Arc <path> SVG d'un point de donnée. Focalisable au clavier (role=\"button\", tabindex=\"0\"). Reçoit le modificateur --active au survol.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-polar-bar&gt;</code> — 6 parties internes. Les secteurs ④ sont des éléments SVG <code>&lt;path&gt;</code> dans un <code>&lt;g&gt;</code> centré. Les libellés de catégorie ⑤ et les libellés de valeur optionnels ⑥ se placent à l'extérieur / à l'intérieur du rayon externe.",
                 "svg_title": "Anatomie de OrigamChartPolarBar",
-                "svg_desc": "Schéma du composant ChartPolarBar avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartPolarBar avec 8 parties internes numérotées.",
+                "legend": "Légende sous le graphique, une entrée par élément. Le slot `#legend-item` remplace chaque entrée.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "checkbox": {
