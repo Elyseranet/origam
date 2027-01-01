@@ -22,6 +22,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -62,6 +63,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -72,6 +74,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -86,6 +89,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "text",
+      "description": "transition",
       "source": "types"
     },
     {
@@ -100,6 +104,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "scrim",
       "source": "types"
     }
   ],

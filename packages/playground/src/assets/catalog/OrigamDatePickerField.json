@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "menu",
       "source": "types"
     },
     {
@@ -22,6 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "menuProps",
       "source": "types"
     },
     {
@@ -33,6 +35,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "range",
       "source": "types"
     },
     {
@@ -43,6 +46,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "multiple",
       "source": "types"
     },
     {
@@ -53,6 +57,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnClear",
       "source": "types"
     },
     {
@@ -64,6 +69,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "closeOnSelect",
       "source": "types"
     },
     {
@@ -74,6 +80,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "chipProps",
       "source": "types"
     },
     {
@@ -84,6 +91,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "closableChips",
       "source": "types"
     },
     {
@@ -94,6 +102,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "autofocus",
       "source": "types"
     },
     {
@@ -108,6 +117,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "counter",
       "source": "types"
     },
     {
@@ -121,6 +131,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "counterValue",
       "source": "types"
     },
     {
@@ -131,6 +142,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "placeholder",
       "source": "types"
     },
     {
@@ -141,6 +153,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "persistentPlaceholder",
       "source": "types"
     },
     {
@@ -151,6 +164,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "persistentCounter",
       "source": "types"
     },
     {
@@ -161,6 +175,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "role",
       "source": "types"
     },
     {
@@ -196,6 +211,7 @@
         "week"
       ],
       "control": "select",
+      "description": "type",
       "source": "types"
     },
     {
@@ -216,6 +232,7 @@
         "numeric"
       ],
       "control": "select",
+      "description": "inputMode",
       "source": "alias"
     },
     {
@@ -226,6 +243,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "pattern",
       "source": "types"
     },
     {
@@ -239,6 +257,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxlength",
       "source": "types"
     },
     {
@@ -252,6 +271,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minlength",
       "source": "types"
     },
     {
@@ -262,6 +282,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "spellcheck",
       "source": "types"
     },
     {
@@ -272,7 +293,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Native `<input>` attributes (#1857) — relayed as-is to the input.\n`autocomplete` is the NATIVE string (`'off'`, `'email'`, …):\n`ISelectProps` keeps its own boolean (combobox mode) and omits this one.\n`size` (the HTML character-width attribute) is deliberately absent:\nit collides with the DS `size` rung.",
+      "description": "autocomplete",
       "source": "types"
     },
     {
@@ -291,6 +312,7 @@
         "characters"
       ],
       "control": "select",
+      "description": "autocapitalize",
       "source": "alias"
     },
     {
@@ -310,6 +332,7 @@
         "send"
       ],
       "control": "select",
+      "description": "enterkeyhint",
       "source": "alias"
     },
     {
@@ -323,6 +346,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "min",
       "source": "types"
     },
     {
@@ -336,6 +360,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "max",
       "source": "types"
     },
     {
@@ -349,6 +374,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "step",
       "source": "types"
     },
     {
@@ -359,6 +385,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "list",
       "source": "types"
     },
     {
@@ -369,6 +396,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "accept",
       "source": "types"
     },
     {
@@ -382,6 +410,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "modelModifiers",
       "source": "types"
     },
     {
@@ -403,6 +432,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -462,6 +492,7 @@
         "comfortable"
       ],
       "control": "select",
+      "description": "density",
       "source": "types"
     },
     {
@@ -473,6 +504,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "centerAffix",
       "source": "types"
     },
     {
@@ -483,6 +515,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "dirty",
       "source": "types"
     },
     {
@@ -506,7 +539,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Error state for the field.\n  - `boolean` — paints the `--error` modifier (rules-driven flow).\n  - `string`  — paints the modifier AND becomes the inline error\n    message rendered by consumers that opt-in (e.g. FileField's\n    dropzone). For consumers that don't read the string, the\n    truthy semantics still apply.\n  - `false` / omitted — no error.",
+      "description": "error",
       "source": "types"
     },
     {
@@ -517,6 +550,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "inline",
       "source": "types"
     },
     {
@@ -537,6 +571,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prefix",
       "source": "types"
     },
     {
@@ -547,6 +582,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "suffix",
       "source": "types"
     },
     {
@@ -557,6 +593,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "persistentClear",
       "source": "types"
     },
     {
@@ -567,6 +604,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "singleLine",
       "source": "types"
     },
     {
@@ -577,6 +615,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "required",
       "source": "types"
     },
     {
@@ -591,6 +630,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loading",
       "source": "types"
     },
     {
@@ -601,6 +641,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loadingText",
       "source": "types"
     },
     {
@@ -611,6 +652,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -635,6 +677,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendInnerAvatar",
       "source": "types"
     },
     {
@@ -651,6 +694,7 @@
       "defaultValue": "mdi:mdi-calendar-outline",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendInnerIcon",
       "source": "types"
     },
     {
@@ -661,6 +705,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependInnerAvatar",
       "source": "types"
     },
     {
@@ -676,6 +721,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependInnerIcon",
       "source": "types"
     },
     {
@@ -691,6 +737,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "clearIcon",
       "source": "types"
     },
     {
@@ -701,6 +748,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "clearable",
       "source": "types"
     },
     {
@@ -711,6 +759,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependInnerAriaLabel",
       "source": "types"
     },
     {
@@ -721,6 +770,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendInnerAriaLabel",
       "source": "types"
     },
     {
@@ -737,6 +787,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "border",
       "source": "types"
     },
     {
@@ -751,6 +802,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderTop",
       "source": "types"
     },
     {
@@ -765,6 +817,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeft",
       "source": "types"
     },
     {
@@ -779,6 +832,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottom",
       "source": "types"
     },
     {
@@ -793,6 +847,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRight",
       "source": "types"
     },
     {
@@ -807,7 +862,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the block-start + block-end edges (top +\nbottom in the default horizontal-tb writing mode). Resolves to the\nnative CSS `border-block-{width,style,color}` properties — same\nvalue grammar as `borderTop` / `borderRight` / `borderBottom` /\n`borderLeft` (boolean opt-in, bare width number, or a free-form\n`\"width style color\"` string). Precedence: beats the global `border`\nshorthand for the edges it targets, but a physical `borderTop` /\n`borderBottom` still wins over it for that specific edge — see\n`useBorder` JSDoc for the full precedence table.",
+      "description": "borderBlock",
       "source": "types"
     },
     {
@@ -822,7 +877,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the inline-start + inline-end edges (left\n+ right in LTR). Same grammar and precedence rules as `borderBlock`,\nmapped onto `border-inline-{width,style,color}`.",
+      "description": "borderInline",
       "source": "types"
     },
     {
@@ -893,6 +948,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderColor",
       "source": "types"
     },
     {
@@ -903,6 +959,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderStyle",
       "source": "types"
     },
     {
@@ -917,7 +974,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Per-side color override (issue #215). Additive: absent by default,\nno behaviour change for existing consumers.\n\nPrecedence (specific > global): `borderTopColor` wins over any\ncolor implied by `borderTop` (e.g. `borderTop=\"2px dashed red\"`),\nwhich itself wins over the global `borderColor` / `border` shorthand\nfor the top side. See `useBorder` JSDoc for the full precedence\ntable.\n\nAccepts a {@link TColor} (semantic intent, raw CSS color, or falsy\nto opt out) — same input family as `color` / `bgColor`. Gradients\nare NOT supported on border colors (CSS `border-color` has no\ngradient form) and are silently ignored.",
+      "description": "borderTopColor",
       "source": "types"
     },
     {
@@ -932,6 +989,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRightColor",
       "source": "types"
     },
     {
@@ -946,6 +1004,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottomColor",
       "source": "types"
     },
     {
@@ -960,6 +1019,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeftColor",
       "source": "types"
     },
     {
@@ -1030,6 +1090,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "focused",
       "source": "types"
     },
     {
@@ -1040,6 +1101,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "text",
       "source": "types"
     },
     {
@@ -1050,6 +1112,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "floating",
       "source": "types"
     },
     {
@@ -1060,6 +1123,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "name",
       "source": "types"
     },
     {
@@ -1194,6 +1258,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginInlineEnd",
       "source": "types"
     },
     {
@@ -1208,6 +1273,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockStart",
       "source": "types"
     },
     {
@@ -1222,6 +1288,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockEnd",
       "source": "types"
     },
     {
@@ -1356,6 +1423,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -1370,6 +1438,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -1384,6 +1453,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     },
     {
@@ -1474,7 +1544,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-corner radius — rung 2 (issue #1013)",
+      "description": "roundedStartStart",
       "source": "types"
     },
     {
@@ -1489,6 +1559,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedStartEnd",
       "source": "types"
     },
     {
@@ -1503,6 +1574,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndStart",
       "source": "types"
     },
     {
@@ -1517,6 +1589,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndEnd",
       "source": "types"
     },
     {
@@ -1527,7 +1600,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Font size token. Maps to `--origam-font__size---{fontSize}`\n(xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a\nfree CSS length (`0.9375rem`) emitted verbatim — also settable from a\ntheme's `components` block (#1104).\nWhen unset, the component keeps its theme / density font-size.",
+      "description": "fontSize",
       "source": "types"
     },
     {
@@ -1601,6 +1674,7 @@
         "plain"
       ],
       "control": "select",
+      "description": "variant",
       "source": "types"
     },
     {
@@ -1614,6 +1688,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "elevation",
       "source": "types"
     },
     {
@@ -1624,6 +1699,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "size",
       "source": "types"
     },
     {
@@ -1637,6 +1713,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "hideDetails",
       "source": "types"
     },
     {
@@ -1647,6 +1724,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "hideSpinButtons",
       "source": "types"
     },
     {
@@ -1657,6 +1735,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "hint",
       "source": "types"
     },
     {
@@ -1667,6 +1746,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "persistentHint",
       "source": "types"
     },
     {
@@ -1680,6 +1760,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "messages",
       "source": "types"
     },
     {
@@ -1693,6 +1774,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "height",
       "source": "types"
     },
     {
@@ -1706,6 +1788,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxHeight",
       "source": "types"
     },
     {
@@ -1719,6 +1802,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxWidth",
       "source": "types"
     },
     {
@@ -1732,6 +1816,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minHeight",
       "source": "types"
     },
     {
@@ -1745,6 +1830,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minWidth",
       "source": "types"
     },
     {
@@ -1758,6 +1844,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "width",
       "source": "types"
     },
     {
@@ -1773,6 +1860,7 @@
         "vertical"
       ],
       "control": "select",
+      "description": "direction",
       "source": "types"
     },
     {
@@ -1786,6 +1874,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "errorMessages",
       "source": "types"
     },
     {
@@ -1799,6 +1888,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxErrors",
       "source": "types"
     },
     {
@@ -1809,6 +1899,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "readonly",
       "source": "types"
     },
     {
@@ -1819,6 +1910,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "rules",
       "source": "types"
     },
     {
@@ -1829,6 +1921,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -1851,6 +1944,7 @@
         "lazy"
       ],
       "control": "select",
+      "description": "validateOn",
       "source": "types"
     },
     {
@@ -1861,6 +1955,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "validationValue",
       "source": "types"
     },
     {
@@ -1871,6 +1966,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendAvatar",
       "source": "types"
     },
     {
@@ -1886,6 +1982,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendIcon",
       "source": "types"
     },
     {
@@ -1896,6 +1993,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependAvatar",
       "source": "types"
     },
     {
@@ -1911,6 +2009,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependIcon",
       "source": "types"
     },
     {
@@ -1921,6 +2020,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependAriaLabel",
       "source": "types"
     },
     {
@@ -1931,6 +2031,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendAriaLabel",
       "source": "types"
     },
     {
@@ -1945,6 +2046,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "text",
+      "description": "transition",
       "source": "types"
     }
   ],
@@ -1994,30 +2096,35 @@
       "name": "label",
       "label": "label",
       "slotPropsType": "ILabelProps",
+      "description": "label",
       "source": "types"
     },
     {
       "name": "prefix",
       "label": "prefix",
       "slotPropsType": "any",
+      "description": "prefix",
       "source": "types"
     },
     {
       "name": "suffix",
       "label": "suffix",
       "slotPropsType": "any",
+      "description": "suffix",
       "source": "types"
     },
     {
       "name": "loader",
       "label": "loader",
       "slotPropsType": "any",
+      "description": "loader",
       "source": "types"
     },
     {
       "name": "floatingLabel",
       "label": "floatingLabel",
       "slotPropsType": "ILabelProps",
+      "description": "floatingLabel",
       "source": "types"
     },
     {

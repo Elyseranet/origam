@@ -28,6 +28,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -38,6 +39,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabledMonth",
       "source": "types"
     },
     {
@@ -48,6 +50,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabledYear",
       "source": "types"
     },
     {
@@ -58,6 +61,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabledNext",
       "source": "types"
     },
     {
@@ -68,6 +72,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabledPrev",
       "source": "types"
     },
     {
@@ -84,6 +89,7 @@
       "defaultValue": "mdi:mdi-chevron-right",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "nextIcon",
       "source": "types"
     },
     {
@@ -100,6 +106,7 @@
       "defaultValue": "mdi:mdi-chevron-left",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prevIcon",
       "source": "types"
     },
     {
@@ -116,6 +123,7 @@
       "defaultValue": "mdi:mdi-menu-down-outline",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "modeIcon",
       "source": "types"
     },
     {
@@ -126,6 +134,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "text",
       "source": "types"
     },
     {
@@ -136,6 +145,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "yearText",
       "source": "types"
     },
     {
@@ -152,6 +162,7 @@
         "years"
       ],
       "control": "select",
+      "description": "viewMode",
       "source": "types"
     },
     {
@@ -162,6 +173,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {

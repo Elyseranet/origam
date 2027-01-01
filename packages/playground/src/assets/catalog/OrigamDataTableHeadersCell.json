@@ -12,6 +12,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "headers",
       "source": "types"
     },
     {
@@ -22,6 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -75,6 +77,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disableSort",
       "source": "types"
     },
     {
@@ -85,6 +88,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "headerProps",
       "source": "types"
     },
     {
@@ -95,6 +99,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "sticky",
       "source": "types"
     },
     {
@@ -105,6 +110,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "multiSort",
       "source": "types"
     },
     {
@@ -120,6 +126,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "sortAscIcon",
       "source": "types"
     },
     {
@@ -135,6 +142,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "sortDescIcon",
       "source": "types"
     }
   ],

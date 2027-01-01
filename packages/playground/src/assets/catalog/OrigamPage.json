@@ -23,6 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -63,6 +64,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -76,6 +78,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "height",
       "source": "types"
     },
     {
@@ -89,6 +92,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxHeight",
       "source": "types"
     },
     {
@@ -102,6 +106,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxWidth",
       "source": "types"
     },
     {
@@ -115,6 +120,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minHeight",
       "source": "types"
     },
     {
@@ -128,6 +134,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minWidth",
       "source": "types"
     },
     {
@@ -141,6 +148,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "width",
       "source": "types"
     },
     {
@@ -275,6 +283,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginInlineEnd",
       "source": "types"
     },
     {
@@ -289,6 +298,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockStart",
       "source": "types"
     },
     {
@@ -303,6 +313,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockEnd",
       "source": "types"
     },
     {
@@ -437,6 +448,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -451,6 +463,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -465,6 +478,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     }
   ],
@@ -474,18 +488,21 @@
       "name": "header",
       "label": "header",
       "slotPropsType": "any",
+      "description": "header",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
+      "description": "default",
       "source": "types"
     },
     {
       "name": "footer",
       "label": "footer",
       "slotPropsType": "any",
+      "description": "footer",
       "source": "types"
     }
   ],

@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -22,6 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "step",
       "source": "types"
     },
     {
@@ -32,6 +34,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -75,6 +78,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loading",
       "source": "types"
     },
     {
@@ -85,6 +89,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
+      "description": "items",
       "source": "types"
     },
     {
@@ -96,6 +101,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "clickable",
       "source": "types"
     },
     {
@@ -111,6 +117,7 @@
         "vertical"
       ],
       "control": "select",
+      "description": "orientation",
       "source": "types"
     },
     {
@@ -122,6 +129,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "showConnectors",
       "source": "types"
     },
     {
@@ -146,6 +154,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "size",
       "source": "types"
     },
     {
@@ -161,6 +170,7 @@
         "comfortable"
       ],
       "control": "select",
+      "description": "density",
       "source": "types"
     },
     {
@@ -171,6 +181,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -181,6 +192,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "readonly",
       "source": "types"
     },
     {
@@ -203,6 +215,7 @@
         "lazy"
       ],
       "control": "select",
+      "description": "validateOn",
       "source": "types"
     },
     {
@@ -213,6 +226,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "fastFail",
       "source": "types"
     }
   ],

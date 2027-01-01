@@ -154,7 +154,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "`data-cy` test selector for the host element.\n\nDeclaring it as a prop REMOVES it from `$attrs`, so it is rendered\nexplicitly by the template — it does not fall through. When a parent\nforwards one it WINS over the component's own literal; the literal\n`'origam-media-scrubber'` is only the fallback for a standalone\ninstance nobody named.\n\nBoth in-house parents forward one, so inside `<OrigamVideo>` /\n`<OrigamAudio>` the fallback is never what renders:\n  - `OrigamMediaController` → `origam-media-controller-scrubber`\n    (the timeline, on the `#waveform` fallback)\n  - `OrigamMediaVolumeControl` → its own `dataCy` verbatim, i.e.\n    `origam-media-controller-volume` in the default toolbar\n\nTarget the composed name in tests. Asserting on the bare literal is\nwhat made `video.spec.ts` red on all three engines.",
+      "description": "dataCy",
       "source": "types"
     },
     {
@@ -165,6 +165,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -297,7 +298,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-corner radius — rung 2 (issue #1013)",
+      "description": "roundedStartStart",
       "source": "types"
     },
     {
@@ -312,6 +313,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedStartEnd",
       "source": "types"
     },
     {
@@ -326,6 +328,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndStart",
       "source": "types"
     },
     {
@@ -340,6 +343,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndEnd",
       "source": "types"
     }
   ],

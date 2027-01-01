@@ -75,6 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -145,6 +146,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "height",
       "source": "types"
     },
     {
@@ -158,6 +160,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxHeight",
       "source": "types"
     },
     {
@@ -171,6 +174,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxWidth",
       "source": "types"
     },
     {
@@ -184,6 +188,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minHeight",
       "source": "types"
     },
     {
@@ -197,6 +202,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minWidth",
       "source": "types"
     },
     {
@@ -210,6 +216,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "width",
       "source": "types"
     },
     {
@@ -221,6 +228,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -236,6 +244,7 @@
         "vertical"
       ],
       "control": "select",
+      "description": "direction",
       "source": "types"
     },
     {
@@ -246,7 +255,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Font size token. Maps to `--origam-font__size---{fontSize}`\n(xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a\nfree CSS length (`0.9375rem`) emitted verbatim — also settable from a\ntheme's `components` block (#1104).\nWhen unset, the component keeps its theme / density font-size.",
+      "description": "fontSize",
       "source": "types"
     }
   ],
@@ -263,30 +272,35 @@
       "name": "error",
       "label": "error",
       "slotPropsType": "IInfiniteScrollSideSlotProps",
+      "description": "error",
       "source": "types"
     },
     {
       "name": "empty",
       "label": "empty",
       "slotPropsType": "IInfiniteScrollSideSlotProps",
+      "description": "empty",
       "source": "types"
     },
     {
       "name": "loading",
       "label": "loading",
       "slotPropsType": "IInfiniteScrollSideSlotProps",
+      "description": "loading",
       "source": "types"
     },
     {
       "name": "loadMore",
       "label": "loadMore",
       "slotPropsType": "IInfiniteScrollSideSlotProps",
+      "description": "loadMore",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
+      "description": "default",
       "source": "types"
     }
   ],

@@ -17,6 +17,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prevIcon",
       "source": "types"
     },
     {
@@ -32,6 +33,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "nextIcon",
       "source": "types"
     },
     {
@@ -47,6 +49,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "firstIcon",
       "source": "types"
     },
     {
@@ -62,6 +65,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "lastIcon",
       "source": "types"
     },
     {
@@ -73,6 +77,7 @@
       "defaultValue": "origam.data_footer.items_per_page_text",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "itemsPerPageText",
       "source": "types"
     },
     {
@@ -84,6 +89,7 @@
       "defaultValue": "origam.data_footer.page_text",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "pageText",
       "source": "types"
     },
     {
@@ -95,6 +101,7 @@
       "defaultValue": "origam.data_footer.first_page",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "firstPageLabel",
       "source": "types"
     },
     {
@@ -106,6 +113,7 @@
       "defaultValue": "origam.data_footer.prev_page",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prevPageLabel",
       "source": "types"
     },
     {
@@ -117,6 +125,7 @@
       "defaultValue": "origam.data_footer.next_page",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "nextPageLabel",
       "source": "types"
     },
     {
@@ -128,6 +137,7 @@
       "defaultValue": "origam.data_footer.last_page",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "lastPageLabel",
       "source": "types"
     },
     {
@@ -138,6 +148,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
+      "description": "itemsPerPageOptions",
       "source": "types"
     },
     {
@@ -149,6 +160,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "showCurrentPage",
       "source": "types"
     },
     {
@@ -159,6 +171,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -336,6 +349,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -350,6 +364,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -364,6 +379,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     },
     {
@@ -381,6 +397,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "align",
       "source": "types"
     },
     {
@@ -398,6 +415,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignSm",
       "source": "types"
     },
     {
@@ -415,6 +433,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignMd",
       "source": "types"
     },
     {
@@ -432,6 +451,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignLg",
       "source": "types"
     },
     {
@@ -449,6 +469,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignXl",
       "source": "types"
     },
     {
@@ -466,6 +487,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignXxl",
       "source": "types"
     }
   ],

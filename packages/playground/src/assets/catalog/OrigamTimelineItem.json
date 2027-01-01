@@ -32,7 +32,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Body text rendered under the title. Falls back to the `#body` slot\nwhen one is provided; when neither is set the body element is not\nrendered at all.",
+      "description": "description",
       "source": "types"
     },
     {
@@ -144,6 +144,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -202,6 +203,7 @@
         "comfortable"
       ],
       "control": "select",
+      "description": "density",
       "source": "types"
     },
     {
@@ -212,6 +214,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "size",
       "source": "types"
     }
   ],
@@ -221,6 +224,7 @@
       "name": "dot",
       "label": "dot",
       "slotPropsType": "any",
+      "description": "dot",
       "source": "types"
     },
     {
@@ -234,6 +238,7 @@
       "name": "body",
       "label": "body",
       "slotPropsType": "any",
+      "description": "body",
       "source": "types"
     }
   ],

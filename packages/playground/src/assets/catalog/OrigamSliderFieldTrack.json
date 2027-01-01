@@ -148,6 +148,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -216,6 +217,7 @@
       "defaultValue": 4,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "size",
       "source": "types"
     },
     {
@@ -305,7 +307,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-corner radius — rung 2 (issue #1013)",
+      "description": "roundedStartStart",
       "source": "types"
     },
     {
@@ -320,6 +322,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedStartEnd",
       "source": "types"
     },
     {
@@ -334,6 +337,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndStart",
       "source": "types"
     },
     {
@@ -348,6 +352,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndEnd",
       "source": "types"
     }
   ],
@@ -357,6 +362,7 @@
       "name": "item",
       "label": "item",
       "slotPropsType": "{ tick: TTick; index: number; }",
+      "description": "item",
       "source": "types"
     }
   ],
