@@ -216,9 +216,13 @@ export function scriptOf (file, source) {
  * isToolDirective
  *
  * @description
- * Un commentaire ligne lu par un OUTIL, pas par un humain : il doit rester
- * en `//` sinon l'outil ne le voit plus. Ce sont les seules exemptions
+ * Un commentaire lu par un OUTIL, pas par un humain : il doit garder sa
+ * forme sinon l'outil ne le voit plus. Ce sont les seules exemptions
  * structurelles, et elles sont énumérées plutôt que devinées.
+ *
+ * @description
+ * Les formes `/* … *​/` comptent aussi : `@vite-ignore` et `#__PURE__` se
+ * posent au milieu d'une expression, et les retirer change le build.
  *
  * @description
  * La troisième barre est optionnelle et n'est pas un détail : une
@@ -227,7 +231,7 @@ export function scriptOf (file, source) {
  * en violation à corriger, alors que la retirer casserait la compilation.
  ********************************************************/
 export function isToolDirective (text) {
-    return /^\/\/\/?\s*(?:eslint-|@ts-|prettier-|stylelint-|c8\s|v8\s|webpackChunkName|#__PURE__|<reference)/.test(text)
+    return /^\/(?:\/\/?|\*)\s*(?:eslint-|@ts-|prettier-|stylelint-|c8\s|v8\s|istanbul\s|@vite-ignore|webpackChunkName|[#@]__PURE__|<reference)/.test(text)
 }
 
 /*********************************************************
@@ -267,7 +271,6 @@ export function findOffenders (source) {
     const comments = scanComments(source)
     const allowed = comments.some((c) => c.kind === 'jsdoc') ? documentationStarts(source) : new Set()
 
-    return comments.filter((c) => c.kind === 'block'
-        || (c.kind === 'jsdoc' && !allowed.has(c.start))
-        || (c.kind === 'line' && !isToolDirective(c.text)))
+    return comments.filter((c) => (c.kind === 'jsdoc' && !allowed.has(c.start))
+        || ((c.kind === 'line' || c.kind === 'block') && !isToolDirective(c.text)))
 }
