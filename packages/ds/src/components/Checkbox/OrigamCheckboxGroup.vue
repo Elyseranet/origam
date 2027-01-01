@@ -67,6 +67,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamCheckboxGroup
+	 *
+	 * @description
+	 * Group of checkboxes sharing one value, label and validation;
+	 * several can be selected by default.
+	 ********************************************************/
+
 	import { computed, ref, StyleValue, useAttrs } from 'vue'
 
 	import OrigamCheckbox from './OrigamCheckbox.vue'

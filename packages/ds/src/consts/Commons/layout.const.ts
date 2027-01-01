@@ -10,10 +10,7 @@ export const ROOT_ZINDEX = 1000
  * LAYOUT_ID_PREFIX
  *
  * @description
- * Prefix of the auto-generated layout id when the consumer does not pass
- * an explicit `id` prop — the uid produced by `getUid()` is appended
- * (`layout-42`). Drawer / Toolbar target it as a CSS selector, so the
- * value is part of the rendered DOM contract.
+ * Prefix of the generated layout id when no `id` is passed.
  ********************************************************/
 export const LAYOUT_ID_PREFIX = 'layout-'
 
@@ -74,23 +71,27 @@ export const LAYOUT_OVERLAP_SEPARATOR = ':'
  ********************************************************/
 export const LAYOUT_DEFAULT_OFFSET = '0px'
 
+/*********************************************************
+ * LAYOUT_CLASS
+ *
+ * @description
+ * CSS class of the layout root.
+ ********************************************************/
 export const LAYOUT_CLASS = 'origam-layout'
+/*********************************************************
+ * LAYOUT_FULL_HEIGHT_CLASS
+ *
+ * @description
+ * CSS class of a layout that takes the full height.
+ ********************************************************/
 export const LAYOUT_FULL_HEIGHT_CLASS = 'origam-layout--full-height'
 
 /*********************************************************
  * LAYOUT_POSITION_VARS
  *
  * @description
- * CSS custom properties carrying the reserved space (drawer width,
- * toolbar height, …) per side. Emitted BOTH on the layout root (so every
- * descendant inherits them) and on the main rect, and consumed by
- * `OrigamMain` / `OrigamSnackbar` / `OrigamToolbar` via
- * `var(--origam-layout---position-*)`.
- *
- * @description
- * `as const` on purpose: the literal value types keep the computed keys
- * of the style objects exact instead of collapsing them into a string
- * index signature.
+ * CSS variables holding the space reserved by drawers and toolbars
+ * on each side of the layout.
  ********************************************************/
 export const LAYOUT_POSITION_VARS = {
     left: '--origam-layout---position-left',

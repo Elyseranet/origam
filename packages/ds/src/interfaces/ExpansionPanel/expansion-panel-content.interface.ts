@@ -19,10 +19,28 @@ export interface IExpansionPanelContentProps extends IColorProps, IBgColorProps,
     content?: string | Component
 }
 
+/*********************************************************
+ * IExpansionPanelContentEmits
+ *
+ * @description
+ * `<OrigamExpansionPanelContent>` emits no events.
+ ********************************************************/
 export interface IExpansionPanelContentEmits {}
 
 /** Slot signatures for `<OrigamExpansionPanelContent>`. */
 export interface IExpansionPanelContentSlots {
+    /*****************************************************
+     * loader
+     *
+     * @description
+     * Replaces the loading indicator.
+     ****************************************************/
     loader?: () => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Content of the panel.
+     ****************************************************/
     default?: () => any
 }

@@ -30,6 +30,12 @@ import type { TSize } from '../../types/Commons/size.type'
 
 export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps, IColorProps, IInputProps, IFocusProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IDirectionProps {
     disabled?: boolean
+    /*********************************************************
+     * required
+     *
+     * @description
+     * Marks the field as required.
+     ********************************************************/
     required?: boolean
     label?: string
     error?: boolean
@@ -48,7 +54,20 @@ export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps
     range?: boolean
 
     showTicks?: TAlways
+    /*********************************************************
+     * ticks
+     *
+     * @description
+     * Tick positions: an array of values, or an object mapping values to labels.
+     * Unset, one tick per `step`.
+     ********************************************************/
     ticks?: Array<number> | Record<string, string>
+    /*********************************************************
+     * tickSize
+     *
+     * @description
+     * Diameter of the tick dots in px. Non-numeric values fall back to 2.
+     ********************************************************/
     tickSize?: TSize | number
     /**
      * Compact "inset" style — the draggable thumb sits **inside** the
@@ -138,10 +157,46 @@ export interface ISliderFieldEmits extends ICommonsComponentEmits, IFocusEmits {
  * `<OrigamSliderFieldTrack>`'s own `item` slot.
  */
 export interface ISliderFieldSlots extends IAdjacentSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content of the input in the `field` type; receives its id and state.
+     ********************************************************/
     default?: (data: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
+    /*********************************************************
+     * label
+     *
+     * @description
+     * Replaces the label.
+     ********************************************************/
     label?: () => any
+    /*********************************************************
+     * item
+     *
+     * @description
+     * Replaces the rendering of each tick; receives `tick` and `index`.
+     ********************************************************/
     item?: ISliderFieldTrackSlots['item']
+    /*********************************************************
+     * details
+     *
+     * @description
+     * Replaces the details area under the slider.
+     ********************************************************/
     details?: (props: any) => any
+    /*********************************************************
+     * messages
+     *
+     * @description
+     * Replaces the list of validation and hint messages.
+     ********************************************************/
     messages?: (data: { hasMessages: boolean, messages: Array<string> | Record<string, string> }) => any
+    /*********************************************************
+     * message
+     *
+     * @description
+     * Replaces the rendering of each message.
+     ********************************************************/
     message?: (data: { message: any }) => any
 }

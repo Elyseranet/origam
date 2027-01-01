@@ -19,6 +19,11 @@ let inTransition = false
  * ANNULER la navigation, toute autre valeur la laisse passer (plus de `next`).
  * Independent from `useRoute` / `useRouter` / `useLink` — does not
  * delegate to any of them.
+ *
+ * @param router Router whose navigation is guarded; without one only
+ * `popstate` is listened to.
+ * @param cb Called on a back navigation; return `false` to cancel
+ * it.
  ********************************************************/
 export function useBackButton (router: Router | undefined, cb: () => boolean | void) {
     let popped = false

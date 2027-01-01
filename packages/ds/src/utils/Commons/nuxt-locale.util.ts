@@ -5,13 +5,11 @@ import type { IOrigamNuxtRuntimeConfig } from '../../interfaces/Commons/nuxt-mod
  * nuxtLocaleOptions
  *
  * @description
- * The `createOrigam()` options derived from the module's `locale` setting (#1181).
- * Shared by `plugin.client.ts` and `plugin.server.ts` so both feed `createOrigam`
- * the SAME locale — a difference would render different built-in strings on the
- * server and during hydration.
- * @description
- * Returns `{}` when no locale is configured, so `createLocale()` keeps its own
- * defaults (`en`, fallback `en`, built-in `en` / `fr` messages).
+ * `createOrigam()` options built from the Nuxt module `locale`
+ * setting.
+ *
+ * @param config Module runtime config.
+ * @returns Options with `locale`, or an empty object.
  ********************************************************/
 export function nuxtLocaleOptions (config: Pick<IOrigamNuxtRuntimeConfig, 'locale'>): Pick<IOrigamOptions, 'locale'> {
     return config.locale ? { locale: config.locale } : {}

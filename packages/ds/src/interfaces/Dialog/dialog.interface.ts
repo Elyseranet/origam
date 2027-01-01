@@ -10,6 +10,13 @@ import type { TSize } from '../../types/Commons/size.type'
 
 export interface IDialogProps extends ICommonsComponentProps, IOverlayProps, ICardProps, IStatusProps {
     fullscreen?: boolean
+    /*****************************************************
+     * retainFocus
+     *
+     * @description
+     * Keeps keyboard focus inside the dialog while it covers the viewport
+     * (default `true`); no effect with `contained`.
+     ****************************************************/
     retainFocus?: boolean
     /*********************************************************
      * ⛔ `scrollable` a été RETIRÉ (#419) — ne pas le réintroduire.
@@ -42,20 +49,13 @@ export interface IDialogProps extends ICommonsComponentProps, IOverlayProps, ICa
      * (`overflow: visible`) qui la laisse déborder hors écran.
      ********************************************************/
     size?: TSize
-    /*********************************************************
+    /*****************************************************
      * closeLabel
      *
      * @description
-     * Accessible name for the header's close button (aria-label). Carries
-     * a locale key, not final text — it is resolved through the DS `t()`
-     * mechanism, so it follows the active locale out of the box. Defaults
-     * to `'origam.close'`, the same key `OrigamAlert` and `OrigamChip`
-     * already use for their own close/dismiss control (#477).
-     * @description
-     * A raw string that matches no key is returned unchanged, so
-     * `closeLabel="Dismiss this dialog"` still works for consumers who
-     * prefer to translate on their side.
-     ********************************************************/
+     * Accessible label of the header close button, as a locale key or plain
+     * text. Defaults to `origam.close`.
+     ****************************************************/
     closeLabel?: string
 }
 
@@ -67,24 +67,73 @@ export interface IDialogEmits extends ICommonsComponentEmits, IClickOutsideEmits
     (e: 'isRead', value: boolean): void
 }
 
-/** Slot signatures for `<OrigamDialog>` — the inner `<OrigamOverlay>`'s
- *  `default` scope, plus the `<OrigamCard>` chrome slots re-exposed
- *  under Dialog's own (hyphenated) slot names. `activator` only
- *  forwards the merged `props` bag, not the overlay's `isActive` —
- *  matches the template's `v-bind="{props}"` (destructured from
- *  `#activator="{props}"`). */
+/*********************************************************
+ * IDialogSlots
+ *
+ * @description
+ * Slots of `<OrigamDialog>`: the activator, the dialog content and the
+ * sections of its card.
+ ********************************************************/
 export interface IDialogSlots {
+    /*****************************************************
+     * activator
+     *
+     * @description
+     * Element that opens the dialog; bind the received `props` on it.
+     ****************************************************/
     activator?: (data: { props: Record<string, unknown> }) => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the whole dialog content; receives `isActive`.
+     ****************************************************/
     default?: (data: { isActive: boolean }) => any
+    /*****************************************************
+     * loader
+     *
+     * @description
+     * Replaces the loading indicator.
+     ****************************************************/
     loader?: () => any
+    /*****************************************************
+     * header
+     *
+     * @description
+     * Replaces the card header.
+     ****************************************************/
     header?: () => any
     'header-append'?: () => any
     'header-prepend'?: () => any
     'header-title'?: (data: { titleId: string }) => any
     'header-subtitle'?: () => any
     'header-content'?: () => any
+    /*****************************************************
+     * asset
+     *
+     * @description
+     * Media area of the card.
+     ****************************************************/
     asset?: () => any
+    /*****************************************************
+     * text
+     *
+     * @description
+     * Text section of the card.
+     ****************************************************/
     text?: () => any
+    /*****************************************************
+     * content
+     *
+     * @description
+     * Main content of the card.
+     ****************************************************/
     content?: () => any
+    /*****************************************************
+     * footer
+     *
+     * @description
+     * Footer of the card.
+     ****************************************************/
     footer?: () => any
 }

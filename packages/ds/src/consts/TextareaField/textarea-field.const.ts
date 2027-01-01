@@ -102,6 +102,13 @@ export const ALLOWED_URL_SCHEMES: ReadonlyArray<string> = [
  */
 export const ALLOWED_CLASS_PREFIX = 'origam-rich--'
 
+/*********************************************************
+ * MARKDOWN_WRAPPERS
+ *
+ * @description
+ * Converts the inner text of each supported HTML tag to its Markdown
+ * form.
+ ********************************************************/
 export const MARKDOWN_WRAPPERS: Readonly<Record<string, (inner: string) => string>> = {
     strong: (inner) => inner ? `**${inner}**` : '',
     b: (inner) => inner ? `**${inner}**` : '',

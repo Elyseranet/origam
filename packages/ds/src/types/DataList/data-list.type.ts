@@ -1,20 +1,20 @@
 import OrigamDataList from '../../components/DataList/OrigamDataList.vue'
 import { DATA_LIST_MODE } from '../../enums/DataList/data-list.enum'
 
+/*********************************************************
+ * TOrigamDataList
+ *
+ * @description
+ * Instance type of `<OrigamDataList>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamDataList = InstanceType<typeof OrigamDataList>
 
-/**
- * Layout mode of `<OrigamDataList>`.
+/*********************************************************
+ * TDataListMode
  *
- * - `"avatar"` (default, back-compat) — the historical `<dl>` layout
- *   where each item stacks a `<dt>` (title) above one or more `<dd>`
- *   rows (text). Items conform to {@link IDataItem}. The naming reflects
- *   the most common usage: a `prependAvatar` per title, with a stack of
- *   labels below — the Vuetify `v-list`-flavoured shape.
- *
- * - `"kv"` — the PDF-aligned key/value table where each row renders a
- *   key on the left (muted) and a value on the right (primary text or
- *   an inline component such as `<origam-chip>` / `<origam-avatar>`).
- *   Items conform to {@link IDataListKVItem}.
- */
+ * @description
+ * Layout of `<OrigamDataList>`: `avatar` (default) stacks a title above its
+ * text rows, `kv` is a table with the key on the left and the value on the
+ * right.
+ ********************************************************/
 export type TDataListMode = `${DATA_LIST_MODE}`

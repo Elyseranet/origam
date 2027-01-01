@@ -30,14 +30,45 @@ import type {
 export interface IFileFieldProps extends ICommonsComponentProps, IColorProps, IDensityProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps {
     chips?: boolean
     counter?: boolean
+    /*****************************************************
+     * counterSizeString
+     *
+     * @description
+     * Locale key of the counter used when `showSize` is set; receives the file
+     * count and total size.
+     ****************************************************/
     counterSizeString?: string
+    /*****************************************************
+     * counterString
+     *
+     * @description
+     * Locale key of the file counter; receives the file count.
+     ****************************************************/
     counterString?: string
     placeholder?: string
+    /*****************************************************
+     * persistentPlaceholder
+     *
+     * @description
+     * Keeps the field active so the placeholder stays visible without focus.
+     ****************************************************/
     persistentPlaceholder?: boolean
+    /*****************************************************
+     * persistentCounter
+     *
+     * @description
+     * Keeps the counter visible when the field is not focused.
+     ****************************************************/
     persistentCounter?: boolean
     multiple?: boolean
     showSize?: TFileSize
     modelValue?: TFile
+    /*****************************************************
+     * chipProps
+     *
+     * @description
+     * Extra props for the file chips.
+     ****************************************************/
     chipProps?: IChipProps
     maxFileSize?: number
     dragndrop?: boolean

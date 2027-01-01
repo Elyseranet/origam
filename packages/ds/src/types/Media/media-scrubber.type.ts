@@ -1,6 +1,12 @@
 import OrigamMediaScrubber from '../../components/Media/OrigamMediaScrubber.vue'
 import type { TDirection } from '../Commons/direction.type'
 
+/*********************************************************
+ * TOrigamMediaScrubber
+ *
+ * @description
+ * Instance type of `<OrigamMediaScrubber>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamMediaScrubber = InstanceType<typeof OrigamMediaScrubber>
 
 /**

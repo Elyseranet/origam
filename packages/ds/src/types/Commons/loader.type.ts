@@ -4,22 +4,21 @@ import type { IProgressCircularProps } from '../../interfaces/Progress/progress-
 import type { IProgressLinearProps } from '../../interfaces/Progress/progress-linear.interface'
 import type { ISkeletonProps } from '../../interfaces/Skeleton/skeleton.interface'
 
-/**
- * Loader kind — decides which renderer is mounted by the consumer
- * component when a loading state is active.
- */
+/*********************************************************
+ * TLoaderKind
+ *
+ * @description
+ * Loader rendered while loading: line, circular or skeleton.
+ ********************************************************/
 export type TLoaderKind = `${LOADER_KIND}`
 
-/**
- * Per-kind override config. Each kind extends the corresponding component's
- * Partial props so the consumer gets full IDE autocomplete for the right
- * override surface (e.g. `size: 32` is valid for circular but not for line).
+/*********************************************************
+ * TLoaderConfig
  *
- * NOTE: when consumed via `useLoader`, the discriminant `type` is stripped
- * by destructuring. Downstream code receives `Omit<TLoaderConfig, 'type'>`,
- * which TS cannot narrow further — access optional fields like `modelValue`
- * defensively.
- */
+ * @description
+ * Loader configuration: its `type` plus the props of the matching loader
+ * component.
+ ********************************************************/
 export type TLoaderConfig =
     | ({ type: `${LOADER_KIND.LINE}` } & Partial<IProgressLinearProps>)
     | ({ type: `${LOADER_KIND.CIRCULAR}` } & Partial<IProgressCircularProps>)
@@ -38,25 +37,19 @@ export type TLoaderConfig =
 export type TLoadingValue = boolean | number | TLoaderConfig
 
 /*********************************************************
- * TControlLoaderConfig / TControlLoadingValue
+ * TControlLoaderConfig
  *
  * @description
- * Per-kind override config of a CONTROL (`OrigamBtn`, `OrigamSwitch`,
- * `OrigamField` and its derivatives). A control that is mid-action keeps its
- * label, its value and its input rendered: an action in flight is signalled
- * by an indicator (spinner / strip), never by a placeholder that stands in
- * for the control.
- *
- * @description
- * So the `skeleton` member of `TLoaderConfig` is REFUSED at compile time
- * here: `{ type: 'skeleton' }` is a type error on these components.
- * Skeleton placeholders stay available on the containers whose content
- * genuinely does not exist yet (Card, ExpansionPanel, DataTable).
- *
- * @description
- * `TControlLoadingValue` is the `loading` prop value a control accepts:
- * `TLoadingValue` minus the skeleton placeholder.
+ * Loader configuration of a control (button, switch, field): line or circular.
+ * Controls stay rendered while loading, so `skeleton` is not accepted.
  ********************************************************/
 export type TControlLoaderConfig = Exclude<TLoaderConfig, { type: `${LOADER_KIND.SKELETON}` }>
 
+/*********************************************************
+ * TControlLoadingValue
+ *
+ * @description
+ * Value of the `loading` prop of a control: a boolean, a progress number or a
+ * loader configuration.
+ ********************************************************/
 export type TControlLoadingValue = boolean | number | TControlLoaderConfig

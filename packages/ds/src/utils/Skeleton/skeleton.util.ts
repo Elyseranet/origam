@@ -7,11 +7,11 @@ import type { ISkeletonOverrides, ISkeletonProps } from '../../interfaces/Skelet
  * getSkeletonHostClasses
  *
  * @description
- * The classes that turn ANY element into a placeholder (`.origam--skeleton`
- * and its animation modifier, see `origam-utilities.css`). Shared by
- * `<OrigamSkeleton>` and by the hosts that paint themselves without adding
- * a node (the placeholder `<td>` of `<OrigamDataTableRows>`), so the
- * mapping animation -> class exists once.
+ * Classes that turn any element into a skeleton placeholder with the
+ * given animation.
+ *
+ * @param animation Skeleton animation.
+ * @returns Classes to bind on the element.
  ********************************************************/
 export function getSkeletonHostClasses (animation: TSkeletonAnimation | undefined): Array<string | Record<string, boolean>> {
     return [
@@ -27,20 +27,12 @@ export function getSkeletonHostClasses (animation: TSkeletonAnimation | undefine
  * splitSkeletonOverrides
  *
  * @description
- * `loading="{ type: 'skeleton', ... }"` carries ONE bag of
- * `Partial<ISkeletonProps>`. A container that composes several primitives
- * inside an `<OrigamSkeletonGroup>` has two targets for it, and the
- * boundary is the same everywhere:
+ * Splits the skeleton options of `loading` between the group
+ * (animation, label) and each block (color, background, radius).
  *
- * - the GROUP owns what is per zone: `animation` (one clock) and `label`
- *   (the one announcement). `loadingText` is the default label, an explicit
- *   `label` in the bag wins.
- * - every PRIMITIVE owns what is per block: `color`, `bgColor`, `rounded`.
- *
- * @description
- * `shape`, `loading`, the dimension props and `size` are deliberately
- * dropped: they describe ONE block's silhouette, and applying one value to
- * every primitive of a composed silhouette would flatten it.
+ * @param overrides Skeleton options taken from `loading`.
+ * @param loadingText Default announcement label.
+ * @returns Group props and per-block props.
  ********************************************************/
 export function splitSkeletonOverrides (
     overrides: unknown,

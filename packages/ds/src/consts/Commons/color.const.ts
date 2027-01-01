@@ -110,14 +110,8 @@ export const COLOR_UTILITY_INTENTS: ReadonlySet<string> = new Set(
  * TONAL_TOKENS
  *
  * @description
- * #1744 — the tonal form of each intent that declares a `bgSubtle` rung:
- * pale surface, matching text, matching border. Written out in full (not
- * assembled from the intent name) so `ts-token-refs` checks each name against
- * the sheets. `primary` and `accent` declare no `border` rung: their border takes `fgSubtle`.
- *
- * @description
- * `secondary`, `neutral` and `ghost` have no `bgSubtle` rung: they are absent
- * and keep their normal surface.
+ * Background, text and border tokens of the tonal version of each
+ * intent. `secondary`, `neutral` and `ghost` have none.
  ********************************************************/
 export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {
     primary: {
@@ -179,14 +173,18 @@ export const LO_CON_OFFSET = 0.06
 export const LO_CLIP = 0.001
 
 /*********************************************************
- * Accent indicator (#1522)
+ * ACCENT_INDICATOR
  *
  * @description
- * Thin data-carrying marks (slider, timeline dot, gauge, chart
- * marks) painted with `accent` need 3:1 on light surfaces, which
- * the sun fill (1.45) does not reach. Filled buttons, chips and
- * badges keep `action--accent---bg`.
+ * Color of thin data marks painted with `accent` (slider, gauge,
+ * chart marks), dark enough to stay visible on light surfaces.
  ********************************************************/
 export const ACCENT_INDICATOR = 'var(--origam-color__action--accent---indicator)'
 
+/*********************************************************
+ * ACCENT_INDICATOR_FG
+ *
+ * @description
+ * Color of text or icons drawn on top of an accent data mark.
+ ********************************************************/
 export const ACCENT_INDICATOR_FG = 'var(--origam-color__action--accent---indicatorFg)'

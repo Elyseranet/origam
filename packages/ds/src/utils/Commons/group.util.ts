@@ -17,12 +17,12 @@ export function getItemIndex (items: UnwrapRef<Array<IGroupItem>>, value: unknow
     return items.findIndex(item => item.id === ids[0])
 }
 
-/**
- * Get ids.
+/*********************************************************
+ * Ids of the group items matching the model value.
  *
- * @param items      …
- * @param modelValue …
- */
+ * @param comparator Compares a model value with an item value; deep
+ * equality by default.
+ ********************************************************/
 export function getIds (
     items: UnwrapRef<Array<IGroupItem>>,
     modelValue: Array<any>,

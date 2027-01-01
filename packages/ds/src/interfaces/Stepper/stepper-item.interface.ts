@@ -26,21 +26,49 @@ export interface IStepperItemEmits {
 }
 
 /*********************************************************
- * IStepperItemSlots
+ * IStepperItemSlotProps
  *
  * @description
- * Slot signatures for `<OrigamStepperItem>`. Indicator icon, title and
- * subtitle stay derived from props; `prepend` / `append` add rich content
- * around them (a status pill, a counter, an action): `prepend` renders
- * before the indicator, `append` after the label. `<OrigamStepper>` forwards
- * them in `items` mode as `item-prepend` / `item-append` (connectors kept).
+ * Scope of the `prepend` and `append` slots of `<OrigamStepperItem>`.
  ********************************************************/
 export interface IStepperItemSlotProps {
+    /*********************************************************
+     * index
+     *
+     * @description
+     * Position of the step, starting at 0.
+     ********************************************************/
     index: number
+    /*********************************************************
+     * status
+     *
+     * @description
+     * State of the step.
+     ********************************************************/
     status: TStepperItemStatus
 }
 
+/*********************************************************
+ * IStepperItemSlots
+ *
+ * @description
+ * Slots of `<OrigamStepperItem>`, adding content around the indicator and
+ * label. `<OrigamStepper>` forwards them as `item-prepend` and
+ * `item-append`.
+ ********************************************************/
 export interface IStepperItemSlots {
+    /*********************************************************
+     * prepend
+     *
+     * @description
+     * Content before the step indicator.
+     ********************************************************/
     prepend?: (props: IStepperItemSlotProps) => any
+    /*********************************************************
+     * append
+     *
+     * @description
+     * Content after the step label.
+     ********************************************************/
     append?: (props: IStepperItemSlotProps) => any
 }

@@ -40,7 +40,19 @@ export interface IDatePickerEmits extends ICommonsComponentEmits {
  *  reverse-aware transition wrapper (`OrigamTranslatePicker` /
  *  `OrigamReverseTranslatePicker`) driving its enter/leave direction. */
 export interface IDatePickerHeaderSlot {
+    /*****************************************************
+     * header
+     *
+     * @description
+     * Formatted header text.
+     ****************************************************/
     header: string
+    /*****************************************************
+     * transition
+     *
+     * @description
+     * Transition matching the navigation direction.
+     ****************************************************/
     transition: TTransitionProps
 }
 
@@ -49,8 +61,32 @@ export interface IDatePickerHeaderSlot {
  *  years panels internally); `header` forwards `<OrigamDatePickerHeader>`'s
  *  computed text + transition so a custom render can reuse them. */
 export interface IDatePickerSlots {
+    /*****************************************************
+     * title
+     *
+     * @description
+     * Replaces the title of the picker.
+     ****************************************************/
     title?: () => any
+    /*****************************************************
+     * header
+     *
+     * @description
+     * Replaces the header showing the selected date.
+     ****************************************************/
     header?: (props: IDatePickerHeaderSlot) => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the body of the picker (controls and calendar views).
+     ****************************************************/
     default?: () => any
+    /*****************************************************
+     * actions
+     *
+     * @description
+     * Action area at the bottom of the picker.
+     ****************************************************/
     actions?: () => any
 }

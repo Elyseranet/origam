@@ -7,7 +7,7 @@ import { CHART_ANIMATION_DURATION_DEFAULT } from '../../consts/Chart/chart.const
 
 import { usePassedProps } from '../Commons/passedProps.composable'
 
-/**
+/*********************************************************
  * useChartAnimationStyle
  *
  * @description
@@ -61,7 +61,9 @@ import { usePassedProps } from '../Commons/passedProps.composable'
  * const chartAnimationStyle = useChartAnimationStyle(props)
  * // merge into the root styles computed, alongside the other entries:
  * Object.assign(out, chartAnimationStyle.value)
- */
+ *
+ * @param props Chart props carrying `animationDuration`.
+ ********************************************************/
 export function useChartAnimationStyle (props: Pick<IChartBaseProps, 'animationDuration'>): ComputedRef<Record<string, string>> {
     const wasPropPassed = usePassedProps(props, 'useChartAnimationStyle')
 

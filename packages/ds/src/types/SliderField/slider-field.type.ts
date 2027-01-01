@@ -21,16 +21,40 @@ export type TSliderFieldNumeric = string | number | null | undefined
 
 export type TAlways = boolean | 'always'
 
+/*********************************************************
+ * TSliderFieldValue
+ *
+ * @description
+ * Value of a slider: one value, or an array of values for a range.
+ ********************************************************/
 export type TSliderFieldValue = number | string | Array<number> | Array<string>
 
+/*********************************************************
+ * TSliderData
+ *
+ * @description
+ * A slider value.
+ ********************************************************/
 export type TSliderData = {
     value: number
 }
 
+/*********************************************************
+ * TTick
+ *
+ * @description
+ * Tick of a slider track: its value, position and optional label.
+ ********************************************************/
 export type TTick = {
     value: number
     position: number
     label?: string
 }
 
+/*********************************************************
+ * TOrigamSliderField
+ *
+ * @description
+ * Instance type of `<OrigamSliderField>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamSliderField = InstanceType<typeof OrigamSliderField>

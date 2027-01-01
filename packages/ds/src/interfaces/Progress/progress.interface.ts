@@ -21,6 +21,12 @@ export interface IProgressEmits {}
 
 /** Slot signatures for `<OrigamProgress>`. */
 export interface IProgressSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Custom content of the progress indicator.
+     ********************************************************/
     default?: () => any
 }
 

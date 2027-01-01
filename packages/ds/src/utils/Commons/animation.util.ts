@@ -6,14 +6,10 @@ import { REDUCED_MOTION_ANIMATION_DURATION, REDUCED_MOTION_QUERY } from '../../c
  * prefersReducedMotion
  *
  * @description
- * Predicate that returns true when the user has explicitly requested
- * reduced motion through the OS-level accessibility setting.
- * @description
- * Shared primitive — reused by `animate()` below AND by
- * `useMediaPlayer`'s `shouldSuppressAutoplay()`
- * (`composables/Media/use-media-player.composable.ts`), which imports
- * this instead of keeping its own copy (cf. CLAUDE.md "reuse before
- * writing" rule). SSR / no-`matchMedia` environments resolve to `false`.
+ * Whether the user asked the system to reduce motion; `false` during
+ * server rendering.
+ *
+ * @returns `true` when reduced motion is requested.
  ********************************************************/
 export function prefersReducedMotion (): boolean {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {

@@ -181,11 +181,13 @@ export function themeToCss (theme: IOrigamTheme): string {
  * isModePinned
  *
  * @description
- * Is the colour mode PINNED by the visitor or the configuration? Pinned means a
- * `light` / `dark` mode cookie, or a configured `defaultMode` of `light` /
- * `dark`. Anything else (`auto`, absent, junk) leaves the mode to the system.
- * @description
- * Shared by both Nuxt plugins so server and client never disagree on it (#1103).
+ * Whether the color mode is fixed to `light` or `dark` by the
+ * visitor cookie or the configured default, rather than left to the
+ * system.
+ *
+ * @param cookieValue Value of the mode cookie.
+ * @param defaultMode Configured default mode.
+ * @returns `true` when either is `light` or `dark`.
  ********************************************************/
 export function isModePinned (cookieValue: string | null | undefined, defaultMode: string | undefined): boolean {
     const concrete = (v: string | null | undefined) => v === 'light' || v === 'dark'
@@ -196,12 +198,12 @@ export function isModePinned (cookieValue: string | null | undefined, defaultMod
  * knownBrand
  *
  * @description
- * Trust boundary for the brand cookie (#1120): the value is returned only when
- * it is `auto` or names an INSTALLED theme, otherwise `null` so the caller
- * falls back to the configured default. A whitelist scan (`some`), never a
- * property lookup, so `__proto__` / `constructor` are just unknown names.
- * @description
- * Shared by both Nuxt plugins so server and client never disagree on it.
+ * Returns the brand cookie value only when it is `auto` or the name
+ * of an installed theme, otherwise `null`.
+ *
+ * @param value Brand cookie value.
+ * @param themes Installed themes.
+ * @returns The brand, or `null` when unknown.
  ********************************************************/
 export function knownBrand (value: string | null | undefined, themes: readonly { name?: string }[] | undefined): string | null {
     if (!value) {
@@ -214,23 +216,12 @@ export function knownBrand (value: string | null | undefined, themes: readonly {
  * themeToUnpinnedCss
  *
  * @description
- * Serialise a MODE-SCOPED theme (`mode` = `light` | `dark`) for a page whose
- * mode is NOT pinned (#1103): no `data-mode` on `<html>`, the system decides.
- * Returns `''` for a mode-agnostic theme — its selector never mentions
- * `data-mode`, so the plain `themeToCss` block already serves both modes.
- * @description
- * light → wrapped in `@media not (prefers-color-scheme: dark)`; dark → wrapped
- * in `@media (prefers-color-scheme: dark)`.
- * @description
- * Selectors are ROOT-ONLY and carry `:not([data-mode])`, so the moment a mode is
- * pinned (the client writes `data-mode`) they stop matching and the regular
- * `[data-mode]` blocks take over. No sub-tree form is emitted on purpose: an
- * `<OrigamThemeProvider>` nested in a pinned page must never match them.
- * @description
- * Specificity is kept equal to the pinned form: named brand
- * `:root:root[…]:not([data-mode])` = (0,4,0); unnamed
- * `html:not([data-theme]):not([data-mode])` = (0,2,1), which beats the built-in
- * #794 rule (0,2,0) and stays under every named brand.
+ * CSS of a light or dark theme for a page with no forced mode,
+ * applied according to the system color scheme. Empty for a theme
+ * with no mode.
+ *
+ * @param theme Theme to serialize.
+ * @returns The CSS, or an empty string for a theme with no mode.
  ********************************************************/
 export function themeToUnpinnedCss (theme: IOrigamTheme): string {
     if (theme.mode !== 'light' && theme.mode !== 'dark') return ''

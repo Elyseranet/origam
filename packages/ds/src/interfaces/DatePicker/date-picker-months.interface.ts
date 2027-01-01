@@ -18,30 +18,120 @@ export interface IDatePickerMonthsEmits {
 
 /** One month tile's derived state (`btnProps()`'s first argument). */
 export interface IDatePickerMonthsItem {
+    /*****************************************************
+     * isDisabled
+     *
+     * @description
+     * Whether the month cannot be selected.
+     ****************************************************/
     isDisabled: boolean
+    /*****************************************************
+     * text
+     *
+     * @description
+     * Label of the month.
+     ****************************************************/
     text: string
+    /*****************************************************
+     * value
+     *
+     * @description
+     * Month number.
+     ****************************************************/
     value: number
 }
 
 /** Pre-wired `<origam-btn>` props (`btnProps()`'s return value) — spread
  *  them onto a custom render to keep the active/disabled/click wiring. */
 export interface IDatePickerMonthsButtonProps {
+    /*****************************************************
+     * active
+     *
+     * @description
+     * Whether this is the selected month.
+     ****************************************************/
     active: boolean
+    /*****************************************************
+     * color
+     *
+     * @description
+     * Color of the button.
+     ****************************************************/
     color: TColor | undefined
+    /*****************************************************
+     * disabled
+     *
+     * @description
+     * Whether the button is disabled.
+     ****************************************************/
     disabled: boolean
+    /*****************************************************
+     * rounded
+     *
+     * @description
+     * Whether the button is rounded.
+     ****************************************************/
     rounded: boolean
+    /*****************************************************
+     * text
+     *
+     * @description
+     * Label of the button.
+     ****************************************************/
     text: string
+    /*****************************************************
+     * key
+     *
+     * @description
+     * Unique render key of the tile.
+     ****************************************************/
     key: string
+    /*****************************************************
+     * onClick
+     *
+     * @description
+     * Selects the month.
+     ****************************************************/
     onClick: () => void
 }
 
 /** Scope for the `month` slot. */
 export interface IDatePickerMonthsSlot {
+    /*****************************************************
+     * month
+     *
+     * @description
+     * Month being rendered.
+     ****************************************************/
     month: IDatePickerMonthsItem
+    /*****************************************************
+     * index
+     *
+     * @description
+     * Position of the month in the list.
+     ****************************************************/
     index: number
+    /*****************************************************
+     * props
+     *
+     * @description
+     * Button props to bind on a custom month tile.
+     ****************************************************/
     props: IDatePickerMonthsButtonProps
 }
 
+/*********************************************************
+ * IDatePickerMonthsSlots
+ *
+ * @description
+ * Slots of `<OrigamDatePickerMonths>`.
+ ********************************************************/
 export interface IDatePickerMonthsSlots {
+    /*****************************************************
+     * month
+     *
+     * @description
+     * Replaces each month tile.
+     ****************************************************/
     month?: (props: IDatePickerMonthsSlot) => any
 }

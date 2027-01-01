@@ -41,10 +41,46 @@ export interface ISnackbarEmits extends ICommonsComponentEmits {}
  *  `<OrigamSnackbarItem>`'s `prepend` / `title` / `message` chrome,
  *  plus the unscoped `default` and the `action` slot. */
 export interface ISnackbarSlots {
+    /*********************************************************
+     * prepend
+     *
+     * @description
+     * Replaces the leading icon.
+     ********************************************************/
     prepend?: () => any
+    /*********************************************************
+     * title
+     *
+     * @description
+     * Replaces the title.
+     ********************************************************/
     title?: () => any
+    /*********************************************************
+     * text
+     *
+     * @description
+     * Custom body text.
+     ********************************************************/
     text?: () => any
+    /*********************************************************
+     * message
+     *
+     * @description
+     * Replaces the body text.
+     ********************************************************/
     message?: () => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Custom content of the snackbar.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * action
+     *
+     * @description
+     * Action area; receives `isActive`, which can be set to `false` to close.
+     ********************************************************/
     action?: (data: { isActive: Ref<boolean> }) => any
 }

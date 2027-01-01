@@ -15,20 +15,19 @@ export const MEDIA_DEFAULT_PRELOAD: 'none' | 'metadata' | 'auto' = 'metadata'
 export const MEDIA_DEFAULT_VOLUME = 1
 
 /*********************************************************
- * MEDIA_MIN_VOLUME / MEDIA_MAX_VOLUME
+ * MEDIA_MIN_VOLUME
  *
  * @description
- * Bounds of the `HTMLMediaElement.volume` scale, which `setVolume`
- * clamps to.
- * @description
- * The native setter throws `IndexSizeError` on anything outside the
- * range, so a consumer binding a slider to an unvalidated input would
- * otherwise crash the player.
- * @description
- * `MEDIA_MIN_VOLUME` doubles as the "is the player audible?" threshold
- * used to auto-unmute when the volume is raised from zero.
+ * Lowest value of the media volume scale; raising the volume above
+ * it unmutes the player.
  ********************************************************/
 export const MEDIA_MIN_VOLUME = 0
+/*********************************************************
+ * MEDIA_MAX_VOLUME
+ *
+ * @description
+ * Highest value of the media volume scale.
+ ********************************************************/
 export const MEDIA_MAX_VOLUME = 1
 
 /*********************************************************
@@ -40,16 +39,18 @@ export const MEDIA_MAX_VOLUME = 1
 export const MEDIA_DEFAULT_PLAYBACK_RATE = 1
 
 /*********************************************************
- * MEDIA_MIN_PLAYBACK_RATE / MEDIA_MAX_PLAYBACK_RATE
+ * MEDIA_MIN_PLAYBACK_RATE
  *
  * @description
- * Bounds `setPlaybackRate` clamps to.
- * @description
- * Negative rates reverse-play in some engines but are unsupported
- * across the board, and rates above `4` are typically inaudible —
- * neither is a state a consumer benefits from reaching by accident.
+ * Lowest playback speed accepted by `setPlaybackRate`.
  ********************************************************/
 export const MEDIA_MIN_PLAYBACK_RATE = 0.25
+/*********************************************************
+ * MEDIA_MAX_PLAYBACK_RATE
+ *
+ * @description
+ * Highest playback speed accepted by `setPlaybackRate`.
+ ********************************************************/
 export const MEDIA_MAX_PLAYBACK_RATE = 4
 
 /*********************************************************
@@ -75,20 +76,11 @@ export const MEDIA_UNKNOWN_ERROR_MESSAGE = 'Unknown media error'
  ********************************************************/
 export const MEDIA_AUTOPLAY_SUPPRESSED_WARNING = '[origam:media] `autoplay` requested but the user prefers reduced motion; autoplay was suppressed.'
 
-/**
- * Smallest span `<OrigamMediaScrubber>` will divide by when converting a
- * value into a track percentage.
+/*********************************************************
+ * MEDIA_SCRUBBER_MIN_RANGE
  *
- * A media scrubber spends the whole window between mount and
- * `loadedmetadata` on an EMPTY range: `OrigamMediaController` feeds
- * `:max="scrubberMax"`, which stays `0` until `state.duration` becomes
- * finite. Without a floor, `(value - min) / (max - min)` divides by zero
- * and paints `NaN%` offsets on the progress bar and the thumb.
- *
- * This floor guards the DENOMINATOR only. It must never be substituted
- * for the declared maximum itself — doing so leaked `aria-valuemax="1e-7"`
- * into the accessibility tree, a value no consumer ever passed, announced
- * in exponent notation, and contradicting the `aria-valuetext` the
- * controller supplies alongside it.
- */
+ * @description
+ * Smallest range used to position the scrubber, so an unknown
+ * duration does not divide by zero.
+ ********************************************************/
 export const MEDIA_SCRUBBER_MIN_RANGE = 0.0000001

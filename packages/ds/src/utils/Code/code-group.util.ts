@@ -20,6 +20,9 @@ import type {
  * Walks a default-slot vnode list, going through fragments (`v-for`), and
  * returns the component vnodes only: comments and whitespace text are the
  * template's noise, not tabs.
+ *
+ * @param nodes Default slot VNodes.
+ * @returns The component VNodes, without comments or text.
  ********************************************************/
 export function flattenCodeGroupVNodes (nodes: VNode[] | undefined): VNode[] {
     const out: VNode[] = []
@@ -42,6 +45,9 @@ export function flattenCodeGroupVNodes (nodes: VNode[] | undefined): VNode[] {
  * Text content of a child's default slot, used when the block gives its code
  * in the slot rather than in the `code` prop (same rule as `<OrigamCode>`:
  * leading and trailing blank lines dropped).
+ *
+ * @param node Child VNode of the code group.
+ * @returns Its slot text without leading and trailing blank lines.
  ********************************************************/
 export function extractCodeGroupText (node: VNode): string {
     const children = node.children as unknown
@@ -67,6 +73,10 @@ export function extractCodeGroupText (node: VNode): string {
  * @description
  * Builds the tabs of the slot form. The label is the child's `label`, else its
  * `filename`, else its position, so a block is never left without a tab.
+ *
+ * @param nodes Default slot VNodes.
+ * @returns One item per code block, with its label, value, code and
+ * VNode.
  ********************************************************/
 export function resolveCodeGroupSlotItems (nodes: VNode[] | undefined): ICodeGroupResolvedItem[] {
     return flattenCodeGroupVNodes(nodes).map((vnode, index) => {
@@ -88,16 +98,15 @@ export function resolveCodeGroupSlotItems (nodes: VNode[] | undefined): ICodeGro
  * resolveCodeGroupItems
  *
  * @description
- * One list for both forms of `<OrigamCodeGroup>`: the code blocks of the
- * default slot win, `items` is the fallback. Every item comes back with the
- * `<OrigamCode>` vnode to render, already flattened, header-less and named
- * after the group `label`, its tab and its position — so the component does
- * no per-item work in its template.
- * @description
- * `items` is typed `readonly unknown[]` on purpose: the compiled `.vue` that
- * `nuxt typecheck` reads (`packages/ds/dist`) has its types stripped, so the
- * prop reaches this call as `unknown[]` and an `ICodeGroupItem[]` parameter
- * would add one error to the marketing type-check ratchet.
+ * Builds the items of `<OrigamCodeGroup>` from the code blocks of
+ * its default slot, or from `items` when the slot is empty, each
+ * with the code block to render.
+ *
+ * @param items Items given through the prop.
+ * @param nodes Default slot VNodes.
+ * @param options Code component, group label, translate function and
+ * display options.
+ * @returns The items, each with the VNode to render.
  ********************************************************/
 export function resolveCodeGroupItems (
     items: readonly unknown[],
@@ -134,6 +143,10 @@ export function resolveCodeGroupItems (
  *
  * @description
  * The item whose `value` is the active one, the first item when none matches.
+ *
+ * @param items Rendered items.
+ * @param value Active value.
+ * @returns The matching item, else the first one.
  ********************************************************/
 export function findCodeGroupItem (items: ICodeGroupRenderedItem[], value: unknown): ICodeGroupRenderedItem | undefined {
     return items.find((item) => item.value === value) ?? items[0]

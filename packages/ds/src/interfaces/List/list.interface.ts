@@ -39,21 +39,63 @@ export interface IListProps extends ITagProps, ICommonsComponentProps, IElevatio
     disabled?: boolean
     expandIcon?: string
     collapseIcon?: string
-    lines?: TLines
-    slim?: boolean
-    nav?: boolean
-    itemType?: string
-    /*********************************************************
-     * limit / expanded / columns / gap (#1171, #1170)
+    /*****************************************************
+     * lines
      *
      * @description
-     * `limit` = rows shown while collapsed (`items` path only: slotted children cannot be counted). It wraps the list in a frame and renders a toggle AFTER the list; hidden rows stay in the DOM (`display: none`). Without it the DOM is unchanged.
+     * Adds an `origam-list--{value}-line` class to the list (default `one`).
+     ****************************************************/
+    lines?: TLines
+    /*****************************************************
+     * slim
+     *
      * @description
-     * `expanded` = `v-model:expanded`. `columns` / `gap` = same shapes as `<origam-grid>`: rows laid out in a grid.
-     ********************************************************/
+     * Uses the narrower slim layout.
+     ****************************************************/
+    slim?: boolean
+    /*****************************************************
+     * nav
+     *
+     * @description
+     * Styles the rows as navigation entries.
+     ****************************************************/
+    nav?: boolean
+    /*****************************************************
+     * itemType
+     *
+     * @description
+     * Key of each item in `items` that gives its row type (default `type`).
+     ****************************************************/
+    itemType?: string
+    /*****************************************************
+     * limit
+     *
+     * @description
+     * Number of rows shown while collapsed, for lists built from `items`; adds a
+     * show all toggle.
+     ****************************************************/
     limit?: number
+    /*****************************************************
+     * expanded
+     *
+     * @description
+     * Whether a limited list shows all its rows (`v-model:expanded`).
+     ****************************************************/
     expanded?: boolean
+    /*****************************************************
+     * columns
+     *
+     * @description
+     * Lays the rows out in grid columns, with the same values as
+     * `<origam-grid>`.
+     ****************************************************/
     columns?: TGridTracks
+    /*****************************************************
+     * gap
+     *
+     * @description
+     * Gap between rows and columns of the grid layout.
+     ****************************************************/
     gap?: TGridGap
 }
 
@@ -67,29 +109,112 @@ export interface IListEmits {
     (e: 'click:select', value: { id: unknown, value: boolean, path: Array<unknown> }): void
 }
 
-/**
- * Slot signatures for `<OrigamList>`. All slots below `default` are
- * forwarded straight through to the nested `<OrigamListChildren>` —
- * `divider` / `subheader` / `group` / `item` receive the destructured
- * `itemProps` object SPREAD as the scope (`v-bind="itemProps"`, not
- * `v-bind="{itemProps}"`), `childrenItem` mirrors ListChildren's own
- * `children` slot scope.
- */
+/*********************************************************
+ * IListShowAllSlotProps
+ *
+ * @description
+ * Scope of the `show-all` slot of a list with a `limit`.
+ ********************************************************/
 export interface IListShowAllSlotProps {
+    /*****************************************************
+     * expanded
+     *
+     * @description
+     * Whether all rows are shown.
+     ****************************************************/
     expanded: boolean
+    /*****************************************************
+     * toggle
+     *
+     * @description
+     * Expands or collapses the list.
+     ****************************************************/
     toggle: () => void
+    /*****************************************************
+     * hiddenCount
+     *
+     * @description
+     * Number of rows hidden while collapsed.
+     ****************************************************/
     hiddenCount: number
+    /*****************************************************
+     * total
+     *
+     * @description
+     * Total number of rows.
+     ****************************************************/
     total: number
+    /*****************************************************
+     * controls
+     *
+     * @description
+     * Id of the list, for `aria-controls`.
+     ****************************************************/
     controls: string
 }
 
+/*********************************************************
+ * IListSlots
+ *
+ * @description
+ * Slots of `<OrigamList>`. All but `default` and `show-all` are forwarded to
+ * the rows built from `items`.
+ ********************************************************/
 export interface IListSlots {
+    /*****************************************************
+     * show-all
+     *
+     * @description
+     * Replaces the show all toggle of a list with a `limit`.
+     ****************************************************/
     'show-all'?: (data: IListShowAllSlotProps) => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the rows of the list.
+     ****************************************************/
     default?: () => any
+    /*****************************************************
+     * childrenItem
+     *
+     * @description
+     * Replaces each row wrapper; receives the item and its index.
+     ****************************************************/
     childrenItem?: (data: { item: IInternalListItemChildren, index: number }) => any
+    /*****************************************************
+     * divider
+     *
+     * @description
+     * Replaces divider rows.
+     ****************************************************/
     divider?: (props: IInternalListItem['props']) => any
+    /*****************************************************
+     * subheader
+     *
+     * @description
+     * Replaces subheader rows.
+     ****************************************************/
     subheader?: (props: IInternalListItem['props']) => any
+    /*****************************************************
+     * group
+     *
+     * @description
+     * Replaces group rows.
+     ****************************************************/
     group?: (props: IInternalListItem['props']) => any
+    /*****************************************************
+     * groupActivator
+     *
+     * @description
+     * Replaces the row that opens and closes a group.
+     ****************************************************/
     groupActivator?: (data: IListGroupActivatorSlotProps) => any
+    /*****************************************************
+     * item
+     *
+     * @description
+     * Replaces item rows.
+     ****************************************************/
     item?: (props: IInternalListItem['props']) => any
 }

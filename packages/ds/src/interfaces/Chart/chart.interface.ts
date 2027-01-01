@@ -311,82 +311,434 @@ export interface IUseChartOptions {
     secondaryYAxis?: () => IChartSecondaryYAxis | undefined
 }
 
+/*********************************************************
+ * IChartYRange
+ *
+ * @description
+ * Value bounds of the Y axis, as computed from the series data.
+ ********************************************************/
 export interface IChartYRange {
+    /*********************************************************
+     * min
+     *
+     * @description
+     * Lowest value of the Y axis.
+     ********************************************************/
     min: number
+    /*********************************************************
+     * max
+     *
+     * @description
+     * Highest value of the Y axis.
+     ********************************************************/
     max: number
 }
 
+/*********************************************************
+ * IChartNormalisedPoint
+ *
+ * @description
+ * Data point in the single shape the path builders read, whether the series entry was
+ * a number or an object.
+ ********************************************************/
 export interface IChartNormalisedPoint {
+    /*********************************************************
+     * x
+     *
+     * @description
+     * Horizontal value: the entry `x`, or its index when the entry is a plain number.
+     ********************************************************/
     x: number | string
+    /*********************************************************
+     * y
+     *
+     * @description
+     * Vertical value of the point.
+     ********************************************************/
     y: number
+    /*********************************************************
+     * z
+     *
+     * @description
+     * Third dimension, used to size the circles of a scatter series.
+     ********************************************************/
     z?: number
+    /*********************************************************
+     * dataIndex
+     *
+     * @description
+     * Position of the point in the series data.
+     ********************************************************/
     dataIndex: number
 }
 
+/*********************************************************
+ * IChartIndexedSeries
+ *
+ * @description
+ * A series paired with its position in the original `series` array.
+ ********************************************************/
 export interface IChartIndexedSeries {
+    /*********************************************************
+     * s
+     *
+     * @description
+     * The series.
+     ********************************************************/
     s: IChartSeries
+    /*********************************************************
+     * i
+     *
+     * @description
+     * Index of the series in the original array, kept when hidden series are filtered
+     * out.
+     ********************************************************/
     i: number
 }
 
+/*********************************************************
+ * IChartPlotRect
+ *
+ * @description
+ * Plotting area in viewBox coordinates, once the padding is removed.
+ ********************************************************/
 export interface IChartPlotRect {
+    /*********************************************************
+     * x0
+     *
+     * @description
+     * Left edge of the plotting area.
+     ********************************************************/
     x0: number
+    /*********************************************************
+     * y0
+     *
+     * @description
+     * Top edge of the plotting area.
+     ********************************************************/
     y0: number
+    /*********************************************************
+     * x1
+     *
+     * @description
+     * Right edge of the plotting area.
+     ********************************************************/
     x1: number
+    /*********************************************************
+     * y1
+     *
+     * @description
+     * Bottom edge of the plotting area.
+     ********************************************************/
     y1: number
+    /*********************************************************
+     * cx
+     *
+     * @description
+     * Horizontal centre of the plotting area.
+     ********************************************************/
     cx: number
+    /*********************************************************
+     * cy
+     *
+     * @description
+     * Vertical centre of the plotting area.
+     ********************************************************/
     cy: number
 }
 
+/*********************************************************
+ * IChartSeriesPathFrame
+ *
+ * @description
+ * Inputs common to the builders that turn one series into SVG shapes.
+ ********************************************************/
 export interface IChartSeriesPathFrame {
+    /*********************************************************
+     * series
+     *
+     * @description
+     * Series being drawn.
+     ********************************************************/
     series: IChartSeries
+    /*********************************************************
+     * seriesIdx
+     *
+     * @description
+     * Index of the series in the `series` array.
+     ********************************************************/
     seriesIdx: number
+    /*********************************************************
+     * color
+     *
+     * @description
+     * Resolved CSS colour of the series.
+     ********************************************************/
     color: string
+    /*********************************************************
+     * kind
+     *
+     * @description
+     * Chart type used to draw this series.
+     ********************************************************/
     kind: TChartType
+    /*********************************************************
+     * normalised
+     *
+     * @description
+     * Data points of the series, all in the same object shape.
+     ********************************************************/
     normalised: Array<IChartNormalisedPoint>
+    /*********************************************************
+     * yFn
+     *
+     * @description
+     * Converts a data value into a vertical pixel coordinate.
+     ********************************************************/
     yFn: (value: number) => number
 }
 
+/*********************************************************
+ * IChartLinePathFrame
+ *
+ * @description
+ * Inputs needed to draw a line or area series.
+ ********************************************************/
 export interface IChartLinePathFrame extends IChartSeriesPathFrame {
+    /*********************************************************
+     * pts
+     *
+     * @description
+     * Pixel coordinates of the points, in drawing order.
+     ********************************************************/
     pts: Array<TPathPoint>
+    /*********************************************************
+     * smoothing
+     *
+     * @description
+     * Smoothing applied to the line.
+     ********************************************************/
     smoothing: TChartSmoothing
+    /*********************************************************
+     * baseline
+     *
+     * @description
+     * Vertical pixel coordinate down to which an area is filled.
+     ********************************************************/
     baseline: number
 }
 
+/*********************************************************
+ * IChartLineGeometry
+ *
+ * @description
+ * Path of a line, with the information needed to close it into an area.
+ ********************************************************/
 export interface IChartLineGeometry {
+    /*********************************************************
+     * dLine
+     *
+     * @description
+     * SVG `d` attribute of the line.
+     ********************************************************/
     dLine: string
+    /*********************************************************
+     * areaMode
+     *
+     * @description
+     * How the area path follows the line: `false` for straight segments, `true` for a
+     * curve, `'monotone'` or `'stepped'`.
+     ********************************************************/
     areaMode: boolean | 'monotone' | 'stepped'
 }
 
+/*********************************************************
+ * IChartBarPathFrame
+ *
+ * @description
+ * Inputs needed to draw the bars or columns of one series.
+ ********************************************************/
 export interface IChartBarPathFrame extends IChartSeriesPathFrame {
+    /*********************************************************
+     * plot
+     *
+     * @description
+     * Plotting area the bars are laid out in.
+     ********************************************************/
     plot: IChartPlotRect
+    /*********************************************************
+     * groupCount
+     *
+     * @description
+     * Number of slots along the category axis.
+     ********************************************************/
     groupCount: number
+    /*********************************************************
+     * visibleCount
+     *
+     * @description
+     * Number of visible series sharing each slot.
+     ********************************************************/
     visibleCount: number
+    /*********************************************************
+     * visibleIdxInGroup
+     *
+     * @description
+     * Rank of this series among the visible ones, which places its bar inside the
+     * slot.
+     ********************************************************/
     visibleIdxInGroup: number
+    /*********************************************************
+     * stacked
+     *
+     * @description
+     * Stacks the series in one bar per slot instead of placing them side by side.
+     ********************************************************/
     stacked: boolean
+    /*********************************************************
+     * isPercent
+     *
+     * @description
+     * Draws each stack as percentages of its total.
+     ********************************************************/
     isPercent: boolean
+    /*********************************************************
+     * stackOffsets
+     *
+     * @description
+     * Value already stacked below this series, one entry per data point.
+     ********************************************************/
     stackOffsets: Array<number>
+    /*********************************************************
+     * percentShares
+     *
+     * @description
+     * Share of each data point in its stack, used in percent mode.
+     ********************************************************/
     percentShares?: Array<number>
+    /*********************************************************
+     * yRange
+     *
+     * @description
+     * Value bounds of the Y axis.
+     ********************************************************/
     yRange: IChartYRange
 }
 
+/*********************************************************
+ * IChartScatterPathFrame
+ *
+ * @description
+ * Inputs needed to draw a scatter series.
+ ********************************************************/
 export interface IChartScatterPathFrame extends IChartSeriesPathFrame {
+    /*********************************************************
+     * plot
+     *
+     * @description
+     * Plotting area the points are projected into.
+     ********************************************************/
     plot: IChartPlotRect
+    /*********************************************************
+     * scatterSeries
+     *
+     * @description
+     * All the scatter series, so they share the same X and size scales.
+     ********************************************************/
     scatterSeries: Array<IChartSeries>
 }
 
+/*********************************************************
+ * IChartRadarPathFrame
+ *
+ * @description
+ * Inputs needed to draw a radar series.
+ ********************************************************/
 export interface IChartRadarPathFrame extends IChartSeriesPathFrame {
+    /*********************************************************
+     * plot
+     *
+     * @description
+     * Plotting area that gives the centre and radius of the radar.
+     ********************************************************/
     plot: IChartPlotRect
+    /*********************************************************
+     * axes
+     *
+     * @description
+     * Number of radar spokes.
+     ********************************************************/
     axes: number
+    /*********************************************************
+     * yRange
+     *
+     * @description
+     * Value bounds mapped from the centre to the outer edge.
+     ********************************************************/
     yRange: IChartYRange
 }
 
+/*********************************************************
+ * IChartPieFrame
+ *
+ * @description
+ * Inputs needed to draw a pie or donut, with one ring per visible series.
+ ********************************************************/
 export interface IChartPieFrame {
+    /*********************************************************
+     * series
+     *
+     * @description
+     * All the series, used to find the original index of each ring.
+     ********************************************************/
     series: Array<IChartSeries>
+    /*********************************************************
+     * pieSeriesList
+     *
+     * @description
+     * Series drawn as rings, from the inside out.
+     ********************************************************/
     pieSeriesList: Array<IChartSeries>
+    /*********************************************************
+     * plot
+     *
+     * @description
+     * Plotting area that gives the centre and radius of the pie.
+     ********************************************************/
     plot: IChartPlotRect
+    /*********************************************************
+     * isDonut
+     *
+     * @description
+     * Leaves a hole in the middle of the chart.
+     ********************************************************/
     isDonut: boolean
+    /*********************************************************
+     * donutHoleSize
+     *
+     * @description
+     * Radius of the hole as a fraction of the outer radius.
+     ********************************************************/
     donutHoleSize: number
+    /*********************************************************
+     * scheme
+     *
+     * @description
+     * Colours cycled over the slices of series that set no colour.
+     ********************************************************/
     scheme: Array<TIntent | TAnyString>
+    /*********************************************************
+     * hidden
+     *
+     * @description
+     * Slice labels switched off in the legend; applies when a single ring is shown.
+     ********************************************************/
     hidden: Set<string>
+    /*********************************************************
+     * categories
+     *
+     * @description
+     * Labels of the slices.
+     ********************************************************/
     categories: Array<string>
 }

@@ -14,18 +14,16 @@
 // Module-level cache so every component sees the same answers.
 const _cache = new Map<string, boolean>()
 
-/**
- * Run `CSS.supports(query)` with safe handling of:
- *   - SSR / non-browser environments (returns false)
- *   - older browsers without CSS.supports (returns false)
- *   - parens-vs-paren-less queries (Selector queries need `selector(...)`,
- *     not all engines accept `display: grid` without parens — we let the
- *     caller phrase the query)
- *   - `@supports`-style boolean expressions (we DO NOT split — the caller
- *     is responsible for using a query CSS.supports accepts)
+/*********************************************************
+ * rawSupports
  *
- * Results are cached.
- */
+ * @description
+ * Cached `CSS.supports()` that returns `false` during server
+ * rendering or when unsupported.
+ *
+ * @param query Query accepted by `CSS.supports`.
+ * @returns Whether the browser supports it.
+ ********************************************************/
 export function rawSupports (query: string): boolean {
     if (typeof window === 'undefined' || typeof CSS === 'undefined' || !CSS.supports) {
         return false
@@ -43,12 +41,16 @@ export function rawSupports (query: string): boolean {
     return result
 }
 
-/**
- * Test-only helper — clear the shared `CSS.supports` cache.
- * Not part of the public API; consumers must not depend on it.
+/*********************************************************
+ * resetSupportsCache
+ *
+ * @description
+ * Clears the `CSS.supports` result cache; meant for tests.
  *
  * @internal
- */
+ *
+ * @returns Nothing.
+ ********************************************************/
 export function resetSupportsCache () {
     _cache.clear()
 }

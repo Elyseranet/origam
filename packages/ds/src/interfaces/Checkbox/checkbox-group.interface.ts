@@ -15,28 +15,8 @@ import type { ISelectionControlGroupProps } from '../SelectionControl/selection-
  * ICheckboxGroupProps
  *
  * @description
- * Props for `<OrigamCheckboxGroup>` — the checkbox counterpart of
- * `<OrigamRadioGroup>`.
- *
- * @description
- * Created on 2026-09-02 from the user's own remark on row L53 of the
- * inspection grid: *« il faut créer un composant OrigamCheckboxGroup qui
- * est l'équivalent du composant OrigamRadioGroup mais avec la props
- * multiple car les checkbox peuvent être multiple »*.
- *
- * @description
- * ⛔ THE ONE STRUCTURAL DIFFERENCE WITH `IRadioGroupProps`. RadioGroup
- * `Omit`s `multiple` from `ISelectionControlGroupProps` and hardcodes
- * `:multiple="false"` in its template — correct, since radio semantics are
- * "exactly one of". A checkbox group is the opposite: selecting several is
- * the normal case. `multiple` is therefore kept and exposed here, and
- * defaults to `true`.
- *
- * @description
- * Setting `multiple={false}` is still legitimate — it yields a group of
- * checkboxes behaving as an exclusive choice, which some designs use for a
- * "none of the above" style toggle list. Nothing forbids it; it is simply
- * not the default.
+ * Props of `<OrigamCheckboxGroup>`, the checkbox counterpart of `<OrigamRadioGroup>`:
+ * it allows several selected values, since `multiple` defaults to `true`.
  ********************************************************/
 export interface ICheckboxGroupProps extends ICommonsComponentProps, TCheckboxGroupInheritedProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IInputProps, Partial<ISelectionControlGroupProps> {
 
@@ -75,7 +55,26 @@ export interface ICheckboxGroupEmits extends ICommonsComponentEmits {}
  * `#item` name is not mistaken for a bug.
  ********************************************************/
 export interface ICheckboxGroupSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * The checkboxes of the group. Receives the input state: ids, disabled, read-only
+     * and validity.
+     ********************************************************/
     default?: (data: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
+    /*********************************************************
+     * label
+     *
+     * @description
+     * Replaces the label of the group. Receives `label` and `required`.
+     ********************************************************/
     label?: (data: { label?: string, required?: boolean }) => any
+    /*********************************************************
+     * item
+     *
+     * @description
+     * Receives the same group state as `default`, not one item.
+     ********************************************************/
     item?: (data: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
 }

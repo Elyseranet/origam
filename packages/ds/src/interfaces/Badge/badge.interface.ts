@@ -65,6 +65,18 @@ export interface IBadgeEmits extends IAdjacentEmits, IHoverEmits {}
 
 /** Slot signatures for `<OrigamBadge>`. */
 export interface IBadgeSlots extends IAdjacentSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Element the badge is attached to.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * badge
+     *
+     * @description
+     * Replaces the content of the badge.
+     ********************************************************/
     badge?: () => any
 }

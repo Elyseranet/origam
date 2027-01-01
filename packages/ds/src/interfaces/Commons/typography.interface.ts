@@ -38,13 +38,13 @@ export interface ITypographyProps {
      * When unset, the component keeps its theme font-family.
      */
     fontFamily?: TFontFamilyValue
-    /**
-     * Font size token. Maps to `--origam-font__size---{fontSize}`
-     * (xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a
-     * free CSS length (`0.9375rem`) emitted verbatim — also settable from a
-     * theme's `components` block (#1104).
-     * When unset, the component keeps its theme / density font-size.
-     */
+    /*********************************************************
+     * fontSize
+     *
+     * @description
+     * Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the
+     * component keeps its theme and density size.
+     ********************************************************/
     fontSize?: TFontSizeValue
     /**
      * Font weight token. Maps to `--origam-font__weight---{fontWeight}`
@@ -68,55 +68,15 @@ export interface ITypographyProps {
      * fontStyle
      *
      * @description
-     * Style de fonte, emis LITTERALEMENT dans
-     * `--origam-{prefix}---font-style`. Seul membre PASSTHROUGH de cette
-     * interface : les cinq autres props sont des cles de token que
-     * `useTypography` enveloppe en `var(--origam-font__{groupe}---{valeur})`.
-     *
-     * @description
-     * ⛔ POURQUOI PAS UN TOKEN. `italic` / `normal` / `oblique` sont des
-     * MOTS-CLES CSS, pas les echelons d'une echelle de design : il n'existe
-     * aucun groupe `--origam-font__style---*` dans `primitive.css` (verifie,
-     * zero occurrence) et il n'en faut pas. Enveloppee, la valeur sortirait
-     * en `var(--origam-font__style---italic)`, un nom que nulle feuille ne
-     * declare — donc rien ne peindrait.
-     *
-     * @description
-     * Type `string` volontairement large, par coherence avec
-     * `IBorderProps.borderStyle` / `borderColor`, les deux autres
-     * passthrough de mot-cle CSS des interfaces Commons. Laisse passer
-     * `oblique 10deg`, qu'une union fermee rejetterait.
-     *
-     * @description
-     * ⚠️ N'a d'EFFET que si la SCSS du composant lit le var GENERIQUE
-     * `--origam-{prefix}---font-style`. Mesure a l'ajout : un seul composant
-     * le fait — `OrigamBlockquote`
-     * (`--origam-blockquote---resolved-font-style` retombe dessus).
-     * @description
-     * ⛔ `OrigamBracketCompetitor` ne compte PAS, et la nuance vaut d'etre
-     * lue : il lit `--origam-bracket-competitor--pending---font-style`, un
-     * var de MODIFICATEUR D'ETAT (double tiret `--pending---`), pas le
-     * generique que `useTypography(props, 'bracket-competitor')` emet. La
-     * prop y type-check et emet sa variable sans rien peindre — meme cas
-     * que `fontFamily` sur Btn. Ne pas ajouter de regle SCSS pour lui
-     * forcer un effet sans le signaler.
+     * CSS `font-style` keyword, such as `italic`, applied as is.
      ********************************************************/
     fontStyle?: string
     /*********************************************************
      * textTransform
      *
      * @description
-     * Casse du texte (`none` · `uppercase` · `lowercase` · `capitalize`),
-     * emise LITTERALEMENT dans `--origam-{prefix}---text-transform`.
-     * Second membre PASSTHROUGH : `text-transform` est un mot-cle CSS, pas
-     * un echelon d'echelle, et aucun groupe `--origam-font__textTransform---*`
-     * n'existe.
-     *
-     * @description
-     * ⚠️ N'a d'EFFET que si la SCSS du composant lit le var GENERIQUE
-     * `--origam-{prefix}---text-transform`. Adoptants : `OrigamChip`, `OrigamTitle`, `OrigamTextMask`, `OrigamBlockquote`.
-     * Ne pas ajouter la prop a un autre composant sans cabler sa SCSS ET
-     * prouver l'effet en navigateur.
+     * CSS `text-transform` keyword (`none`, `uppercase`, `lowercase`, `capitalize`).
+     * Honoured by Chip, Title, TextMask and Blockquote.
      ********************************************************/
     textTransform?: TTextTransform
 }

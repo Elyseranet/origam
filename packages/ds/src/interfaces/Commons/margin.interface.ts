@@ -67,7 +67,29 @@ export interface IMarginProps {
      * targets, and is beaten by the matching PHYSICAL prop.
      ********************************************************/
     marginInlineStart?: TBoxValue
+    /*********************************************************
+     * marginInlineEnd
+     *
+     * @description
+     * Margin of the inline-end side: right in left-to-right text, left in
+     * right-to-left. Overrides `margin` and `marginInline`; `marginRight` overrides
+     * it.
+     ********************************************************/
     marginInlineEnd?: TBoxValue
+    /*********************************************************
+     * marginBlockStart
+     *
+     * @description
+     * Margin of the block-start side (top in horizontal writing). Overrides `margin`
+     * and `marginBlock`; `marginTop` overrides it.
+     ********************************************************/
     marginBlockStart?: TBoxValue
+    /*********************************************************
+     * marginBlockEnd
+     *
+     * @description
+     * Margin of the block-end side (bottom in horizontal writing). Overrides `margin`
+     * and `marginBlock`; `marginBottom` overrides it.
+     ********************************************************/
     marginBlockEnd?: TBoxValue
 }

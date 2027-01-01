@@ -4,64 +4,95 @@ import OrigamTextField from '../../components/TextField/OrigamTextField.vue'
 import { MASK_TOKEN_KIND, TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
 import type { TAnyString } from '../Commons/commons.type'
 
+/*********************************************************
+ * TTextFieldType
+ *
+ * @description
+ * Native input type of a text field.
+ ********************************************************/
 export type TTextFieldType = `${TEXT_FIELD_TYPE}`
 
+/*********************************************************
+ * TTextFieldInputMode
+ *
+ * @description
+ * Value of the native `inputmode` attribute, which picks the virtual keyboard.
+ ********************************************************/
 export type TTextFieldInputMode = 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'
 
 /*********************************************************
- * TTextFieldAutocapitalize / TTextFieldEnterKeyHint
+ * TTextFieldAutocapitalize
  *
  * @description
- * Valeurs HTML des attributs `autocapitalize` et `enterkeyhint`, relayes
- * tels quels a l'`<input>` natif (#1857).
+ * Value of the native `autocapitalize` attribute, passed to the input as is.
  ********************************************************/
 export type TTextFieldAutocapitalize = 'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters'
 
+/*********************************************************
+ * TTextFieldEnterKeyHint
+ *
+ * @description
+ * Value of the native `enterkeyhint` attribute, which labels the Enter key of
+ * the virtual keyboard.
+ ********************************************************/
 export type TTextFieldEnterKeyHint = 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'
 
+/*********************************************************
+ * TOrigamTextField
+ *
+ * @description
+ * Instance type of `<OrigamTextField>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamTextField = InstanceType<typeof OrigamTextField>
 
 
-/**
- * Discriminated union of every curated mask preset shipped
- * with origam. New presets must be added to
- * `BUILT_IN_PATTERN` AND `BUILT_IN_PATTERNS` (const map).
- */
+/*********************************************************
+ * TBuiltInPattern
+ *
+ * @description
+ * Name of a mask preset shipped with the DS.
+ ********************************************************/
 export type TBuiltInPattern = typeof BUILT_IN_PATTERN[keyof typeof BUILT_IN_PATTERN]
 
-/**
- * Accepted value for the `OrigamTextField.mask` prop and the
- * `useMask` first arg. Either a built-in preset key, a raw
- * pattern string (with `#`, `A`, `*`, literals), or a full
- * options object.
- */
+/*********************************************************
+ * TMask
+ *
+ * @description
+ * Value of the `mask` prop: a preset name, a pattern (`#` digit, `A` letter,
+ * `*` any), an options object or `null`.
+ ********************************************************/
 export type TMask = TBuiltInPattern | TAnyString | IMaskOptions | null
 
-/**
- * Token kinds recognised by the in-house token-walker.
+/*********************************************************
+ * TMaskTokenKind
  *
- * - `digit`    : consumer slot, accepts `[0-9]` only.    (`#`)
- * - `letter`   : consumer slot, accepts `[a-zA-Z]` only. (`A`)
- * - `any`      : consumer slot, accepts any character.   (`*`)
- * - `literal`  : emitted as-is, does NOT consume the
- *                input character.
- */
+ * @description
+ * Kind of a mask token: `digit`, `letter` and `any` consume one typed
+ * character, `literal` is written as is.
+ ********************************************************/
 export type TMaskTokenKind = `${MASK_TOKEN_KIND}`
 
-/**
- * Built-in validator name (string) — recognised by
- * `validatePattern`.
- */
+/*********************************************************
+ * TPatternValidatorName
+ *
+ * @description
+ * Name of a built-in validator.
+ ********************************************************/
 export type TPatternValidatorName = typeof PATTERN_VALIDATOR[keyof typeof PATTERN_VALIDATOR]
 
-/**
- * User-supplied validator function — receives the UNMASKED
- * value and returns `true` if it passes business rules.
- */
+/*********************************************************
+ * TPatternValidatorFn
+ *
+ * @description
+ * Your own validator: receives the unmasked value and returns `true` when
+ * valid.
+ ********************************************************/
 export type TPatternValidatorFn = (unmasked: string) => boolean
 
-/**
- * Validator passed to `useMask` / accepted by `resolveMaskConfig`.
- * Either a registered name, or an arbitrary function.
- */
+/*********************************************************
+ * TPatternValidator
+ *
+ * @description
+ * Validator of a masked value: a built-in name or a function.
+ ********************************************************/
 export type TPatternValidator = TPatternValidatorName | TPatternValidatorFn

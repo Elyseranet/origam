@@ -139,6 +139,9 @@ function composeLayerTransform (
  *     onLeave: () => console.log('leave')
  * })
  * ```
+ *
+ * @param options Reactive settings and hooks of the parallax, such
+ * as `easing` and `origin`.
  ********************************************************/
 export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     const { supports } = useCssSupport()

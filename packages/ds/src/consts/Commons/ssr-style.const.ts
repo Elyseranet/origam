@@ -3,41 +3,37 @@ import type { InjectionKey } from 'vue'
 import type { ISsrStyleCollector } from '../../interfaces/Commons/style.interface'
 
 /*********************************************************
- * ORIGAM_SSR_STYLES_KEY / SSR_STYLE_TAG_PREFIX (#1092)
+ * ORIGAM_SSR_STYLES_KEY
  *
  * @description
- * Provide/inject key for the per-app collector the server render fills with
- * every `useStyle()` rule. Global symbol, like the other origam keys, so two
- * bundles of the library interoperate. `createOrigam()` provides it ONLY when
- * there is no `document`: on the client `inject()` returns `null` and
- * `useStyle` takes the DOM path.
- *
- * @description
- * Prefix of the `id` of the `<style>` tag a `useStyle()` instance owns,
- * followed by the instance's `useId()` value, so the tag the server renders
- * and the tag the client looks up at mount carry the SAME id.
+ * Injection key of the collector that gathers component styles
+ * during server rendering.
  ********************************************************/
 export const ORIGAM_SSR_STYLES_KEY: InjectionKey<ISsrStyleCollector> = Symbol.for('origam:ssr-styles')
 
+/*********************************************************
+ * SSR_STYLE_TAG_PREFIX
+ *
+ * @description
+ * Prefix of the `id` of the `<style>` tags created by the library.
+ ********************************************************/
 export const SSR_STYLE_TAG_PREFIX = 'origam-style-'
 
 /*********************************************************
- * SHARED_STYLE_TAG_ID (#1904)
+ * SHARED_STYLE_TAG_ID
  *
  * @description
- * Id of the one `<style>` that holds every `useStyle()` rule of a document on
- * the client. Starts with `SSR_STYLE_TAG_PREFIX` so a lookup of the origam
- * style tags keeps finding it.
+ * Id of the single `<style>` tag holding the component style rules
+ * of a document.
  ********************************************************/
 export const SHARED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}shared`
 
 /*********************************************************
- * SSR_ADOPTED_STYLE_TAG_ID (#1904)
+ * SSR_ADOPTED_STYLE_TAG_ID
  *
  * @description
- * The server renders ONE `<style id="origam-style-shared">` holding every
- * rule. The client renames it to this id when it adopts it, so the sheet it
- * writes itself can take `SHARED_STYLE_TAG_ID`.
+ * Id given on the client to the `<style>` tag rendered by the
+ * server.
  ********************************************************/
 export const SSR_ADOPTED_STYLE_TAG_ID = `${SSR_STYLE_TAG_PREFIX}server`
 

@@ -29,24 +29,36 @@ export interface IStyleTagOptions extends IConfigurableDocument {
 }
 
 /*********************************************************
- * ISsrStyleEntry / ISsrStyleCollector (#1092)
+ * ISsrStyleEntry
  *
  * @description
- * `ISsrStyleEntry` is one `useStyle()` rule resolved for the server render:
- * `id` is the DOM id of the `<style>` tag it belongs to, `css` the
- * `#element-id { … }` rule, already safe to embed in a `<style>`.
- *
- * @description
- * `ISsrStyleCollector` is the per-app registry of those rules. Rules are
- * registered as GETTERS and read at collection time, so a value a later pass
- * of the render settled on is what ships.
+ * One style rule produced by `useStyle` during server rendering.
  ********************************************************/
 export interface ISsrStyleEntry {
+    /*********************************************************
+     * id
+     *
+     * @description
+     * DOM id of the `<style>` tag the rule belongs to.
+     ********************************************************/
     id: string
 
+    /*********************************************************
+     * css
+     *
+     * @description
+     * The CSS rule, already safe to embed in a `<style>` tag.
+     ********************************************************/
     css: string
 }
 
+/*********************************************************
+ * ISsrStyleCollector
+ *
+ * @description
+ * Per-app registry of the style rules of a server render. Rules are read when
+ * collected, so the values of the last render pass are the ones shipped.
+ ********************************************************/
 export interface ISsrStyleCollector {
     add (id: string, css: () => string): void
 
@@ -54,25 +66,57 @@ export interface ISsrStyleCollector {
 }
 
 /*********************************************************
- * ISharedStyleRule / ISharedStyleSheet (#1904)
+ * ISharedStyleRule
  *
  * @description
- * The single `<style>` every `useStyle()` rule of a document lives in.
- * `rules` mirrors the sheet's order, so the index `deleteRule` needs is found
- * by a plain array scan instead of walking `CSSRuleList`. `byCss` keys a rule
- * by its full text: instances that produce the same text share one rule, and
- * `count` says how many still hold it.
+ * A CSS rule of the shared `<style>` element, with the number of instances using it.
  ********************************************************/
 export interface ISharedStyleRule {
+    /*********************************************************
+     * rule
+     *
+     * @description
+     * The rule inserted in the stylesheet.
+     ********************************************************/
     rule: CSSRule
 
+    /*********************************************************
+     * count
+     *
+     * @description
+     * Number of instances that still use the rule.
+     ********************************************************/
     count: number
 }
 
+/*********************************************************
+ * ISharedStyleSheet
+ *
+ * @description
+ * The single `<style>` element that holds every `useStyle` rule of the document.
+ ********************************************************/
 export interface ISharedStyleSheet {
+    /*********************************************************
+     * el
+     *
+     * @description
+     * The `<style>` element.
+     ********************************************************/
     el: HTMLStyleElement
 
+    /*********************************************************
+     * rules
+     *
+     * @description
+     * Inserted rules, in the order of the stylesheet.
+     ********************************************************/
     rules: CSSRule[]
 
+    /*********************************************************
+     * byCss
+     *
+     * @description
+     * Rules indexed by their CSS text, so identical rules are shared.
+     ********************************************************/
     byCss: Map<string, ISharedStyleRule>
 }

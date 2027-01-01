@@ -54,13 +54,14 @@ import type { TAnyString } from '../../types/Commons/commons.type'
  * Issue #550, critere C1.
  ********************************************************/
 export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IDimensionProps, IUseAudioProps {
-    /**
-     * @deprecated Use `duration` instead. `animationDuration` is kept as a
-     * silent alias for backwards-compat and will be removed in v3.0.0.
-     * When both are passed, `animationDuration` wins so existing consumers
-     * relying on the old prop name keep their behaviour, but a one-shot
-     * console warning is emitted at runtime to flag the migration.
-     */
+    /*********************************************************
+     * animationDuration
+     *
+     * @description
+     * Deprecated alias of `duration` (ms), removed in v3.0.0. It wins over
+     * `duration` when both are set.
+     * @deprecated Use `duration` instead.
+     ********************************************************/
     animationDuration?: number
     /**
      * Easing curve. Accepts either:
@@ -140,6 +141,12 @@ export interface IParallaxEmits {
 
 /** Slot signatures for `<OrigamParallax>`. */
 export interface IParallaxSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Layers or elements of the scene, or plain content moved as a single layer.
+     ********************************************************/
     default?: () => any
 }
 
@@ -170,25 +177,49 @@ export interface IParallaxProvide {
  * separate to avoid coupling the two APIs).
  */
 export interface IParallaxLayerProvide {
+    /*********************************************************
+     * direction
+     *
+     * @description
+     * Direction of the movement set on the host.
+     ********************************************************/
     direction: Ref<TParallaxDirection>
+    /*********************************************************
+     * easing
+     *
+     * @description
+     * Easing set on the host.
+     ********************************************************/
     easing: Ref<TParallaxEasing | TAnyString>
+    /*********************************************************
+     * disabled
+     *
+     * @description
+     * Whether the effect is turned off on the host.
+     ********************************************************/
     disabled: Ref<boolean>
-    /**
-     * Live scroll progress, normalised to `[0, 1]`. `0` = host just entered
-     * the viewport, `1` = host just left.
-     */
+    /*********************************************************
+     * progress
+     *
+     * @description
+     * Scroll progress from 0 (host entering the viewport) to 1 (host leaving
+     * it).
+     ********************************************************/
     progress: Ref<number>
-    /**
-     * Live mouse-ratio for `direction="both"` on `event="move"` —
-     * `{ x: 0..1, y: 0..1 }`. Falls back to `{ x: 0.5, y: 0.5 }` when no
-     * mouse data is available.
-     */
+    /*********************************************************
+     * mouseRatio
+     *
+     * @description
+     * Pointer position over the host, each axis from 0 to 1.
+     ********************************************************/
     mouseRatio: Ref<{ x: number, y: number }>
-    /**
-     * Whether the runtime is using the CSS scroll-driven path (true) or the
-     * JS rAF fallback (false). Layers may opt out of the JS work when the
-     * CSS path is active.
-     */
+    /*********************************************************
+     * cssScrollDriven
+     *
+     * @description
+     * Whether the CSS scroll-driven path is running instead of the JavaScript
+     * loop.
+     ********************************************************/
     cssScrollDriven: Ref<boolean>
     /*********************************************************
      * cssEligible (#1603)
@@ -200,24 +231,34 @@ export interface IParallaxLayerProvide {
      * browser feature test.
      ********************************************************/
     cssEligible: Ref<boolean>
-    /**
-     * Whether `prefers-reduced-motion: reduce` is honoured — layers MUST
-     * stay at offset 0 when this is true.
-     */
+    /*********************************************************
+     * reducedMotion
+     *
+     * @description
+     * Whether the user prefers reduced motion; layers then stay still.
+     ********************************************************/
     reducedMotion: Ref<boolean>
-    /**
-     * Register / unregister a layer with the parent. The parent reads the
-     * registry to compute and apply per-layer transforms each frame.
-     */
+    /*********************************************************
+     * register
+     *
+     * @description
+     * Adds a layer to the host.
+     ********************************************************/
     register: (layer: IParallaxLayerRegistry) => void
+    /*********************************************************
+     * unregister
+     *
+     * @description
+     * Removes a layer from the host.
+     ********************************************************/
     unregister: (id: symbol) => void
-    /**
-     * Patches a REGISTERED layer's `speed`/`offsetX`/`offsetY` in place —
-     * see #449. `register()` only runs once, at mount; without this, a
-     * reactive change to those props after mount never reaches the
-     * running rAF loop / CSS scroll-driven animation, which both read the
-     * registry entry directly rather than through Vue reactivity.
-     */
+    /*********************************************************
+     * update
+     *
+     * @description
+     * Updates the speed, offsets and pointer amplitudes of a registered layer in
+     * place.
+     ********************************************************/
     update: (id: symbol, patch: Pick<IParallaxLayerRegistry, 'speed' | 'offsetX' | 'offsetY' | 'mouseX' | 'mouseY'>) => void
 }
 
@@ -225,27 +266,80 @@ export interface IParallaxLayerProvide {
  * Options consumed by `useParallaxRuntime`.
  ********************************************************/
 export interface IUseParallaxRuntimeOptions {
-    target: Ref<HTMLElement | undefined>
-    direction: Ref<TParallaxDirection>
-    easing: Ref<TParallaxEasing | TAnyString>
-    threshold: Ref<number>
-    disabled: Ref<boolean>
     /*********************************************************
-     * origin / wantsProgress (#1603)
+     * target
      *
      * @description
-     * `origin`: scroll origin, `viewport` when omitted. `wantsProgress`: whether a
-     * `@scroll-progress` listener is attached, which keeps the scroll listeners
-     * alive under `prefers-reduced-motion`.
+     * Host element being observed.
+     ********************************************************/
+    target: Ref<HTMLElement | undefined>
+    /*********************************************************
+     * direction
+     *
+     * @description
+     * Direction of the movement.
+     ********************************************************/
+    direction: Ref<TParallaxDirection>
+    /*********************************************************
+     * easing
+     *
+     * @description
+     * Easing of the movement.
+     ********************************************************/
+    easing: Ref<TParallaxEasing | TAnyString>
+    /*********************************************************
+     * threshold
+     *
+     * @description
+     * Share of the host (0 to 1) that must be visible before the effect starts.
+     ********************************************************/
+    threshold: Ref<number>
+    /*********************************************************
+     * disabled
+     *
+     * @description
+     * Turns the effect off.
+     ********************************************************/
+    disabled: Ref<boolean>
+    /*********************************************************
+     * origin
+     *
+     * @description
+     * Point the scroll offset is measured from. Defaults to `viewport`.
      ********************************************************/
     origin?: Ref<TParallaxOrigin>
+    /*********************************************************
+     * wantsProgress
+     *
+     * @description
+     * Tells whether a `@scroll-progress` listener is attached, which keeps the
+     * scroll listeners active under reduced motion.
+     ********************************************************/
     wantsProgress?: () => boolean
     /**
      * Fallback speed used when `slot=default` carries raw content (no
      * `<OrigamParallaxLayer>`). Mirrors `IParallaxProps.speed`.
      */
     speed: Ref<number>
+    /*********************************************************
+     * onEnter
+     *
+     * @description
+     * Called when the host enters the viewport.
+     ********************************************************/
     onEnter?: () => void
+    /*********************************************************
+     * onLeave
+     *
+     * @description
+     * Called when the host leaves the viewport.
+     ********************************************************/
     onLeave?: () => void
+    /*********************************************************
+     * onProgress
+     *
+     * @description
+     * Called with the scroll progress, from 0 to 1.
+     ********************************************************/
     onProgress?: (progress: number) => void
 }

@@ -15,6 +15,12 @@ import type { IInternalDataTableHeader } from './data-table-header.interface'
  * file.
  ********************************************************/
 export interface IDataTableHeadersCellProps extends ICommonsComponentProps, IColorProps, IHeaderCellProps {
+    /*****************************************************
+     * headers
+     *
+     * @description
+     * Header rows to render, each one a list of column definitions.
+     ****************************************************/
     headers: Array<Array<IInternalDataTableHeader>>
 }
 
@@ -22,10 +28,8 @@ export interface IDataTableHeadersCellProps extends ICommonsComponentProps, ICol
  * IDataTableHeadersCellSlots
  *
  * @description
- * `<OrigamDataTableHeadersCell>` owns no slot CONTENT — it is a repeater
- * over `headers` — but it is a link in the `header.{key}` relay, so it
- * must declare the family to hand it to
- * `<origam-data-table-header-cell>`, which renders it.
+ * Slots of `<OrigamDataTableHeadersCell>`: the per-column `header.{key}`
+ * slots, forwarded to each header cell.
  ********************************************************/
 export interface IDataTableHeadersCellSlots {
     [key: `header.${string}`]: ((props: IDataTableHeaderCellColumnSlot) => any) | undefined

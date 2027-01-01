@@ -5,15 +5,40 @@ import type {
 
 import type { ITextareaRichActiveState } from './textarea-field-rich.interface'
 
-/**
- * Props for the internal `<OrigamTextareaFieldRichToolbar>` sub-component. Kept
- * private to the package (exposed via the `OrigamTextareaField` slots)
- * so we can iterate on the API without breaking external consumers.
- */
+/*********************************************************
+ * ITextareaFieldRichToolbarProps
+ *
+ * @description
+ * Props of the internal formatting toolbar of `<OrigamTextareaField>`.
+ ********************************************************/
 export interface ITextareaFieldRichToolbarProps {
+    /*********************************************************
+     * items
+     *
+     * @description
+     * Formatting commands to show, in order.
+     ********************************************************/
     items: ReadonlyArray<TTextareaToolbarCommand>
+    /*********************************************************
+     * active
+     *
+     * @description
+     * Formats active at the caret, used to mark the buttons as pressed.
+     ********************************************************/
     active: ITextareaRichActiveState
+    /*********************************************************
+     * position
+     *
+     * @description
+     * Position of the toolbar. Defaults to `top`.
+     ********************************************************/
     position?: TTextareaToolbarPosition
+    /*********************************************************
+     * disabled
+     *
+     * @description
+     * Disables the toolbar buttons.
+     ********************************************************/
     disabled?: boolean
 }
 

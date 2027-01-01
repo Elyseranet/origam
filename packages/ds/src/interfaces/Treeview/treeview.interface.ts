@@ -38,6 +38,12 @@ export interface ITreeviewProps extends ICommonsComponentProps, IColorProps, IBg
     expandedValue?: string[]
     selectMode?: TTreeviewSelectMode
     selectableNodes?: TTreeviewSelectableNodes
+    /*********************************************************
+     * mandatory
+     *
+     * @description
+     * Prevents unselecting the last selected node.
+     ********************************************************/
     mandatory?: boolean
     showLines?: boolean
     expandOnClick?: boolean
@@ -69,6 +75,13 @@ export interface ITreeviewEmits {
  * it through every recursion level.
  ********************************************************/
 export interface ITreeviewSlots {
+    /*********************************************************
+     * node
+     *
+     * @description
+     * Extra content under each node row; receives the node, its depth and its
+     * state.
+     ********************************************************/
     node?: (props: {
         node: ITreeviewNode
         depth: number

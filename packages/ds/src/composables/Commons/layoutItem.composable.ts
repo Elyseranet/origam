@@ -15,6 +15,9 @@ import { getCurrentInstance, getUid } from '../../utils/Commons/getCurrentInstan
  * Independent from `useLayout` / `useCreateLayout` at the call level
  * (no direct function dependency) — the three only share the
  * `ORIGAM_LAYOUT_KEY` provide/inject contract.
+ *
+ * @param options Reactive description of the item: id, order,
+ * position, sizes and active state.
  ********************************************************/
 export function useLayoutItem (options: {
     id: string | undefined

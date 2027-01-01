@@ -24,7 +24,19 @@ export interface IWizardFormProps extends
     Pick<ILoaderProps, 'loading'>,
     Pick<IStepperProps, 'items' | 'clickable' | 'orientation' | 'showConnectors' | 'color' | 'size' | 'density'>,
     Pick<IFormProps, 'disabled' | 'readonly' | 'validateOn' | 'fastFail'> {
+    /*********************************************************
+     * modelValue
+     *
+     * @description
+     * Values of all steps, merged into one object (`v-model`).
+     ********************************************************/
     modelValue?: TWizardFormValues
+    /*********************************************************
+     * step
+     *
+     * @description
+     * Index of the active step, starting at 0.
+     ********************************************************/
     step?: number
 }
 
@@ -40,9 +52,33 @@ export interface IWizardFormEmits {
     (e: 'submit', value: TWizardFormValues): void
 }
 
+/*********************************************************
+ * IWizardFormStepSlotProps
+ *
+ * @description
+ * Scope of a `step-{index}` slot.
+ ********************************************************/
 export interface IWizardFormStepSlotProps {
+    /*********************************************************
+     * index
+     *
+     * @description
+     * Index of the step.
+     ********************************************************/
     index: number
+    /*********************************************************
+     * values
+     *
+     * @description
+     * Current values of all steps.
+     ********************************************************/
     values: TWizardFormValues
+    /*********************************************************
+     * update
+     *
+     * @description
+     * Merges a patch into the values.
+     ********************************************************/
     update: (patch: TWizardFormValues) => void
 }
 

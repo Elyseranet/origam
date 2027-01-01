@@ -36,25 +36,30 @@ export interface IExpansionPanelProps extends ITagProps, ICommonsComponentProps,
  * IExpansionPanelGroupItemProvide
  *
  * @description
- * Shape provided under `ORIGAM_EXPANSION_PANEL_KEY` — the single panel's
- * own group registration (`IGroupItemProvide`, from `useGroupItem`), PLUS
- * two mutable slots (`headerId` / `contentId`) that let the header and
- * content cross-reference each other's REAL resolved DOM id for
- * `aria-controls` / `aria-labelledby`. Each is written by its own owner
- * (`<OrigamExpansionPanelHeader>` / `<OrigamExpansionPanelContent>`
- * respectively) and read by the other.
- * @description
- * Neither `<OrigamExpansionPanelHeader>` nor `<OrigamExpansionPanelContent>`
- * self-registers into a group — both merely `inject` this SAME shared
- * object (re-provided as-is by `<OrigamExpansionPanel>`). Without this,
- * each side could only GUESS the other's id from the generated-fallback
- * naming scheme (`expansion-panel-header-${id}` / `-content-${id}`), which
- * breaks the moment either side receives a consumer-supplied `id` prop
- * (#519, #520).
+ * What an expansion panel shares with its header and content: its group
+ * selection state and the DOM ids that link them for assistive technologies.
  ********************************************************/
 export interface IExpansionPanelGroupItemProvide extends IGroupItemProvide {
+    /*****************************************************
+     * headerId
+     *
+     * @description
+     * DOM id of the header, referenced by the content.
+     ****************************************************/
     headerId: Ref<string | undefined>
+    /*****************************************************
+     * contentId
+     *
+     * @description
+     * DOM id of the content, referenced by the header.
+     ****************************************************/
     contentId: Ref<string | undefined>
+    /*****************************************************
+     * uid
+     *
+     * @description
+     * Unique id of the panel.
+     ****************************************************/
     uid: string
 }
 
@@ -67,11 +72,53 @@ export interface IExpansionPanelEmits extends IGroupEmits {}
  *  `prepend` / `title` / `append` receive that header's own slot scope
  *  (they're forwarded straight through to it). */
 export interface IExpansionPanelSlots {
+    /*****************************************************
+     * loader
+     *
+     * @description
+     * Replaces the loading indicator.
+     ****************************************************/
     loader?: () => any
+    /*****************************************************
+     * header
+     *
+     * @description
+     * Replaces the panel header; receives its props.
+     ****************************************************/
     header?: (props: Partial<IExpansionPanelHeaderProps>) => any
+    /*****************************************************
+     * prepend
+     *
+     * @description
+     * Content before the header title.
+     ****************************************************/
     prepend?: (data: IExpansionPanelHeaderSlotProps) => any
+    /*****************************************************
+     * title
+     *
+     * @description
+     * Replaces the header title.
+     ****************************************************/
     title?: (data: IExpansionPanelHeaderSlotProps) => any
+    /*****************************************************
+     * append
+     *
+     * @description
+     * Content after the header title.
+     ****************************************************/
     append?: (data: IExpansionPanelHeaderSlotProps) => any
+    /*****************************************************
+     * wrapper
+     *
+     * @description
+     * Replaces the panel content block; receives its props.
+     ****************************************************/
     wrapper?: (props: Partial<IExpansionPanelContentProps>) => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Body of the panel.
+     ****************************************************/
     default?: () => any
 }

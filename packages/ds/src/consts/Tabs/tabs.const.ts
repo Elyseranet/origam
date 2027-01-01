@@ -13,10 +13,11 @@ import type { ITabPanelsProvide } from '../../interfaces/Tabs/tab-panels.interfa
 export const ORIGAM_TABS_KEY: InjectionKey<IGroupProvide> = Symbol.for('origam:tabs')
 
 /*********************************************************
- * ORIGAM_TABS_COLOR_KEY (#1253)
+ * ORIGAM_TABS_COLOR_KEY
  *
  * @description
- * `<OrigamTabs>` `color`, provided reactively so each `<OrigamTab>` can paint its pills active surface without a forwarded default.
+ * Injection key passing the `color` of `<OrigamTabs>` to each
+ * `<OrigamTab>`.
  ********************************************************/
 export const ORIGAM_TABS_COLOR_KEY: InjectionKey<Ref<TColor | undefined>> = Symbol.for('origam:tabs-color')
 
@@ -39,18 +40,8 @@ export const ORIGAM_TAB_PANELS_CTX_KEY: InjectionKey<ITabPanelsProvide> = Symbol
  * ORIGAM_TAB_PANELS_LINK_KEY
  *
  * @description
- * #441 — `<OrigamTabs>` and `<OrigamTabPanels>` are documented as
- * SIBLINGS (OrigamTabs.md), never ancestor/descendant of one another.
- * `ORIGAM_TABS_KEY` / `ORIGAM_TAB_PANELS_KEY` above are therefore
- * unreachable via a plain cross-sibling `inject()` — Vue's `inject()`
- * only walks the ANCESTOR chain.
- * @description
- * `<OrigamTabs>` resolves its sibling `<OrigamTabPanels>` once (via
- * `useGroupSiblingLink`, walking the shared parent's render tree) and
- * re-provides the result under THIS key, down its OWN (real) ancestor
- * chain to `<OrigamTab>`. The `Ref` is `null` until the sibling has
- * mounted and been located; `<OrigamTab>` reads it lazily inside a
- * `computed` so the ARIA attribute updates reactively once resolved.
+ * Injection key through which `<OrigamTabs>` gives its tabs access
+ * to the sibling `<OrigamTabPanels>`, for their ARIA attributes.
  ********************************************************/
 export const ORIGAM_TAB_PANELS_LINK_KEY: InjectionKey<Ref<IGroupProvide | null>> = Symbol.for('origam:tab-panels-link')
 
@@ -58,8 +49,7 @@ export const ORIGAM_TAB_PANELS_LINK_KEY: InjectionKey<Ref<IGroupProvide | null>>
  * ORIGAM_TABS_LINK_KEY
  *
  * @description
- * #441 — symmetric counterpart of `ORIGAM_TAB_PANELS_LINK_KEY`:
- * `<OrigamTabPanels>` resolves its sibling `<OrigamTabs>` and
- * re-provides it under this key for `<OrigamTabPanel>` to read.
+ * Injection key through which `<OrigamTabPanels>` gives its panels
+ * access to the sibling `<OrigamTabs>`.
  ********************************************************/
 export const ORIGAM_TABS_LINK_KEY: InjectionKey<Ref<IGroupProvide | null>> = Symbol.for('origam:tabs-link')

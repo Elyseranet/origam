@@ -17,16 +17,19 @@ import type {
 
 /*********************************************************
  * ISectionProps
+ *
+ * @description
+ * Props of `<OrigamSection>`, a page section with an optional heading, media
+ * column and layout.
  ********************************************************/
 export interface ISectionProps extends ICommonsComponentProps, ITagProps, IDimensionProps, IMarginProps, IPaddingProps, IColorProps, IBgColorProps {
     /*********************************************************
      * layout
      *
      * @description
-     * Structural schema: `hero` (tall, centred), `split` (content and
-     * `#media` side by side from 48rem of section width), `centered`
-     * (narrow, centred), `full-bleed` (no max-width, no inline padding).
-     * Not named `variant`, which ADR-005 keeps for props presets.
+     * Layout of the section: `hero` (tall, centred), `split` (content and
+     * `#media` side by side from 48rem of section width), `centered` (narrow,
+     * centred) or `full-bleed` (no max width, no inline padding).
      ********************************************************/
     layout?: TSectionLayout
     /*********************************************************
@@ -36,12 +39,42 @@ export interface ISectionProps extends ICommonsComponentProps, ITagProps, IDimen
      * Heading of the section. It names the section (`aria-labelledby`).
      ********************************************************/
     title?: string
+    /*********************************************************
+     * titleTag
+     *
+     * @description
+     * HTML element of the heading. Defaults to `h2`.
+     ********************************************************/
     titleTag?: TSectionTitleTag
 }
 
+/*********************************************************
+ * ISectionSlots
+ *
+ * @description
+ * Slots of `<OrigamSection>`.
+ ********************************************************/
 export interface ISectionSlots {
+    /*********************************************************
+     * title
+     *
+     * @description
+     * Replaces the heading text.
+     ********************************************************/
     title?: () => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content under the heading.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * media
+     *
+     * @description
+     * Media column, rendered only when provided.
+     ********************************************************/
     media?: () => any
 }
 

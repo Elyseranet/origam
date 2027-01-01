@@ -28,5 +28,11 @@ export interface ILazyEmits extends ICommonsComponentEmits {}
 
 /** Slot signatures for `<OrigamLazy>`. */
 export interface ILazySlots {
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Content rendered once the wrapper has come into view.
+     ****************************************************/
     default?: () => any
 }

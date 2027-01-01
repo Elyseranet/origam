@@ -17,35 +17,117 @@ export interface IDatePickerYearsEmits {
 
 /** One year tile's derived state (`btnProps()`'s first argument). */
 export interface IDatePickerYearsItem {
+    /*****************************************************
+     * text
+     *
+     * @description
+     * Label of the year.
+     ****************************************************/
     text: string
+    /*****************************************************
+     * value
+     *
+     * @description
+     * Year number.
+     ****************************************************/
     value: number
 }
 
-/** Pre-wired `<origam-btn>` props (`btnProps()`'s return value) — spread
- *  them onto a custom render to keep the active/scroll-into-view/click
- *  wiring. `ref` is only set on the currently-selected tile (drives the
- *  mount-time `scrollIntoView`). Typed `unknown`, not `TTemplateRef`: Vue
- *  treats an object's `ref` key as a reserved vnode binding and rewrites
- *  its type through its own `Ref`-unwrapping machinery at the template
- *  boundary, so the concrete `templateRef()` return type never survives
- *  the round-trip — this field exists for spreading, not for reading. */
+/*********************************************************
+ * IDatePickerYearsButtonProps
+ *
+ * @description
+ * Props of the default year button, returned ready to bind on a custom tile.
+ ********************************************************/
 export interface IDatePickerYearsButtonProps {
+    /*****************************************************
+     * ref
+     *
+     * @description
+     * Template ref set on the selected year only, used to scroll it into view.
+     ****************************************************/
     ref: unknown
+    /*****************************************************
+     * active
+     *
+     * @description
+     * Whether this is the selected year.
+     ****************************************************/
     active: boolean
+    /*****************************************************
+     * color
+     *
+     * @description
+     * Color of the button.
+     ****************************************************/
     color: TColor | undefined
+    /*****************************************************
+     * rounded
+     *
+     * @description
+     * Whether the button is rounded.
+     ****************************************************/
     rounded: boolean
+    /*****************************************************
+     * text
+     *
+     * @description
+     * Label of the button.
+     ****************************************************/
     text: string
+    /*****************************************************
+     * key
+     *
+     * @description
+     * Unique render key of the tile.
+     ****************************************************/
     key: string
+    /*****************************************************
+     * onClick
+     *
+     * @description
+     * Selects the year.
+     ****************************************************/
     onClick: () => void
 }
 
 /** Scope for the `year` slot. */
 export interface IDatePickerYearsSlot {
+    /*****************************************************
+     * year
+     *
+     * @description
+     * Year being rendered.
+     ****************************************************/
     year: IDatePickerYearsItem
+    /*****************************************************
+     * index
+     *
+     * @description
+     * Position of the year in the list.
+     ****************************************************/
     index: number
+    /*****************************************************
+     * props
+     *
+     * @description
+     * Button props to bind on a custom year tile.
+     ****************************************************/
     props: IDatePickerYearsButtonProps
 }
 
+/*********************************************************
+ * IDatePickerYearsSlots
+ *
+ * @description
+ * Slots of `<OrigamDatePickerYears>`.
+ ********************************************************/
 export interface IDatePickerYearsSlots {
+    /*****************************************************
+     * year
+     *
+     * @description
+     * Replaces each year tile.
+     ****************************************************/
     year?: (props: IDatePickerYearsSlot) => any
 }

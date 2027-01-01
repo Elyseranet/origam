@@ -2,19 +2,15 @@ import type { IOrigamTheme, IRenderThemeCssOptions } from '../../interfaces/Comm
 import { themeToCss, themeToUnpinnedCss } from './apply-theme.util'
 
 /*********************************************************
- * renderThemeCss (#1386)
+ * renderThemeCss
  *
  * @description
- * Server-side theme CSS for ONE page: only the active brand, and only the
- * active mode when it is pinned, never every installed theme. Same selection
- * as the Nuxt server plugin (which now calls this function), so a plain Vue /
- * Nitro host gets the identical no-flash first paint without importing
- * `apply-theme.util` by its internal path.
- * @description
- * Mode pinned (`light` | `dark`): the blocks of that mode and the
- * mode-agnostic ones. Not pinned: agnostic blocks, then light, then dark, the
- * last two under `@media (prefers-color-scheme)` so dark wins (#1103).
- * Put the result in a `<style>` in `<head>`.
+ * Server-side theme CSS for one page, limited to the active brand
+ * and mode, to put in `<head>` and avoid a flash.
+ *
+ * @param themes Installed themes.
+ * @param options Active `theme` and `mode`.
+ * @returns CSS text.
  ********************************************************/
 export function renderThemeCss (themes: readonly IOrigamTheme[], options: IRenderThemeCssOptions = {}): string {
     const brand = options.theme && options.theme !== 'auto' ? options.theme : ''

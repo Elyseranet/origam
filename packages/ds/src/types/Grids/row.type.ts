@@ -11,7 +11,7 @@ export type TFlexDirection = `${FLEX_DIRECTION}`
  * TRowGutterRung
  *
  * @description
- * Un des quatre echelons nommes de la gouttiere.
+ * Named gutter of a row: none, dense, default or comfortable.
  ********************************************************/
 export type TRowGutterRung = `${ROW_GUTTER}`
 
@@ -19,12 +19,14 @@ export type TRowGutterRung = `${ROW_GUTTER}`
  * TRowGutter
  *
  * @description
- * Soit un echelon nomme, soit une longueur libre : un nombre (interprete
- * en px par `convertToUnit`) ou toute longueur CSS (`'1.5rem'`, `'2vw'`,
- * `'var(--x)'`). L'echelon passe par une classe utilitaire, la longueur
- * libre par une declaration en ligne — meme partage que `color` /
- * `rounded` ailleurs dans le DS.
+ * Gutter of a row: a named step, a number of pixels or any CSS length.
  ********************************************************/
 export type TRowGutter = TRowGutterRung | TAnyString | number
 
+/*********************************************************
+ * TOrigamRow
+ *
+ * @description
+ * Instance type of `<OrigamRow>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamRow = InstanceType<typeof OrigamRow>

@@ -34,5 +34,11 @@ export interface ISwitchEmits extends ICommonsComponentEmits, IFocusEmits, IInde
 export interface ISwitchSlots {
     'track.true'?: (props: ISwitchTrackSlotsProps) => any
     'track.false'?: (props: ISwitchTrackSlotsProps) => any
+    /*********************************************************
+     * loader
+     *
+     * @description
+     * Replaces the spinner shown on the thumb while loading.
+     ********************************************************/
     loader?: () => any
 }

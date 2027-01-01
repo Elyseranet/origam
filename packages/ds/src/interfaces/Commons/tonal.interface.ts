@@ -2,21 +2,17 @@
  * ITonalProps
  *
  * @description
- * #1744 — tonal form of an intent: pale surface (`bgSubtle`), matching text
- * (`fgSubtle`) and matching border colour (`border`, `fgSubtle` for the
- * action intents that declare none). The intent is the first one found among
- * `bgColor`, `color` and `status`.
- *
- * @description
- * Not a `variant` preset (ADR-005 D7): a preset table is a STATIC bag of props
- * and the tonal surface depends on a DYNAMIC intent, so it cannot be written as
- * `var()` strings. Consumed once, in `useStateEffect`.
- *
- * @description
- * Intents with no `bgSubtle` rung (`secondary`, `neutral`, `ghost`) keep their
- * normal surface.
+ * Tonal look of an intent: pale background, matching text and border. The intent comes
+ * from `bgColor`, `color` or `status`.
  ********************************************************/
 export interface ITonalProps {
+    /*********************************************************
+     * tonal
+     *
+     * @description
+     * Draws the tonal form of the intent. `secondary`, `neutral` and `ghost` have no
+     * pale surface and look as usual.
+     ********************************************************/
     tonal?: boolean
 }
 
@@ -27,7 +23,25 @@ export interface ITonalProps {
  * The three `var()` expressions of the tonal form of one intent.
  ********************************************************/
 export interface ITonalTokens {
+    /*********************************************************
+     * bg
+     *
+     * @description
+     * Background `var()` expression.
+     ********************************************************/
     bg: string
+    /*********************************************************
+     * fg
+     *
+     * @description
+     * Text `var()` expression.
+     ********************************************************/
     fg: string
+    /*********************************************************
+     * border
+     *
+     * @description
+     * Border colour `var()` expression.
+     ********************************************************/
     border: string
 }

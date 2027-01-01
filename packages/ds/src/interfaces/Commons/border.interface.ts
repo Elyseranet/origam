@@ -3,171 +3,175 @@ import { TColor } from '../../types/Commons/color.type'
 import { TDirectionBoth } from '../../types/Commons/anchor.type'
 
 export interface IBorderProps {
+    /*********************************************************
+     * border
+     *
+     * @description
+     * Border of the component: `'none'`, `'thin'`, `'thick'`, `true` for thin, a width
+     * in pixels, a `"width style color"` string, or one side name to draw only that
+     * side.
+     ********************************************************/
     border?: boolean | number | string | TDirectionBoth | Array<TDirectionBoth>
+    /*********************************************************
+     * borderTop
+     *
+     * @description
+     * Border of the top side: `true` for thin, a width in pixels, or a `"width style
+     * color"` string.
+     ********************************************************/
     borderTop?: TBoxValue
+    /*********************************************************
+     * borderLeft
+     *
+     * @description
+     * Border of the left side: `true` for thin, a width in pixels, or a `"width style
+     * color"` string.
+     ********************************************************/
     borderLeft?: TBoxValue
+    /*********************************************************
+     * borderBottom
+     *
+     * @description
+     * Border of the bottom side: `true` for thin, a width in pixels, or a `"width
+     * style color"` string.
+     ********************************************************/
     borderBottom?: TBoxValue
+    /*********************************************************
+     * borderRight
+     *
+     * @description
+     * Border of the right side: `true` for thin, a width in pixels, or a `"width style
+     * color"` string.
+     ********************************************************/
     borderRight?: TBoxValue
-    /**
-     * Logical-axis shorthand for the block-start + block-end edges (top +
-     * bottom in the default horizontal-tb writing mode). Resolves to the
-     * native CSS `border-block-{width,style,color}` properties — same
-     * value grammar as `borderTop` / `borderRight` / `borderBottom` /
-     * `borderLeft` (boolean opt-in, bare width number, or a free-form
-     * `"width style color"` string). Precedence: beats the global `border`
-     * shorthand for the edges it targets, but a physical `borderTop` /
-     * `borderBottom` still wins over it for that specific edge — see
-     * `useBorder` JSDoc for the full precedence table.
-     */
+    /*********************************************************
+     * borderBlock
+     *
+     * @description
+     * Border of both block sides (top and bottom in horizontal writing), with the same
+     * values as `borderTop`. It overrides `border`; a side prop such as `borderTop`
+     * overrides it.
+     ********************************************************/
     borderBlock?: TBoxValue
-    /**
-     * Logical-axis shorthand for the inline-start + inline-end edges (left
-     * + right in LTR). Same grammar and precedence rules as `borderBlock`,
-     * mapped onto `border-inline-{width,style,color}`.
-     */
+    /*********************************************************
+     * borderInline
+     *
+     * @description
+     * Border of both inline sides (left and right in horizontal writing), with the
+     * same values and precedence as `borderBlock`.
+     ********************************************************/
     borderInline?: TBoxValue
     /*********************************************************
      * borderInlineStart
      *
      * @description
-     * Largeur/style/couleur LOGIQUE PAR COTE pour l'arete inline-start —
-     * gauche en LTR, droite en RTL (#1013). Le jumeau relatif au mode
-     * d'ecriture de `borderLeft`, resolu vers les longhands natifs
-     * `border-inline-start-{width,style,color}`, que le navigateur mappe
-     * lui-meme sur la bonne arete physique.
-     *
-     * @description
-     * A preferer a `borderLeft` des que l'intention de design est « l'arete
-     * ou le texte commence » (filet d'accent d'une citation, indicateur de
-     * nav, guide d'arborescence) : `borderLeft` epingle la peinture a la
-     * gauche physique et inverse silencieusement le design en RTL.
-     *
-     * @description
-     * Meme grammaire de valeur que toute autre prop directionnelle de
-     * bordure — opt-in booleen (token `thin`), largeur numerique nue, ou
-     * chaine libre `"width style color"`.
-     *
-     * @description
-     * Precedence : bat `borderInline` et le `border` global pour cette
-     * seule arete, mais un `borderLeft` PHYSIQUE l'emporte encore en LTR
-     * (les deux orthographes visent la meme arete a specificite egale,
-     * donc le dernier push gagne — voir la table de precedence de
-     * `useBorder`).
-     *
-     * @description
-     * ⚠️ Herite des limites partagees de `BORDER_REGEX` : un `calc()` ou
-     * une largeur fractionnaire (`"0.5rem solid red"`) ne parse pas et
-     * n'emet RIEN — mesure dans `BORDER_LOGICAL_SIDE_MAP`.
+     * Border of the inline-start side: left in left-to-right text, right in
+     * right-to-left. Same values as `borderTop`; a physical side prop such as
+     * `borderLeft` still overrides it.
      ********************************************************/
     borderInlineStart?: TBoxValue
     /*********************************************************
      * borderInlineEnd
      *
      * @description
-     * Jumeau logique par cote de `borderInlineStart` pour l'arete
-     * inline-end — droite en LTR, gauche en RTL. Mappe sur
-     * `border-inline-end-{width,style,color}`. Meme grammaire, memes
-     * regles de precedence (un `borderRight` physique l'emporte en LTR).
+     * Border of the inline-end side: right in left-to-right text, left in
+     * right-to-left. Same values as `borderTop`; a physical side prop still overrides
+     * it.
      ********************************************************/
     borderInlineEnd?: TBoxValue
     /*********************************************************
      * borderBlockStart
      *
      * @description
-     * Jumeau logique par cote de `borderInlineStart` pour l'arete
-     * block-start — le haut dans le mode d'ecriture `horizontal-tb` par
-     * defaut. Mappe sur `border-block-start-{width,style,color}`. Meme
-     * grammaire, memes regles de precedence (un `borderTop` physique
-     * l'emporte).
+     * Border of the block-start side (top in horizontal writing). Same values as
+     * `borderTop`, which overrides it.
      ********************************************************/
     borderBlockStart?: TBoxValue
     /*********************************************************
      * borderBlockEnd
      *
      * @description
-     * Jumeau logique par cote de `borderInlineStart` pour l'arete
-     * block-end — le bas dans le mode d'ecriture `horizontal-tb` par
-     * defaut. Mappe sur `border-block-end-{width,style,color}`. Meme
-     * grammaire, memes regles de precedence (un `borderBottom` physique
-     * l'emporte).
+     * Border of the block-end side (bottom in horizontal writing). Same values as
+     * `borderTop`; `borderBottom` overrides it.
      ********************************************************/
     borderBlockEnd?: TBoxValue
+    /*********************************************************
+     * borderColor
+     *
+     * @description
+     * CSS colour of the whole border. Without it, the component keeps its own border
+     * colour.
+     ********************************************************/
     borderColor?: string
+    /*********************************************************
+     * borderStyle
+     *
+     * @description
+     * CSS line style of the border, such as `solid` or `dashed`.
+     ********************************************************/
     borderStyle?: string
-    /**
-     * Per-side color override (issue #215). Additive: absent by default,
-     * no behaviour change for existing consumers.
+    /*********************************************************
+     * borderTopColor
      *
-     * Precedence (specific > global): `borderTopColor` wins over any
-     * color implied by `borderTop` (e.g. `borderTop="2px dashed red"`),
-     * which itself wins over the global `borderColor` / `border` shorthand
-     * for the top side. See `useBorder` JSDoc for the full precedence
-     * table.
-     *
-     * Accepts a {@link TColor} (semantic intent, raw CSS color, or falsy
-     * to opt out) — same input family as `color` / `bgColor`. Gradients
-     * are NOT supported on border colors (CSS `border-color` has no
-     * gradient form) and are silently ignored.
-     */
+     * @description
+     * Colour of the top side: an intent name or a CSS colour. It overrides
+     * `borderColor` and any colour written in `borderTop`. Gradients are ignored.
+     ********************************************************/
     borderTopColor?: TColor
+    /*********************************************************
+     * borderRightColor
+     *
+     * @description
+     * Colour of the right side: an intent name or a CSS colour. It overrides
+     * `borderColor` for that side.
+     ********************************************************/
     borderRightColor?: TColor
+    /*********************************************************
+     * borderBottomColor
+     *
+     * @description
+     * Colour of the bottom side: an intent name or a CSS colour. It overrides
+     * `borderColor` for that side.
+     ********************************************************/
     borderBottomColor?: TColor
+    /*********************************************************
+     * borderLeftColor
+     *
+     * @description
+     * Colour of the left side: an intent name or a CSS colour. It overrides
+     * `borderColor` for that side.
+     ********************************************************/
     borderLeftColor?: TColor
     /*********************************************************
      * borderInlineStartColor
      *
      * @description
-     * Surcharge de couleur PAR ARETE pour l'arete inline-start (#1013) —
-     * le jumeau logique de `borderLeftColor`, emis en
-     * `border-inline-start-color`.
-     *
-     * @description
-     * Memes semantiques que la famille `*Color` physique : additive, bat
-     * toute couleur impliquee par `borderInlineStart` lui-meme (ex.
-     * `borderInlineStart="2px dashed red"`), la couleur d'axe de
-     * `borderInline`, et le `borderColor` / `border` global — pour cette
-     * arete seulement. Un `borderLeftColor` PHYSIQUE l'emporte encore en
-     * LTR, meme sens que pour les props de largeur.
-     *
-     * @description
-     * Accepte un {@link TColor} (intent semantique, couleur CSS brute, ou
-     * valeur fausse pour se desengager). Une bordure est un TRAIT, donc un
-     * intent se resout via la famille de tokens de PREMIER PLAN (comme la
-     * prop `color`), jamais un token de fond.
-     *
-     * @description
-     * Les degrades ne sont PAS supportes — `border-color` en CSS n'a pas de
-     * forme degradee — et sont ignores silencieusement.
+     * Colour of the inline-start side: an intent name or a CSS colour. A physical side
+     * colour such as `borderLeftColor` overrides it. Gradients are ignored.
      ********************************************************/
     borderInlineStartColor?: TColor
     /*********************************************************
      * borderInlineEndColor
      *
      * @description
-     * Surcharge de couleur par arete pour l'arete inline-end — jumeau
-     * logique de `borderRightColor`, emis en `border-inline-end-color`.
-     * Meme grammaire {@link TColor} et meme precedence que
-     * `borderInlineStartColor`.
+     * Colour of the inline-end side: an intent name or a CSS colour. A physical side
+     * colour such as `borderRightColor` overrides it.
      ********************************************************/
     borderInlineEndColor?: TColor
     /*********************************************************
      * borderBlockStartColor
      *
      * @description
-     * Surcharge de couleur par arete pour l'arete block-start — jumeau
-     * logique de `borderTopColor`, emis en `border-block-start-color`.
-     * Meme grammaire {@link TColor} et meme precedence que
-     * `borderInlineStartColor`.
+     * Colour of the block-start side: an intent name or a CSS colour. `borderTopColor`
+     * overrides it.
      ********************************************************/
     borderBlockStartColor?: TColor
     /*********************************************************
      * borderBlockEndColor
      *
      * @description
-     * Surcharge de couleur par arete pour l'arete block-end — jumeau
-     * logique de `borderBottomColor`, emis en `border-block-end-color`.
-     * Meme grammaire {@link TColor} et meme precedence que
-     * `borderInlineStartColor`.
+     * Colour of the block-end side: an intent name or a CSS colour.
+     * `borderBottomColor` overrides it.
      ********************************************************/
     borderBlockEndColor?: TColor
 }

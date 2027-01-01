@@ -47,6 +47,9 @@ export function getClientHeight (ssr?: TSSROptions) {
  *
  * @description
  * Name of the active breakpoint from the exclusive per-breakpoint flags (`xxl` when none of the smaller ones matches).
+ *
+ * @param flags One flag per breakpoint from `xs` to `xl`.
+ * @returns The first breakpoint whose flag is set, else `xxl`.
  ********************************************************/
 export function getBreakpointName (flags: Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', boolean>): TBreakpoint {
     if (flags.xs) return 'xs'

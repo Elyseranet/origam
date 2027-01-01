@@ -18,6 +18,18 @@ export interface IContainerProps extends ICommonsComponentProps, ITagProps, IDim
     fullscreen?: boolean
 }
 
+/*********************************************************
+ * IContainerEmits
+ *
+ * @description
+ * `<OrigamContainer>` emits no events.
+ ********************************************************/
 export interface IContainerEmits {}
 
+/*********************************************************
+ * IContainerSlots
+ *
+ * @description
+ * Slots of `<OrigamContainer>`: the default slot holds its content.
+ ********************************************************/
 export interface IContainerSlots extends ICommonsComponentSlots {}

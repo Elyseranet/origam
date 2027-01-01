@@ -25,9 +25,33 @@ export interface IPageProps extends ICommonsComponentProps, ITagProps, IDimensio
     contentTag?: string
 }
 
+/*********************************************************
+ * IPageSlots
+ *
+ * @description
+ * Slots of `<OrigamPage>`.
+ ********************************************************/
 export interface IPageSlots {
+    /*********************************************************
+     * header
+     *
+     * @description
+     * Content at the top of the page column.
+     ********************************************************/
     header?: () => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Main content, wrapped in the `contentTag` element.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * footer
+     *
+     * @description
+     * Content at the bottom of the page column.
+     ********************************************************/
     footer?: () => any
 }
 

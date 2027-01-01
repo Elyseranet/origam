@@ -2,6 +2,12 @@ import OrigamVideo from '../../components/Video/OrigamVideo.vue'
 import { VIDEO_TRACK_KIND } from '../../enums/Video/video.enum'
 import type { TControlsSource } from '../Commons/controls.type'
 
+/*********************************************************
+ * TOrigamVideo
+ *
+ * @description
+ * Instance type of `<OrigamVideo>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamVideo = InstanceType<typeof OrigamVideo>
 
 /**

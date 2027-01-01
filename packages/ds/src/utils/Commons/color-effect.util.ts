@@ -241,9 +241,13 @@ function resolveForeground (
  * resolveColorStyles
  *
  * @description
- * Les declarations CSS (fond, premier plan, triade `background-clip: text`)
- * pour un couple `color` / `bgColor` et un role d'etat. Un `bgDeclOverride`
- * (degrade de premier plan) ECRASE le fond, il ne s'y ajoute pas.
+ * CSS declarations of a `color` and `bgColor` pair for a given
+ * state, including gradient text.
+ *
+ * @param color Text color.
+ * @param bgColor Background color.
+ * @param bgRole State whose color tokens are used.
+ * @returns CSS declarations.
  ********************************************************/
 export function resolveColorStyles (color: TColor | undefined, bgColor: TColor | undefined, bgRole: TBgFgRole): string[] {
     const [bgDeclBase, bgIntentFg, bgIsGradient] = resolveBackground(bgColor, bgRole)
@@ -264,9 +268,12 @@ export function resolveColorStyles (color: TColor | undefined, bgColor: TColor |
  * resolveColorClasses
  *
  * @description
- * Classes utilitaires de l'etat de REPOS (`.origam--bg-{intent}` /
- * `.origam--color-{intent}`). L'appelant renvoie `[]` lui-meme en hover /
- * active / disabled : le token resolu n'est plus celui que la classe nomme.
+ * Utility classes of the resting state for intent values of `color`
+ * and `bgColor`.
+ *
+ * @param color Text color.
+ * @param bgColor Background color.
+ * @returns Utility classes for the intent values.
  ********************************************************/
 export function resolveColorClasses (color: TColor | undefined, bgColor: TColor | undefined): string[] {
     const classes: string[] = []

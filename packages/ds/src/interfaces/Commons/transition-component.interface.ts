@@ -24,6 +24,13 @@ import type { TTransitionProps } from '../../types/Transition/transition.type'
  * sharing is intra-family and does not block the split.
  ********************************************************/
 export interface ITransitionComponentProps {
+    /*********************************************************
+     * transition
+     *
+     * @description
+     * Transition of the component: `false` disables it, a string names a CSS
+     * transition, an object picks a component and its props.
+     ********************************************************/
     transition?: boolean | string | TTransitionProps
 }
 
@@ -31,24 +38,16 @@ export interface ITransitionComponentProps {
  * ITransitionHostProps
  *
  * @description
- * `ITransitionComponentProps` plus le `disabled` qui coupe la transition.
- * Reserve a `<OrigamTransition>` lui-meme.
- *
- * @description
- * ⛔ `disabled` vivait dans le mixin, donc les 13 familles qui acceptent une
- * surcharge de `transition` le declaraient aussi — sans jamais le lire. Verifie
- * sur les cinq que le garde signalait : Badge, Drawer, Img, Lazy et Messages
- * rendent bien un `<origam-transition :disabled="…">`, mais avec LEUR PROPRE
- * valeur calculee (`isLayoutOrphan`, `!isBooted`), jamais `props.disabled`. Le
- * transmettre aurait ecrase cette logique ; le laisser declare promettait un
- * effet inexistant.
- *
- * @description
- * La doc de ce fichier disait deja que le mixin repond a « ce composant
- * accepte-t-il une surcharge de `transition` ? ». `disabled` n'a jamais fait
- * partie de cette question. Issue #550, critere C1.
+ * Transition surface of `<OrigamTransition>`, which adds `disabled` to the
+ * `transition` prop.
  ********************************************************/
 export interface ITransitionHostProps extends ITransitionComponentProps {
+    /*********************************************************
+     * disabled
+     *
+     * @description
+     * Turns the transition off.
+     ********************************************************/
     disabled?: boolean
 }
 
@@ -56,8 +55,7 @@ export interface ITransitionHostProps extends ITransitionComponentProps {
  * ITransitionDispatcherProps
  *
  * @description
- * `<OrigamTransition>`'s own surface: the host props plus the `name` and `mode` it hands to the transition it
- * wraps (#1778). Kept apart from `ITransitionHostProps`, which `OrigamOverlayScrim` also extends and which would
- * then declare two props it never reads.
+ * Props of `<OrigamTransition>`: the transition settings plus the `name` and `mode`
+ * passed to the wrapped transition.
  ********************************************************/
 export interface ITransitionDispatcherProps extends ITransitionHostProps, Pick<ITransitionProps, 'name' | 'mode'> {}

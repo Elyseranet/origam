@@ -70,10 +70,13 @@ export type IChartHoneycombEmits = IChartBaseEmits
 
 /** Slot signatures exposed by `<OrigamChartHoneycomb>`. */
 export interface IChartHoneycombSlots extends IChartBaseSlots {
-    /**
-     * Replace the label rendered inside each tile.
-     * Receives the tile's `name`, `value`, resolved `color`, and grid position.
-     */
+    /*********************************************************
+     * tile-label
+     *
+     * @description
+     * Replaces the label of each tile. Receives its name, value, colour, position and
+     * index.
+     ********************************************************/
     'tile-label'?: (bindings: {
         name: string
         value: number | undefined

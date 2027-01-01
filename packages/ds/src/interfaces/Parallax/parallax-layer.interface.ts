@@ -3,6 +3,13 @@ import type {
     ITagProps
 } from '../Commons/commons.interface'
 
+/*********************************************************
+ * IParallaxLayerProps
+ *
+ * @description
+ * Props of `<OrigamParallaxLayer>`, one depth plane of an `<OrigamParallax>`
+ * host.
+ ********************************************************/
 export interface IParallaxLayerProps extends ICommonsComponentProps, ITagProps {
     /**
      * Parallax speed multiplier for this layer.
@@ -27,20 +34,22 @@ export interface IParallaxLayerProps extends ICommonsComponentProps, ITagProps {
     offsetY?: number
 
     /*********************************************************
-     * mouseX / mouseY
+     * mouseX
      *
      * @description
-     * Pointer amplitude (px) per axis: how far the layer slides when the
-     * pointer goes from the host centre to its edge. Independent from
-     * `speed`, which only drives the scroll.
-     * @description
-     * Only active with a fine pointer (`(hover: hover) and (pointer: fine)`)
-     * and without `prefers-reduced-motion: reduce`.
-     * @description
-     * `mouseX` unset keeps the legacy rule (`direction="both"`: host width
-     * x 0.5 x speed; otherwise ignored). `mouseY` unset = no vertical move.
+     * Pointer amplitude in px: how far the layer slides when the pointer goes
+     * from the host centre to its edge. Needs a fine pointer and no
+     * reduced-motion preference. Unset, it follows `speed` when the host has
+     * `direction="both"`, otherwise the layer ignores the pointer.
      ********************************************************/
     mouseX?: number
+    /*********************************************************
+     * mouseY
+     *
+     * @description
+     * Vertical pointer amplitude in px, with the same conditions as `mouseX`.
+     * Unset, the pointer does not move the layer vertically.
+     ********************************************************/
     mouseY?: number
 
     /**
@@ -61,6 +70,12 @@ export interface IParallaxLayerEmits {}
 
 /** Slot signatures for `<OrigamParallaxLayer>`. */
 export interface IParallaxLayerSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content of the layer.
+     ********************************************************/
     default?: () => any
 }
 
@@ -75,7 +90,19 @@ export interface IParallaxLayerRegistry {
     speed: number
     offsetX: number
     offsetY: number
+    /*********************************************************
+     * mouseX
+     *
+     * @description
+     * Horizontal pointer amplitude of the layer, in px.
+     ********************************************************/
     mouseX?: number
+    /*********************************************************
+     * mouseY
+     *
+     * @description
+     * Vertical pointer amplitude of the layer, in px.
+     ********************************************************/
     mouseY?: number
     target: HTMLElement
 }

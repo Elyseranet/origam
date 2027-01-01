@@ -179,7 +179,7 @@ function createResizeObserver (schedule: (cb: () => void) => void, callback: () 
     return new ResizeObserver(() => schedule(callback))
 }
 
-/**
+/*********************************************************
  * JavaScript layout engine for `<OrigamMasonry>`, used when CSS-native `grid-template-rows:
  * masonry` is unavailable. It measures the container and its items and returns the reactive
  * `layout`, with `setItem` and `relayout()`.
@@ -230,7 +230,9 @@ function createResizeObserver (schedule: (cb: () => void) => void, callback: () 
  * })
  * </script>
  * ```
- */
+ *
+ * @param options Reactive layout settings such as the column count.
+ ********************************************************/
 export function useMasonry (options: IUseMasonryOptions) {
     const containerRef = ref<HTMLElement | null>(null)
     const items = new Map<number, HTMLElement>()

@@ -4,15 +4,22 @@ import type { ILoaderProps } from '../Commons/loader.interface'
  * ILoaderSlots
  *
  * @description
- * Slot signatures for `<OrigamLoader>` itself — the only consumer.
- * Issue #364 split this out of `interfaces/Commons/loader.
- * interface.ts`, which keeps `ILoaderProps` and `IResolvedLoader`:
- * those are genuinely transverse — ExpansionPanel (x3), Card, Field,
- * Btn, Switch, and DataTable (headers/rows) all `extends ILoaderProps`
- * — while this slot surface has exactly one consumer.
+ * Slots of `<OrigamLoader>`: the loading indicator and the loaded content.
  ********************************************************/
 export interface ILoaderSlots {
+    /*****************************************************
+     * loader
+     *
+     * @description
+     * Replaces the spinner shown while loading.
+     ****************************************************/
     loader?: () => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Content shown when not loading.
+     ****************************************************/
     default?: () => any
 }
 
@@ -20,15 +27,15 @@ export interface ILoaderSlots {
  * ILoaderComponentProps
  *
  * @description
- * `<OrigamLoader>`-only prop surface (issue #444). `fullscreen` mirrors
- * the `--origam-loader__fullscreen---*` SCSS block (position: fixed,
- * covering the viewport) — meaningful ONLY for the standalone
- * `<OrigamLoader>` wrapper, never for the transverse `ILoaderProps`
- * consumers (Btn/Field/Card/Switch/DataTable/ExpansionPanel loading
- * states are inline, never full-viewport), so it does NOT belong on
- * the shared `ILoaderProps` in `Commons/loader.interface.ts`.
+ * Props of `<OrigamLoader>`: the shared loading props plus `fullscreen`.
  ********************************************************/
 export interface ILoaderComponentProps extends ILoaderProps {
+    /*****************************************************
+     * fullscreen
+     *
+     * @description
+     * Makes the loader cover the whole viewport.
+     ****************************************************/
     fullscreen?: boolean
 }
 

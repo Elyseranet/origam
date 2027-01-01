@@ -26,6 +26,9 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  * @description
  * A preset `tonal` paints a fill and a text derived from an intent, which no
  * prop value holds: both follow the preset unless their prop was passed.
+ *
+ * @param props Component props.
+ * @param name Class prefix; defaults to the current component name.
  ********************************************************/
 export function useVariantPreset (props: object, name = getCurrentInstanceName()) {
     const wasPropPassed = usePassedProps(props)

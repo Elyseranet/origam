@@ -7,19 +7,8 @@ import type { TVariantPresets } from '../../types/Commons/variant-preset.type'
  * CHIP_VARIANT_PRESETS
  *
  * @description
- * #1116 — a Chip variant is a props preset (ADR-005), at the weakest rank
- * (call site > theme > PRESET > `withDefaults`). Chip has no `withDefaults`
- * variant: without one, nothing here applies.
- *
- * @description
- * `flat`, `tonal` and `text` hide the border with a transparent colour, not a
- * zero width: the width belongs to the theme (`border: true` in the baseline)
- * and the box keeps the same size across variants. `outlined` sets no border
- * colour, so the chip's own token (and a brand's) keeps painting it.
- *
- * @description
- * `status` is typography only: `size` is pinned by the baseline theme, so the
- * small size is carried by `fontSize`.
+ * Props applied by each `variant` of Chip. A prop passed by you or
+ * by a theme wins over the preset.
  ********************************************************/
 export const CHIP_VARIANT_PRESETS: TVariantPresets<TChipVariant, IChipProps> = {
     flat: {

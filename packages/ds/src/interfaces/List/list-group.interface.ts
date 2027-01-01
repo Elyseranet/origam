@@ -51,15 +51,57 @@ export interface IListGroupEmits {
  *  forwarded straight through by `<OrigamList>` / `<OrigamListChildren>`'s
  *  own `groupActivator` slot). */
 export interface IListGroupActivatorSlotProps {
+    /*****************************************************
+     * events
+     *
+     * @description
+     * Event listeners that toggle the group.
+     ****************************************************/
     events: Record<string, unknown>
+    /*****************************************************
+     * props
+     *
+     * @description
+     * Attributes to bind on the activator element.
+     ****************************************************/
     props: IListActivatorProps
+    /*****************************************************
+     * isOpen
+     *
+     * @description
+     * Whether the group is open.
+     ****************************************************/
     isOpen: boolean
+    /*****************************************************
+     * toggleIcon
+     *
+     * @description
+     * Icon matching the current open state.
+     ****************************************************/
     toggleIcon?: TIcon
 }
 
 /** Slot signatures for `<OrigamListGroup>`. */
 export interface IListGroupSlots {
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the whole group (activator and items).
+     ****************************************************/
     default?: () => any
+    /*****************************************************
+     * activator
+     *
+     * @description
+     * Replaces the row that opens and closes the group.
+     ****************************************************/
     activator?: (data: IListGroupActivatorSlotProps) => any
+    /*****************************************************
+     * items
+     *
+     * @description
+     * Rows shown when the group is open.
+     ****************************************************/
     items?: () => any
 }

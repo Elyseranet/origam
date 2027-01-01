@@ -37,10 +37,34 @@ export interface IStepperItem {
 }
 
 export interface IStepperProps extends ICommonsComponentProps, IColorProps, IBgColorProps, ISizeProps, IDensityProps, IDimensionProps, IElevationProps, IMarginProps, IPaddingProps, IRoundedProps, IBorderProps {
+    /*********************************************************
+     * items
+     *
+     * @description
+     * Steps to render, when not composing them in the default slot.
+     ********************************************************/
     items?: IStepperItem[]
     modelValue?: number
+    /*********************************************************
+     * orientation
+     *
+     * @description
+     * Lays the steps out in a row (default) or a column.
+     ********************************************************/
     orientation?: 'horizontal' | 'vertical'
+    /*********************************************************
+     * clickable
+     *
+     * @description
+     * Lets the user select a step by clicking it.
+     ********************************************************/
     clickable?: boolean
+    /*********************************************************
+     * showConnectors
+     *
+     * @description
+     * Draws connector lines between the steps.
+     ********************************************************/
     showConnectors?: boolean
 }
 
@@ -60,6 +84,20 @@ export interface IStepperEmits {
 export interface IStepperSlots {
     /** Overrides the whole auto-generated item list. */
     default?: () => any
+    /*********************************************************
+     * item-prepend
+     *
+     * @description
+     * Content before each step indicator in `items` mode; receives `index`,
+     * `status` and `item`.
+     ********************************************************/
     'item-prepend'?: (props: IStepperItemSlotProps & { item: IStepperItem }) => any
+    /*********************************************************
+     * item-append
+     *
+     * @description
+     * Content after each step label in `items` mode; receives `index`, `status`
+     * and `item`.
+     ********************************************************/
     'item-append'?: (props: IStepperItemSlotProps & { item: IStepperItem }) => any
 }

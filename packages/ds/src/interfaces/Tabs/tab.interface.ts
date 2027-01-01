@@ -35,13 +35,14 @@ export interface ITabProps extends ICommonsComponentProps, ITagProps, IGroupItem
     tag?: string
     /** Text label — used when the `default` slot is not provided. */
     text?: string
-    /**
-     * Mounts the underline bar shown under the active tab. Set by the parent
-     * `<OrigamTabs>` when its `variant` is `'underline'`. A structural
-     * discriminant (ADR-005, family B), not a style preset.
+    /*********************************************************
+     * indicator
      *
+     * @description
+     * Renders the underline bar of the active tab. Set by `<OrigamTabs>` with
+     * `variant="underline"`.
      * @default false
-     */
+     ********************************************************/
     indicator?: boolean
     /**
      * @deprecated Use `prependIcon` instead — same leading-icon position,
@@ -67,14 +68,50 @@ export interface ITabEmits extends IGroupEmits {}
  *  `ITabsSlotProps`, which forwards the parent's raw `useGroup()` API
  *  as-is). */
 export interface ITabSlotProps {
+    /*********************************************************
+     * isSelected
+     *
+     * @description
+     * Whether the tab is selected.
+     ********************************************************/
     isSelected: boolean
+    /*********************************************************
+     * toggle
+     *
+     * @description
+     * Toggles the selection of the tab.
+     ********************************************************/
     toggle: () => void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * Selects or unselects the tab.
+     ********************************************************/
     select: (value: boolean) => void
+    /*********************************************************
+     * value
+     *
+     * @description
+     * Value of the tab.
+     ********************************************************/
     value: unknown
+    /*********************************************************
+     * disabled
+     *
+     * @description
+     * Whether the tab is disabled.
+     ********************************************************/
     disabled: boolean | undefined
 }
 
 /** Slot signatures for `<OrigamTab>`. */
 export interface ITabSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Replaces the `text` label; receives the selection state of the tab.
+     ********************************************************/
     default?: (data: ITabSlotProps) => any
 }

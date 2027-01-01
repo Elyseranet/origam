@@ -99,9 +99,39 @@ export interface ISnackbarItemEmits {
 
 /** Slot signatures for `<OrigamSnackbarItem>`. */
 export interface ISnackbarItemSlots {
+    /*********************************************************
+     * prepend
+     *
+     * @description
+     * Replaces the leading icon.
+     ********************************************************/
     prepend?: () => any
+    /*********************************************************
+     * title
+     *
+     * @description
+     * Replaces the title.
+     ********************************************************/
     title?: () => any
+    /*********************************************************
+     * message
+     *
+     * @description
+     * Replaces the body text.
+     ********************************************************/
     message?: () => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Custom content of the notification.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * actions
+     *
+     * @description
+     * Replaces the action buttons.
+     ********************************************************/
     actions?: () => any
 }

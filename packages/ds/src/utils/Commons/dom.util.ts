@@ -73,6 +73,16 @@ function escapeIdentChar (value: string, index: number): string {
     return `\\${value[index]}`
 }
 
+/*********************************************************
+ * escapeCssIdent
+ *
+ * @description
+ * Escapes a string for use as a CSS identifier, with or without
+ * `CSS.escape`.
+ *
+ * @param value Raw identifier.
+ * @returns The escaped identifier.
+ ********************************************************/
 export function escapeCssIdent (value: string): string {
     const css = (globalThis as { CSS?: { escape?: (v: string) => string } }).CSS
 

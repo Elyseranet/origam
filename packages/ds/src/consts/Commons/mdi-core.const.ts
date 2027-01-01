@@ -18,12 +18,11 @@ export const MDI: IIconSet = {
 }
 
 /*********************************************************
- * MDI_CORE_ALIASES (#1384)
+ * MDI_CORE_ALIASES
  *
  * @description
- * The ~45 semantic aliases (`$loading`, `$close`, ...) the components rely on.
- * Kept apart from the 7 000-entry `MDI_ICONS` enum so the lightweight entry
- * (`createOrigamCore`) can carry them without the enum.
+ * Semantic icon aliases (`$close`, `$loading`, ...) used by the
+ * components, mapped to Material Design Icons.
  ********************************************************/
 export const MDI_CORE_ALIASES: IIconAliases = {
     collapse: 'mdi-chevron-up',

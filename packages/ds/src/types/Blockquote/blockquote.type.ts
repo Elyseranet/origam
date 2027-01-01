@@ -3,6 +3,12 @@ import OrigamBlockquote from '../../components/Blockquote/OrigamBlockquote.vue'
 import { BLOCKQUOTE_LANG, BLOCKQUOTE_VARIANT } from '../../enums/Blockquote/blockquote.enum'
 import { TEXT_ALIGN } from '../../enums/Commons/align.enum'
 
+/*********************************************************
+ * TOrigamBlockquote
+ *
+ * @description
+ * Instance type of `<OrigamBlockquote>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamBlockquote = InstanceType<typeof OrigamBlockquote>
 
 /**

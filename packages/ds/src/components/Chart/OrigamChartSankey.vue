@@ -172,6 +172,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartSankey
+	 *
+	 * @description
+	 * Sankey diagram showing flows between nodes as ribbons whose
+	 * thickness follows the value.
+	 ********************************************************/
+
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

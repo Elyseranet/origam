@@ -31,7 +31,25 @@ export interface IRadioBtnEmits extends ICommonsComponentEmits, IClickLabelEmits
 /** Slot signatures for `<OrigamRadioBtn>` — forwarded, unscoped `default` /
  *  `label`, and the same `input` scope as `<OrigamSelectionControl>`. */
 export interface IRadioBtnSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Custom content of the selection control.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * input
+     *
+     * @description
+     * Replaces the radio input; receives its model, colours, icon and props.
+     ********************************************************/
     input?: (data: { model: any, color?: TColor, bgColor?: TColor, icon?: TIcon, props: any }) => any
+    /*********************************************************
+     * label
+     *
+     * @description
+     * Replaces the label.
+     ********************************************************/
     label?: ISelectionControlSlots['label']
 }

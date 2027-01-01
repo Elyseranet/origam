@@ -8,7 +8,19 @@ export interface IFileFieldListItemProps extends ICommonsComponentProps, IColorP
     progress?: number
     fileIcon?: string
     removeIcon?: string
+    /*****************************************************
+     * downloadIcon
+     *
+     * @description
+     * Icon of the download button.
+     ****************************************************/
     downloadIcon?: string
+    /*****************************************************
+     * downloadable
+     *
+     * @description
+     * Adds a download button to the file.
+     ****************************************************/
     downloadable?: boolean
     disabled?: boolean
     readonly?: boolean

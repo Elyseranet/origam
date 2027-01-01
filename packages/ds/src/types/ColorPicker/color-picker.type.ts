@@ -8,13 +8,20 @@ import { COLOR_MODES_NAMES } from '../../enums/ColorPicker/color-picker.enum'
 
 export type TColorModes = `${COLOR_MODES_NAMES}`
 
+/*********************************************************
+ * TOrigamColorPicker
+ *
+ * @description
+ * Instance type of `<OrigamColorPicker>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamColorPicker = InstanceType<typeof OrigamColorPicker>
 
 /*********************************************************
- * Omitted props (#752)
+ * TColorPickerPartProps
  *
  * @description
- * `colorHsv`, internal state handed to the parts, never had any effect on this component.
+ * Props of the colour picker parts (canvas, inputs, preview, swatches) exposed
+ * by `<OrigamColorPicker>`.
  ********************************************************/
 export type TColorPickerPartProps =
     Omit<IColorPickerCanvasProps, 'colorHsv'> &

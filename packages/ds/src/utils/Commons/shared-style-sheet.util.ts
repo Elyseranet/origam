@@ -140,11 +140,12 @@ function indexServerRules (server: IServerSheet): Map<string, CSSStyleRule[]> {
  * releaseSharedServerRule
  *
  * @description
- * Neutralises the server's copy of `selector` (`#<id>`), whatever the client
- * wrote for that instance (a new rule, a shared one, or nothing at all when
- * its rule is empty). `useStyle()` calls it at load, AFTER the client rule is
- * in place. In a rule shared by several ids (#2081) only this one leaves the
- * list: the others may hydrate much later.
+ * Removes the server-rendered copy of one instance's style rule once
+ * the client rule is in place.
+ *
+ * @param doc Target document.
+ * @param selector `#id` selector of the instance.
+ * @returns Nothing.
  ********************************************************/
 export function releaseSharedServerRule (doc: Document, selector: string): void {
     for (const server of adoptServerSheets(doc)) {
@@ -184,10 +185,12 @@ function sharedSheetFor (doc: Document): ISharedStyleSheet {
  * acquireSharedStyleRule
  *
  * @description
- * Adds `css` to the document's shared sheet (or bumps the count of the rule
- * already holding that text) and returns the function that gives it back.
- * The release is bound to the sheet it was taken from, so a holder that
- * outlived a head wipe never decrements a rule of the new sheet.
+ * Adds a CSS rule to the document's shared stylesheet, reusing
+ * identical ones, and returns the function that releases it.
+ *
+ * @param doc Target document.
+ * @param css Text of one CSS rule.
+ * @returns Function that releases the rule.
  ********************************************************/
 export function acquireSharedStyleRule (doc: Document, css: string): () => void {
     const shared = sharedSheetFor(doc)
@@ -234,11 +237,11 @@ export function acquireSharedStyleRule (doc: Document, css: string): () => void 
  * sharedStyleRuleTexts
  *
  * @description
- * The rules of the document's shared sheet as `useStyle()` WROTE them, in
- * sheet order (rules are only ever appended, so the map's insertion order is
- * the sheet's). The CSSOM re-serialises what it parsed (`#ff0000` reads back
- * `rgb(255, 0, 0)`, an invalid declaration is gone), so a caller asking what
- * was emitted reads it here, not from `cssRules`.
+ * Text of the rules in the document's shared stylesheet, as they
+ * were written.
+ *
+ * @param doc Target document.
+ * @returns Rule texts in sheet order.
  ********************************************************/
 export function sharedStyleRuleTexts (doc: Document): string[] {
     const shared = sheets.get(doc)

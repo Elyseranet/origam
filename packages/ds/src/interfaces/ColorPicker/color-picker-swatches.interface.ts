@@ -17,4 +17,10 @@ export interface IColorPickerSwatchesProps extends ICommonsComponentProps, IDime
  *  pushes the colour up the HSVA channel. */
 export interface IColorPickerSwatchesEmits extends IColorHsvEmits {}
 
+/*********************************************************
+ * IColorPickerSwatchesSlots
+ *
+ * @description
+ * `<OrigamColorPickerSwatches>` has no slot.
+ ********************************************************/
 export interface IColorPickerSwatchesSlots {}

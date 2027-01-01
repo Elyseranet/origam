@@ -4,18 +4,8 @@ import type { TBackdropBlur } from '../../types/Commons/backdrop.type'
  * IBackdropProps
  *
  * @description
- * Backdrop-filter surface — the "frosted glass" channel: a blur rung, or a
- * free-form filter for what a rung cannot say.
- *
- * @description
- * ⚠️ ADR-005 D6 recorded "no prop, no token group, no utility class" for
- * this axis. Remeasured for this lot: the PROP and the UTILITY CLASS were
- * indeed absent, but the per-component `---backdrop-filter` token channel
- * above already existed. What was genuinely missing was a PRIMITIVE blur
- * ladder, which this lot adds as `--origam-blur---{xs,sm,md,lg,xl}`.
- *
- * @description
- * Consumed via `useBackdrop(props)` -> `{ backdropClasses, backdropStyles }`.
+ * Backdrop filter of a surface, for a frosted-glass effect: a blur step or any free
+ * `backdrop-filter` value.
  ********************************************************/
 export interface IBackdropProps {
     /*********************************************************
@@ -41,9 +31,8 @@ export interface IBackdropProps {
      * backdropFilter
      *
      * @description
-     * Any other `backdrop-filter`, emitted verbatim (#1027):
-     * `saturate(180%) blur(20px)`, or a component token holding one.
-     * `backdropBlur` wins when both are set.
+     * Any other `backdrop-filter` value, emitted as is, such as `saturate(180%)
+     * blur(20px)`. `backdropBlur` wins when both are set.
      ********************************************************/
     backdropFilter?: string
 }

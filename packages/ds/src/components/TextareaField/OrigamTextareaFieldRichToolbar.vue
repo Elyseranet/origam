@@ -90,6 +90,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamTextareaFieldRichToolbar
+	 *
+	 * @description
+	 * Formatting toolbar of the rich textarea field: text styles, links,
+	 * lists and headings.
+	 ********************************************************/
+
 	import { computed, nextTick, ref } from 'vue'
 
 	import OrigamBtn from '../Btn/OrigamBtn.vue'

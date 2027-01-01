@@ -79,11 +79,8 @@ export const CODE_DEFAULTS = Object.freeze({
  * ORIGAM_CODE_KEY
  *
  * @description
- * Provide/inject key for the `code` block of `createOrigam()`'s options
- * (`ICodeOptions` — today just `highlighter`). `useCode()` reads it via
- * `inject(ORIGAM_CODE_KEY)` — optional on purpose: an app that never calls
- * `createOrigam({ code })`, or that never installs the plugin at all, gets
- * `undefined` and `loadHighlighter()` falls back to the DS's own
- * `import('shiki')` path unchanged. See `code.composable.ts`.
+ * Injection key of the `code` options of `createOrigam()`, such as a
+ * custom highlighter. Without them, the built-in Shiki import is
+ * used.
  ********************************************************/
 export const ORIGAM_CODE_KEY: InjectionKey<ICodeOptions> = Symbol.for('origam:code')

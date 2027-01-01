@@ -33,6 +33,9 @@ import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
  * callers must read it inside a `computed` (or other reactive spot)
  * for the update to reach the template, never destructure `.value`
  * during their own `setup()` body.
+ *
+ * @param ownKey Injection key of the caller's own group.
+ * @param siblingKey Injection key of the sibling group to find.
  ********************************************************/
 export function useGroupSiblingLink (
     ownKey: InjectionKey<IGroupProvide>,

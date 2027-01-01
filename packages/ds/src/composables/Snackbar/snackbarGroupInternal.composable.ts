@@ -49,6 +49,8 @@ import { getStore, pauseTimers, resumeTimers } from '../../utils/Snackbar/snackb
  * const { rawItems, itemCount, registerDefaultDuration } = useSnackbarGroupInternal(() => 'default')
  * registerDefaultDuration(4000)
  * ```
+ *
+ * @param id Id of the snackbar group.
  ********************************************************/
 export function useSnackbarGroupInternal (id: MaybeRefOrGetter<string> = SNACKBAR_GROUP_DEFAULT_ID) {
     // Links the component's `defaultDuration` prop to `notify()`'s

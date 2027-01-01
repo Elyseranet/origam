@@ -1,10 +1,8 @@
-/**
- * A fully-resolved theme variable map: CSS custom-property name → value.
- * This is what `resolveThemeVars` produces and what the `cssVars` escape hatch
- * accepts. Keys may be supplied with or without the leading `--`; `createOrigam`
- * normalises them.
+/*********************************************************
+ * TThemeVars
  *
- *   { '--origam-color__action--primary---bg': '#7c3aed' }
- *   { 'origam-radius---md': '0.5rem' }
- */
+ * @description
+ * Map of CSS custom property names to values, with or without the leading
+ * `--`.
+ ********************************************************/
 export type TThemeVars = Record<string, string | number>

@@ -2,6 +2,12 @@ import OrigamGridItem from '../../components/Grid/OrigamGridItem.vue'
 
 import type { TGridPlaceItems } from './grid.type'
 
+/*********************************************************
+ * TOrigamGridItem
+ *
+ * @description
+ * Instance type of `<OrigamGridItem>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamGridItem = InstanceType<typeof OrigamGridItem>
 
 /**

@@ -41,41 +41,8 @@ export const UTILITY_SHADOW_RUNGS: ReadonlySet<string> = new Set([
  * SHADOW_RUNG_FALLBACK
  *
  * @description
- * Second argument of the `var()` emitted by `useElevation`, for the rungs
- * `ORIGAM_SHADOW_RUNGS` accepts but NO sheet declares. Keyed by rung; a
- * rung absent from this map is emitted as a bare `var()` because its token
- * genuinely exists.
- *
- * @description
- * ⛔ #813 — `2xl` and `3xl` are accepted by the prop and declared nowhere.
- * Measured in Chromium: a component rule `rgba(0,0,0,.9) 0 1px 2px`
- * computed `none` once `elevation="2xl"` was passed. The unresolvable
- * reference does not merely fail to paint, it DESTROYS the shadow the
- * component already had.
- *
- * @description
- * The fallback targets `xl`, the top declared rung. Consequence, and it is
- * deliberate: **`2xl` and `3xl` render exactly like `xl`** — they stop
- * erasing, they do not become two extra rungs. Declaring real `2xl` / `3xl`
- * tokens is a DESIGN decision, not a bug fix: the ladder has no derivable
- * progression (`md` is a different family — a 1px ring plus a soft shadow)
- * and `xl` is already the top of the Material 0..24 scale this DS maps
- * (`MATERIAL_ELEVATION_TOP_RUNG`). There is no rung above to borrow from.
- * The day those tokens are declared, this fallback goes inert on its own —
- * nothing here has to be undone.
- *
- * @description
- * ⚠️ The fallback MUST be a real shadow. `var(--origam-shadow---2xl, none)`
- * was measured too: the declaration becomes valid but computes `none`,
- * i.e. visually identical to the defect. A `none` fallback fixes nothing.
- *
- * @description
- * Mirrors the intent of `UTILITY_RADIUS_FALLBACK` (`spacing.const.ts`),
- * which is why `useRounded` never had this defect. It deliberately does NOT
- * mirror its SHAPE: that map gives every rung a hard literal (`md: '8px'`),
- * which for a 3-layer box-shadow would mean copying the token values into
- * TypeScript — duplication plus guaranteed drift the first time a designer
- * retunes `xl`. A var-to-var fallback carries no value at all.
+ * Fallback shadow for the sizes without their own token: `2xl` and
+ * `3xl` look like `xl`.
  ********************************************************/
 export const SHADOW_RUNG_FALLBACK: Readonly<Record<string, string>> = {
     '2xl': 'var(--origam-shadow---xl)',
@@ -86,15 +53,7 @@ export const SHADOW_RUNG_FALLBACK: Readonly<Record<string, string>> = {
  * MATERIAL_ELEVATION_LADDER
  *
  * @description
- * Bucketisation of a numeric Material-style elevation (`0..24`) onto the
- * 6-token origam shadow ladder. Read in order: the first entry whose
- * `maxLevel` is `>=` the requested level wins; anything above the last
- * entry falls through to `MATERIAL_ELEVATION_TOP_RUNG`.
- *
- * @description
- * Buckets are intentionally chunky — the Material 25-step ladder
- * collapses into a 6-token visual ladder. Tuned against the existing
- * usage in OrigamCard / OrigamBadge / OrigamChip.
+ * Maps a numeric elevation from 0 to 24 to a shadow size.
  ********************************************************/
 export const MATERIAL_ELEVATION_LADDER: ReadonlyArray<{ maxLevel: number, rung: string }> = [
     {maxLevel: 0, rung: 'none'},
@@ -116,8 +75,8 @@ export const MATERIAL_ELEVATION_TOP_RUNG = 'xl'
  * ELEVATION_LEGACY_BG_COLOR
  *
  * @description
- * Historical default of the (deprecated, ignored) `bgColor` parameter of
- * `useElevation`. Any other value triggers the deprecation warning.
+ * Default of the deprecated `bgColor` parameter of `useElevation`;
+ * any other value triggers a deprecation warning.
  ********************************************************/
 export const ELEVATION_LEGACY_BG_COLOR = 'rgb(0,0,0)'
 
@@ -164,24 +123,7 @@ export const ELEVATION_BG_COLOR_DEPRECATION_WARNING =
  * CUSTOM_BOX_SHADOW_REGEX
  *
  * @description
- * Detects a free-form custom `box-shadow` value that is neither an
- * origam-native rung name (`ORIGAM_SHADOW_RUNGS`) nor a Material 0..24
- * number — e.g. `'0 4px 12px rgba(0,0,0,.24)'`, a `var(--origam-shadow---card)`
- * / `calc(...)` reference, multiple comma-separated shadow layers, or an
- * `inset` shadow.
- *
- * @description
- * Mirrors `CUSTOM_BORDER_RADIUS_REGEX` (`rounded.const.ts`): deliberately
- * permissive, not a full box-shadow grammar validator. It only checks that
- * the string carries at least one signal a real `box-shadow` value would
- * have — a CSS function call (`var(`, `calc(`, `clamp(`, `rgb(`, `rgba(`,
- * `hsl(`, `hsla(`, `hwb(`, `color-mix(`, …), a hex color, a CSS length with
- * a unit, or the `inset` keyword. Anything that matches none of these is
- * treated as not-a-shadow and falls through to the existing (silent-drop)
- * behaviour — no regression for genuinely invalid input.
- *
- * @description
- * Example matches: `'0 4px 12px rgba(0,0,0,.24)'`, `'var(--origam-shadow---card)'`,
- * `'inset 0 0 0 2px #fff'`, `'0 1px 2px #000, 0 2px 8px #000'`.
+ * Detects a free-form `box-shadow` value, such as `0 4px 12px
+ * rgba(0,0,0,.24)` or a `var()` reference.
  ********************************************************/
 export const CUSTOM_BOX_SHADOW_REGEX = /(?:var|calc|clamp|min|max|env|rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color-mix)\(|#[0-9a-f]{3,8}\b|[\d.]+(?:px|pt|pc|in|cm|mm|q|em|rem|ex|ch|cap|ic|lh|rlh|vw|vh|vi|vb|vmin|vmax|%)|\binset\b/i

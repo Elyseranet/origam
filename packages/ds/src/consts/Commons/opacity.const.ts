@@ -2,28 +2,7 @@
  * OPACITY_RUNG_VARS
  *
  * @description
- * The 0..100 percent rungs of the primitive opacity ladder, mapped to the
- * `var()` expression `useOpacity` emits for each. Keys are the rung names
- * as they appear in the token suffix and in the utility class.
- *
- * @description
- * ⛔ WRITTEN AS WHOLE LITERAL STRINGS ON PURPOSE, not assembled from a
- * prefix plus the key. `token-var-channels` scans `.ts` sources for the
- * literal text `var(--origam-…)` to decide whether a declared token is
- * read by anybody; a name concatenated at runtime
- * (`var(${PREFIX}${rung})`) matches nothing, so every rung here would be
- * reported DORMANT and the guard would redden. That is the same blind
- * spot #813 shipped through and #823 exists to close — see the
- * `SHADOW_TOKEN_PREFIX` banner in `elevation.const.ts` for the version of
- * this trap that already cost the repo a release.
- *
- * @description
- * Each reference carries a literal fallback, the shape CLAUDE.md names as
- * the one to copy (`useRounded`'s `var(--origam-radius---md, 8px)`). The
- * ladder is declared in `primitive.css` / `_primitive.scss`, so the
- * fallback is inert today; it stops the declaration from being destroyed
- * outright should a consumer ship the component CSS without the token
- * sheet.
+ * CSS `var()` value of each opacity step, keyed by percent.
  ********************************************************/
 export const OPACITY_RUNG_VARS: Readonly<Record<string, string>> = {
     '0': 'var(--origam-opacity---0, 0)',

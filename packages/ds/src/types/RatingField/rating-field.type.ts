@@ -1,12 +1,18 @@
 import type { ILabelProps } from '../../interfaces/Label/label.interface'
 import OrigamRatingField from '../../components/RatingField/OrigamRatingField.vue'
 
+/*********************************************************
+ * TOrigamRatingField
+ *
+ * @description
+ * Instance type of `<OrigamRatingField>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamRatingField = InstanceType<typeof OrigamRatingField>
 
 /*********************************************************
- * Omitted props (#752)
+ * TRatingFieldLabelProps
  *
  * @description
- * `floating`, `text` and `letterSpacing` never had any effect on this component.
+ * Label props accepted by the rating field.
  ********************************************************/
 export type TRatingFieldLabelProps = Omit<ILabelProps, 'floating' | 'text' | 'letterSpacing'>

@@ -165,6 +165,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartTreemap
+	 *
+	 * @description
+	 * Treemap showing values as nested rectangles whose area follows
+	 * their size.
+	 ********************************************************/
+
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

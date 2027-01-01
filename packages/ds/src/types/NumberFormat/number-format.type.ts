@@ -1,6 +1,12 @@
 import OrigamNumberFormat from '../../components/NumberFormat/OrigamNumberFormat.vue'
 import { NUMBER_FORMAT_COMPACT_DISPLAY, NUMBER_FORMAT_CURRENCY_DISPLAY, NUMBER_FORMAT_FORMAT, NUMBER_FORMAT_NOTATION, NUMBER_FORMAT_SIGN_DISPLAY, NUMBER_FORMAT_UNIT_DISPLAY, NUMBER_FORMAT_USE_GROUPING } from '../../enums/NumberFormat/number-format.enum'
 
+/*********************************************************
+ * TOrigamNumberFormat
+ *
+ * @description
+ * Instance type of `<OrigamNumberFormat>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamNumberFormat = InstanceType<typeof OrigamNumberFormat>
 
 /**
@@ -51,18 +57,20 @@ export type TNumberFormatNotation = `${NUMBER_FORMAT_NOTATION}`
  */
 export type TNumberFormatSignDisplay = `${NUMBER_FORMAT_SIGN_DISPLAY}`
 
-/**
- * Grouping (thousands separator) strategy — boolean kept for backwards
- * compat with the original `Intl.NumberFormat` API; the string variants
- * (`'always' | 'auto' | 'min2'`) match the modern proposal landed in
- * Chrome 106+ / Safari 16.4+.
- */
+/*********************************************************
+ * TNumberFormatUseGrouping
+ *
+ * @description
+ * Thousands-separator strategy: a boolean, `always`, `auto` or `min2`.
+ ********************************************************/
 export type TNumberFormatUseGrouping = boolean | `${NUMBER_FORMAT_USE_GROUPING}`
 
-/**
- * Sentinel for the locale prop — `'auto'` triggers the runtime
- * resolution chain (`<html lang>` → `navigator.language` → `'en-US'`).
- * Any other value (a BCP-47 tag or array of tags) is passed through to
- * `Intl.NumberFormat` verbatim.
- */
+/*********************************************************
+ * TNumberFormatLocale
+ *
+ * @description
+ * Value of the `locale` prop: a BCP-47 tag or list of tags, passed to
+ * `Intl.NumberFormat`. `'auto'` uses the page language, then the browser
+ * language, then `en-US`.
+ ********************************************************/
 export type TNumberFormatLocale = string | string[]

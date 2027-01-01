@@ -39,6 +39,9 @@ import type { TListItemRole } from '../../types/List/list-item.type'
  * // the PARENT context (a default one when this is the outermost list).
  * const parent = useCreateList(computed(() => 'listitem' as const))
  * ```
+ *
+ * @param itemRole ARIA role of the rows of this list; inherited from
+ * the parent list when omitted.
  ********************************************************/
 export function useCreateList (itemRole?: ComputedRef<TListItemRole>) {
     const parent = inject(ORIGAM_LIST_KEY, {

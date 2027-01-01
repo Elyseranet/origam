@@ -18,9 +18,13 @@ const _warnedCommandNameKeys = new Set<string>()
  * warnMissingAccessibleName
  *
  * @description
- * A zone the DS would have promoted to `role="button"` has no accessible
- * name, so `useAccessibleCommand` emitted no role and no tab stop. Names
- * the exact prop that restores it.
+ * Warns once in development that a clickable zone has no accessible
+ * name, so it is not exposed as a button.
+ *
+ * @param component Component name shown in the warning.
+ * @param zone Clickable zone concerned.
+ * @param prop Prop that provides the name.
+ * @returns Nothing; logs the warning.
  ********************************************************/
 export function warnMissingAccessibleName (
     component: string,
@@ -48,15 +52,12 @@ const _warnedNativeCommandKeys = new Set<string>()
  * warnMissingNativeControlName
  *
  * @description
- * A NATIVE control (`<button>`, `<a href>`) renders with no text and no
- * `aria-label` / `aria-labelledby`. Unlike a `role="button"` the DS added
- * itself, this one cannot be withdrawn — the element IS a control. All the
- * DS can do is say so, loudly, in development.
+ * Warns once in development that a native button or link has no
+ * accessible name.
  *
- * @description
- * No label is fabricated: a guessed string would silence axe while telling
- * the user nothing (#622 shipped exactly that once, an auto-label that
- * overwrote a visible `<label for>`).
+ * @param component Component name shown in the warning.
+ * @param hint Which control has no name.
+ * @returns Nothing; logs the warning.
  ********************************************************/
 export function warnMissingNativeControlName (
     component: string,
@@ -82,26 +83,13 @@ const _warnedLandmarkKeys = new Set<string>()
  * warnMissingLandmarkName
  *
  * @description
- * ⛔ issue #781 — same rule as `warnMissingAccessibleName`, one rung up: a
- * LANDMARK the DS would have declared has no accessible name, so the DS
- * declared nothing.
+ * Warns once in development that a component has no accessible name,
+ * so it does not declare its landmark role.
  *
- * @description
- * `region` is one of the few roles whose ARIA definition marks the
- * accessible name as REQUIRED (WAI-ARIA 1.2, role `region`: "Name Required:
- * True"), and HTML-AAM says the same thing from the other side — a
- * `<section>` maps to `region` only when it is named, and to `generic`
- * otherwise. An unnamed `role="region"` is therefore not a landmark a user
- * can usefully navigate to; it is an authoring error that puts a nameless
- * entry in the landmark list. `aria-roledescription` riding along makes it
- * worse, not better: it replaces the role name a screen reader would have
- * announced with a description attached to nothing.
- *
- * @description
- * No name is fabricated. "Carousel" as a default label would name every
- * carousel on a page identically — exactly the defect `OrigamCode`'s
- * scroller was corrected for (five homonymous regions in one landmark
- * list). The consumer holds the only string that distinguishes them.
+ * @param component Component name shown in the warning.
+ * @param role Landmark role that was not set.
+ * @param roleDescription Role description that was not set.
+ * @returns Nothing; logs the warning.
  ********************************************************/
 export function warnMissingLandmarkName (
     component: string,

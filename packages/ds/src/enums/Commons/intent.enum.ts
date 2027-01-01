@@ -1,15 +1,11 @@
-/**
- * Semantic intents accepted by `useColorEffect` and `intent`-prop components
- * (Btn, Chip, Alert, Badge, …).
+/*********************************************************
+ * INTENT
  *
- * These names map 1:1 to semantic tokens under
- * `--origam-color__action--{intent}---*` and `--origam-color__feedback--{intent}---*`,
- * generated from `tokens/semantic/{light,dark}.json`.
- *
- * Component-local CSS vars follow the same BEM-style convention
- * `--origam-{component}--{intent}---{prop}`
- * (e.g. `--origam-btn--success---bg`).
- */
+ * @description
+ * Semantic colour intents accepted by components with an intent or colour prop
+ * (Btn, Chip, Alert, Badge, …). They map to the `action` and `feedback` colour
+ * tokens of the theme.
+ ********************************************************/
 export enum INTENT {
     NEUTRAL = 'neutral',
     PRIMARY = 'primary',

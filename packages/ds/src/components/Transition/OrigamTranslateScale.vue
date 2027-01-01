@@ -11,6 +11,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamTranslateScale
+	 *
+	 * @description
+	 * Transition that grows content from a `target` element and shrinks
+	 * back to it; without a target, a simple scale.
+	 ********************************************************/
+
 	import { computed, onBeforeUnmount } from 'vue'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { EASING } from '../../enums/Transition/transition.enum'

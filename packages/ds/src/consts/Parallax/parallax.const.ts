@@ -37,8 +37,8 @@ export const PARALLAX_TRANSFORM_PRECISION = 2
  * PARALLAX_MOUSE_SMOOTHING
  *
  * @description
- * Duration (ms) of the CSS `transition` that smooths the pointer-driven
- * `translate` of a layer. The browser interpolates — no JS timer, no rAF.
+ * Duration in milliseconds of the transition that smooths
+ * mouse-driven layer movement.
  ********************************************************/
 export const PARALLAX_MOUSE_SMOOTHING = 400
 

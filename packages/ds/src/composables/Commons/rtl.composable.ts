@@ -33,6 +33,8 @@ export function createRtl (i18n: ILocaleInstance, options?: IRtlOptions): IRtlIn
  * `ORIGAM_LOCALE_KEY` separately) — kept in its own file since it is
  * conceptually the RTL half of the locale system, not the locale
  * resolution itself.
+ *
+ * @param name Class prefix; defaults to the current component name.
  ********************************************************/
 export function useRtl (name = getCurrentInstanceName()) {
     const locale = inject(ORIGAM_LOCALE_KEY)

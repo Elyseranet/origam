@@ -9,5 +9,11 @@ export interface IProgressCircularEmits {}
 
 /** Slot signatures for `<OrigamProgressCircular>`. */
 export interface IProgressCircularSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content in the centre of the circle; receives the current `value`.
+     ********************************************************/
     default?: (data: { value: number }) => any
 }

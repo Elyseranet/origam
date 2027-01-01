@@ -25,6 +25,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamAudioWaveform
+	 *
+	 * @description
+	 * Peak bars drawn behind an audio scrubber, colored according to a
+	 * progress percentage.
+	 ********************************************************/
+
 	import { computed, StyleValue } from 'vue'
 
 	import { clamp } from '../../utils/Commons/commons.util'

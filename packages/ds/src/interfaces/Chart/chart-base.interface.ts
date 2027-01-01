@@ -46,55 +46,48 @@ export interface IChartBaseProps
     title?: string
     /** Optional subtitle rendered below the title. */
     subtitle?: string
-    /**
-     * Toggle the legend block. Default `true`.
+    /*********************************************************
+     * showLegend
      *
-     * ⛔ #545 — has **no effect** on `OrigamChartGauge`: a gauge is a
-     * single-value visualisation (only `series[0].data[0]` is read, extra
-     * series are ignored) with no legend markup in its template at all.
-     * Passing it warns once in dev builds (see `useUnsupportedProp`)
-     * instead of silently doing nothing — same treatment as `colorScheme`
-     * on Bullet/Candlestick/Heatmap/Map (#426).
-     */
+     * @description
+     * Toggles the legend block. The default depends on the chart type. The gauge chart
+     * has no legend and ignores it.
+     ********************************************************/
     showLegend?: boolean
-    /**
-     * Anchor of the legend block. Default `'bottom'`.
+    /*********************************************************
+     * legendPosition
      *
-     * ⛔ #545 — has **no effect** on `OrigamChartGauge`, for the same
-     * reason as `showLegend` just above: no legend exists to anchor.
-     */
+     * @description
+     * Position of the legend block. Default `'bottom'`. Ignored by the gauge chart,
+     * which has no legend.
+     ********************************************************/
     legendPosition?: TChartLegendPosition
-    /**
-     * Toggle the hover tooltip. Default `true`.
+    /*********************************************************
+     * showTooltip
      *
-     * ⛔ #545 — has **no effect** on `OrigamChartGauge`: no tooltip markup
-     * exists in its template, and `IChartGaugeSlots` deliberately `Omit`s
-     * the `tooltip` slot the base family would otherwise expose. Passing
-     * it warns once in dev builds — same treatment as `colorScheme` (#426).
-     */
+     * @description
+     * Toggles the hover tooltip. Default `true`, `false` on sparklines. The gauge
+     * chart has no tooltip and ignores it.
+     ********************************************************/
     showTooltip?: boolean
-    /**
-     * Animate paths / bars / slices on first paint and on data
-     * changes. Respects `prefers-reduced-motion`. Default `true`.
-     */
+    /*********************************************************
+     * animated
+     *
+     * @description
+     * Animates shapes on first paint and on data changes, respecting
+     * `prefers-reduced-motion`. Default `true`, `false` on sparklines.
+     ********************************************************/
     animated?: boolean
     /** Animation duration in ms. Default `600`. */
     animationDuration?: number
-    /**
-     * Palette used when a series does not pin its own `color`.
-     * Pass intent strings (cycled in order) or raw CSS colours.
-     * Default cycles through the 8 origam intents.
+    /*********************************************************
+     * colorScheme
      *
-     * ⛔ #426 — has **no effect** on `OrigamChartBullet`,
-     * `OrigamChartCandlestick`, `OrigamChartHeatmap`: each has its own
-     * colour model (uniform fill + range palette, binary bullish/bearish,
-     * or continuous gradient). Passing it on those warns once in dev builds
-     * (see `useUnsupportedProp`) instead of silently doing nothing.
-     *
-     * #1766 — `OrigamChartMap` reads it: first two entries become the
-     * choropleth `colorRange`, first entry the `lineColor`, unless those
-     * props are passed explicitly.
-     */
+     * @description
+     * Colours cycled over series that set no `color`: intent names or CSS colours.
+     * Ignored by the bullet, candlestick and heatmap charts; on the map chart the
+     * first two entries colour the areas and the first the lines.
+     ********************************************************/
     colorScheme?: Array<TIntent | string>
     /**
      * CSS `aspect-ratio` shortcut (`'16/9'`, `'4/3'`, `'1/1'`…). When
@@ -123,12 +116,12 @@ export interface IChartBaseEmits {
  * Identical to `IChartSlots` from the universal `<OrigamChart>`.
  */
 export interface IChartBaseSlots {
-    /**
-     * Replace the default tooltip body.
-     * Sub-chart interfaces extend this with a narrower binding signature;
-     * the parameter is typed `any` here so those overrides satisfy the
-     * TypeScript function-parameter assignability check (TS2430).
-     */
+    /*********************************************************
+     * tooltip
+     *
+     * @description
+     * Replaces the default tooltip body.
+     ********************************************************/
     tooltip?: (bindings: any) => any
     /** Replace one legend entry. */
     'legend-item'?: (bindings: { series: IChartSeries, index: number, visible: boolean }) => any

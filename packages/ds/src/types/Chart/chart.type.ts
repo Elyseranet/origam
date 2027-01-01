@@ -44,6 +44,12 @@ export type TChartStacking = `${CHART_STACKING}`
  */
 export type TChartType = `${CHART_TYPE}`
 
+/*********************************************************
+ * TOrigamChart
+ *
+ * @description
+ * Instance type of `<OrigamChart>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamChart = InstanceType<typeof OrigamChart>
 
 /**
@@ -63,7 +69,7 @@ export type TPathPoint = [number, number]
  * TChartRovingAction
  *
  * @description
- * Movement requested by a navigation key inside a chart (roving tabindex,
- * #1333): previous / next point, previous / next series, first / last point.
+ * Keyboard movement inside a chart: previous or next point, previous or next
+ * series, first or last point.
  ********************************************************/
 export type TChartRovingAction = 'next' | 'previous' | 'nextSeries' | 'previousSeries' | 'first' | 'last'

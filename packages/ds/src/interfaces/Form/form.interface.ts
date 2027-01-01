@@ -27,10 +27,35 @@ export interface IFormProvide {
 }
 
 export interface IFormProps extends ICommonsComponentProps, IContentProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
+    /*****************************************************
+     * disabled
+     *
+     * @description
+     * Disables every field of the form.
+     ****************************************************/
     disabled?: boolean
+    /*****************************************************
+     * fastFail
+     *
+     * @description
+     * Stops validation at the first invalid field.
+     ****************************************************/
     fastFail?: boolean
+    /*****************************************************
+     * readonly
+     *
+     * @description
+     * Makes every field of the form read-only.
+     ****************************************************/
     readonly?: boolean
     modelValue?: boolean | null
+    /*****************************************************
+     * validateOn
+     *
+     * @description
+     * When fields validate, unless a field sets its own value; defaults to
+     * `input`.
+     ****************************************************/
     validateOn?: TValidateOn
     rules?: Array<any>
     errorMessages?: Array<string> | string

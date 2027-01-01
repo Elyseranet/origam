@@ -72,7 +72,29 @@ export interface IPaddingProps {
      * rather than a genuinely physical one.
      ********************************************************/
     paddingInlineStart?: TBoxValue
+    /*********************************************************
+     * paddingInlineEnd
+     *
+     * @description
+     * Padding of the inline-end side: right in left-to-right text, left in
+     * right-to-left. Overrides `padding` and `paddingInline`; `paddingRight` overrides
+     * it.
+     ********************************************************/
     paddingInlineEnd?: TBoxValue
+    /*********************************************************
+     * paddingBlockStart
+     *
+     * @description
+     * Padding of the block-start side (top in horizontal writing). Overrides `padding`
+     * and `paddingBlock`; `paddingTop` overrides it.
+     ********************************************************/
     paddingBlockStart?: TBoxValue
+    /*********************************************************
+     * paddingBlockEnd
+     *
+     * @description
+     * Padding of the block-end side (bottom in horizontal writing). Overrides
+     * `padding` and `paddingBlock`; `paddingBottom` overrides it.
+     ********************************************************/
     paddingBlockEnd?: TBoxValue
 }
