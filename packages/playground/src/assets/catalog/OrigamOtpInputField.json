@@ -1688,18 +1688,6 @@
       "source": "types"
     },
     {
-      "name": "prepend",
-      "label": "prepend",
-      "slotPropsType": "any",
-      "source": "types"
-    },
-    {
-      "name": "append",
-      "label": "append",
-      "slotPropsType": "any",
-      "source": "types"
-    },
-    {
       "name": "messages",
       "label": "messages",
       "slotPropsType": "{ hasMessages: boolean; messages: string[] | Record<string, string>; }",

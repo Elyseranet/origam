@@ -42,6 +42,7 @@ const GUARDS = [
     'class-fallthrough.mjs',
     'vrt-lockstep.mjs',
     'unitless-zero-in-calc.mjs',
+    'unrendered-slots.mjs',
     'ts-token-refs.mjs',
     'theme-channel-confiscation.mjs',
     'inherit-attrs-fragment-root.mjs',

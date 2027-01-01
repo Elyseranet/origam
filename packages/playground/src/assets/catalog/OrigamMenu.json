@@ -1607,6 +1607,12 @@
       "slotPropsType": "any",
       "description": "Content of the menu.",
       "source": "types"
+    },
+    {
+      "name": "append",
+      "label": "append",
+      "slotPropsType": "any",
+      "source": "types"
     }
   ],
   "snippets": [],

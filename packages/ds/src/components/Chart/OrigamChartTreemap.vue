@@ -91,11 +91,14 @@
 								dominant-baseline="middle"
 								:data-cy="`origam-chart-treemap-label-name-${ tile.index }`"
 						>
-							{{ tile.name }}
+							<slot
+									name="tile-label"
+									v-bind="{name: tile.name, value: tile.value, formatted: tile.formatted, color: tile.color, index: tile.index, visible: tile.visible}"
+							>{{ tile.name }}</slot>
 						</text>
 
 						<text
-								v-if="showLabel && tile.labelFits"
+								v-if="showLabel && tile.labelFits && !$slots['tile-label']"
 								:style="indicatorLabelStyle(tile.color)"
 								class="origam-chart__treemap-label origam-chart__treemap-label--value"
 								:x="tile.x + tile.width / 2"
