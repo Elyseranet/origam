@@ -130,11 +130,13 @@
 		() => props.modelValue !== true
 	)
 	const {isOn: isActive, config: activeState} = useStateFlag(props, {state: 'active'})
-	// `colorClasses` / `colorStyles` MUST come from `useStateEffect` so the
-	// surface follows `hover` / `active` — e.g. a transparent sticky AppBar
-	// that paints a background once `active` engages on scroll. A plain
-	// `useBothColor` here would resolve only the RESTING bgColor/color and
-	// silently ignore the state overrides (the bug this replaced).
+	/*********************************************************
+	 * Colours
+	 *
+	 * @description
+	 * ⛔ From `useStateEffect`: `useBothColor` ignores the `hover` and `active`
+	 * colours, such as an app bar painted on scroll.
+	 ********************************************************/
 	const {
 		colorClasses, colorStyles,
 		borderClasses, borderStyles,
@@ -147,9 +149,6 @@
 	const {dimensionStyles} = useDimension(props)
 	const {positionStyles, positionClasses} = usePosition(props)
 
-	// fontSize, fontWeight, letterSpacing, lineHeight are read by .origam-title
-	// inside __title via --origam-toolbar__title---* vars. Binding typographyStyles
-	// on the __title div makes the vars available to the descendant .origam-title.
 	const {typographyStyles} = useTypography(props, 'toolbar__title')
 
 	const barStyles = computed(() => {

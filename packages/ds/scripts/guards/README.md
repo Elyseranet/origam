@@ -79,7 +79,7 @@ deleting that one entry.
 | 8 | `no-usedefaults-in-components.mjs` | No component calls `useDefaults()` — the ADR-005 resolver already merges theme and provider defaults into `instance.props` | 0 |
 | 9 | `layer-folders.mjs` | Every sub-folder of the six declaration layers names a real component, or is `Commons` | 0 |
 | 10 | `seed-source-paths.mjs` | Every `source_file` / `sourceFile` in the marketing seed points at a file that exists | 82 |
-| 11 | `comment-format.mjs` | No comment block is ADDED outside the repo's block format (per-file counts, total may only fall); `/** … */` is allowed on a member or an exported symbol (#367) | 1742 blocks |
+| 11 | `comment-format.mjs` | No comment block is ADDED outside the repo's block format (per-file counts, total may only fall); `/** … */` is allowed on a member or an exported symbol (#367) | 160 blocks |
 | 12 | `single-manager-tree.mjs` | One package manager per tree: no mix of npm / pnpm / yarn markers in `node_modules/`, no physical copy in a pnpm tree, no duplicate `name@version` (root + workspace) in a hoisted tree (#382, #1954) | 0 |
 | 13 | `token-var-channels.mjs` | Every `var(--origam-…)` a component reads is emitted by the token pipeline, or synthesised locally — and (secondary, non-fatal-by-default in spirit but still baselined) every emitted var is read by at least one component | 1275 dead / 1588 dormant |
 | 14 | `dead-handlers.mjs` | A `v-on` binding (`@click`, `@keydown`, …) must CALL the handler it names — not just reference it as an unused operand of `&&`/`\|\|`/`?:`, or via a `withModifiers`/`withKeys` call whose return value is discarded | 6 |

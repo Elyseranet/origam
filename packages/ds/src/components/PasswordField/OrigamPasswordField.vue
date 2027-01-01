@@ -565,10 +565,13 @@
 		return localeInfos
 	})
 	const showRequirements = computed(() => {
-		// The legacy popup-menu mode only fires when `requirements` is the
-		// boolean `true`. The new inline checklist (driven by `rules` /
-		// `requirementsLayout`) lives in the `#details` slot — it is
-		// orthogonal to this menu and never opens it.
+		/*********************************************************
+		 * Popup of the requirements
+		 *
+		 * @description
+		 * Only for `requirements: true`. The list under the field is
+		 * independent of it.
+		 ********************************************************/
 		if (props.requirements !== true) return false
 		if (props.minimal) return false
 
@@ -632,8 +635,6 @@
 			return props.requirementRules
 		}
 
-		// Fallback: when consumer enables the checklist via `requirements: true`
-		// without supplying explicit rules, ship the default 4-rule set.
 		if (props.requirements === true) {
 			return DEFAULT_PASSWORD_REQUIREMENTS
 		}
@@ -642,10 +643,13 @@
 	})
 
 	const hasInlineRequirements = computed(() => {
-		// The new checklist is opt-in: render only when the caller
-		// supplied `requirementRules` (any layout) OR when they passed
-		// `requirementsLayout` explicitly together with `requirements:true`
-		// (signalling they want the inline UI rather than the legacy popup).
+		/*********************************************************
+		 * List under the field
+		 *
+		 * @description
+		 * Shown when rules are given, or when `requirementsLayout` is set with
+		 * `requirements: true`.
+		 ********************************************************/
 		if (props.minimal) return false
 		if (Array.isArray(props.requirementRules) && props.requirementRules.length > 0) return true
 		return props.requirements === true && props.requirementsLayout != null
@@ -665,8 +669,12 @@
 		try {
 			return !!rule.test(v)
 		} catch {
-			// A misbehaving consumer-supplied predicate must not crash
-			// the field. Treat thrown predicates as "not satisfied".
+			/*********************************************************
+			 * Rule that throws
+			 *
+			 * @description
+			 * Counted as not met, so that the field keeps working.
+			 ********************************************************/
 			return false
 		}
 	}

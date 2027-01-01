@@ -179,24 +179,15 @@
 		scrollStrategy: 'block',
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps,
 		zIndex: 2400,
-		// Vue 3's Boolean prop coercion turns `undefined` into `false`,
-		// so without an explicit default here Dialog's resolved
-		// `props.openOnClick` is `false` even though OrigamOverlay's
-		// withDefaults declares `true`. The chain `Dialog → Overlay →
-		// useActivator.activatorEvents` then drops `onClick` from the
-		// activator merge, the consumer's button receives no click
-		// handler, and the dialog never opens. Anchoring the default
-		// here lines up the resolved prop with the parent's intent.
+		/*********************************************************
+		 * openOnClick and scrim
+		 *
+		 * @description
+		 * ⛔ Repeated from the overlay: Vue turns an unset boolean prop into
+		 * `false`, and the dialog forwards it. The button would not open it
+		 * and the backdrop would be missing (#279).
+		 ********************************************************/
 		openOnClick: true,
-		// Same coercion class as `openOnClick` above: `scrim?: boolean |
-		// string` (IOverlayScrimProps) includes a boolean in its type,
-		// so an unset `scrim` on Dialog resolves to the concrete value
-		// `false` — never `undefined`. Dialog explicitly forwards its
-		// OWN resolved `props.scrim` into `overlayProps` (filterProps),
-		// so that `false` WINS over OrigamOverlay's own `withDefaults({
-		// scrim: true })` default and the backdrop never renders,
-		// regardless of theme/consumer intent. Anchoring the default
-		// here lines up the resolved prop with OrigamOverlay's (see #279).
 		scrim: true,
 		closeLabel: 'origam.close',
 		elevation: 'xl'

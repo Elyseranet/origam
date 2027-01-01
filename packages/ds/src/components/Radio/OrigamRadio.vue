@@ -215,10 +215,6 @@
 	 * @description
 	 * radioStyles and radioClasses compose the BEM block.
 	 ********************************************************/
-	// Spacing (padding / margin) is consumed HERE on the radio root —
-	// the SelectionControl chain below only owns color / density / dimension,
-	// so without this the `padding*` / `margin*` props are declared on the
-	// interface but silently ignored.
 	const {paddingClasses, paddingStyles} = usePadding(props)
 	const {marginClasses, marginStyles} = useMargin(props)
 

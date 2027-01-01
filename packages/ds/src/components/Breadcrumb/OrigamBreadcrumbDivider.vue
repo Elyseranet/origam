@@ -59,7 +59,6 @@
 	 * Determines whether the divider value is an MDI icon
 	 * identifier (renders OrigamIcon) or a plain string.
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color

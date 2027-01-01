@@ -336,9 +336,12 @@
 	const resolvedConfirmDefaults = computed(() => {
 		if (!props.defaults) return {}
 
-		// Strip password-strength rules from the confirm field — the user
-		// already met them in the primary field, the confirm only needs to
-		// match. Keeps the second field free of duplicate validation noise.
+		/*********************************************************
+		 * Password rules
+		 *
+		 * @description
+		 * Removed from the second field, which only has to match the first.
+		 ********************************************************/
 		const {
 			requirements, persistentRequirements,
 			needTiny, needUppercase, needNumber, needSpecial, minLength,

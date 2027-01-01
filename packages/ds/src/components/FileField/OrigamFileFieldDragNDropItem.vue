@@ -176,8 +176,6 @@
    * Exposes functions and components to the world.
    *    filterProps is a function that filters out props that are not defined in the `IFileFieldDragNDropItemProps` interface.
    ********************************************************/
-  // BEM-child surface: vars are read by .origam-file-field-dragndrop-item__name
-  // (font-size / font-weight). Bound directly on that element, not the root.
   const { typographyStyles } = useTypography(props, 'file-field-dragndrop-item__name')
 
   const { filterProps } = useProps<IFileFieldDragNDropItemProps>(props)

@@ -119,7 +119,6 @@
 	 ********************************************************/
 	const internalModel = useVModel(props, 'modelValue', 0)
 
-	// Provide stepper context for child items
 	provide(ORIGAM_STEPPER_KEY, {
 		modelValue: internalModel,
 		orientation: computed(() => props.orientation ?? DIRECTION.HORIZONTAL),
@@ -136,15 +135,11 @@
 		internalModel.value = index
 	}
 
-	// Items either from prop or from slot
 	const hasItems = computed(() => {
 		return (props.items && props.items.length > 0) || !!slots.default
 	})
 
-	// Connector status between two items
 	const connectorStatus = (index: number): TStepperItemStatus => {
-		// Connector at position index is between item[index-1] and item[index]
-		// It's "done" if item at index-1 is done or active (and model has passed it)
 		const modelValue = internalModel.value
 		if ((index - 1) < modelValue) return 'done'
 		return 'pending'

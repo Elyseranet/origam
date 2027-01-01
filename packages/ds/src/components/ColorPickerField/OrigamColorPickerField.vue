@@ -396,11 +396,13 @@
 		return props.readonly || form?.isReadonly.value
 	})
 
-	// Typography bridge across the teleport — see `useTeleportTypography` for
-	// the full rationale. The popup's channel labels (`origam-color-picker-edit__label`)
-	// and, when a title is set, its `origam-picker-title` header size themselves
-	// with `rem`-based tokens, so they need the field's REAL font-size republished
-	// as those specific tokens, not just inherited.
+	/*********************************************************
+	 * Typography of the popup
+	 *
+	 * @description
+	 * The popup is teleported and its labels use `rem`: the field's font size
+	 * is given to their tokens. See `useTeleportTypography`.
+	 ********************************************************/
 	const { typographyStyles: menuTypographyStyles } = useTeleportTypography(origamTextFieldRef, menu, (fontSize) => ({
 		'--origam-picker-title---font-size': fontSize,
 		'--origam-color-picker-edit__label---font-size': fontSize
@@ -439,8 +441,6 @@
 			},
 			contentProps: {
 				...consumerContentProps,
-				// The consumer's own style is listed last so it still wins —
-				// the bridge is a default, not a lock.
 				style: [menuTypographyStyles.value, consumerContentProps.style]
 			}
 		}
@@ -506,17 +506,13 @@
 	})
 
 	const colorPickerProps = computed(() => {
-		// Strip the FIELD-specific visual props (`border`, `rounded`,
-		// `density`, `direction`, …) before forwarding to the inner
-		// `<origam-color-picker>`. Pre-fix the field's defaults
-		// (`rounded: true`, `border: true` — meant for the trigger
-		// outline) cascaded through `filterProps` to the picker, which
-		// in turn propagated to its `<origam-sheet>`. Sheet's
-		// `--rounded` modifier resolves to `2xl` (24px), 3× larger
-		// than the popup menu's 8px outer radius — leaving a visible
-		// white gap at every corner of the popup, reported by the
-		// user as "le border ne devrait pas exister et surtout s'il
-		// existe devrait prendre vraiment les bord de la popup".
+		/*********************************************************
+		 * Props kept for the field
+		 *
+		 * @description
+		 * ⛔ `border`, `rounded` and the like describe the field: forwarded,
+		 * they would give the picker a larger radius than the popup.
+		 ********************************************************/
 		return pickPassed(filterPropsOf(OrigamColorPicker, props, [
 			'class', 'id', 'style', 'modelValue',
 			'rounded', 'border', 'borderColor', 'borderStyle',

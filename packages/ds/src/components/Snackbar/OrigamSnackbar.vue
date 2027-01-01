@@ -361,10 +361,6 @@
     ]
   })
 
-  // Extra modifier classes forwarded to OrigamSnackbarItem so that
-  // BEM modifiers (multi-line, vertical, status) still live on the
-  // visible item element. These do NOT carry the full item class set —
-  // OrigamSnackbarItem owns its own root classes.
   const snackbarItemExtraClasses = computed(() => {
     return [
       {

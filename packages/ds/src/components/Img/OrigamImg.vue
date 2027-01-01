@@ -143,8 +143,6 @@
 
 	const {filterProps} = useProps<IImgProps>(props)
 
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
-
 	/*********************************************************
 	 * Color
 	 ********************************************************/
@@ -162,7 +160,7 @@
 	const slots = useSlots()
 
 	const vm = getCurrentInstance('OrigamImg')
-	const currentSrc = shallowRef('') // Set from srcset
+	const currentSrc = shallowRef('')
 	const image = ref<HTMLImageElement>()
 
 	/*********************************************************
@@ -364,29 +362,24 @@
 
 	const isBooted = shallowRef(false)
 
-	// When the consumer already passes an explicit `aspect-ratio` (e.g.
-	// OrigamAvatar binds `aspectRatio: 1`), the computed starts truthy
-	// on mount. Vue's default watch semantic (fire-on-change only)
-	// missed the initial value → isBooted stayed false forever →
-	// `origam-img--booting` class kept the image hidden behind its
-	// placeholder.
-	//
-	// We can't simply pass `{ immediate: true }` because the watcher
-	// body calls `stop()` — referenced via the same `const`, which
-	// triggers a TDZ error when `immediate` fires the watcher before
-	// the assignment completes. Wrap stop() in a guard instead.
+	/*********************************************************
+	 * markBooted
+	 *
+	 * @description
+	 * Also called once by hand, for a ratio already known at mount. ⛔ Not with
+	 * `immediate`: the callback would call `stop` before it is assigned.
+	 ********************************************************/
 	let stop: (() => void) | null = null
 	const markBooted = (val: number | null | undefined) => {
 		if (val) {
-			// `requestAnimationFrame` is browser-only. When `aspectRatio` is
-			// already truthy at setup (consumer passed an explicit
-			// `aspect-ratio`, e.g. a fixed logo), this runs during SSR and
-			// crashes Node with "requestAnimationFrame is not defined". Guard
-			// it: on the server `isBooted` stays false (the `--booting` class
-			// is rendered), which matches the client's initial hydration
-			// render — the rAF then flips it post-hydration with no mismatch.
+			/*********************************************************
+			 * Browser only
+			 *
+			 * @description
+			 * This runs during server rendering when the ratio is already
+			 * known.
+			 ********************************************************/
 			if (IN_BROWSER) {
-				// Doesn't work with nextTick, idk why
 				const outer = requestAnimationFrame(() => {
 					bootFrames.delete(outer)
 
@@ -404,7 +397,6 @@
 		}
 	}
 	stop = watch(aspectRatio, markBooted)
-	// Cover the case where aspectRatio is ALREADY truthy on mount.
 	markBooted(aspectRatio.value)
 
 	/*********************************************************

@@ -173,14 +173,14 @@
     return props.valueComparator ?? deepEqual
   })
 
-  // The model this control reads from and writes back to. Inside a group the
-  // group owns the selection; standalone, the control's own `v-model` does.
-  // The getter and the setter MUST agree on this source: while the setter
-  // rebuilt the array from `modelValue` (the control's own, always empty
-  // inside a group) it discarded every previously selected value — checking
-  // `b` after `a` emitted `['b']` instead of `['a','b']`, and unchecking
-  // filtered an empty array. Read it fresh on each access; both callers are
-  // inside a computed's accessor, so the dependency stays tracked.
+  /*********************************************************
+   * currentModel
+   *
+   * @description
+   * ⛔ Read by the getter and the setter: inside a group, the control's own
+   * `modelValue` is empty, and writing from it would drop the other selected
+   * values.
+   ********************************************************/
   const currentModel = () => group ? group.modelValue.value : modelValue.value
 
   /*********************************************************

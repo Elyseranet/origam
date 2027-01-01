@@ -299,7 +299,13 @@
 	 * current `data-theme`/`data-mode` calls for.
 	 ********************************************************/
 	const codeRef = ref<HTMLElement | null>(null)
-	// #1996 — the copy button needs JS: render it only once mounted, never as a dead control in SSR HTML.
+	/*********************************************************
+	 * isMounted
+	 *
+	 * @description
+	 * The copy button needs JavaScript, so it is not in the server HTML
+	 * (#1996).
+	 ********************************************************/
 	const isMounted = ref(false)
 	const isHighlighting = ref(false)
 	let _renderToken = 0
@@ -336,20 +342,17 @@
 		}
 	}
 
-	/**
-	 * Post-process shiki's HTML to expose per-row hooks for line numbers +
-	 * line-highlighting. shiki emits `<pre class="shiki ...">\n<code>\n<span class="line">…</span>\n…</code>\n</pre>`.
-	 * We extract only the inner `<code>...</code>` and wrap each `.line`
-	 * span with a `.origam-code__row` element that carries our data-* hooks.
-	 */
+	/*********************************************************
+	 * buildRows
+	 *
+	 * @description
+	 * Keeps the content of shiki's `<code>` and wraps each `.line` in a row
+	 * that carries the number and the highlight.
+	 ********************************************************/
 	function buildRows (rawHtml: string): string {
-		// Strip outer <pre>... </pre> — we already render our own.
 		const innerMatch = rawHtml.match(/<code[^>]*>([\s\S]*?)<\/code>/)
 		const inner = innerMatch ? innerMatch[1] : rawHtml
 
-		// Split on line spans. shiki emits `<span class="line">…</span>\n`
-		// per logical line; the regex preserves the order and lets us wrap
-		// each one with our own row container.
 		/*********************************************************
 		 * Trailing newline (#1216)
 		 *
@@ -389,8 +392,6 @@
 		{ immediate: false }
 	)
 
-	// Highlight-lines is purely a class swap on already-rendered rows — no
-	// shiki re-render needed.
 	watch(highlightedLines, () => {
 		const target = codeRef.value
 		if (!target) return
@@ -434,19 +435,14 @@
 	 ********************************************************/
 	const showHeader = computed(() => !props.compact && !props.hideHeader && (!!props.filename || !!slots.header || props.copyable))
 
-	/**
-	 * Compact-mode copy control is an icon button, not a text "Copy". It swaps
-	 * to a check mark while the "copied" feedback window is open so the inline
-	 * pill never grows / reflows (a text label would).
-	 */
 	const compactCopyIcon = computed(() => copied.value ? CODE_CHECK_ICON : CODE_CONTENT_COPY_ICON)
 
-	/**
-	 * `<figcaption>` is only valid as a child of `<figure>` (W3C HTML5 Living
-	 * Standard). When the consumer overrides `tag` to something other than
-	 * `'figure'` (back-compat usage with `tag="div"`) we fall back to a
-	 * plain `<div>` for the header so the rendered markup stays W3C-correct.
-	 */
+	/*********************************************************
+	 * headerTag
+	 *
+	 * @description
+	 * `<figcaption>` is only valid inside a `<figure>`.
+	 ********************************************************/
 	const headerTag = computed(() => props.tag === 'figure' ? 'figcaption' : 'div')
 
 	const codeClasses = computed(() => [
