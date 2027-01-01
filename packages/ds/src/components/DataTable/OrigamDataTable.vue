@@ -156,7 +156,11 @@
 	import { useSortedItems } from '../../composables/DataTable/sortedItems.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import { ORIGAM_DATA_TABLE_SHOW_SELECT_KEY } from '../../consts/DataTable/data-table.const'
+	import {
+		DATA_TABLE_ARROW_DOWN_ICON,
+		DATA_TABLE_ARROW_UP_ICON,
+		ORIGAM_DATA_TABLE_SHOW_SELECT_KEY
+	} from '../../consts/DataTable/data-table.const'
 
 	import {
 		pickDataTableHeaderColumnSlotNames,
@@ -205,8 +209,8 @@
 		// got NO visual feedback when clicking a sortable header. Match
 		// Vuetify's `v-data-table` defaults: a unicode-sort triangle
 		// (`mdi-arrow-up`) that flips to `mdi-arrow-down` for DESC.
-		sortAscIcon: 'mdi:mdi-arrow-up',
-		sortDescIcon: 'mdi:mdi-arrow-down'
+		sortAscIcon: DATA_TABLE_ARROW_UP_ICON,
+		sortDescIcon: DATA_TABLE_ARROW_DOWN_ICON
 	})
 
 	const emit = defineEmits<IDataTableEmits>()

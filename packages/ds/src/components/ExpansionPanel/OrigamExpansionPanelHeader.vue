@@ -112,6 +112,7 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
 	import { ORIGAM_EXPANSION_PANEL_KEY } from '../../consts/ExpansionPanel/expansion-panel.const'
+	import { EXPANSION_PANEL_HEADER_CHEVRON_DOWN_ICON, EXPANSION_PANEL_HEADER_CHEVRON_UP_ICON } from '../../consts/ExpansionPanel/expansion-panel-header.const'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
 	import vRipple from '../../directives/Ripple/ripple.directive'
@@ -128,8 +129,8 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IExpansionPanelHeaderProps>(), {
 		tag: 'button',
-		expandIcon: 'mdi:mdi-chevron-down',
-		collapseIcon: 'mdi:mdi-chevron-up'
+		expandIcon: EXPANSION_PANEL_HEADER_CHEVRON_DOWN_ICON,
+		collapseIcon: EXPANSION_PANEL_HEADER_CHEVRON_UP_ICON
 	})
 
 	defineEmits<IExpansionPanelHeaderEmits>()

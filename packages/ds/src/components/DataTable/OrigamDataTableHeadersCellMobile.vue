@@ -193,6 +193,11 @@
 		lang="ts"
 		setup
 >
+	import {
+		DATA_TABLE_CHECKBOX_BLANK_OUTLINE_ICON,
+		DATA_TABLE_CHECKBOX_MARKED_OUTLINE_ICON,
+		DATA_TABLE_MINUS_BOX_ICON
+	} from '../../consts/DataTable/data-table.const'
 	import OrigamChip from '../Chip/OrigamChip.vue'
 	import OrigamDataTableColumnCell from './OrigamDataTableColumnCell.vue'
 	import OrigamSelect from '../Select/OrigamSelect.vue'
@@ -264,10 +269,10 @@
 
 		if (showSelectColumn == null) return
 
-		if (allSelected.value) return 'mdi:mdi-checkbox-marked-outline'
-		if (someSelected.value) return 'mdi:mdi-minus-box'
+		if (allSelected.value) return DATA_TABLE_CHECKBOX_MARKED_OUTLINE_ICON
+		if (someSelected.value) return DATA_TABLE_MINUS_BOX_ICON
 
-		return 'mdi:mdi-checkbox-blank-outline'
+		return DATA_TABLE_CHECKBOX_BLANK_OUTLINE_ICON
 	})
 
 	/*********************************************************
