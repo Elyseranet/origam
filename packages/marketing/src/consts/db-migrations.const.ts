@@ -331,6 +331,13 @@ export const REFERENCE_TEXT_ENTRY_FIXES = [
 
 /** Same, for text held inside `kind_extra` (theming tables, CSS variables, accessibility notes). */
 export const REFERENCE_TEXT_EXTRA_FIXES = [
+    // The `#append` slot of the menu (#2109).
+    [
+        'component',
+        'menu',
+        '          </origam-list-group>\n        </origam-list>',
+        '          </origam-list-group>\n          <slot name="append"/>\n        </origam-list>'
+    ],
     ['component', 'bottom-nav', 'Compact density offset (+8 px reduction).', 'Compact density offset token. In compact density the component takes 8px off its height and padding, and does not read this token.'],
     ['component', 'fade', '--origam-transition---default-duration', '--origam-transition--fade-enter-active---transition-duration'],
     ['component', 'fade', '{motion.duration.medium}', '{motion.duration.slow}'],
