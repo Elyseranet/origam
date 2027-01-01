@@ -872,6 +872,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {

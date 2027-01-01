@@ -5,6 +5,12 @@ export interface IContextualMenuProps extends ICommonsComponentProps, IMenuProps
 
 }
 
+/*********************************************************
+ * IContextualMenuEmits
+ *
+ * @description
+ * Events of `<OrigamContextualMenu>`.
+ ********************************************************/
 export interface IContextualMenuEmits {}
 
 /*********************************************************

@@ -81,6 +81,12 @@ export interface ISwitchTrackProps extends ICommonsComponentProps, IColorProps, 
  * swallowed by a declaration that lied about firing it.
  ********************************************************/
 export interface ISwitchTrackEmits {
+    /*********************************************************
+     * click
+     *
+     * @description
+     * The element was clicked.
+     ********************************************************/
     (e: 'click', domEvent: MouseEvent): void
 }
 
@@ -102,6 +108,12 @@ export interface ISwitchTrackEmits {
  * precisely so slot content can react to it.
  ********************************************************/
 export interface ISwitchTrackSlotsProps {
+    /*********************************************************
+     * color
+     *
+     * @description
+     * Color of the thumb and track.
+     ********************************************************/
     color?: TColor
     model: boolean
     isValid: boolean | null

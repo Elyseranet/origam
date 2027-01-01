@@ -229,6 +229,12 @@ export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, ID
  * `TextField:update:active`).
  */
 export interface ITextFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
     (e: 'click:control', value: MouseEvent): void
     /*********************************************************
      * mousedown:control

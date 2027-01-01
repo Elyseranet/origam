@@ -22,6 +22,12 @@ export interface IResponsiveProps extends IDimensionProps, ICommonsComponentProp
     contentClass?: string
 }
 
+/*********************************************************
+ * IResponsiveEmits
+ *
+ * @description
+ * Events of `<OrigamResponsive>`.
+ ********************************************************/
 export interface IResponsiveEmits {}
 
 /** Slot signatures for `<OrigamResponsive>`. */

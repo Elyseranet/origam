@@ -38,6 +38,12 @@ export interface IInfiniteScrollProps extends ICommonsComponentProps, IColorProp
 /** Emits fired by `<OrigamInfiniteScroll>` — `load` fires when the sentinel
  *  enters the viewport and the parent should fetch the next page. */
 export interface IInfiniteScrollEmits {
+    /*********************************************************
+     * load
+     *
+     * @description
+     * The content finished loading.
+     ********************************************************/
     (e: 'load', value: { side: TInfiniteScrollSide, done: (status: 'ok' | 'empty' | 'error') => void }): void
 }
 

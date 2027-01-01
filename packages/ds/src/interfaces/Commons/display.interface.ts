@@ -62,6 +62,12 @@ export interface IDisplayInstance {
     /** @internal */
     ssr: boolean
 
+    /*********************************************************
+     * update
+     *
+     * @description
+     * Reads the viewport again and refreshes the breakpoint flags.
+     ********************************************************/
     update (): void
 }
 

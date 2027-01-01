@@ -55,4 +55,10 @@ export interface IPageSlots {
     footer?: () => any
 }
 
+/*********************************************************
+ * IPageEmits
+ *
+ * @description
+ * Events of `<OrigamPage>`: none of its own.
+ ********************************************************/
 export interface IPageEmits {}

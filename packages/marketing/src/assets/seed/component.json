@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2027-01-01T16:59:29.677Z",
-  "sourceCommit": "e45df1c3c",
+  "exportedAt": "2027-01-01T17:27:10.861Z",
+  "sourceCommit": "dec178714",
   "entryCount": 220,
   "entries": [
     {
@@ -3030,7 +3030,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -3043,7 +3043,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -3498,7 +3498,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hoverClass",
@@ -7335,7 +7335,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "fontSize",
@@ -8646,7 +8646,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -8659,7 +8659,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         }
       ],
       "values": [],
@@ -12891,7 +12891,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -12904,7 +12904,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -15088,7 +15088,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -15101,7 +15101,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "rounded",
@@ -16618,7 +16618,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -16631,7 +16631,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "rounded",
@@ -19346,7 +19346,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -23603,7 +23603,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -24979,7 +24979,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -26224,7 +26224,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -29748,7 +29748,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -33937,7 +33937,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "height",
@@ -34487,7 +34487,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -34500,7 +34500,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "aspectRatio",
@@ -39016,7 +39016,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -41528,7 +41528,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -43909,7 +43909,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -45409,7 +45409,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -58106,7 +58106,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -59323,7 +59323,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -60704,7 +60704,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -61248,7 +61248,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -63276,7 +63276,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -63842,7 +63842,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -66035,7 +66035,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -67334,7 +67334,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "fontSize",
@@ -67929,7 +67929,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -69685,7 +69685,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -70556,7 +70556,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         }
       ],
       "values": [],
@@ -72342,7 +72342,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -72355,7 +72355,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -75218,7 +75218,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -75231,7 +75231,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -77043,7 +77043,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "id",
@@ -84368,7 +84368,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "height",
@@ -84537,7 +84537,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -84550,7 +84550,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -86655,7 +86655,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "appendInnerAvatar",
@@ -87552,7 +87552,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -87565,7 +87565,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -89933,7 +89933,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "id",
@@ -93713,7 +93713,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -95672,7 +95672,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "elevation",
@@ -97845,7 +97845,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -100696,7 +100696,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "padding",
@@ -102501,7 +102501,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "disableSort",
@@ -103321,7 +103321,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "loading",
@@ -106659,7 +106659,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "height",
@@ -106828,7 +106828,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -106841,7 +106841,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -109223,7 +109223,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "appendInnerAvatar",
@@ -110120,7 +110120,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -110133,7 +110133,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -114598,7 +114598,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "density",
@@ -115274,7 +115274,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -115287,7 +115287,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -116984,7 +116984,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "density",
@@ -117660,7 +117660,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -117673,7 +117673,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -119588,7 +119588,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -119939,7 +119939,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -119952,7 +119952,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -122905,7 +122905,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -122918,7 +122918,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -125721,7 +125721,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -125734,7 +125734,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -127194,7 +127194,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -127207,7 +127207,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -129474,7 +129474,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -129487,7 +129487,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -130852,7 +130852,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -130865,7 +130865,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         }
       ],
       "values": [],
@@ -131857,7 +131857,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "appendInnerAvatar",
@@ -132754,7 +132754,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -132767,7 +132767,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -136364,7 +136364,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "color",
@@ -136377,7 +136377,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "border",
@@ -138581,7 +138581,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -139824,7 +139824,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "height",
@@ -141484,7 +141484,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -150986,7 +150986,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -158790,7 +158790,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "rounded",
@@ -159977,7 +159977,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -162980,7 +162980,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "tag",
@@ -163019,7 +163019,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "appendInnerAvatar",
@@ -163929,7 +163929,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -163942,7 +163942,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -165337,7 +165337,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "label",
@@ -165441,7 +165441,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -165454,7 +165454,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -165896,7 +165896,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "centerAffix",
@@ -169483,7 +169483,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -170274,7 +170274,7 @@
           "payload_kind": "primitive",
           "position": 4,
           "description_key": "components.pagination.emits.update_model_value.description",
-          "description_fallback": "Fired when the current page changes."
+          "description_fallback": "The bound value changed."
         }
       ],
       "slots": [
@@ -173761,7 +173761,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "label",
@@ -173982,7 +173982,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -173995,7 +173995,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -174593,7 +174593,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "centerAffix",
@@ -177250,7 +177250,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -177263,7 +177263,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -178539,7 +178539,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "padding",
@@ -183184,7 +183184,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -184029,7 +184029,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         }
       ],
       "values": [],
@@ -184752,7 +184752,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "hover",
@@ -188085,7 +188085,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -188098,7 +188098,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -194086,7 +194086,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -194099,7 +194099,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         }
       ],
       "values": [],
@@ -194846,7 +194846,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "active",
@@ -194859,7 +194859,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "label",
@@ -195678,7 +195678,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "centerAffix",
@@ -200410,7 +200410,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -203758,7 +203758,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -207707,7 +207707,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "tonal",
@@ -209529,7 +209529,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "size",
@@ -213265,7 +213265,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "elevation",
@@ -213863,7 +213863,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         }
       ],
       "values": [],
@@ -216353,7 +216353,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "fontSize",
@@ -216835,7 +216835,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -219838,7 +219838,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "label",
@@ -219903,7 +219903,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "border",
@@ -220384,7 +220384,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "roundedTopRight",
@@ -222400,7 +222400,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "appendInnerAvatar",
@@ -223297,7 +223297,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one."
         },
         {
           "name": "activeClass",
@@ -223310,7 +223310,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "variant",
@@ -225891,7 +225891,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "density",
@@ -228561,7 +228561,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         },
         {
           "name": "hover",
@@ -231148,7 +231148,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "size",
@@ -232505,7 +232505,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "bgColor",
@@ -232518,7 +232518,7 @@
           "declared_in": "IBgColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it. To paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent (`'primary'`, …) keeps its darker active shade."
         },
         {
           "name": "height",
@@ -235669,7 +235669,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "hover",
@@ -235721,7 +235721,7 @@
           "declared_in": "IActiveProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS class added while the component is active."
         }
       ],
       "values": [],
@@ -237196,7 +237196,7 @@
           "declared_in": "IColorProps",
           "default_value": null,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Color of the component: an intent or a CSS colour."
         },
         {
           "name": "density",

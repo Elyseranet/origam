@@ -98,6 +98,13 @@ export interface IDrawerProps extends ITagProps, ICommonsComponentProps, IBorder
  * second time onto the root <nav>.
  */
 export interface IDrawerEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * update:rail
+     *
+     * @description
+     * Fired by expand-on-hover: true when hovered (expand), false when the cursor leaves (collapse back to
+     * rail).
+     ********************************************************/
     (e: 'update:rail', value: boolean): void
 }
 

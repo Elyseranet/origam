@@ -60,8 +60,20 @@ export interface ISsrStyleEntry {
  * collected, so the values of the last render pass are the ones shipped.
  ********************************************************/
 export interface ISsrStyleCollector {
+    /*********************************************************
+     * add
+     *
+     * @description
+     * Records the CSS of a style id during server rendering.
+     ********************************************************/
     add (id: string, css: () => string): void
 
+    /*********************************************************
+     * entries
+     *
+     * @description
+     * Returns the styles recorded during server rendering.
+     ********************************************************/
     entries (): ISsrStyleEntry[]
 }
 

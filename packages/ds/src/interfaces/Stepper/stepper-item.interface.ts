@@ -22,6 +22,12 @@ export interface IStepperItemProps extends ICommonsComponentProps {
 
 /** Emits fired by `<OrigamStepperItem>` — click on a clickable step. */
 export interface IStepperItemEmits {
+    /*********************************************************
+     * click
+     *
+     * @description
+     * The element was clicked.
+     ********************************************************/
     (e: 'click', index: number): void
 }
 

@@ -117,6 +117,12 @@ export interface IFileFieldProps extends ICommonsComponentProps, IColorProps, ID
  * (issue: guard `unemitted-declarations`, `FileField:update:active`).
  ********************************************************/
 export interface IFileFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
     (e: 'click:control', value: MouseEvent): void
     /*********************************************************
      * mousedown:control
@@ -125,6 +131,12 @@ export interface IFileFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInpu
      * The mouse button was pressed on the field control.
      ********************************************************/
     (e: 'mousedown:control', value: MouseEvent): void
+    /*********************************************************
+     * click:remove
+     *
+     * @description
+     * The remove button of a file was clicked.
+     ********************************************************/
     (e: 'click:remove', value: { file: File, index: number }): void
     /*********************************************************
      * click:download
@@ -133,7 +145,20 @@ export interface IFileFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInpu
      * The download button of a file was clicked.
      ********************************************************/
     (e: 'click:download', value: { file: File, index: number }): void
+    /*********************************************************
+     * drop
+     *
+     * @description
+     * Fired when files are dropped onto the dropzone. Includes the raw DragEvent.
+     ********************************************************/
     (e: 'drop', value: { files: Array<File>, event: DragEvent }): void
+    /*********************************************************
+     * error:max-size
+     *
+     * @description
+     * Fired when one or more dropped/selected files exceed maxFileSize. Includes the list of rejected
+     * files and generated error messages.
+     ********************************************************/
     (e: 'error:max-size', value: { files: Array<File>, maxFileSize: number, message: Array<string> }): void
 }
 

@@ -15,16 +15,52 @@ import type { IListItemProps } from '../List/list-item.interface'
  * Gives the focus back to the trigger of the root menu.
  *********************************************************/
 export interface IMenuProvide {
+    /*********************************************************
+     * isMenu
+     *
+     * @description
+     * Tells whether this menu holds a menu role.
+     ********************************************************/
     isMenu (): boolean
 
+    /*********************************************************
+     * close
+     *
+     * @description
+     * Closes the menu.
+     ********************************************************/
     close (): void
 
+    /*********************************************************
+     * focusTrigger
+     *
+     * @description
+     * Puts the focus back on the trigger of the menu.
+     ********************************************************/
     focusTrigger (): void
 
+    /*********************************************************
+     * register
+     *
+     * @description
+     * Records an open submenu.
+     ********************************************************/
     register (): void
 
+    /*********************************************************
+     * unregister
+     *
+     * @description
+     * Forgets a closed submenu.
+     ********************************************************/
     unregister (): void
 
+    /*********************************************************
+     * closeParents
+     *
+     * @description
+     * Closes the parent menus.
+     ********************************************************/
     closeParents (): void
 }
 
@@ -70,6 +106,13 @@ export interface IMenuProps extends TMenuOverlayProps, TMenuListProps, TMenuList
  *  was picked is to hang an `onClick` on every item object. Rows that
  *  open a submenu do NOT emit — they are navigation, not a choice. */
 export interface IMenuEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * contextmenu
+     *
+     * @description
+     * Bubbles the native contextmenu event from the activator, forwarded for parents that want to
+     * intercept right-click.
+     ********************************************************/
     (e: 'contextmenu', domEvent: MouseEvent): void
 
     /*********************************************************

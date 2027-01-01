@@ -146,7 +146,19 @@ export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'f
  * `OtpInputField:click:append,click:prepend`).
  ********************************************************/
 export interface IOtpInputFieldEmits extends ICommonsComponentEmits, IFocusEmits, IAdjacentInnerEmits {
+    /*********************************************************
+     * finish
+     *
+     * @description
+     * Fired when all cells are filled. Payload is the complete OTP string.
+     ********************************************************/
     (e: 'finish', value: string): void
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
     (e: 'click:control', domEvent: MouseEvent): void
     /*********************************************************
      * mousedown:control
@@ -157,6 +169,12 @@ export interface IOtpInputFieldEmits extends ICommonsComponentEmits, IFocusEmits
     (e: 'mousedown:control', domEvent: MouseEvent): void
 }
 
+/*********************************************************
+ * IOtpInputFieldSlots
+ *
+ * @description
+ * Slots of `<OrigamOtpInputField>`: those of the field and of the input.
+ ********************************************************/
 export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default'> {
     /** Generic slot — no slot props. */
     default?: () => any

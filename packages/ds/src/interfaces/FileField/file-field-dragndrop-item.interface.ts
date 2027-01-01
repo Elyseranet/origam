@@ -28,6 +28,12 @@ export interface IFileFieldDragNDropItemProps extends ICommonsComponentProps, IC
 }
 
 export interface IFileFieldDragNDropItemEmits {
+    /*********************************************************
+     * click:remove
+     *
+     * @description
+     * The remove button of a file was clicked.
+     ********************************************************/
     (e: 'click:remove', value: { file: File, index: number }): void
     /*********************************************************
      * click:download

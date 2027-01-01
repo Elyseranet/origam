@@ -86,8 +86,26 @@ export interface IBracketMatchProps extends ICommonsComponentProps, ITagProps, I
  * ⛔ #1152 — idem pour `update:hover` : `set()` / `unset()` cables sur
  * `@mouseenter` / `@mouseleave`, prouve dans le meme fichier. */
 export interface IBracketMatchEmits extends IActiveEmits, IHoverEmits {
+    /*********************************************************
+     * click
+     *
+     * @description
+     * The element was clicked.
+     ********************************************************/
     (e: 'click', match: IBracketMatch, domEvent: MouseEvent): void
+    /*********************************************************
+     * competitor-click
+     *
+     * @description
+     * A competitor was clicked.
+     ********************************************************/
     (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, side: 'A' | 'B', domEvent: MouseEvent | KeyboardEvent): void
+    /*********************************************************
+     * winner-click
+     *
+     * @description
+     * The winner of a match was clicked.
+     ********************************************************/
     (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
 }
 
@@ -125,6 +143,12 @@ export interface IBracketMatchCompetitorSlot {
     side: 'A' | 'B'
 }
 
+/*********************************************************
+ * IBracketMatchSlots
+ *
+ * @description
+ * Slots of `<OrigamBracketMatch>`: `competitor` replaces one competitor row.
+ ********************************************************/
 export interface IBracketMatchSlots {
     /*********************************************************
      * competitor

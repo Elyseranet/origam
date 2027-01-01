@@ -3,7 +3,9 @@
  *
  * @description
  * One choice of the quality menu of a media player: its identifier, label and
- * optional source.
+ * optional source. `quality` is the
+ * identifier sent by `quality-change` (`'1080p'`), `label` the text of the menu; `src` and `type` (MIME type)
+ * are not read by the controller, they are for the parent.
  *
  * @remarks
  * Shared by `OrigamVideo` and `OrigamMediaController`, hence `types/Media/`

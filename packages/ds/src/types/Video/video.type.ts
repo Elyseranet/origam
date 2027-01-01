@@ -32,14 +32,14 @@ export type TOrigamVideo = InstanceType<typeof OrigamVideo>
  */
 export type TVideoControls = TControlsSource
 
-/**
- * `kind` attribute of a WebVTT `<track>` element. We expose the four
- * values that are useful in a player UI — `'metadata'` is left out
- * because it is invisible by design and meant for programmatic
- * consumption only (out of scope for the default toolbar's caption
- * switcher).
+/*********************************************************
+ * TVideoTrackKind
  *
- * See https://html.spec.whatwg.org/multipage/media.html#attr-track-kind
- * for the full list of legal values.
- */
+ * @description
+ * `kind` attribute of a WebVTT `<track>` element: the four values useful in a player UI. `'metadata'` is
+ * left out, it is invisible and only read by code.
+ *
+ * @remarks
+ * See https://html.spec.whatwg.org/multipage/media.html#attr-track-kind for the full list.
+ ********************************************************/
 export type TVideoTrackKind = `${VIDEO_TRACK_KIND}`

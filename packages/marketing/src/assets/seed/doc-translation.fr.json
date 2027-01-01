@@ -12484,8 +12484,8 @@
     "sourceHash": "2cc42f436e7e"
   },
   "components.chart.props.y_max.description": {
-    "value": "Surcharge le maximum Y calculé automatiquement.",
-    "sourceHash": "d283b916a91c"
+    "value": "Remplace le maximum de l'axe Y calculé automatiquement.",
+    "sourceHash": "7a23f49ae971"
   },
   "components.chart.props.y_min.description": {
     "value": "Surcharge le minimum Y calculé automatiquement.",
@@ -52648,8 +52648,8 @@
     "sourceHash": "d20eafb9a131"
   },
   "components.pagination.emits.update_model_value.description": {
-    "value": "Émis quand la page courante change.",
-    "sourceHash": "22cff5d28b9d"
+    "value": "La valeur liée a changé.",
+    "sourceHash": "0886779bb954"
   },
   "components.pagination.examples.basic.title": {
     "value": "Pagination de base",
@@ -107244,8 +107244,8 @@
     "sourceHash": "b6045754c07a"
   },
   "types.catalog.empty_state_title_tag.description": {
-    "value": "Élément rendu pour le titre d'`<OrigamEmptyState>`. `div` est la valeur par défaut et conserve le balisage historique (sans titre). `h2`..`h6` produisent un vrai titre, de sorte que l'état vide garde sa place dans le plan du document. `h1` est volontairement exclu : un composant partagé ne doit pas revendiquer l'unique `h1` de la page.",
-    "sourceHash": "a6007da70702"
+    "value": "Élément rendu pour le titre de `<OrigamEmptyState>`. `div` est la valeur par défaut et conserve le balisage historique (sans titre). `h1`..`h6` rendent un vrai titre, de sorte que l'état vide garde sa place dans le plan du document. `h1` est destiné à une page qui n'est qu'un état vide (#2097) : le composant ne le choisit jamais de lui-même.",
+    "sourceHash": "57c17e5ae97e"
   },
   "types.catalog.event_handler.description": {
     "value": "Gestionnaire d'un événement DOM.",
@@ -108620,8 +108620,8 @@
     "sourceHash": "20531086e2dd"
   },
   "types.catalog.quality_option.description": {
-    "value": "Un choix du menu de qualité d'un lecteur média : son identifiant, son libellé et une source optionnelle.",
-    "sourceHash": "6c989435f3d0"
+    "value": "Un choix du menu de qualité d'un lecteur multimédia : son identifiant, son libellé et sa source facultative. `quality` est l'identifiant envoyé par `quality-change` (`'1080p'`), `label` le texte du menu ; `src` et `type` (type MIME) ne sont pas lus par le contrôleur, ils sont destinés au parent.",
+    "sourceHash": "3220b6ff34ee"
   },
   "types.catalog.radio_active_props.description": {
     "value": "Props d'état actif d'un bouton radio, sans `active`.",
@@ -108996,8 +108996,8 @@
     "sourceHash": "614a5791f6db"
   },
   "types.catalog.video_track_kind.description": {
-    "value": "Attribut `kind` d'un élément WebVTT `<track>`. Nous exposons les quatre valeurs utiles dans l'interface d'un lecteur — `'metadata'` est exclu car il est invisible par conception et destiné uniquement à une consommation programmatique (hors du périmètre du sélecteur de sous-titres de la barre d'outils par défaut).",
-    "sourceHash": "947dd2fe537c"
+    "value": "Attribut `kind` d'un élément WebVTT `<track>` : les quatre valeurs utiles dans l'interface d'un lecteur. `'metadata'` est exclu, il est invisible et n'est lu que par le code.",
+    "sourceHash": "c386ed75f0a7"
   },
   "types.catalog.viewport_point.description": {
     "value": "Point relatif au viewport.",
@@ -118298,5 +118298,2089 @@
   "utils.detail.xyzto_lab.returns": {
     "value": "Triplet CIE L*a*b* sous forme de tuple [L, a, b]. L dans [0, 100], a et b généralement dans [-128, 127].",
     "sourceHash": "7706b9cd33a0"
+  },
+  "components.app_bar.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.carousel_item.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.checkbox_group.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.data_table_footer.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.data_table_headers_cell.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.data_table_rows.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.drawer.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.figure.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.grid.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.img.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.media_volume_control.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.number_field.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.otp_input_field.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.password_field.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.rating_field.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.section.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.tab.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.timeline_item.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.video.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.window.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.wizard_form.props.color.description": {
+    "value": "Couleur du composant : une intention ou une couleur CSS.",
+    "sourceHash": "9c961339205d"
+  },
+  "components.app_bar.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.carousel_item.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_box_plot.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_candlestick.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_cartesian.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_gauge.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_pyramid.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_radar.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_sankey.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_sparkline.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_streamgraph.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_sunburst.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_treemap.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_variwide.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.chart_word_cloud.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.checkbox.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.checkbox_group.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.class_icon.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.color_picker.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.color_picker_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.component_icon.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.contextual_menu.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.counter.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.data_table.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.date_picker.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.date_picker_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.dialog.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.dialog_confirmation.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.figure.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.file_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.grid.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.infinite_scroll.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.input.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.menu.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.number_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.otp_input_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.pagination.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.password_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.progress.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.radio.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.radio_btn.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.rating_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.section.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.select.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.slider_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.stepper.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.switch.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.table.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.textarea_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.text_field.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.treeview.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.video.props.bg_color.description": {
+    "value": "Couleur de fond. À l'état actif (p. ex. le bouton sélectionné d'un toggle), OrigamBtn l'assombrit. Pour peindre la couleur exacte, passez une couleur CSS aux deux : `:active=\"{ bgColor, color }\"`. Une intention (`'primary'`, …) conserve sa nuance active plus foncée.",
+    "sourceHash": "f8c0f2b13480"
+  },
+  "components.app_bar.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.avatar.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.avatar_group.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.bottom_nav.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.bracket_competitor.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.bracket_match.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.btn.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.btn_group.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.btn_toggle.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.card.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.carousel.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.checkbox.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.chip.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.color_picker.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.color_picker_field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.date_picker.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.date_picker_field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.dialog.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.dialog_confirmation.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.drawer.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.expansion_panel.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.expansion_panel_header.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.expansion_panels.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.file_field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.list_group.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.number_field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.otp_input_field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.password_field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.picker.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.radio.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.select.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.sheet.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.switch.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.textarea_field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.text_field.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.toolbar.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.window.props.active_class.description": {
+    "value": "Classe CSS ajoutée tant que le composant est actif.",
+    "sourceHash": "8bcf04a83c7c"
+  },
+  "components.avatar_group.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.bottom_nav.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.bracket_competitor.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.bracket_match.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.breadcrumb.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.chip.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.color_picker.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.color_picker_field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.date_picker.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.date_picker_field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.dialog.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.dialog_confirmation.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.drawer.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.expansion_panel.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.expansion_panel_header.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.expansion_panels.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.file_field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.number_field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.otp_input_field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.password_field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.picker.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.select.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.snackbar.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.textarea_field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.text_field.props.active.description": {
+    "value": "État actif : `true` le force, un objet surcharge les props tant qu'il est enclenché. OrigamBtn assombrit `bgColor` dans cet état ; `{ bgColor, color }` avec une couleur CSS peint la couleur exacte.",
+    "sourceHash": "2921e815faff"
+  },
+  "components.chart_box_plot.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_pyramid.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_radar.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_sankey.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_sparkline.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_streamgraph.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_sunburst.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_treemap.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_variwide.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_word_cloud.props.subtitle.description": {
+    "value": "Sous-titre facultatif affiché sous le titre.",
+    "sourceHash": "117290dadbf8"
+  },
+  "components.chart_pyramid.props.x_axis_format.description": {
+    "value": "Fonction de formatage de l'axe X / des valeurs, appliquée au libellé de valeur de chaque tranche. Si elle est omise, le nombre brut est affiché.",
+    "sourceHash": "af86bf70d3b1"
+  },
+  "components.chart_pyramid.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_radar.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_sankey.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_sparkline.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_streamgraph.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_sunburst.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_treemap.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_variwide.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_word_cloud.props.title.description": {
+    "value": "Titre facultatif affiché au-dessus de la zone de tracé.",
+    "sourceHash": "a16038277ae6"
+  },
+  "components.chart_pyramid.emits.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "components.chart_radar.emits.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "components.chart_sankey.emits.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "components.chart_streamgraph.emits.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "components.chart_sunburst.emits.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "components.chart_treemap.emits.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "components.chart_variwide.emits.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "components.chart_word_cloud.emits.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "interfaces.i_chart_base_emits.props.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "interfaces.i_chart_emits.props.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "interfaces.i_chart_legend_emits.props.series_toggle.description": {
+    "value": "Bascule de visibilité résultant d'un clic dans la légende.",
+    "sourceHash": "8a545e3dd98d"
+  },
+  "components.chart_pyramid.slots.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "components.chart_radar.slots.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "components.chart_sankey.slots.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "components.chart_streamgraph.slots.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "components.chart_sunburst.slots.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "components.chart_treemap.slots.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "components.chart_variwide.slots.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "components.chart_word_cloud.slots.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "interfaces.i_chart_base_slots.props.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "interfaces.i_chart_legend_slots.props.legend_item.description": {
+    "value": "Remplace une entrée de la légende.",
+    "sourceHash": "bc112b79a4a4"
+  },
+  "components.chart_pyramid.slots.title.description": {
+    "value": "Remplace le bloc de titre (titre + sous-titre).",
+    "sourceHash": "b2ba02f30740"
+  },
+  "components.chart_radar.slots.title.description": {
+    "value": "Remplace le bloc de titre (titre + sous-titre).",
+    "sourceHash": "b2ba02f30740"
+  },
+  "components.chart_sankey.slots.title.description": {
+    "value": "Remplace le bloc de titre (titre + sous-titre).",
+    "sourceHash": "b2ba02f30740"
+  },
+  "components.chart_streamgraph.slots.title.description": {
+    "value": "Remplace le bloc de titre (titre + sous-titre).",
+    "sourceHash": "b2ba02f30740"
+  },
+  "components.chart_sunburst.slots.title.description": {
+    "value": "Remplace le bloc de titre (titre + sous-titre).",
+    "sourceHash": "b2ba02f30740"
+  },
+  "components.chart_treemap.slots.title.description": {
+    "value": "Remplace le bloc de titre (titre + sous-titre).",
+    "sourceHash": "b2ba02f30740"
+  },
+  "components.chart_variwide.slots.title.description": {
+    "value": "Remplace le bloc de titre (titre + sous-titre).",
+    "sourceHash": "b2ba02f30740"
+  },
+  "components.chart_word_cloud.slots.title.description": {
+    "value": "Remplace le bloc de titre (titre + sous-titre).",
+    "sourceHash": "b2ba02f30740"
+  },
+  "components.chart_sankey.props.x_axis_format.description": {
+    "value": "Fonction de formatage de l'axe X / des valeurs, appliquée aux libellés des nœuds et aux valeurs de l'infobulle. Si elle est omise, le nombre brut est affiché.",
+    "sourceHash": "68016b1a02bf"
+  },
+  "components.chart_streamgraph.props.x_axis_format.description": {
+    "value": "Fonction de formatage appliquée à chaque libellé de catégorie de l'axe X.",
+    "sourceHash": "c481e611765b"
+  },
+  "components.chart_streamgraph.props.y_axis_format.description": {
+    "value": "Fonction de formatage appliquée aux libellés des graduations de l'axe Y.",
+    "sourceHash": "aec42a55a162"
+  },
+  "components.chart_tooltip.props.x.description": {
+    "value": "Position X de la souris par rapport au corps du graphique, en pixels.",
+    "sourceHash": "ce1e65b6e5fc"
+  },
+  "components.chart_tooltip.props.y.description": {
+    "value": "Position Y de la souris par rapport au corps du graphique, en pixels.",
+    "sourceHash": "9a1122614bdb"
+  },
+  "components.chart_tooltip.slots.default.description": {
+    "value": "Remplace le corps d'infobulle par défaut.",
+    "sourceHash": "baf120fb301d"
+  },
+  "components.chart_variwide.props.x_axis_format.description": {
+    "value": "Fonction de formatage appliquée aux libellés des graduations de catégorie de l'axe X. Si elle est omise, la chaîne de la catégorie est affichée telle quelle.",
+    "sourceHash": "30b99e2c8af5"
+  },
+  "components.chart_variwide.props.y_min.description": {
+    "value": "Remplace le minimum de l'axe Y calculé automatiquement. Utile quand les données commencent bien au-dessus de zéro.",
+    "sourceHash": "20bb604e3e9e"
+  },
+  "components.chart_variwide.props.y_max.description": {
+    "value": "Remplace le maximum de l'axe Y calculé automatiquement.",
+    "sourceHash": "d283b916a91c"
+  },
+  "components.chart_word_cloud.props.x_axis_format.description": {
+    "value": "Fonction de formatage de l'axe X / des valeurs. Inutilisée pour les nuages de mots ; conservée pour la symétrie d'API avec les autres familles de graphiques.",
+    "sourceHash": "5697d19edf5c"
+  },
+  "components.chart_word_cloud.props.y_axis_format.description": {
+    "value": "Fonction de formatage de l'axe Y appliquée à la valeur affichée dans l'infobulle. Si elle est omise, le nombre brut est affiché.",
+    "sourceHash": "4778a6e4ecba"
+  },
+  "components.color_picker_field.props.persistent_counter.description": {
+    "value": "Affiche le compteur même quand le champ n'a pas le focus.",
+    "sourceHash": "57cbbb32b117"
+  },
+  "components.date_picker_field.props.persistent_counter.description": {
+    "value": "Affiche le compteur même quand le champ n'a pas le focus.",
+    "sourceHash": "57cbbb32b117"
+  },
+  "components.password_field.props.persistent_counter.description": {
+    "value": "Affiche le compteur même quand le champ n'a pas le focus.",
+    "sourceHash": "57cbbb32b117"
+  },
+  "components.select.props.persistent_counter.description": {
+    "value": "Affiche le compteur même quand le champ n'a pas le focus.",
+    "sourceHash": "57cbbb32b117"
+  },
+  "components.text_field.props.persistent_counter.description": {
+    "value": "Affiche le compteur même quand le champ n'a pas le focus.",
+    "sourceHash": "57cbbb32b117"
+  },
+  "components.dialog.props.to.description": {
+    "value": "Destination Vue Router.",
+    "sourceHash": "e232c9832ca7"
+  },
+  "components.dialog_confirmation.props.to.description": {
+    "value": "Destination Vue Router.",
+    "sourceHash": "e232c9832ca7"
+  },
+  "components.menu.props.disabled.description": {
+    "value": "Empêche l'ouverture de l'overlay.",
+    "sourceHash": "a9669cb8a142"
+  },
+  "components.snackbar.props.disabled.description": {
+    "value": "Empêche l'ouverture de l'overlay.",
+    "sourceHash": "a9669cb8a142"
+  },
+  "components.tooltip.props.disabled.description": {
+    "value": "Empêche l'ouverture de l'overlay.",
+    "sourceHash": "a9669cb8a142"
+  },
+  "interfaces.i_overlay_props.props.disabled.description": {
+    "value": "Empêche l'ouverture de l'overlay.",
+    "sourceHash": "a9669cb8a142"
+  },
+  "components.pagination.props.info_text.description": {
+    "value": "Clé i18n du libellé `withInfo`. Reçoit `{0}=start`, `{1}=end`, `{2}=total`.",
+    "sourceHash": "eb3d99180c29"
+  },
+  "interfaces.i_code_group_emits.props.update_model_value.description": {
+    "value": "La valeur liée a changé.",
+    "sourceHash": "0886779bb954"
+  },
+  "interfaces.i_color_picker_field_emits.props.update_model_value.description": {
+    "value": "La valeur liée a changé.",
+    "sourceHash": "0886779bb954"
+  },
+  "interfaces.i_commons_component_emits.props.update_model_value.description": {
+    "value": "La valeur liée a changé.",
+    "sourceHash": "0886779bb954"
+  },
+  "interfaces.i_stepper_emits.props.update_model_value.description": {
+    "value": "La valeur liée a changé.",
+    "sourceHash": "0886779bb954"
+  },
+  "interfaces.i_treeview_emits.props.update_model_value.description": {
+    "value": "La valeur liée a changé.",
+    "sourceHash": "0886779bb954"
+  },
+  "interfaces.i_wizard_form_emits.props.update_model_value.description": {
+    "value": "La valeur liée a changé.",
+    "sourceHash": "0886779bb954"
+  },
+  "components.slider_field.props.required.description": {
+    "value": "Marque le champ comme obligatoire.",
+    "sourceHash": "921475b797ae"
+  },
+  "interfaces.i_active_emits.props.update_active.description": {
+    "value": "L'état actif a changé.",
+    "sourceHash": "c2f209d73456"
+  },
+  "interfaces.catalog.i_add_more_emits.description": {
+    "value": "Événements de `<OrigamAddMore>`.",
+    "sourceHash": "88db0ba87eea"
+  },
+  "interfaces.i_adjacent_emits.props.click_append.description": {
+    "value": "L'icône ou l'avatar ajouté à la fin a été cliqué.",
+    "sourceHash": "7568b58aff80"
+  },
+  "interfaces.i_adjacent_emits.props.click_prepend.description": {
+    "value": "L'icône ou l'avatar ajouté au début a été cliqué.",
+    "sourceHash": "47206468e813"
+  },
+  "interfaces.i_adjacent_inner_emits.props.click_append_inner.description": {
+    "value": "L'icône ou l'avatar ajouté à la fin à l'intérieur du champ a été cliqué.",
+    "sourceHash": "0979b23bfedc"
+  },
+  "interfaces.i_adjacent_inner_emits.props.click_prepend_inner.description": {
+    "value": "L'icône ou l'avatar ajouté au début à l'intérieur du champ a été cliqué.",
+    "sourceHash": "d678c4d14881"
+  },
+  "interfaces.i_adjacent_inner_emits.props.click_clear.description": {
+    "value": "Le bouton d'effacement a été cliqué.",
+    "sourceHash": "a728c071d239"
+  },
+  "interfaces.i_data_table_headers_cell_mobile_emits.props.click_clear.description": {
+    "value": "Le bouton d'effacement a été cliqué.",
+    "sourceHash": "a728c071d239"
+  },
+  "interfaces.i_number_field_emits.props.click_clear.description": {
+    "value": "Le bouton d'effacement a été cliqué.",
+    "sourceHash": "a728c071d239"
+  },
+  "interfaces.i_audio_emits.props.play.description": {
+    "value": "La lecture a démarré.",
+    "sourceHash": "bc7dc61c4bdf"
+  },
+  "interfaces.i_media_player_emits.props.play.description": {
+    "value": "La lecture a démarré.",
+    "sourceHash": "bc7dc61c4bdf"
+  },
+  "interfaces.i_audio_emits.props.pause.description": {
+    "value": "Émis quand la lecture est mise en pause.",
+    "sourceHash": "dc127db7568b"
+  },
+  "interfaces.i_media_player_emits.props.pause.description": {
+    "value": "Émis quand la lecture est mise en pause.",
+    "sourceHash": "dc127db7568b"
+  },
+  "interfaces.i_audio_emits.props.ended.description": {
+    "value": "La lecture a atteint la fin.",
+    "sourceHash": "995879800d2a"
+  },
+  "interfaces.i_media_player_emits.props.ended.description": {
+    "value": "La lecture a atteint la fin.",
+    "sourceHash": "995879800d2a"
+  },
+  "interfaces.i_audio_emits.props.timeupdate.description": {
+    "value": "La position de lecture a changé.",
+    "sourceHash": "bbfa77d55f94"
+  },
+  "interfaces.i_media_player_emits.props.timeupdate.description": {
+    "value": "La position de lecture a changé.",
+    "sourceHash": "bbfa77d55f94"
+  },
+  "interfaces.i_audio_emits.props.volumechange.description": {
+    "value": "Le volume ou l'état muet a changé.",
+    "sourceHash": "60ca581454de"
+  },
+  "interfaces.i_media_player_emits.props.volumechange.description": {
+    "value": "Le volume ou l'état muet a changé.",
+    "sourceHash": "60ca581454de"
+  },
+  "interfaces.i_audio_emits.props.loadedmetadata.description": {
+    "value": "Les métadonnées du média ont été chargées.",
+    "sourceHash": "dbb70c52af00"
+  },
+  "interfaces.i_media_player_emits.props.loadedmetadata.description": {
+    "value": "Les métadonnées du média ont été chargées.",
+    "sourceHash": "dbb70c52af00"
+  },
+  "interfaces.i_audio_emits.props.error.description": {
+    "value": "Le média a échoué.",
+    "sourceHash": "653483bed253"
+  },
+  "interfaces.i_media_player_emits.props.error.description": {
+    "value": "Le média a échoué.",
+    "sourceHash": "653483bed253"
+  },
+  "interfaces.i_audio_emits.props.update_playback_rate.description": {
+    "value": "Liaison bidirectionnelle de la vitesse de lecture. Le composant NE la définit PAS en réaction aux changements de props du consommateur — uniquement quand l'utilisateur choisit une vitesse dans le menu de configuration.",
+    "sourceHash": "4c2994390bda"
+  },
+  "interfaces.i_media_player_emits.props.update_playback_rate.description": {
+    "value": "Liaison bidirectionnelle de la vitesse de lecture. Le composant NE la définit PAS en réaction aux changements de props du consommateur — uniquement quand l'utilisateur choisit une vitesse dans le menu de configuration.",
+    "sourceHash": "4c2994390bda"
+  },
+  "interfaces.i_audio_emits.props.download.description": {
+    "value": "Émis quand l'auditeur clique sur la ligne « Download » du menu de configuration. La charge utile est l'URL du fichier.",
+    "sourceHash": "584ce493d4a4"
+  },
+  "interfaces.i_audio_emits.props.waveform.description": {
+    "value": "Émis une fois à chaque recalcul de la forme d'onde (généralement quand `src` change). La charge utile est le tableau des crêtes sous-échantillonnées (amplitudes 0..1). Porté depuis `ISoundEmits['waveform']`.",
+    "sourceHash": "0709a023a2b4"
+  },
+  "interfaces.i_audio_emits.props.previous.description": {
+    "value": "Émis quand l'auditeur clique sur le bouton « piste précédente ». Toujours émis en même temps que la navigation interne au composant (saut dans la playlist si une playlist est définie, sinon l'auditeur peut implémenter sa propre logique de retour).",
+    "sourceHash": "beb67a17f788"
+  },
+  "interfaces.i_audio_emits.props.next.description": {
+    "value": "Émis quand l'auditeur clique sur le bouton « piste suivante ». Même contrat que `previous`.",
+    "sourceHash": "f265b2435d96"
+  },
+  "interfaces.i_audio_emits.props.update_current_track_index.description": {
+    "value": "Liaison bidirectionnelle de l'index actif de la playlist. Émis quand l'utilisateur clique sur une piste de la liste, appuie sur précédent / suivant, ou quand le lecteur avance automatiquement sur `ended`.",
+    "sourceHash": "75a04c3752b7"
+  },
+  "interfaces.i_audio_emits.props.update_loop_mode.description": {
+    "value": "Liaison bidirectionnelle du mode de répétition. Émis quand l'utilisateur fait défiler le bouton de répétition (`none` → `all` → `one` → `none`).",
+    "sourceHash": "d0a1d08d4701"
+  },
+  "interfaces.i_audio_emits.props.update_shuffle.description": {
+    "value": "Liaison bidirectionnelle du drapeau de lecture aléatoire. Émis quand l'utilisateur bascule le bouton de lecture aléatoire.",
+    "sourceHash": "b012a1ee586c"
+  },
+  "interfaces.i_audio_emits.props.track_change.description": {
+    "value": "Émis chaque fois que la piste active change (clic manuel, précédent / suivant, avance automatique). La charge utile est le descripteur de la nouvelle piste.",
+    "sourceHash": "d31c81fc300f"
+  },
+  "interfaces.i_bracket_competitor_emits.props.click.description": {
+    "value": "L'élément a été cliqué.",
+    "sourceHash": "afcdabbc5381"
+  },
+  "interfaces.i_bracket_match_emits.props.click.description": {
+    "value": "L'élément a été cliqué.",
+    "sourceHash": "afcdabbc5381"
+  },
+  "interfaces.i_click_emits.props.click.description": {
+    "value": "L'élément a été cliqué.",
+    "sourceHash": "afcdabbc5381"
+  },
+  "interfaces.i_label_emits.props.click.description": {
+    "value": "L'élément a été cliqué.",
+    "sourceHash": "afcdabbc5381"
+  },
+  "interfaces.i_stepper_item_emits.props.click.description": {
+    "value": "L'élément a été cliqué.",
+    "sourceHash": "afcdabbc5381"
+  },
+  "interfaces.i_switch_track_emits.props.click.description": {
+    "value": "L'élément a été cliqué.",
+    "sourceHash": "afcdabbc5381"
+  },
+  "interfaces.i_bracket_emits.props.match_click.description": {
+    "value": "Un match a été cliqué.",
+    "sourceHash": "c864b7d848a8"
+  },
+  "interfaces.i_bracket_round_emits.props.match_click.description": {
+    "value": "Un match a été cliqué.",
+    "sourceHash": "c864b7d848a8"
+  },
+  "interfaces.i_bracket_emits.props.winner_click.description": {
+    "value": "Le vainqueur d'un match a été cliqué.",
+    "sourceHash": "b150f65b07fd"
+  },
+  "interfaces.i_bracket_match_emits.props.winner_click.description": {
+    "value": "Le vainqueur d'un match a été cliqué.",
+    "sourceHash": "b150f65b07fd"
+  },
+  "interfaces.i_bracket_round_emits.props.winner_click.description": {
+    "value": "Le vainqueur d'un match a été cliqué.",
+    "sourceHash": "b150f65b07fd"
+  },
+  "interfaces.i_bracket_emits.props.competitor_click.description": {
+    "value": "Un concurrent a été cliqué.",
+    "sourceHash": "a684bd0e74b0"
+  },
+  "interfaces.i_bracket_match_emits.props.competitor_click.description": {
+    "value": "Un concurrent a été cliqué.",
+    "sourceHash": "a684bd0e74b0"
+  },
+  "interfaces.i_bracket_round_emits.props.competitor_click.description": {
+    "value": "Un concurrent a été cliqué.",
+    "sourceHash": "a684bd0e74b0"
+  },
+  "interfaces.catalog.i_bracket_match_slots.description": {
+    "value": "Slots de `<OrigamBracketMatch>` : `competitor` remplace la ligne d'un concurrent.",
+    "sourceHash": "952d5596b245"
+  },
+  "interfaces.catalog.i_btn_group_emits.description": {
+    "value": "Événements de `<OrigamBtnGroup>`.",
+    "sourceHash": "eaa143ea3a7a"
+  },
+  "interfaces.i_calendar_emits.props.update_view.description": {
+    "value": "Émis quand l'utilisateur change de vue (month/week/day/agenda). Prend en charge v-model:view.",
+    "sourceHash": "9d99da24ef57"
+  },
+  "interfaces.i_calendar_emits.props.update_current_date.description": {
+    "value": "Émis quand la date d'ancrage change par la navigation. Prend en charge v-model:currentDate.",
+    "sourceHash": "e21aba2d4777"
+  },
+  "interfaces.i_calendar_emits.props.event_click.description": {
+    "value": "Émis quand l'utilisateur clique sur une puce ou un bloc d'événement. Charge utile : l'objet événement + l'événement DOM.",
+    "sourceHash": "421072b07247"
+  },
+  "interfaces.i_calendar_emits.props.date_click.description": {
+    "value": "Émis quand l'utilisateur clique sur une case de jour vide.",
+    "sourceHash": "5a2ae2807b20"
+  },
+  "interfaces.i_calendar_emits.props.range_select.description": {
+    "value": "Émis quand l'utilisateur termine une sélection par glissement. Charge utile : les Date de début et de fin de la sélection.",
+    "sourceHash": "debcd3ec92a6"
+  },
+  "interfaces.i_calendar_emits.props.create_event_request.description": {
+    "value": "Émis en même temps que range-select, comme alias sémantique de « l'utilisateur veut créer un événement ici ».",
+    "sourceHash": "20c5313b6f48"
+  },
+  "interfaces.i_calendar_emits.props.view_change.description": {
+    "value": "Alias de update:view pour les consommateurs qui n'utilisent pas v-model.",
+    "sourceHash": "492857022873"
+  },
+  "interfaces.i_calendar_emits.props.navigate.description": {
+    "value": "Émis quand l'utilisateur clique sur précédent / suivant / aujourd'hui. Charge utile : \"prev\", \"next\" ou \"today\".",
+    "sourceHash": "95f1885b50db"
+  },
+  "interfaces.i_chart_base_emits.props.point_click.description": {
+    "value": "Activation à la souris / au clavier sur un point de données.",
+    "sourceHash": "72d7eff20ce8"
+  },
+  "interfaces.i_chart_emits.props.point_click.description": {
+    "value": "Activation à la souris / au clavier sur un point de données.",
+    "sourceHash": "72d7eff20ce8"
+  },
+  "interfaces.i_chart_sparkline_emits.props.point_click.description": {
+    "value": "Activation à la souris / au clavier sur un point de données.",
+    "sourceHash": "72d7eff20ce8"
+  },
+  "interfaces.i_chart_base_emits.props.legend_click.description": {
+    "value": "Clic sur une entrée de la légende — à associer à `series-toggle` pour l'état.",
+    "sourceHash": "c7c10cd6eb6b"
+  },
+  "interfaces.i_chart_emits.props.legend_click.description": {
+    "value": "Clic sur une entrée de la légende — à associer à `series-toggle` pour l'état.",
+    "sourceHash": "c7c10cd6eb6b"
+  },
+  "interfaces.i_chart_legend_emits.props.legend_click.description": {
+    "value": "Clic sur une entrée de la légende — à associer à `series-toggle` pour l'état.",
+    "sourceHash": "c7c10cd6eb6b"
+  },
+  "interfaces.i_chart_cartesian_emits.props.drill.description": {
+    "value": "Émis quand l'utilisateur explore un sous-jeu de données.",
+    "sourceHash": "3f99838eeb4c"
+  },
+  "interfaces.i_chart_polar_emits.props.drill.description": {
+    "value": "Émis quand l'utilisateur explore un sous-jeu de données.",
+    "sourceHash": "3f99838eeb4c"
+  },
+  "interfaces.i_chart_cartesian_emits.props.drill_up.description": {
+    "value": "Émis quand l'utilisateur remonte d'un niveau d'exploration.",
+    "sourceHash": "84b0b849712a"
+  },
+  "interfaces.i_chart_polar_emits.props.drill_up.description": {
+    "value": "Émis quand l'utilisateur remonte d'un niveau d'exploration.",
+    "sourceHash": "84b0b849712a"
+  },
+  "interfaces.i_chart_cartesian_emits.props.zoom.description": {
+    "value": "Émis à chaque zoom validé (relâchement d'un glissement, arrêt de la molette ou clic sur un bouton du sélecteur de plage). `start` et `end` sont des index de catégories (inclus).",
+    "sourceHash": "3727f8c5e626"
+  },
+  "interfaces.i_chart_cartesian_emits.props.reset_zoom.description": {
+    "value": "Émis quand l'utilisateur réinitialise le zoom sur la plage de données complète.",
+    "sourceHash": "7ea2e82d63c7"
+  },
+  "interfaces.i_chart_gauge_slots.props.gauge_min.description": {
+    "value": "Remplace le libellé minimal au début de l'arc.",
+    "sourceHash": "b1e6a0c478d9"
+  },
+  "interfaces.i_chart_gauge_slots.props.gauge_max.description": {
+    "value": "Remplace le libellé maximal à la fin de l'arc.",
+    "sourceHash": "d40d67077b83"
+  },
+  "interfaces.i_chart_heatmap_emits.props.point_click.description": {
+    "value": "Un point de données a été cliqué ou activé au clavier.",
+    "sourceHash": "9c87d43ad244"
+  },
+  "interfaces.i_chart_map_emits.props.point_click.description": {
+    "value": "Un point de données a été cliqué ou activé au clavier.",
+    "sourceHash": "9c87d43ad244"
+  },
+  "interfaces.i_chart_range_selector_emits.props.select.description": {
+    "value": "Émis quand un bouton est activé (clic ou clavier). Transporte l'index du bouton et la fenêtre de catégories `[start, end]` résolue.",
+    "sourceHash": "32ce803b6ad5"
+  },
+  "interfaces.i_checkbox_btn_emits.props.update_indeterminate.description": {
+    "value": "L'état indéterminé a changé.",
+    "sourceHash": "beb206a9e226"
+  },
+  "interfaces.i_indeterminate_emits.props.update_indeterminate.description": {
+    "value": "L'état indéterminé a changé.",
+    "sourceHash": "beb206a9e226"
+  },
+  "interfaces.i_click_close_emits.props.click_close.description": {
+    "value": "Le bouton de fermeture a été cliqué.",
+    "sourceHash": "c66825f5bd37"
+  },
+  "interfaces.i_click_label_emits.props.click_label.description": {
+    "value": "Le libellé a été cliqué.",
+    "sourceHash": "ab3235fa8a83"
+  },
+  "interfaces.i_selection_control_emits.props.click_label.description": {
+    "value": "Le libellé a été cliqué.",
+    "sourceHash": "ab3235fa8a83"
+  },
+  "interfaces.i_click_outside_emits.props.click_outside.description": {
+    "value": "Un clic a eu lieu en dehors de l'élément.",
+    "sourceHash": "8d259fadab50"
+  },
+  "interfaces.catalog.i_client_only_emits.description": {
+    "value": "Événements de `<OrigamClientOnly>` : aucun en propre.",
+    "sourceHash": "c3daa0595769"
+  },
+  "interfaces.i_clipboard_emits.props.copy.description": {
+    "value": "Émis après une écriture réussie. Transporte la chaîne de la charge utile.",
+    "sourceHash": "044649d6aaa4"
+  },
+  "interfaces.i_clipboard_emits.props.error.description": {
+    "value": "Émis après une écriture échouée (API du presse-papiers refusée, pas d'autorisation, …).",
+    "sourceHash": "5ff84a1e0450"
+  },
+  "interfaces.i_code_emits.props.copy.description": {
+    "value": "Le code a été copié dans le presse-papiers ; transporte le texte copié.",
+    "sourceHash": "adda8172562b"
+  },
+  "interfaces.i_code_group_emits.props.copy.description": {
+    "value": "Le code a été copié dans le presse-papiers ; transporte le texte copié.",
+    "sourceHash": "adda8172562b"
+  },
+  "interfaces.i_color_hsv_emits.props.update_color_hsv.description": {
+    "value": "La couleur a changé, en HSV.",
+    "sourceHash": "522838789a7f"
+  },
+  "interfaces.i_color_mode_emits.props.update_mode.description": {
+    "value": "Le mode de couleur a changé.",
+    "sourceHash": "097a8dfd0bd6"
+  },
+  "interfaces.i_color_picker_field_emits.props.update_menu.description": {
+    "value": "Le menu a été ouvert ou fermé.",
+    "sourceHash": "fb99818e0172"
+  },
+  "interfaces.i_date_picker_field_emits.props.update_menu.description": {
+    "value": "Le menu a été ouvert ou fermé.",
+    "sourceHash": "fb99818e0172"
+  },
+  "interfaces.i_select_emits.props.update_menu.description": {
+    "value": "Le menu a été ouvert ou fermé.",
+    "sourceHash": "fb99818e0172"
+  },
+  "interfaces.i_command_palette_emits.props.update_model_value.description": {
+    "value": "La palette a été ouverte ou fermée.",
+    "sourceHash": "dc2cf8c7bd0c"
+  },
+  "interfaces.i_command_palette_emits.props.select.description": {
+    "value": "Une commande a été choisie.",
+    "sourceHash": "92c50312763c"
+  },
+  "interfaces.i_command_palette_emits.props.query.description": {
+    "value": "Émis à chaque frappe quand la requête de recherche change. À utiliser pour récupérer des commandes de façon asynchrone.",
+    "sourceHash": "a77262d59812"
+  },
+  "interfaces.i_confirm_wrapper_emits.props.update_confirm.description": {
+    "value": "Émis quand la valeur du champ de confirmation change.",
+    "sourceHash": "b387f74e76a4"
+  },
+  "interfaces.catalog.i_contextual_menu_emits.description": {
+    "value": "Événements de `<OrigamContextualMenu>`.",
+    "sourceHash": "70fb4c397ee0"
+  },
+  "interfaces.i_data_table_emits.props.update_page.description": {
+    "value": "Émis quand la page courante change.",
+    "sourceHash": "22cff5d28b9d"
+  },
+  "interfaces.i_data_table_emits.props.update_items_per_page.description": {
+    "value": "Émis quand le réglage du nombre d'éléments par page change.",
+    "sourceHash": "e2856799d8b8"
+  },
+  "interfaces.i_data_table_emits.props.update_sort_by.description": {
+    "value": "Émis quand la configuration du tri change. À utiliser pour le tri côté serveur.",
+    "sourceHash": "6b35de69f77c"
+  },
+  "interfaces.i_data_table_emits.props.update_options.description": {
+    "value": "Émis après tout changement de pagination, de tri ou de regroupement. Réunit toutes les options courantes dans une seule charge utile.",
+    "sourceHash": "052c1147045b"
+  },
+  "interfaces.i_data_table_emits.props.update_expanded.description": {
+    "value": "L'ensemble des lignes dépliées a changé.",
+    "sourceHash": "21930f94fd6f"
+  },
+  "interfaces.i_data_table_emits.props.update_current_items.description": {
+    "value": "Émis après le filtrage/la pagination. À utiliser pour compter le total des éléments côté serveur.",
+    "sourceHash": "817e6bb8df7c"
+  },
+  "interfaces.i_data_table_emits.props.expand.description": {
+    "value": "Une ligne a été dépliée ou repliée.",
+    "sourceHash": "b202728f21b8"
+  },
+  "interfaces.i_data_table_row_emits.props.expand.description": {
+    "value": "Une ligne a été dépliée ou repliée.",
+    "sourceHash": "b202728f21b8"
+  },
+  "interfaces.i_data_table_rows_emits.props.expand.description": {
+    "value": "Une ligne a été dépliée ou repliée.",
+    "sourceHash": "b202728f21b8"
+  },
+  "interfaces.i_data_table_emits.props.select.description": {
+    "value": "Une ligne a été sélectionnée ou désélectionnée.",
+    "sourceHash": "c7d510af794f"
+  },
+  "interfaces.i_data_table_row_emits.props.select.description": {
+    "value": "Une ligne a été sélectionnée ou désélectionnée.",
+    "sourceHash": "c7d510af794f"
+  },
+  "interfaces.i_data_table_rows_emits.props.select.description": {
+    "value": "Une ligne a été sélectionnée ou désélectionnée.",
+    "sourceHash": "c7d510af794f"
+  },
+  "interfaces.i_date_adapter.props.date.description": {
+    "value": "Crée une date à partir d'une valeur ; sans valeur, maintenant.",
+    "sourceHash": "b423c3c334e6"
+  },
+  "interfaces.i_date_adapter.props.format.description": {
+    "value": "Formate une date avec un motif nommé ou personnalisé.",
+    "sourceHash": "467b43786976"
+  },
+  "interfaces.i_date_adapter.props.to_js_date.description": {
+    "value": "Convertit une date de l'adaptateur en `Date` native.",
+    "sourceHash": "76a9f9d64566"
+  },
+  "interfaces.i_date_adapter.props.parse_iso.description": {
+    "value": "Lit une chaîne de date ISO 8601.",
+    "sourceHash": "bcdb595d8f0a"
+  },
+  "interfaces.i_date_adapter.props.to_iso.description": {
+    "value": "Écrit une date sous forme de chaîne ISO 8601.",
+    "sourceHash": "0c9c17bae63b"
+  },
+  "interfaces.i_date_adapter.props.start_of_day.description": {
+    "value": "Premier instant du jour de la date.",
+    "sourceHash": "863a6ef92d93"
+  },
+  "interfaces.i_date_adapter.props.end_of_day.description": {
+    "value": "Dernier instant du jour de la date.",
+    "sourceHash": "d2b8fbdecac3"
+  },
+  "interfaces.i_date_adapter.props.start_of_week.description": {
+    "value": "Premier jour de la semaine de la date.",
+    "sourceHash": "05bda8673c8d"
+  },
+  "interfaces.i_date_adapter.props.end_of_week.description": {
+    "value": "Dernier jour de la semaine de la date.",
+    "sourceHash": "dc6144a22cc6"
+  },
+  "interfaces.i_date_adapter.props.start_of_month.description": {
+    "value": "Premier jour du mois de la date.",
+    "sourceHash": "2c1d9ab968cd"
+  },
+  "interfaces.i_date_adapter.props.end_of_month.description": {
+    "value": "Dernier jour du mois de la date.",
+    "sourceHash": "1908f05b7a58"
+  },
+  "interfaces.i_date_adapter.props.start_of_year.description": {
+    "value": "Premier jour de l'année de la date.",
+    "sourceHash": "05f5b8124447"
+  },
+  "interfaces.i_date_adapter.props.end_of_year.description": {
+    "value": "Dernier jour de l'année de la date.",
+    "sourceHash": "1b75489de9e9"
+  },
+  "interfaces.i_date_adapter.props.is_after.description": {
+    "value": "Indique si la première date est postérieure à la seconde.",
+    "sourceHash": "244fcb686c4c"
+  },
+  "interfaces.i_date_adapter.props.is_after_day.description": {
+    "value": "Indique si la première date tombe un jour postérieur à la seconde.",
+    "sourceHash": "b8d1d7182b0d"
+  },
+  "interfaces.i_date_adapter.props.is_same_day.description": {
+    "value": "Indique si les deux dates sont le même jour.",
+    "sourceHash": "28f1590b37a7"
+  },
+  "interfaces.i_date_adapter.props.is_same_month.description": {
+    "value": "Indique si les deux dates sont dans le même mois.",
+    "sourceHash": "a78f1176d4f9"
+  },
+  "interfaces.i_date_adapter.props.is_same_year.description": {
+    "value": "Indique si les deux dates sont dans la même année.",
+    "sourceHash": "91b6967f7590"
+  },
+  "interfaces.i_date_adapter.props.is_before.description": {
+    "value": "Indique si la première date est antérieure à la seconde.",
+    "sourceHash": "02eed283581d"
+  },
+  "interfaces.i_date_adapter.props.is_equal.description": {
+    "value": "Indique si les deux dates sont le même instant.",
+    "sourceHash": "6b348fd3c194"
+  },
+  "interfaces.i_date_adapter.props.is_valid.description": {
+    "value": "Indique si la valeur est une date valide.",
+    "sourceHash": "c5c5104d897e"
+  },
+  "interfaces.i_date_adapter.props.is_within_range.description": {
+    "value": "Indique si la date est comprise dans la plage.",
+    "sourceHash": "0215c318f731"
+  },
+  "interfaces.i_date_adapter.props.add_minutes.description": {
+    "value": "La date plus un nombre de minutes.",
+    "sourceHash": "41df2cc31f72"
+  },
+  "interfaces.i_date_adapter.props.add_hours.description": {
+    "value": "La date plus un nombre d'heures.",
+    "sourceHash": "7882252fc124"
+  },
+  "interfaces.i_date_adapter.props.add_days.description": {
+    "value": "La date plus un nombre de jours.",
+    "sourceHash": "4006f72c0b7d"
+  },
+  "interfaces.i_date_adapter.props.add_weeks.description": {
+    "value": "La date plus un nombre de semaines.",
+    "sourceHash": "a6829c29d9f5"
+  },
+  "interfaces.i_date_adapter.props.add_months.description": {
+    "value": "La date plus un nombre de mois.",
+    "sourceHash": "13bc434772a6"
+  },
+  "interfaces.i_date_adapter.props.get_year.description": {
+    "value": "Année de la date.",
+    "sourceHash": "79cdfa67d2f1"
+  },
+  "interfaces.i_date_adapter.props.set_year.description": {
+    "value": "La date avec une autre année.",
+    "sourceHash": "b7615aa546f5"
+  },
+  "interfaces.i_date_adapter.props.get_diff.description": {
+    "value": "Différence entre deux dates, dans l'unité donnée.",
+    "sourceHash": "12709206395f"
+  },
+  "interfaces.i_date_adapter.props.get_week_array.description": {
+    "value": "Jours du mois de la date, groupés par semaine.",
+    "sourceHash": "17c8345c0652"
+  },
+  "interfaces.i_date_adapter.props.get_weekdays.description": {
+    "value": "Noms des jours de la semaine, à partir du premier jour de la semaine.",
+    "sourceHash": "8bfc3b0a3aa8"
+  },
+  "interfaces.i_date_adapter.props.get_month.description": {
+    "value": "Mois de la date, à partir de 0.",
+    "sourceHash": "cb6f7efd73cb"
+  },
+  "interfaces.i_date_adapter.props.set_month.description": {
+    "value": "La date avec un autre mois.",
+    "sourceHash": "bb620e1f3f59"
+  },
+  "interfaces.i_date_adapter.props.get_date.description": {
+    "value": "Jour du mois de la date.",
+    "sourceHash": "87123c8c2321"
+  },
+  "interfaces.i_date_adapter.props.set_date.description": {
+    "value": "La date avec un autre jour du mois.",
+    "sourceHash": "9b198f97c784"
+  },
+  "interfaces.i_date_adapter.props.get_next_month.description": {
+    "value": "Premier jour du mois suivant.",
+    "sourceHash": "63124881591a"
+  },
+  "interfaces.i_date_adapter.props.get_previous_month.description": {
+    "value": "Premier jour du mois précédent.",
+    "sourceHash": "5237d700f914"
+  },
+  "interfaces.i_date_adapter.props.get_hours.description": {
+    "value": "Heures de la date.",
+    "sourceHash": "9c02188af2aa"
+  },
+  "interfaces.i_date_adapter.props.set_hours.description": {
+    "value": "La date avec d'autres heures.",
+    "sourceHash": "6d84220c7a8b"
+  },
+  "interfaces.i_date_adapter.props.get_minutes.description": {
+    "value": "Minutes de la date.",
+    "sourceHash": "4fdb08469daa"
+  },
+  "interfaces.i_date_adapter.props.set_minutes.description": {
+    "value": "La date avec d'autres minutes.",
+    "sourceHash": "a77a5bf77471"
+  },
+  "interfaces.i_date_picker_controls_emits.props.click_year.description": {
+    "value": "Émis quand le bouton de bascule de mode est cliqué pour passer à la vue année.",
+    "sourceHash": "67344cad4baa"
+  },
+  "interfaces.i_date_picker_controls_emits.props.click_month.description": {
+    "value": "Émis quand le bouton du libellé du mois est cliqué.",
+    "sourceHash": "ab448db07c6a"
+  },
+  "interfaces.i_date_picker_controls_emits.props.click_prev.description": {
+    "value": "Émis quand le bouton de navigation précédent est cliqué.",
+    "sourceHash": "0a474fa79d0c"
+  },
+  "interfaces.i_date_picker_controls_emits.props.click_next.description": {
+    "value": "Émis quand le bouton de navigation suivant est cliqué.",
+    "sourceHash": "11ae2a3049a1"
+  },
+  "interfaces.catalog.i_date_picker_controls_props.description": {
+    "value": "Props de `<OrigamDatePickerControls>`, la barre d'outils mois et année du sélecteur de date.",
+    "sourceHash": "184b87b7d1e9"
+  },
+  "interfaces.i_date_picker_emits.props.update_month.description": {
+    "value": "Le mois affiché a changé.",
+    "sourceHash": "77291b63bcee"
+  },
+  "interfaces.i_date_picker_month_emits.props.update_month.description": {
+    "value": "Le mois affiché a changé.",
+    "sourceHash": "77291b63bcee"
+  },
+  "interfaces.i_date_picker_months_emits.props.update_month.description": {
+    "value": "Le mois affiché a changé.",
+    "sourceHash": "77291b63bcee"
+  },
+  "interfaces.i_date_picker_emits.props.update_year.description": {
+    "value": "L'année affichée a changé.",
+    "sourceHash": "28fc397185ac"
+  },
+  "interfaces.i_date_picker_month_emits.props.update_year.description": {
+    "value": "L'année affichée a changé.",
+    "sourceHash": "28fc397185ac"
+  },
+  "interfaces.i_date_picker_years_emits.props.update_year.description": {
+    "value": "L'année affichée a changé.",
+    "sourceHash": "28fc397185ac"
+  },
+  "interfaces.i_date_picker_emits.props.update_view_mode.description": {
+    "value": "Émis quand la vue change (month → months → year → month).",
+    "sourceHash": "639fb1382b5e"
+  },
+  "interfaces.i_date_picker_month_emits.props.update_date.description": {
+    "value": "Les dates sélectionnées ont changé.",
+    "sourceHash": "83b0a14c8e3b"
+  },
+  "interfaces.i_default_provider_slots.props.default.description": {
+    "value": "Contenu qui reçoit les valeurs par défaut fournies.",
+    "sourceHash": "17b43ff963f1"
+  },
+  "interfaces.i_dialog_confirmation_emits.props.validate.description": {
+    "value": "Émis quand l'utilisateur clique sur le bouton Valider (possible seulement après isRead=true). La boîte de dialogue se ferme automatiquement.",
+    "sourceHash": "db002ca4bc25"
+  },
+  "interfaces.i_dialog_confirmation_emits.props.cancel.description": {
+    "value": "La confirmation a été annulée.",
+    "sourceHash": "b11a675fd9b4"
+  },
+  "interfaces.i_dialog_emits.props.is_read.description": {
+    "value": "Émis la première fois que le bas du contenu de la boîte de dialogue croise la zone d'affichage (motif de lecture par défilement pour les boîtes de CGU / de consentement). La charge utile est toujours true.",
+    "sourceHash": "5f755d2b2183"
+  },
+  "interfaces.i_display_instance.props.update.description": {
+    "value": "Relit la zone d'affichage et actualise les drapeaux de point de rupture.",
+    "sourceHash": "92e3b36b2cbb"
+  },
+  "interfaces.i_drawer_emits.props.update_rail.description": {
+    "value": "Émis par expand-on-hover : true au survol (déploiement), false quand le curseur sort (retour au rail).",
+    "sourceHash": "f47d6e2e79f5"
+  },
+  "interfaces.i_file_field_drag_n_drop_item_emits.props.click_remove.description": {
+    "value": "Le bouton de suppression d'un fichier a été cliqué.",
+    "sourceHash": "78297fc018b2"
+  },
+  "interfaces.i_file_field_emits.props.click_remove.description": {
+    "value": "Le bouton de suppression d'un fichier a été cliqué.",
+    "sourceHash": "78297fc018b2"
+  },
+  "interfaces.i_file_field_list_item_emits.props.click_remove.description": {
+    "value": "Le bouton de suppression d'un fichier a été cliqué.",
+    "sourceHash": "78297fc018b2"
+  },
+  "interfaces.i_file_field_drag_n_drop_item_emits.props.click_download.description": {
+    "value": "Le bouton de téléchargement d'un fichier a été cliqué.",
+    "sourceHash": "1366cb702c10"
+  },
+  "interfaces.i_file_field_emits.props.click_download.description": {
+    "value": "Le bouton de téléchargement d'un fichier a été cliqué.",
+    "sourceHash": "1366cb702c10"
+  },
+  "interfaces.i_file_field_list_item_emits.props.click_download.description": {
+    "value": "Le bouton de téléchargement d'un fichier a été cliqué.",
+    "sourceHash": "1366cb702c10"
+  },
+  "interfaces.i_file_field_emits.props.click_control.description": {
+    "value": "Le contrôle du champ a été cliqué.",
+    "sourceHash": "9a9fc378e6c8"
+  },
+  "interfaces.i_number_field_emits.props.click_control.description": {
+    "value": "Le contrôle du champ a été cliqué.",
+    "sourceHash": "9a9fc378e6c8"
+  },
+  "interfaces.i_otp_input_field_emits.props.click_control.description": {
+    "value": "Le contrôle du champ a été cliqué.",
+    "sourceHash": "9a9fc378e6c8"
+  },
+  "interfaces.i_password_field_emits.props.click_control.description": {
+    "value": "Le contrôle du champ a été cliqué.",
+    "sourceHash": "9a9fc378e6c8"
+  },
+  "interfaces.i_select_emits.props.click_control.description": {
+    "value": "Le contrôle du champ a été cliqué.",
+    "sourceHash": "9a9fc378e6c8"
+  },
+  "interfaces.i_textarea_field_emits.props.click_control.description": {
+    "value": "Le contrôle du champ a été cliqué.",
+    "sourceHash": "9a9fc378e6c8"
+  },
+  "interfaces.i_text_field_emits.props.click_control.description": {
+    "value": "Le contrôle du champ a été cliqué.",
+    "sourceHash": "9a9fc378e6c8"
+  },
+  "interfaces.i_file_field_emits.props.mousedown_control.description": {
+    "value": "Le bouton de la souris a été enfoncé sur le contrôle du champ.",
+    "sourceHash": "54be922261cc"
+  },
+  "interfaces.i_number_field_emits.props.mousedown_control.description": {
+    "value": "Le bouton de la souris a été enfoncé sur le contrôle du champ.",
+    "sourceHash": "54be922261cc"
+  },
+  "interfaces.i_otp_input_field_emits.props.mousedown_control.description": {
+    "value": "Le bouton de la souris a été enfoncé sur le contrôle du champ.",
+    "sourceHash": "54be922261cc"
+  },
+  "interfaces.i_password_field_emits.props.mousedown_control.description": {
+    "value": "Le bouton de la souris a été enfoncé sur le contrôle du champ.",
+    "sourceHash": "54be922261cc"
+  },
+  "interfaces.i_select_emits.props.mousedown_control.description": {
+    "value": "Le bouton de la souris a été enfoncé sur le contrôle du champ.",
+    "sourceHash": "54be922261cc"
+  },
+  "interfaces.i_textarea_field_emits.props.mousedown_control.description": {
+    "value": "Le bouton de la souris a été enfoncé sur le contrôle du champ.",
+    "sourceHash": "54be922261cc"
+  },
+  "interfaces.i_text_field_emits.props.mousedown_control.description": {
+    "value": "Le bouton de la souris a été enfoncé sur le contrôle du champ.",
+    "sourceHash": "54be922261cc"
+  },
+  "interfaces.i_file_field_emits.props.drop.description": {
+    "value": "Émis quand des fichiers sont déposés sur la zone de dépôt. Inclut le DragEvent brut.",
+    "sourceHash": "0c01f1c5c6ba"
+  },
+  "interfaces.i_file_field_emits.props.error_max_size.description": {
+    "value": "Émis quand un ou plusieurs fichiers déposés/sélectionnés dépassent maxFileSize. Inclut la liste des fichiers refusés et les messages d'erreur générés.",
+    "sourceHash": "3f6f82d104fa"
+  },
+  "interfaces.i_filter_props_options.props.filter_props.description": {
+    "value": "Conserve, d'un objet de props, celles déclarées dans `props`, sans les exclues.",
+    "sourceHash": "1782fc7a9d9c"
+  },
+  "interfaces.i_focus_emits.props.update_focused.description": {
+    "value": "L'état de focus a changé.",
+    "sourceHash": "a385ca0add7e"
+  },
+  "interfaces.i_form_emits.props.submit.description": {
+    "value": "Le formulaire a été soumis.",
+    "sourceHash": "cd70dd8d12de"
+  },
+  "interfaces.i_form_emits.props.reset.description": {
+    "value": "Émis quand le formulaire est réinitialisé (par l'événement reset natif ou la méthode reset() exposée).",
+    "sourceHash": "7f0edd335dc3"
+  },
+  "interfaces.i_group_emits.props.group_selected.description": {
+    "value": "L'élément a été sélectionné ou désélectionné dans son groupe.",
+    "sourceHash": "c66a85bad08a"
+  },
+  "interfaces.i_item_group_item_emits.props.group_selected.description": {
+    "value": "L'élément a été sélectionné ou désélectionné dans son groupe.",
+    "sourceHash": "c66a85bad08a"
+  },
+  "interfaces.i_group_provide.props.item_aria.description": {
+    "value": "Façon dont un élément annonce sa sélection : une bascule donne `aria-pressed`, une navigation `aria-current`.",
+    "sourceHash": "1fb84ec7b91b"
+  },
+  "interfaces.i_hover_emits.props.update_hover.description": {
+    "value": "L'état de survol a changé.",
+    "sourceHash": "d86632e2847f"
+  },
+  "interfaces.i_img_emits.props.loadstart.description": {
+    "value": "Émis avant le début de la requête réseau. Fournit le src résolu.",
+    "sourceHash": "6752cf13c0fb"
+  },
+  "interfaces.i_img_emits.props.load.description": {
+    "value": "Le contenu a fini de charger.",
+    "sourceHash": "2b3da92767a1"
+  },
+  "interfaces.i_infinite_scroll_emits.props.load.description": {
+    "value": "Le contenu a fini de charger.",
+    "sourceHash": "2b3da92767a1"
+  },
+  "interfaces.i_img_emits.props.error.description": {
+    "value": "L'image n'a pas pu être chargée ; transporte sa source.",
+    "sourceHash": "bd339d9a965b"
+  },
+  "interfaces.i_infinite_scroll_intersect_emits.props.intersect.description": {
+    "value": "Émis chaque fois que l'entrée IntersectionObserver de la sentinelle change. Transporte le côté et l'état isIntersecting courant.",
+    "sourceHash": "ade209c3c9f0"
+  },
+  "interfaces.i_inline_edit_emits.props.update_model_value.description": {
+    "value": "Valeur finale après une validation réussie. Même forme que l'entrée.",
+    "sourceHash": "44d5e18dd672"
+  },
+  "interfaces.i_inline_edit_emits.props.edit.description": {
+    "value": "L'éditeur est passé en mode édition (transition affichage → saisie).",
+    "sourceHash": "2f1c3421152c"
+  },
+  "interfaces.i_inline_edit_emits.props.cancel.description": {
+    "value": "L'éditeur a été quitté par annulation — le brouillon a été abandonné.",
+    "sourceHash": "56f164a6b12f"
+  },
+  "interfaces.i_inline_edit_emits.props.confirm.description": {
+    "value": "Tentative de confirmation — émis APRÈS la réussite de la validation, AVANT `update:modelValue`. Les consommateurs peuvent intercepter la valeur pour la persister côté serveur ; le v-model est mis à jour dans tous les cas.",
+    "sourceHash": "8095ac62e0cb"
+  },
+  "interfaces.i_inline_edit_emits.props.validate_error.description": {
+    "value": "Le validateur a renvoyé un message d'erreur (synchrone ou asynchrone).",
+    "sourceHash": "16388d8f5957"
+  },
+  "interfaces.i_list_emits.props.update_selected.description": {
+    "value": "Émis quand les éléments sélectionnés changent.",
+    "sourceHash": "acba7e689923"
+  },
+  "interfaces.i_list_emits.props.update_opened.description": {
+    "value": "Émis quand les groupes ouverts changent.",
+    "sourceHash": "ba7906345dd9"
+  },
+  "interfaces.i_list_emits.props.click_open.description": {
+    "value": "Émis quand l'utilisateur clique sur l'activateur d'un groupe pour ouvrir/fermer un groupe.",
+    "sourceHash": "cfb235d26fff"
+  },
+  "interfaces.i_list_emits.props.update_expanded.description": {
+    "value": "L'état déplié a changé.",
+    "sourceHash": "73a9e8267a26"
+  },
+  "interfaces.i_list_emits.props.click_select.description": {
+    "value": "Émis quand l'utilisateur clique sur un élément sélectionnable.",
+    "sourceHash": "bf5463804f23"
+  },
+  "interfaces.i_list_group_emits.props.click_activator.description": {
+    "value": "Émis quand l'utilisateur clique sur l'en-tête activateur. Transporte le MouseEvent brut. Le groupe bascule lui-même son état d'ouverture ; cet événement est destiné aux écouteurs externes.",
+    "sourceHash": "482b48bd3c87"
+  },
+  "interfaces.i_media_controller_emits.props.quality_change.description": {
+    "value": "Une qualité a été choisie dans le menu ; transporte son identifiant.",
+    "sourceHash": "5f569d6b3077"
+  },
+  "interfaces.i_media_controller_emits.props.download.description": {
+    "value": "L'entrée de téléchargement a été cliquée ; transporte l'URL du fichier.",
+    "sourceHash": "64ab1350b160"
+  },
+  "interfaces.i_media_controller_emits.props.previous.description": {
+    "value": "Le bouton précédent a été cliqué.",
+    "sourceHash": "8ad59cfa4a02"
+  },
+  "interfaces.i_media_controller_emits.props.next.description": {
+    "value": "Le bouton suivant a été cliqué.",
+    "sourceHash": "fa87ee302887"
+  },
+  "interfaces.i_pagination_emits.props.next.description": {
+    "value": "Le bouton suivant a été cliqué.",
+    "sourceHash": "fa87ee302887"
+  },
+  "interfaces.i_media_controller_emits.props.update_loop_mode.description": {
+    "value": "Le mode de répétition a changé.",
+    "sourceHash": "f2725c81b0fa"
+  },
+  "interfaces.i_media_controller_emits.props.update_shuffle.description": {
+    "value": "Le drapeau de lecture aléatoire a changé.",
+    "sourceHash": "6377fb09cec2"
+  },
+  "interfaces.i_media_scrubber_emits.props.update_model_value.description": {
+    "value": "Mise à jour de la valeur en direct — émise pendant le glissement, au clavier et au clic.",
+    "sourceHash": "36c7578abd24"
+  },
+  "interfaces.i_media_scrubber_emits.props.change.description": {
+    "value": "Événement de validation — émis sur pointerup / pointercancel après un glissement.",
+    "sourceHash": "1ea5e3978c8d"
+  },
+  "interfaces.i_media_scrubber_emits.props.dragstart.description": {
+    "value": "Le glissement a commencé (pointerdown capturé).",
+    "sourceHash": "2099835b6233"
+  },
+  "interfaces.i_media_scrubber_emits.props.dragend.description": {
+    "value": "Le glissement est terminé (pointerup / pointercancel).",
+    "sourceHash": "678884718775"
+  },
+  "interfaces.i_media_scrubber_emits.props.hover.description": {
+    "value": "Position de survol — émis avec la valeur survolée sur pointermove, et avec `null` sur pointerleave (le curseur a quitté la piste).",
+    "sourceHash": "1b5eb51efad2"
+  },
+  "interfaces.i_media_volume_control_emits.props.update_muted.description": {
+    "value": "Le bouton de coupure du son a été cliqué. La charge utile est le nouvel état muet proposé (c.-à-d. `!muted`).",
+    "sourceHash": "967c2b966839"
+  },
+  "interfaces.i_media_volume_control_emits.props.update_volume.description": {
+    "value": "Le curseur vertical a bougé. La charge utile est le nouveau volume linéaire dans `[0, 1]`. Le parent doit appeler `setVolume()` ET basculer la coupure du son selon le cas (montée depuis 0 → réactiver le son, descente à 0 → couper le son).",
+    "sourceHash": "6e59970acc84"
+  },
+  "interfaces.i_menu_emits.props.contextmenu.description": {
+    "value": "Fait remonter l'événement contextmenu natif de l'activateur, transmis aux parents qui veulent intercepter le clic droit.",
+    "sourceHash": "4674240ae146"
+  },
+  "interfaces.i_menu_emits.props.select.description": {
+    "value": "Un élément du menu a été choisi.",
+    "sourceHash": "00c8c69b3f20"
+  },
+  "interfaces.i_menu_provide.props.is_menu.description": {
+    "value": "Indique si ce menu a un rôle de menu.",
+    "sourceHash": "033f220a710b"
+  },
+  "interfaces.i_menu_provide.props.close.description": {
+    "value": "Ferme le menu.",
+    "sourceHash": "3907dab59510"
+  },
+  "interfaces.i_menu_provide.props.focus_trigger.description": {
+    "value": "Replace le focus sur le déclencheur du menu.",
+    "sourceHash": "c27e32170534"
+  },
+  "interfaces.i_menu_provide.props.register.description": {
+    "value": "Enregistre un sous-menu ouvert.",
+    "sourceHash": "c03513c16ee6"
+  },
+  "interfaces.i_menu_provide.props.unregister.description": {
+    "value": "Oublie un sous-menu fermé.",
+    "sourceHash": "83fa921d5de5"
+  },
+  "interfaces.i_menu_provide.props.close_parents.description": {
+    "value": "Ferme les menus parents.",
+    "sourceHash": "31176b9a8c3e"
+  },
+  "interfaces.i_number_field_emits.props.increment.description": {
+    "value": "Émis après chaque pas d'incrémentation, avec la nouvelle valeur.",
+    "sourceHash": "50658efc3e8e"
+  },
+  "interfaces.i_number_field_emits.props.decrement.description": {
+    "value": "Émis après chaque pas de décrémentation, avec la nouvelle valeur.",
+    "sourceHash": "ad9b3c1e8426"
+  },
+  "interfaces.catalog.i_number_field_slots.description": {
+    "value": "Slots de `<OrigamNumberField>` : ceux du champ et de l'input.",
+    "sourceHash": "e500f49872da"
+  },
+  "interfaces.catalog.i_number_format_emits.description": {
+    "value": "Événements de `<OrigamNumberFormat>`.",
+    "sourceHash": "612e918413cd"
+  },
+  "interfaces.i_otp_input_field_emits.props.finish.description": {
+    "value": "Émis quand toutes les cases sont remplies. La charge utile est la chaîne OTP complète.",
+    "sourceHash": "40ce2acdee70"
+  },
+  "interfaces.catalog.i_otp_input_field_slots.description": {
+    "value": "Slots de `<OrigamOtpInputField>` : ceux du champ et de l'input.",
+    "sourceHash": "9d2f8f0b1245"
+  },
+  "interfaces.i_overlay_emits.props.after_enter.description": {
+    "value": "Émis après la fin de la transition d'entrée.",
+    "sourceHash": "2ae77be09908"
+  },
+  "interfaces.i_overlay_emits.props.after_leave.description": {
+    "value": "Émis après la fin de la transition de sortie.",
+    "sourceHash": "f9cc1e14c30c"
+  },
+  "interfaces.i_overlay_emits.props.keydown.description": {
+    "value": "Une touche a été enfoncée.",
+    "sourceHash": "862960c19014"
+  },
+  "interfaces.i_rating_field_item_emits.props.keydown.description": {
+    "value": "Une touche a été enfoncée.",
+    "sourceHash": "862960c19014"
+  },
+  "interfaces.catalog.i_overlay_props.description": {
+    "value": "Props de `<OrigamOverlay>`, la base de toute couche flottante.",
+    "sourceHash": "9d52668f0c2c"
+  },
+  "interfaces.i_overlay_scrim_emits.props.mouseenter.description": {
+    "value": "Le pointeur est entré dans l'élément.",
+    "sourceHash": "bfd3d6a8b1dc"
+  },
+  "interfaces.i_rating_field_item_emits.props.mouseenter.description": {
+    "value": "Le pointeur est entré dans l'élément.",
+    "sourceHash": "bfd3d6a8b1dc"
+  },
+  "interfaces.i_overlay_scrim_emits.props.mouseleave.description": {
+    "value": "Le pointeur a quitté l'élément.",
+    "sourceHash": "946039274458"
+  },
+  "interfaces.i_rating_field_item_emits.props.mouseleave.description": {
+    "value": "Le pointeur a quitté l'élément.",
+    "sourceHash": "946039274458"
+  },
+  "interfaces.catalog.i_overlay_scrim_props.description": {
+    "value": "Props du voile (scrim) derrière un overlay.",
+    "sourceHash": "70660ac97f50"
+  },
+  "interfaces.i_overlay_scrim_props.props.active.description": {
+    "value": "Indique si le voile (scrim) est affiché.",
+    "sourceHash": "c4c9e5a25178"
+  },
+  "interfaces.catalog.i_page_emits.description": {
+    "value": "Événements de `<OrigamPage>` : aucun en propre.",
+    "sourceHash": "8eb0f7daf40e"
+  },
+  "interfaces.i_pagination_emits.props.first.description": {
+    "value": "Émis quand l'utilisateur va à la première page.",
+    "sourceHash": "ad4eb95d7487"
+  },
+  "interfaces.i_pagination_emits.props.prev.description": {
+    "value": "Émis quand l'utilisateur va à la page précédente.",
+    "sourceHash": "d20eafb9a131"
+  },
+  "interfaces.i_pagination_emits.props.last.description": {
+    "value": "Émis quand l'utilisateur va à la dernière page.",
+    "sourceHash": "237128d9d5e2"
+  },
+  "interfaces.i_parallax_emits.props.enter.description": {
+    "value": "Émis quand la souris entre dans la zone de parallaxe (mode move).",
+    "sourceHash": "d3a01059637e"
+  },
+  "interfaces.i_parallax_emits.props.leave.description": {
+    "value": "Émis quand la souris quitte la zone de parallaxe (mode move).",
+    "sourceHash": "4ab14cea5313"
+  },
+  "interfaces.i_parallax_emits.props.scroll_progress.description": {
+    "value": "Émis au défilement avec la valeur de progression normalisée (0–1).",
+    "sourceHash": "dcfde713f5cc"
+  },
+  "interfaces.i_password_field_emits.props.update_strength.description": {
+    "value": "Émis quand le niveau de robustesse calculé change (v-model:strength).",
+    "sourceHash": "c67b7dd11b8d"
+  },
+  "interfaces.catalog.i_progress_circular_emits.description": {
+    "value": "Événements de `<OrigamProgressCircular>`.",
+    "sourceHash": "a0290624ed38"
+  },
+  "interfaces.catalog.i_progress_emits.description": {
+    "value": "Événements de `<OrigamProgress>`.",
+    "sourceHash": "240a7112ca93"
+  },
+  "interfaces.i_rating_field_item_emits.props.change.description": {
+    "value": "La valeur de la saisie de notation a changé.",
+    "sourceHash": "083b873395b6"
+  },
+  "interfaces.catalog.i_responsive_emits.description": {
+    "value": "Événements de `<OrigamResponsive>`.",
+    "sourceHash": "b17947ac4239"
+  },
+  "interfaces.catalog.i_section_emits.description": {
+    "value": "Événements de `<OrigamSection>`.",
+    "sourceHash": "00d923e2c4e5"
+  },
+  "interfaces.i_selection_control_props.props.disabled.description": {
+    "value": "Désactive le contrôle.",
+    "sourceHash": "d9d766f0e788"
+  },
+  "interfaces.i_sheet_emits.props.update_snap.description": {
+    "value": "Émis chaque fois que le geste ou snapTo() se stabilise sur un nouvel identifiant de point d'ancrage ('closed', 'peek', 'half', 'full' ou personnalisé).",
+    "sourceHash": "28003a7aff0a"
+  },
+  "interfaces.i_sheet_emits.props.update_open.description": {
+    "value": "Émis au franchissement de la limite fermé/non fermé pour garder v-model:open cohérent quand l'utilisateur ferme par balayage.",
+    "sourceHash": "fed9f21ebcbb"
+  },
+  "interfaces.catalog.i_skeleton_group_emits.description": {
+    "value": "Événements de `<OrigamSkeletonGroup>`.",
+    "sourceHash": "832c9970572a"
+  },
+  "interfaces.i_slider_field_emits.props.start.description": {
+    "value": "Émis au pointerdown d'une poignée (début du glissement).",
+    "sourceHash": "e149376a48db"
+  },
+  "interfaces.i_slider_field_emits.props.end.description": {
+    "value": "Émis au pointerup (fin du glissement).",
+    "sourceHash": "4a89f0a66cbe"
+  },
+  "interfaces.i_snackbar_item_emits.props.dismiss.description": {
+    "value": "Émis quand l'utilisateur clique sur le bouton de fermeture.",
+    "sourceHash": "82e0eca67a28"
+  },
+  "interfaces.i_snackbar_item_emits.props.action.description": {
+    "value": "Émis quand l'utilisateur clique sur un bouton d'action, en transmettant le descripteur de l'action.",
+    "sourceHash": "ccdef7e29bc8"
+  },
+  "interfaces.i_ssr_style_collector.props.add.description": {
+    "value": "Enregistre le CSS d'un identifiant de style pendant le rendu serveur.",
+    "sourceHash": "3468a59c61c3"
+  },
+  "interfaces.i_ssr_style_collector.props.entries.description": {
+    "value": "Renvoie les styles enregistrés pendant le rendu serveur.",
+    "sourceHash": "27e00c5ad852"
+  },
+  "interfaces.i_switch_track_slots_props.props.color.description": {
+    "value": "Couleur de la poignée et de la piste.",
+    "sourceHash": "8d7b7033d695"
+  },
+  "interfaces.catalog.i_table_emits.description": {
+    "value": "Événements de `<OrigamTable>`.",
+    "sourceHash": "9b6aee64e47a"
+  },
+  "interfaces.i_textarea_field_emits.props.update_height.description": {
+    "value": "Émis quand la hauteur du textarea change en mode autoGrow.",
+    "sourceHash": "6f7d49338201"
+  },
+  "interfaces.i_virtual_scroll_item_emits.props.update_height.description": {
+    "value": "Émis quand la hauteur du textarea change en mode autoGrow.",
+    "sourceHash": "6f7d49338201"
+  },
+  "interfaces.i_textarea_field_emits.props.format.description": {
+    "value": "Émis quand une commande de la barre d'outils de texte enrichi est appliquée — par un clic dans la barre d'outils ou un raccourci clavier. `value` transporte l'URL pour l'insertion d'un lien ; undefined sinon.",
+    "sourceHash": "61fde982b23d"
+  },
+  "interfaces.i_textarea_field_rich_toolbar_emits.props.format.description": {
+    "value": "Une commande de mise en forme de la barre d'outils a été choisie.",
+    "sourceHash": "ca56b2e76822"
+  },
+  "interfaces.i_text_field_emits.props.valid.description": {
+    "value": "Émis à chaque saisie/collage quand un masque est actif. Transporte l'état de validité courant (motif + validateur).",
+    "sourceHash": "7665194ecf10"
+  },
+  "interfaces.i_text_field_emits.props.complete.description": {
+    "value": "Émis quand tous les emplacements à remplir du masque par le consommateur ont été remplis. La valeur sans masque est fournie par commodité.",
+    "sourceHash": "22393792ba8a"
+  },
+  "interfaces.i_treeview_emits.props.update_expanded_value.description": {
+    "value": "Émis quand un nœud est déplié ou replié.",
+    "sourceHash": "7dc7a92e0213"
+  },
+  "interfaces.i_treeview_emits.props.select.description": {
+    "value": "Un nœud a été sélectionné ; transporte son identifiant.",
+    "sourceHash": "09443fcd43f4"
+  },
+  "interfaces.i_treeview_emits.props.toggle.description": {
+    "value": "Émis quand un nœud est déplié/replié. Charge utile : (id, expanded).",
+    "sourceHash": "7060cfff8627"
+  },
+  "interfaces.i_treeview_node_slots.props.node.description": {
+    "value": "Contenu supplémentaire affiché SOUS la ligne d'un nœud — la ligne intégrée (guides, chevron, icône, libellé, taille) est toujours affichée et n'est pas remplaçable. Reçoit le nœud lui-même ainsi que son état résolu, afin que le contenu ajouté puisse reproduire les affordances intégrées sans les recalculer. Transmis à chaque niveau de récursion, et relayé depuis `<OrigamTreeview>`.",
+    "sourceHash": "7feb948ff54d"
+  },
+  "interfaces.i_use_code_return.props.highlight.description": {
+    "value": "Rend `code` en une chaîne HTML pré-tokenisée. Se résout une fois que le surligneur shiki sous-jacent a chargé le langage / thème demandé (chargement différé ; ~200 ms à froid, instantané aux appels suivants).",
+    "sourceHash": "960412195f8c"
+  },
+  "interfaces.i_use_code_return.props.prime.description": {
+    "value": "Force le chargement du surligneur. Utile pour les stories / tests qui veulent préchauffer le cache avant de monter les consommateurs.",
+    "sourceHash": "19eecc818469"
+  },
+  "interfaces.i_use_code_return.props.is_ready.description": {
+    "value": "Indique si le surligneur singleton est prêt. `false` au premier affichage, passe à `true` une fois l'import dynamique terminé.",
+    "sourceHash": "641b8d619ecb"
+  },
+  "interfaces.i_use_code_return.props.reset_cache_for_testing.description": {
+    "value": "Vide le cache LRU. Réservé aux tests — le code de production n'en a jamais besoin.",
+    "sourceHash": "7e9179a5f70f"
+  },
+  "interfaces.i_use_command_return.props.commands.description": {
+    "value": "Vue réactive en lecture seule de toutes les commandes enregistrées, dédoublonnées par identifiant.",
+    "sourceHash": "a06cab2e7bea"
+  },
+  "interfaces.i_use_command_return.props.open.description": {
+    "value": "Ouvre la palette globale singleton.",
+    "sourceHash": "7e4993b28a12"
+  },
+  "interfaces.i_use_command_return.props.close.description": {
+    "value": "Ferme la palette globale singleton.",
+    "sourceHash": "4125e998b577"
+  },
+  "interfaces.i_use_command_return.props.is_open.description": {
+    "value": "État réactif d'ouverture/fermeture de la palette globale singleton.",
+    "sourceHash": "bc31fb6f9d59"
+  },
+  "interfaces.i_video_emits.props.enterfullscreen.description": {
+    "value": "Émis quand le lecteur passe en plein écran.",
+    "sourceHash": "a1352ab68369"
+  },
+  "interfaces.i_video_emits.props.exitfullscreen.description": {
+    "value": "Émis quand le lecteur quitte le plein écran.",
+    "sourceHash": "5a619c0815a7"
+  },
+  "interfaces.i_video_emits.props.enterpip.description": {
+    "value": "Émis à l'entrée en mode picture-in-picture.",
+    "sourceHash": "efe78a5fca80"
+  },
+  "interfaces.i_video_emits.props.exitpip.description": {
+    "value": "Émis à la sortie du mode picture-in-picture.",
+    "sourceHash": "2dce0eb6a2ef"
+  },
+  "interfaces.i_video_emits.props.skip.description": {
+    "value": "Événement de saut — secondes positives = avance, négatives = retour. Émis par les boutons de saut centrés et par le geste de double tapotement.",
+    "sourceHash": "920ced478a74"
+  },
+  "interfaces.i_video_emits.props.quality_change.description": {
+    "value": "Émis quand le spectateur choisit une autre qualité dans le menu des paramètres. La charge utile est le nouvel identifiant `quality` (p. ex. \"1080p\"). Les consommateurs peuvent le conserver dans localStorage pour mémoriser le choix d'une session à l'autre.",
+    "sourceHash": "c6d23eeea6e4"
+  },
+  "interfaces.i_video_emits.props.download.description": {
+    "value": "Émis quand le spectateur clique sur la ligne « Download » du menu des paramètres. La charge utile est l'URL du fichier téléchargé, afin que le consommateur puisse journaliser des statistiques ou bloquer le téléchargement en écoutant avec `.prevent` si besoin.",
+    "sourceHash": "ee1d93561f37"
+  },
+  "interfaces.i_wizard_form_emits.props.update_step.description": {
+    "value": "L'étape courante a changé.",
+    "sourceHash": "4e1b45de9800"
+  },
+  "interfaces.i_wizard_form_emits.props.submit.description": {
+    "value": "L'assistant a été soumis ; transporte ses valeurs.",
+    "sourceHash": "500c0161f100"
   }
 }

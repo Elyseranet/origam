@@ -96,6 +96,12 @@ export interface INumberFieldProps extends IFieldProps, IInputProps, IInputVaria
  * `unemitted-declarations`, `NumberField:update:active`).
  ********************************************************/
 export interface INumberFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
     (e: 'click:control', domEvent: MouseEvent): void
     /*********************************************************
      * mousedown:control
@@ -111,10 +117,28 @@ export interface INumberFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IIn
      * The clear button was clicked.
      ********************************************************/
     (e: 'click:clear', domEvent: MouseEvent): void
+    /*********************************************************
+     * increment
+     *
+     * @description
+     * Fired after each increment step, carrying the new value.
+     ********************************************************/
     (e: 'increment', value: number | null): void
+    /*********************************************************
+     * decrement
+     *
+     * @description
+     * Fired after each decrement step, carrying the new value.
+     ********************************************************/
     (e: 'decrement', value: number | null): void
 }
 
+/*********************************************************
+ * INumberFieldSlots
+ *
+ * @description
+ * Slots of `<OrigamNumberField>`: those of the field and of the input.
+ ********************************************************/
 export interface INumberFieldSlots extends IFieldSlots, Omit<IInputSlots, 'default'> {
     /*********************************************************
      * field

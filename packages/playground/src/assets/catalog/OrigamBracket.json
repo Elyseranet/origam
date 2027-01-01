@@ -346,6 +346,7 @@
       "defaultValue": "primary",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {

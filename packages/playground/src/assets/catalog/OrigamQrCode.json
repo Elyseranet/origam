@@ -173,6 +173,7 @@
       "defaultValue": "currentColor",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {

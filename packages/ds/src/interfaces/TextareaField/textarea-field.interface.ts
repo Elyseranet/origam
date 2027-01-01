@@ -98,7 +98,19 @@ export interface ITextareaFieldProps extends ICommonsComponentProps, IColorProps
  * `TextareaField:update:active`).
  */
 export interface ITextareaFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
+    /*********************************************************
+     * update:height
+     *
+     * @description
+     * Emitted when the textarea height changes in autoGrow mode.
+     ********************************************************/
     (e: 'update:height', height: number): void
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
     (e: 'click:control', domEvent: MouseEvent): void
     /*********************************************************
      * mousedown:control

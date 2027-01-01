@@ -16,6 +16,12 @@ export interface IClientOnlyProps {
     placeholderClass?: string
 }
 
+/*********************************************************
+ * IClientOnlyEmits
+ *
+ * @description
+ * Events of `<OrigamClientOnly>`: none of its own.
+ ********************************************************/
 export interface IClientOnlyEmits {}
 
 /** Slot signatures for `<OrigamClientOnly>`. */

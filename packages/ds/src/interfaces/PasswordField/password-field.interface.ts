@@ -119,6 +119,12 @@ export interface IPasswordFieldProps extends TPasswordFieldTextFieldProps {
  * `unemitted-declarations`, `PasswordField:update:active`).
  ********************************************************/
 export interface IPasswordFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
     (e: 'click:control', domEvent: MouseEvent): void
     /*********************************************************
      * mousedown:control

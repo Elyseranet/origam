@@ -45,6 +45,12 @@ export interface IDatePickerEmits extends ICommonsComponentEmits {
      * The displayed year changed.
      ********************************************************/
     (e: 'update:year', value: number): void
+    /*********************************************************
+     * update:viewMode
+     *
+     * @description
+     * Fired when the view changes (month → months → year → month).
+     ********************************************************/
     (e: 'update:viewMode', value: TDateMode): void
 }
 

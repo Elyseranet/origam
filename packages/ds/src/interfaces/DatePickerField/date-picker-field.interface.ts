@@ -82,6 +82,12 @@ export interface IDatePickerFieldProps extends ITextFieldProps, ITransitionCompo
  * `emit(...)` calls in the component body.
  ********************************************************/
 export interface IDatePickerFieldEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * update:menu
+     *
+     * @description
+     * The menu was opened or closed.
+     ********************************************************/
     (e: 'update:menu', value: boolean): void
 }
 

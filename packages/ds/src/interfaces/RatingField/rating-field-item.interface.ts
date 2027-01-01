@@ -54,7 +54,19 @@ export interface IRatingFieldItemProps extends ICommonsComponentProps, ITagProps
  *  written. The parent also uses this channel to cancel the native arrow /
  *  `Space` default while `readonly`. */
 export interface IRatingFieldItemEmits extends IClickEmits {
+    /*********************************************************
+     * mouseenter
+     *
+     * @description
+     * The pointer entered the element.
+     ********************************************************/
     (e: 'mouseenter', domEvent: MouseEvent): void
+    /*********************************************************
+     * mouseleave
+     *
+     * @description
+     * The pointer left the element.
+     ********************************************************/
     (e: 'mouseleave', domEvent: MouseEvent): void
     /*********************************************************
      * change

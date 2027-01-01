@@ -48,5 +48,11 @@ export interface IColorPickerFieldEmits {
      * The bound value changed.
      ********************************************************/
     (e: 'update:modelValue', value: TColor): void
+    /*********************************************************
+     * update:menu
+     *
+     * @description
+     * The menu was opened or closed.
+     ********************************************************/
     (e: 'update:menu', value: boolean): void
 }

@@ -61,6 +61,12 @@ export interface IAddMoreProps extends ICommonsComponentProps, Pick<IFormProps, 
     itemFactory?: () => unknown
 }
 
+/*********************************************************
+ * IAddMoreEmits
+ *
+ * @description
+ * Events of `<OrigamAddMore>`.
+ ********************************************************/
 export interface IAddMoreEmits extends ICommonsComponentEmits {}
 
 /*********************************************************

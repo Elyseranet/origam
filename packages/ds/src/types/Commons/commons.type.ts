@@ -47,6 +47,13 @@ export type TEventProp<T extends Array<any> = Array<any>, F = (...args: T) => vo
  ********************************************************/
 export type TInnerVal<T> = T extends Array<any> ? Readonly<T> : T
 
+/*********************************************************
+ * TSelectItemKey
+ *
+ * @description
+ * How to read a value from a list item: a key (dot notation reaches nested objects), an array of keys walked
+ * level by level, a function, or a boolean.
+ ********************************************************/
 export type TSelectItemKey<T = Record<string, any>> =
     | boolean | null | undefined // Ignored
     | string // Lookup by key, can use dot notation for nested objects

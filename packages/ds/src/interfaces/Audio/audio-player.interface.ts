@@ -364,10 +364,40 @@ export interface IAudioProps
  * and a vanilla `<audio>` without re-wiring listeners.
  */
 export interface IAudioEmits {
+    /*********************************************************
+     * play
+     *
+     * @description
+     * Playback started.
+     ********************************************************/
     (e: 'play'): void
+    /*********************************************************
+     * pause
+     *
+     * @description
+     * Fired when playback is paused.
+     ********************************************************/
     (e: 'pause'): void
+    /*********************************************************
+     * ended
+     *
+     * @description
+     * Playback reached the end.
+     ********************************************************/
     (e: 'ended'): void
+    /*********************************************************
+     * timeupdate
+     *
+     * @description
+     * The playback position changed.
+     ********************************************************/
     (e: 'timeupdate', domEvent: Event): void
+    /*********************************************************
+     * volumechange
+     *
+     * @description
+     * The volume or the muted state changed.
+     ********************************************************/
     (e: 'volumechange', domEvent: Event): void
     /*********************************************************
      * loadedmetadata

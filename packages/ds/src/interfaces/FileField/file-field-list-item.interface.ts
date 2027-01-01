@@ -28,6 +28,12 @@ export interface IFileFieldListItemProps extends ICommonsComponentProps, IColorP
 }
 
 export interface IFileFieldListItemEmits {
+    /*********************************************************
+     * click:remove
+     *
+     * @description
+     * The remove button of a file was clicked.
+     ********************************************************/
     (e: 'click:remove', value: { file: File, index: number }): void
     /*********************************************************
      * click:download

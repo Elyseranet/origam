@@ -192,23 +192,47 @@ export interface ICommonsComponentEmits {
 
 /** Generic `click` emit — bubbles the native MouseEvent. */
 export interface IClickEmits {
+    /*********************************************************
+     * click
+     *
+     * @description
+     * The element was clicked.
+     ********************************************************/
     (e: 'click', domEvent: MouseEvent): void
 }
 
 /** `click:close` emit — surface for dismissable surfaces (Alert, Snackbar, …). */
 export interface IClickCloseEmits {
+    /*********************************************************
+     * click:close
+     *
+     * @description
+     * The close button was clicked.
+     ********************************************************/
     (e: 'click:close', domEvent: MouseEvent): void
 }
 
 /** `click:label` emit — fires when the user clicks the associated <label>
  *  rather than the input chrome itself. Used by selection controls. */
 export interface IClickLabelEmits {
+    /*********************************************************
+     * click:label
+     *
+     * @description
+     * The label was clicked.
+     ********************************************************/
     (e: 'click:label', domEvent: MouseEvent): void
 }
 
 /** `update:indeterminate` emit — companion to `update:modelValue` for
  *  three-state controls (Switch, Checkbox, …). */
 export interface IIndeterminateEmits {
+    /*********************************************************
+     * update:indeterminate
+     *
+     * @description
+     * The indeterminate state changed.
+     ********************************************************/
     (e: 'update:indeterminate', value: boolean): void
 }
 
@@ -243,6 +267,12 @@ export interface IFilterPropsOptions<PropsOptions extends {
 }, Props = ExtractPropTypes<PropsOptions>> {
     props: PropsOptions
 
+    /*********************************************************
+     * filterProps
+     *
+     * @description
+     * Keeps, from an object of props, those declared in `props`, without the excluded ones.
+     ********************************************************/
     filterProps<
         T extends Partial<Props>,
         U extends Extract<keyof T, string>

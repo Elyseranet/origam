@@ -65,6 +65,12 @@ export interface ITreeviewEmits {
      * The bound value changed.
      ********************************************************/
     (e: 'update:modelValue', value: string[] | string): void
+    /*********************************************************
+     * update:expandedValue
+     *
+     * @description
+     * Fired when a node is expanded or collapsed.
+     ********************************************************/
     (e: 'update:expandedValue', value: string[]): void
     /*********************************************************
      * select
@@ -73,6 +79,12 @@ export interface ITreeviewEmits {
      * A node was selected; carries its id.
      ********************************************************/
     (e: 'select', id: string): void
+    /*********************************************************
+     * toggle
+     *
+     * @description
+     * Fired when a node is expanded/collapsed. Payload: (id, expanded).
+     ********************************************************/
     (e: 'toggle', id: string, expanded: boolean): void
 }
 

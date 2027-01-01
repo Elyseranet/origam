@@ -108,8 +108,26 @@ export interface IListProps extends ITagProps, ICommonsComponentProps, IElevatio
 /** Emits fired by `<OrigamList>` — selection / open state propagation and
  *  user-driven click events on items. */
 export interface IListEmits {
+    /*********************************************************
+     * update:selected
+     *
+     * @description
+     * Emitted when the selected items change.
+     ********************************************************/
     (e: 'update:selected', value: Array<unknown>): void
+    /*********************************************************
+     * update:opened
+     *
+     * @description
+     * Emitted when open groups change.
+     ********************************************************/
     (e: 'update:opened', value: Array<unknown>): void
+    /*********************************************************
+     * click:open
+     *
+     * @description
+     * Fired when the user clicks a group activator to open/close a group.
+     ********************************************************/
     (e: 'click:open', value: { id: unknown, value: boolean, path: Array<unknown> }): void
     /*********************************************************
      * update:expanded
@@ -118,6 +136,12 @@ export interface IListEmits {
      * The expanded state changed.
      ********************************************************/
     (e: 'update:expanded', value: boolean): void
+    /*********************************************************
+     * click:select
+     *
+     * @description
+     * Fired when the user clicks a selectable item.
+     ********************************************************/
     (e: 'click:select', value: { id: unknown, value: boolean, path: Array<unknown> }): void
 }
 

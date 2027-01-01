@@ -39,6 +39,12 @@ export interface ILabelProps extends ICommonsComponentProps, IMarginProps, IPadd
 }
 
 export interface ILabelEmits {
+    /*********************************************************
+     * click
+     *
+     * @description
+     * The element was clicked.
+     ********************************************************/
     (e: 'click', domEvent: MouseEvent): void
 }
 

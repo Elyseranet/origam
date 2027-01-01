@@ -12,6 +12,12 @@ import type { IScrimProps } from './overlay-scrim.interface'
 import type { IScrollStrategyProps } from '../Commons/scroll.interface'
 import type { ITransitionComponentProps } from '../Commons/transition-component.interface'
 
+/*********************************************************
+ * IOverlayProps
+ *
+ * @description
+ * Props of `<OrigamOverlay>`, the base of every floating layer.
+ ********************************************************/
 export interface IOverlayProps extends ICommonsComponentProps, IDimensionProps, IActivatorProps, ILocationStrategyProps, IScrollStrategyProps, ILazyProps, ITransitionComponentProps, IScrimProps, IAttachProps {
     /*********************************************************
      * absolute
@@ -88,7 +94,19 @@ export interface IOverlayProps extends ICommonsComponentProps, IDimensionProps, 
 /** Emits fired by `<OrigamOverlay>` — v-model on the open state, outside
  *  click, transition lifecycle hooks, and keyboard bubble. */
 export interface IOverlayEmits extends ICommonsComponentEmits, IClickOutsideEmits {
+    /*********************************************************
+     * afterEnter
+     *
+     * @description
+     * Fired after the enter transition completes.
+     ********************************************************/
     (e: 'afterEnter'): void
+    /*********************************************************
+     * afterLeave
+     *
+     * @description
+     * Fired after the leave transition completes.
+     ********************************************************/
     (e: 'afterLeave'): void
     /*********************************************************
      * keydown

@@ -170,6 +170,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -1485,6 +1486,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "activeClass",
       "source": "types"
     },
     {

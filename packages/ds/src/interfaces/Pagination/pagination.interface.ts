@@ -254,9 +254,33 @@ export interface IPaginationProps extends ICommonsComponentProps, ITagProps, ICo
 /** Emits fired by `<OrigamPagination>` — current page v-model + the four
  *  navigation shortcuts (first / prev / next / last). */
 export interface IPaginationEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * first
+     *
+     * @description
+     * Fired when the user navigates to the first page.
+     ********************************************************/
     (e: 'first', value: number): void
+    /*********************************************************
+     * prev
+     *
+     * @description
+     * Fired when the user navigates to the previous page.
+     ********************************************************/
     (e: 'prev', value: number): void
+    /*********************************************************
+     * next
+     *
+     * @description
+     * The next button was clicked.
+     ********************************************************/
     (e: 'next', value: number): void
+    /*********************************************************
+     * last
+     *
+     * @description
+     * Fired when the user navigates to the last page.
+     ********************************************************/
     (e: 'last', value: number): void
 }
 

@@ -145,7 +145,19 @@ export interface ISliderFieldProps extends ICommonsComponentProps, IDensityProps
 /** Emits fired by `<OrigamSliderField>` — v-model + focus + drag lifecycle
  *  (`start` fires on pointerdown of a thumb, `end` on pointerup). */
 export interface ISliderFieldEmits extends ICommonsComponentEmits, IFocusEmits {
+    /*********************************************************
+     * start
+     *
+     * @description
+     * Fired on pointerdown of a thumb (drag start).
+     ********************************************************/
     (e: 'start', value: TSliderFieldValue): void
+    /*********************************************************
+     * end
+     *
+     * @description
+     * Fired on pointerup (drag end).
+     ********************************************************/
     (e: 'end', value: TSliderFieldValue): void
 }
 

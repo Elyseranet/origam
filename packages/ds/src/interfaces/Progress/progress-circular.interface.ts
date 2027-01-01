@@ -5,6 +5,12 @@ export interface IProgressCircularProps extends IProgressTypeProps, ISizeProps {
     rotate?: string | number
 }
 
+/*********************************************************
+ * IProgressCircularEmits
+ *
+ * @description
+ * Events of `<OrigamProgressCircular>`.
+ ********************************************************/
 export interface IProgressCircularEmits {}
 
 /** Slot signatures for `<OrigamProgressCircular>`. */

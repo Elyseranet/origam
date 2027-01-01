@@ -44,6 +44,13 @@ export interface IListGroupProps extends ITagProps, ICommonsComponentProps, ICol
 /** Emits fired by `<OrigamListGroup>` — click on the activator chrome
  *  (used by parents to toggle the open state). */
 export interface IListGroupEmits {
+    /*********************************************************
+     * click:activator
+     *
+     * @description
+     * Fired when the user clicks the activator header. Carries the raw MouseEvent. The group toggles its
+     * own open state; this emit is for external listeners.
+     ********************************************************/
     (e: 'click:activator', payload: { open: boolean; event: Event }): void
 }
 

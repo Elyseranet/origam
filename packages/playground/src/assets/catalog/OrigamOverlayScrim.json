@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "active",
       "source": "types"
     },
     {

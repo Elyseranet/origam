@@ -188,7 +188,56 @@ const printer = ts.createPrinter({ removeComments: true })
  * preserved. DS declarations are top-level (flush-left), so no dedent is needed.
  */
 function verbatimDefinition (sf, node) {
-    return node.getText(sf)
+    return withoutComments(sf, node)
+}
+
+/**
+ * The declaration text without its comments (#1687: `@remarks` is not for the page). Comments are
+ * read from the trivia of each token, so a `//` inside a string or a template literal stays.
+ */
+export function withoutComments (sf, node) {
+    const start = node.getStart(sf)
+    const chars = [...sf.text.slice(start, node.end).split('')]
+    const mark = (range) => {
+        for (let i = range.pos; i < range.end; i++) {
+            // A line break inside a comment stays, marked, so that its blank lines go too.
+            if (i >= start && i < node.end) chars[i - start] = sf.text[i] === '\n' ? '\0\n' : '\0'
+        }
+    }
+    const visit = (child) => {
+        if (ts.isJSDoc(child)) return
+        const children = child.getChildren(sf)
+        if (children.length) return children.forEach(visit)
+        ts.getLeadingCommentRanges(sf.text, child.pos)?.forEach(mark)
+        ts.getTrailingCommentRanges(sf.text, child.pos)?.forEach(mark)
+    }
+    visit(node)
+
+    const lines = chars.join('').split('\n')
+    const kept = []
+    for (const [index, line] of lines.entries()) {
+        if (!line.includes('\0')) { kept.push(line); continue }
+        const code = line.replace(/[ \t]*\0+[\0 \t]*$/, '').replace(/\0+ ?/g, '')
+        if (code.trim()) kept.push(code)
+        // Never leave two blank lines where a comment stood between them.
+        else if (kept.at(-1) === '' && lines[index + 1] === '') kept.pop()
+    }
+    return kept.join('\n')
+}
+
+/**
+ * One row of an interface table: a property, a method, or an event of an emits call signature
+ * (`(e: 'name', value: T): void`). Their comments are no longer in the definition (#1687).
+ */
+function interfaceMember (sf, m) {
+    const event = ts.isCallSignatureDeclaration(m) ? m.parameters[0]?.type?.literal?.text : undefined
+    if (!event && !ts.isPropertySignature(m) && !ts.isMethodSignature(m)) return
+    return {
+        name: event ?? m.name.getText(sf),
+        type: ts.isPropertySignature(m) ? (m.type ? m.type.getText(sf) : 'unknown') : withoutComments(sf, m),
+        optional: !!m.questionToken,
+        jsdoc: getJsDoc(m),
+    }
 }
 
 /**
@@ -278,12 +327,7 @@ export function extractFile (domainKey, file, program, checker) {
                     }
                 }
             }
-            const props = node.members.filter(ts.isPropertySignature).map(m => ({
-                name: m.name.getText(sf),
-                type: m.type ? m.type.getText(sf) : 'unknown',
-                optional: !!m.questionToken,
-                jsdoc: getJsDoc(m),
-            }))
+            const props = node.members.map(m => interfaceMember(sf, m)).filter(Boolean)
             results.push({ kind, name, slug: toSlug(name, slugStyle), category, sourceFile, definition: def, extends: ext, props, jsdoc: getJsDoc(node) })
         }
 

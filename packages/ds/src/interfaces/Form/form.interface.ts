@@ -108,6 +108,12 @@ export interface IFormEmits extends ICommonsComponentEmits {
      * The form was submitted.
      ********************************************************/
     (e: 'submit', value: any): void
+    /*********************************************************
+     * reset
+     *
+     * @description
+     * Fired when the form is reset (via the native reset event or the exposed reset() method).
+     ********************************************************/
     (e: 'reset', value: any): void
 }
 

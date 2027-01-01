@@ -61,6 +61,7 @@ export const CODE_DARK_THEME = 'github-dark-high-contrast'
 /**
  * Default values used by `OrigamCode`. Centralised so the story / docs /
  * tests pull the same constants and any future drift stays visible.
+ * `copyFeedbackDurationMs` is how long the "Copied!" pill stays, in ms.
  */
 export const CODE_DEFAULTS = Object.freeze({
     lang: CODE_LANG.PLAINTEXT,

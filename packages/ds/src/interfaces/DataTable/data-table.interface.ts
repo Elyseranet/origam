@@ -121,9 +121,33 @@ export interface IDataTableSlotProps<T> {
  * #373/#376/#416/#430/#446.
  ********************************************************/
 export interface IDataTableEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * update:page
+     *
+     * @description
+     * Fired when the current page changes.
+     ********************************************************/
     (e: 'update:page', value: number): void
+    /*********************************************************
+     * update:itemsPerPage
+     *
+     * @description
+     * Fired when the items-per-page setting changes.
+     ********************************************************/
     (e: 'update:itemsPerPage', value: number): void
+    /*********************************************************
+     * update:sortBy
+     *
+     * @description
+     * Fired when the sort configuration changes. Use for server-side sorting.
+     ********************************************************/
     (e: 'update:sortBy', value: UnwrapRef<IDataTableProvideSort['sortBy']>): void
+    /*********************************************************
+     * update:options
+     *
+     * @description
+     * Fired after any pagination, sort or group-by change. Bundles all current options in one payload.
+     ********************************************************/
     (e: 'update:options', value: Record<string, unknown>): void
     /*********************************************************
      * update:expanded
@@ -132,6 +156,12 @@ export interface IDataTableEmits extends ICommonsComponentEmits {
      * The set of expanded rows changed.
      ********************************************************/
     (e: 'update:expanded', value: ReadonlySet<unknown>): void
+    /*********************************************************
+     * update:currentItems
+     *
+     * @description
+     * Fired after filtering/pagination. Use to count total server-side items.
+     ********************************************************/
     (e: 'update:currentItems', value: Array<IDataTableItem>): void
     /*********************************************************
      * expand

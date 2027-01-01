@@ -46,4 +46,10 @@ export interface ISkeletonGroupProvide {
     animation: ComputedRef<TSkeletonAnimation>
 }
 
+/*********************************************************
+ * ISkeletonGroupEmits
+ *
+ * @description
+ * Events of `<OrigamSkeletonGroup>`.
+ ********************************************************/
 export interface ISkeletonGroupEmits {}

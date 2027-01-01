@@ -57,6 +57,12 @@ export interface ITableProps extends ICommonsComponentProps, IBgColorProps, IBor
     ariaRowcount?: number
 }
 
+/*********************************************************
+ * ITableEmits
+ *
+ * @description
+ * Events of `<OrigamTable>`.
+ ********************************************************/
 export interface ITableEmits extends IHoverEmits {}
 
 /** Slot signatures for `<OrigamTable>`. */

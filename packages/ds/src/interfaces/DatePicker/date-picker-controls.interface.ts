@@ -4,6 +4,12 @@ import type { ICommonsComponentProps } from '../Commons/commons.interface'
 import type { TDateMode } from '../../types/DatePicker/date-picker.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 
+/*********************************************************
+ * IDatePickerControlsProps
+ *
+ * @description
+ * Props of `<OrigamDatePickerControls>`, the month and year toolbar of the date picker.
+ ********************************************************/
 export interface IDatePickerControlsProps extends ICommonsComponentProps {
     /**
      * Highlighted item(s) in the controls toolbar. Widened to include
@@ -98,9 +104,33 @@ export interface IDatePickerControlsProps extends ICommonsComponentProps {
  *  `event` is optional: the click handlers call `emits('click:prev')`
  *  etc. without forwarding the originating MouseEvent. */
 export interface IDatePickerControlsEmits {
+    /*********************************************************
+     * click:year
+     *
+     * @description
+     * Fired when the mode-toggle button is clicked to switch to year view.
+     ********************************************************/
     (e: 'click:year', domEvent?: MouseEvent): void
+    /*********************************************************
+     * click:month
+     *
+     * @description
+     * Fired when the month label button is clicked.
+     ********************************************************/
     (e: 'click:month', domEvent?: MouseEvent): void
+    /*********************************************************
+     * click:prev
+     *
+     * @description
+     * Fired when the previous navigation button is clicked.
+     ********************************************************/
     (e: 'click:prev', domEvent?: MouseEvent): void
+    /*********************************************************
+     * click:next
+     *
+     * @description
+     * Fired when the next navigation button is clicked.
+     ********************************************************/
     (e: 'click:next', domEvent?: MouseEvent): void
 }
 

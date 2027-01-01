@@ -97,7 +97,19 @@ export interface ISrcObject {
  *  before the network request, load when the resource is fully decoded,
  *  error when the browser gives up). */
 export interface IImgEmits {
+    /*********************************************************
+     * loadstart
+     *
+     * @description
+     * Fired before the network request begins. Provides the resolved src.
+     ********************************************************/
     (e: 'loadstart', value: { src: string }): void
+    /*********************************************************
+     * load
+     *
+     * @description
+     * The content finished loading.
+     ********************************************************/
     (e: 'load', value: { src: string }): void
     /*********************************************************
      * error

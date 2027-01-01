@@ -1,7 +1,7 @@
 {
   "kind": "enum",
-  "exportedAt": "2027-01-01T16:59:29.860Z",
-  "sourceCommit": "e45df1c3c",
+  "exportedAt": "2027-01-01T17:27:11.216Z",
+  "sourceCommit": "dec178714",
   "entryCount": 145,
   "entries": [
     {
@@ -208,7 +208,7 @@
         "icon": null,
         "description_key": "enums.catalog.audio_variant.description",
         "description_fallback": "TypeScript enum for the layout of OrigamAudio (expanded, compact). Deprecated aliases: normal, minimal.",
-        "definition": "export enum AUDIO_LAYOUT {\n    EXPANDED = 'expanded',\n    COMPACT = 'compact',\n    /** @deprecated Use `EXPANDED` — same runtime value. */\n    NORMAL = 'normal',\n    /** @deprecated Use `COMPACT` — same runtime value. */\n    MINIMAL = 'minimal'\n}",
+        "definition": "export enum AUDIO_LAYOUT {\n    EXPANDED = 'expanded',\n    COMPACT = 'compact',\n    NORMAL = 'normal',\n    MINIMAL = 'minimal'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -54487,7 +54487,7 @@
         "icon": null,
         "description_key": "enums.catalog.text_field_type.description",
         "description_fallback": "TypeScript enum for the HTML input type attribute values supported by OrigamTextField and related field components.",
-        "definition": "export enum TEXT_FIELD_TYPE {\n    TEXT = 'text',\n    NUMBER = 'number',\n    EMAIL = 'email',\n    PASSWORD = 'password',\n    HIDDEN = 'hidden',\n    SEARCH = 'search',\n    TEL = 'tel',\n    URL = 'url',\n\n    // IMAGE\n    IMAGE = 'image',\n\n    // RANGE\n    RANGE = 'range',\n\n    // FILE\n    FILE = 'file',\n\n    // COLOR\n    COLOR = 'color',\n\n    // BUTTONS\n    SUBMIT = 'submit',\n    BUTTON = 'button',\n    RESET = 'reset',\n\n    // CHECKBOX & RADIO\n    CHECKBOX = 'checkbox',\n    RADIO = 'radio',\n\n    // DATE & TIME\n    TIME = 'time',\n    DATETIME = 'datetime-local',\n    DATE = 'date',\n    MONTH = 'month',\n    WEEK = 'week'\n}",
+        "definition": "export enum TEXT_FIELD_TYPE {\n    TEXT = 'text',\n    NUMBER = 'number',\n    EMAIL = 'email',\n    PASSWORD = 'password',\n    HIDDEN = 'hidden',\n    SEARCH = 'search',\n    TEL = 'tel',\n    URL = 'url',\n\n    IMAGE = 'image',\n\n    RANGE = 'range',\n\n    FILE = 'file',\n\n    COLOR = 'color',\n\n    SUBMIT = 'submit',\n    BUTTON = 'button',\n    RESET = 'reset',\n\n    CHECKBOX = 'checkbox',\n    RADIO = 'radio',\n\n    TIME = 'time',\n    DATETIME = 'datetime-local',\n    DATE = 'date',\n    MONTH = 'month',\n    WEEK = 'week'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -55329,7 +55329,7 @@
         "icon": null,
         "description_key": "enums.catalog.variant.description",
         "description_fallback": "TypeScript enum for component visual variants (text, flat, elevated, tonal, outlined, plain, ghost).",
-        "definition": "export enum VARIANT {\n    TEXT = 'text',\n    FLAT = 'flat',\n    ELEVATED = 'elevated',\n    TONAL = 'tonal',\n    OUTLINED = 'outlined',\n    PLAIN = 'plain',\n    /**\n     * Glassmorphism — translucent tint of the current text color plus a\n     * backdrop-filter blur. Browsers without `backdrop-filter` get a\n     * slightly stronger tint as the fallback (handled in the SCSS via\n     * `@supports`). Pairs cleanly with `color=\"primary\"` etc. — the\n     * variant only owns the chrome, not the foreground color.\n     */\n    GHOST = 'ghost'\n}",
+        "definition": "export enum VARIANT {\n    TEXT = 'text',\n    FLAT = 'flat',\n    ELEVATED = 'elevated',\n    TONAL = 'tonal',\n    OUTLINED = 'outlined',\n    PLAIN = 'plain',\n    GHOST = 'ghost'\n}",
         "signature": null,
         "tag": null,
         "value": null,

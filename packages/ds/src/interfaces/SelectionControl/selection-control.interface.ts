@@ -143,6 +143,12 @@ export interface ISelectionControlProps extends ICommonsComponentProps, IColorPr
 }
 
 export interface ISelectionControlEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * click:label
+     *
+     * @description
+     * The label was clicked.
+     ********************************************************/
     (e: 'click:label', domEvent: MouseEvent): void
 }
 

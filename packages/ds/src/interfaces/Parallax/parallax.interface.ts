@@ -137,8 +137,26 @@ export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColo
 /** Emits fired by `<OrigamParallax>` — mouse/scroll movement lifecycle
  *  and live scroll-progress reporting. */
 export interface IParallaxEmits {
+    /*********************************************************
+     * enter
+     *
+     * @description
+     * Fired when the mouse enters the parallax area (move mode).
+     ********************************************************/
     (e: 'enter'): void
+    /*********************************************************
+     * leave
+     *
+     * @description
+     * Fired when the mouse leaves the parallax area (move mode).
+     ********************************************************/
     (e: 'leave'): void
+    /*********************************************************
+     * scroll-progress
+     *
+     * @description
+     * Fired on scroll with the normalised progress value (0–1).
+     ********************************************************/
     (e: 'scroll-progress', progress: number): void
 }
 

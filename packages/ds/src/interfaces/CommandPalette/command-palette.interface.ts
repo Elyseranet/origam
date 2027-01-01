@@ -92,6 +92,12 @@ export interface ICommandPaletteEmits {
      * A command was chosen.
      ********************************************************/
     (e: 'select', command: ICommand): void
+    /*********************************************************
+     * query
+     *
+     * @description
+     * Fired on every keystroke as the search query changes. Use for async command fetching.
+     ********************************************************/
     (e: 'query', text: string): void
 }
 

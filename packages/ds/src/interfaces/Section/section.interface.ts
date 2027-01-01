@@ -82,4 +82,10 @@ export interface ISectionSlots {
     media?: () => any
 }
 
+/*********************************************************
+ * ISectionEmits
+ *
+ * @description
+ * Events of `<OrigamSection>`.
+ ********************************************************/
 export interface ISectionEmits {}

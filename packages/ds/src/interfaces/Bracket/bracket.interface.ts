@@ -116,8 +116,26 @@ export interface IBracketProps extends ICommonsComponentProps, ITagProps, IDensi
  *  competitor across every round (single-elim tree, both double-elim
  *  trees, or the round-robin matrix). */
 export interface IBracketEmits {
+    /*********************************************************
+     * match-click
+     *
+     * @description
+     * A match was clicked.
+     ********************************************************/
     (e: 'match-click', match: IBracketMatch, round: IBracketRound, domEvent: MouseEvent): void
+    /*********************************************************
+     * winner-click
+     *
+     * @description
+     * The winner of a match was clicked.
+     ********************************************************/
     (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
+    /*********************************************************
+     * competitor-click
+     *
+     * @description
+     * A competitor was clicked.
+     ********************************************************/
     (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
 }
 

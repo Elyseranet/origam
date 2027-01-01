@@ -64,6 +64,13 @@ export interface IDialogProps extends ICommonsComponentProps, IOverlayProps, ICa
  *  time the dialog body becomes visible (used for the "mark as read"
  *  pattern on terms-of-service / consent dialogs). */
 export interface IDialogEmits extends ICommonsComponentEmits, IClickOutsideEmits {
+    /*********************************************************
+     * isRead
+     *
+     * @description
+     * Fired the first time the bottom of the dialog content intersects the viewport (scroll-to-read
+     * pattern for ToS / consent dialogs). Payload is always true.
+     ********************************************************/
     (e: 'isRead', value: boolean): void
 }
 

@@ -46,6 +46,12 @@ export interface ICheckboxBtnProps extends ICommonsComponentProps, ISelectionCon
  * qui porte legitimement cet evenement, et il le garde.
  ********************************************************/
 export interface ICheckboxBtnEmits extends ICommonsComponentEmits, ISelectionControlEmits {
+    /*********************************************************
+     * update:indeterminate
+     *
+     * @description
+     * The indeterminate state changed.
+     ********************************************************/
     (e: 'update:indeterminate', value: any): void
 }
 
