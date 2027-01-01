@@ -192,6 +192,8 @@
 		.origam-icon__svg {
 			width: 1em;
 			height: 1em;
+			// A reset's `svg { max-width: 100% }` collapses the icon to 0 in a shrink-to-fit parent (#2098).
+			max-width: none;
 			fill: currentColor;
 		}
 	}
