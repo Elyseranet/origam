@@ -4,31 +4,22 @@ import type { TIntent } from '../../types/Commons/intent.type'
 
 import { intentTokenBase, isIntent } from './color.util'
 
-// ════════════════════════════════════════════════════════════════════════════
-// Gradient support — `useColor` / `useBackgroundColor` / `useTextColor`
-// transversal enrichment.
-//
-// Public surface:
-//   - isGradient(value)        — type guard, accepts string OR IGradient.
-//   - resolveGradient(value)   — returns a CSS `background-image` value.
-//   - gradientFromObject(g)    — builds the CSS function call from IGradient.
-//
-// The composable layer keeps the legacy intent / hex / transparent paths;
-// gradient detection runs FIRST so a value like `linear-gradient(...)` is
-// never warned as a "legacy raw color".
-// ════════════════════════════════════════════════════════════════════════════
+/*********************************************************
+ * Gradients
+ *
+ * @description
+ * ⛔ The colour composables test for a gradient first, otherwise
+ * `linear-gradient(...)` would be warned about as a raw colour.
+ ********************************************************/
 
-/**
- * Three accepted gradient-string prefixes (matches the CSS spec).
- * `repeating-` variants are detected via prefix-stripping below.
- */
 const GRADIENT_FN_RE = /^\s*(repeating-)?(linear|radial|conic)-gradient\s*\(/i
 
-/**
- * Preset name convention: `gradient-{slug}` resolves to the CSS variable
- * `var(--origam-gradient---{slug})` emitted by Style Dictionary from
- * `tokens/semantic/{light,dark}.json`.
- */
+/*********************************************************
+ * PRESET_PREFIX
+ *
+ * @description
+ * `gradient-{slug}` reads the `--origam-gradient---{slug}` variable.
+ ********************************************************/
 const PRESET_PREFIX = 'gradient-'
 
 function isGradientString (value: string): boolean {
@@ -63,11 +54,6 @@ export function isGradient (value: unknown): boolean {
     return isGradientObject(value)
 }
 
-/**
- * Resolve a single colour stop:
- *   - intent → `var(--origam-color__action--{intent}---bg)` (or feedback)
- *   - raw    → the value itself (hex, rgb, transparent, …)
- */
 function resolveStopColor (color: TIntent | string): string {
     if (isIntent(color)) {
         return `var(--origam-color__${intentTokenBase(color)}---bg)`
@@ -75,15 +61,13 @@ function resolveStopColor (color: TIntent | string): string {
     return color
 }
 
-/**
- * Normalise the `direction` field of {@link IGradient} into the CSS
- * directional prefix expected at the front of the function args.
+/*********************************************************
+ * resolveDirection
  *
- *   • `135`         → `'135deg'`
- *   • `'to right'`  → `'to right'`
- *   • `undefined` (linear) → `'135deg'` (design-system default)
- *   • For radial: `undefined` → `'circle at center'`.
- */
+ * @description
+ * A number becomes degrees and a string is kept. Defaults to 135deg, and to
+ * `circle at center` for a radial gradient.
+ ********************************************************/
 function resolveDirection (
     type: 'linear' | 'radial' | 'conic',
     direction: number | string | undefined
@@ -122,10 +106,6 @@ export function gradientFromObject (g: IGradient): string {
         parts.push(resolveStopColor(g.to))
         stopsPart = parts.join(', ')
     } else {
-        // Degenerate input — emit a single-color "gradient" so the consumer
-        // sees SOMETHING render instead of a CSS syntax error. This branch
-        // is exceedingly defensive — `isGradientObject` already requires
-        // either from+to or 2+ stops.
         stopsPart = 'transparent, transparent'
     }
 

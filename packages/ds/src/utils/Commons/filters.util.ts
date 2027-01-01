@@ -27,9 +27,6 @@ function isMatch (match: TFilterMatch) {
     return match !== -1 && match !== false
 }
 
-/**
- * Match every key of an object item; returns `false` when `filterMode: 'every'` rules the item out.
- */
 function matchObjectKeys (
     item: IInternalItem,
     transformed: Record<string, unknown>,
@@ -130,7 +127,6 @@ export function filterItems (
     options?: IFilterItemsOptions
 ) {
     const array: { index: number, matches: Record<string, TFilterMatch> }[] = []
-    // always ensure we fall back to a functioning filter
     const filter = options?.default ?? defaultFilter
     const keys = options?.filterKeys ? wrapInArray(options.filterKeys) : false
     const customFiltersLength = Object.keys(options?.customKeyFilter ?? {}).length

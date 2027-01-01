@@ -5,11 +5,13 @@ import type { TRounded } from '../../types/Commons/rounded.type'
 
 import { convertToUnit } from './commons.util'
 
-/**
- * Bare integer written as a string (`"4"`) — the opt-in form for the
- * design-system spacing ladder. Anchored, digits only: `"4px"` is NOT a
- * scale step (it is already a CSS length and passes through verbatim).
- */
+/*********************************************************
+ * SCALE_STEP_REGEX
+ *
+ * @description
+ * Digits only: `"4"` is a step of the spacing scale, while `"4px"` is a CSS
+ * length and passes as it is.
+ ********************************************************/
 const SCALE_STEP_REGEX = /^\d+$/
 
 /*********************************************************
@@ -75,9 +77,6 @@ export function resolveRoundedCornerValue (value: boolean | number | string | nu
         return `var(--origam-radius---${trimmed}, ${UTILITY_RADIUS_FALLBACK[trimmed]})`
     }
 
-    // `none` maps to the literal `0` fallback above only when the token is
-    // absent; the lookup returns '0' which is falsy-safe here because it is
-    // a non-empty string. Named variants come next.
     if (PREDEFINED_ROUNDED.includes(trimmed as TRounded)) {
         return NAMED_RADIUS_TOKEN[trimmed] ?? null
     }

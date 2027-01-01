@@ -32,7 +32,12 @@ export function sanitizeHtml(input: string): string {
 }
 
 function walk(node: Element): void {
-    // We mutate children while iterating — snapshot first.
+    /*********************************************************
+     * Snapshot
+     *
+     * @description
+     * ⛔ The children change during the loop.
+     ********************************************************/
     const children = Array.from(node.children)
 
     for (const child of children) {
@@ -44,10 +49,13 @@ function walk(node: Element): void {
         }
 
         if (!ALLOWED_TAGS.includes(tag)) {
-            // Recurse FIRST so any blocked descendants (e.g. <script>
-            // nested in a disallowed <span>) are removed before the
-            // wrapper itself is unwrapped — otherwise the promoted
-            // children carry the malicious payload up to the parent.
+            /*********************************************************
+             * Recursion first
+             *
+             * @description
+             * ⛔ A `<script>` nested in a refused tag must be removed before
+             * this tag is unwrapped, otherwise it moves up to the parent.
+             ********************************************************/
             walk(child)
             unwrap(child)
             continue
@@ -71,7 +79,12 @@ function unwrap(el: Element): void {
 function sanitizeAttributes(el: Element, tag: string): void {
     const allowed = ALLOWED_ATTRIBUTES[tag] ?? []
 
-    // `attributes` is a live NamedNodeMap; snapshot first.
+    /*********************************************************
+     * Snapshot
+     *
+     * @description
+     * ⛔ `attributes` is a live list.
+     ********************************************************/
     for (const attr of Array.from(el.attributes)) sanitizeAttribute(el, attr, allowed)
 }
 
@@ -88,8 +101,6 @@ function sanitizeAttribute(el: Element, attr: Attr, allowed: ReadonlyArray<strin
             el.removeAttribute(attr.name)
             return
         }
-        // Harden external links — applied after the URL check so the
-        // browser's URL parser already produced the trimmed value.
         el.setAttribute('rel', 'noopener noreferrer nofollow')
         el.setAttribute('target', '_blank')
         return
@@ -105,8 +116,12 @@ function sanitizeAttribute(el: Element, attr: Attr, allowed: ReadonlyArray<strin
 function isSafeUrl(raw: string): boolean {
     const value = String(raw).trim()
     if (value === '') return false
-    // Same-origin / relative paths are allowed without scheme — they
-    // cannot trigger a `javascript:` payload.
+    /*********************************************************
+     * Relative paths
+     *
+     * @description
+     * Accepted without a scheme: they cannot carry `javascript:`.
+     ********************************************************/
     if (value.startsWith('/') || value.startsWith('#') || value.startsWith('?')) return true
     const lower = value.toLowerCase()
     return ALLOWED_URL_SCHEMES.some((scheme) => lower.startsWith(scheme))

@@ -50,12 +50,17 @@ export function isIbanValid (raw: string): boolean {
         if (c >= '0' && c <= '9') {
             numeric += c
         } else {
-            // 'A' (65) → 10, 'B' → 11, …, 'Z' → 35
             numeric += String(c.charCodeAt(0) - 55)
         }
     }
 
-    // incremental mod-97
+    /*********************************************************
+     * Modulo 97
+     *
+     * @description
+     * Computed digit by digit, because the number is too long for a JavaScript
+     * number.
+     ********************************************************/
     let remainder = 0
     for (const ch of numeric) {
         remainder = (remainder * 10 + (ch.charCodeAt(0) - 48)) % 97
@@ -63,10 +68,6 @@ export function isIbanValid (raw: string): boolean {
     return remainder === 1
 }
 
-/**
- * Validates a calendar date against the gregorian rules
- * (real days per month, leap years).
- */
 function isRealDate (y: number, m: number, d: number): boolean {
     if (m < 1 || m > 12) return false
     if (d < 1 || d > 31) return false
@@ -111,9 +112,6 @@ export function isUsDateValid (unmasked: string): boolean {
     return isRealDate(y, m, d)
 }
 
-/**
- * Lookup table — built-in validator name → impl.
- */
 const VALIDATORS: Record<TPatternValidatorName, (s: string) => boolean> = {
     [PATTERN_VALIDATOR.LUHN]: isLuhnValid,
     [PATTERN_VALIDATOR.IBAN]: isIbanValid,

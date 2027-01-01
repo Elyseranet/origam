@@ -52,7 +52,6 @@ export function activator (
     const getActivator = (selector = props.activator): HTMLElement | undefined => {
         const activator = getTargetActivator(selector, vm)
 
-        // The activator should only be a valid element (Ignore comments and text nodes)
         activatorEl.value = activator && !Array.isArray(activator) && activator.nodeType === Node.ELEMENT_NODE ? activator : undefined
 
         return activatorEl.value
@@ -85,16 +84,13 @@ export function getTargetActivator<T extends 'parent' | string | Element | Compo
     }
 
     if (typeof selector === 'string') {
-        // Selector
         return document.querySelector(selector) as HTMLElement
     }
 
     if ('$el' in selector) {
-        // Component (ref)
         return selector.$el as HTMLElement
     }
 
-    // HTMLElement | Element | [x, y]
     if (Array.isArray(selector)) {
         return selector as [x: number, y: number]
     }

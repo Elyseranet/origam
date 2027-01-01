@@ -34,8 +34,8 @@ export function htmlToMarkdown(input: string): string {
 }
 
 function walk(node: Node): string {
-    if (node.nodeType === 3 /* TEXT */) return (node as Text).data
-    if (node.nodeType !== 1 /* ELEMENT */) return ''
+    if (node.nodeType === 3) return (node as Text).data
+    if (node.nodeType !== 1) return ''
 
     const el = node as Element
     const tag = el.tagName.toLowerCase()

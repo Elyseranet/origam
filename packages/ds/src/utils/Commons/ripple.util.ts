@@ -50,7 +50,12 @@ export function updateRipple (el: IRippleHtmlElement, binding: IRippleDirectiveB
 
         el.addEventListener('blur', focusRippleHide)
 
-        // Anchor tags can be dragged, causes other hides to fail - #1537
+        /*********************************************************
+         * Dragged links
+         *
+         * @description
+         * A drag prevents the other hide events from firing.
+         ********************************************************/
         el.addEventListener('dragstart', rippleHide, {passive: true})
     } else if (!enabled && wasEnabled) {
         rippleRemoveListeners(el)
@@ -139,17 +144,19 @@ export function rippleShow (e: TRippleEvent) {
 
     if (!element?._ripple || element._ripple.touched || e[ORIGAM_RIPPLE_STOP_KEY]) return
 
-    // Don't allow the event to trigger ripples on any other elements
     e[ORIGAM_RIPPLE_STOP_KEY] = true
 
     if (isTouchEvent(e)) {
         element._ripple.touched = true
         element._ripple.isTouch = true
     } else if (element._ripple.isTouch) {
-        // It's possible for touch events to fire
-        // as mouse events on Android/iOS, this
-        // will skip the event call if it has
-        // already been registered as touch
+        /*********************************************************
+         * Touch then mouse
+         *
+         * @description
+         * ⛔ On mobile, a touch also fires mouse events. They are skipped once
+         * the touch is recorded.
+         ********************************************************/
         return
     }
 
@@ -159,7 +166,6 @@ export function rippleShow (e: TRippleEvent) {
     }
 
     if (isTouchEvent(e)) {
-        // already queued that shows or hides the ripple
         if (element._ripple.showTimerCommit) return
 
         element._ripple.showTimerCommit = () => {
@@ -197,13 +203,16 @@ export function rippleHide (e: Event) {
 
     window.clearTimeout(element._ripple.showTimer)
 
-    // The touch interaction occurs before the show timer is triggered.
-    // We still want to show ripple effect.
+    /*********************************************************
+     * Short touch
+     *
+     * @description
+     * It can end before the show timer fires: the ripple is shown anyway.
+     ********************************************************/
     if (e.type === 'touchend' && element._ripple.showTimerCommit) {
         element._ripple.showTimerCommit()
         element._ripple.showTimerCommit = null
 
-        // re-queue ripple hiding
         element._ripple.showTimer = window.setTimeout(() => {
             rippleHide(e)
         })
