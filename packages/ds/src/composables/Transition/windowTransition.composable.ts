@@ -44,12 +44,16 @@ export function useWindowTransition (props: ITransitionProps) {
             return
         }
 
-        // Finalize transition state.
         isTransitioning.value = false
         if (window.transitionCount.value > 0) {
             window.transitionCount.value -= 1
 
-            // Remove container height if we are out of transition.
+            /*********************************************************
+             * Last transition over
+             *
+             * @description
+             * The container goes back to its own height.
+             ********************************************************/
             if (window.transitionCount.value === 0) {
                 window.transitionHeight.value = undefined
             }
@@ -61,11 +65,15 @@ export function useWindowTransition (props: ITransitionProps) {
             return
         }
 
-        // Initialize transition state here.
         isTransitioning.value = true
 
         if (window.transitionCount.value === 0) {
-            // Set initial height for height transition.
+            /*********************************************************
+             * Starting height
+             *
+             * @description
+             * Needed to animate the height of the container.
+             ********************************************************/
             window.transitionHeight.value = convertToUnit(window.rootRef.value?.clientHeight)
         }
 
@@ -73,7 +81,7 @@ export function useWindowTransition (props: ITransitionProps) {
     }
 
     const handleTransitionCancelled = () => {
-        handleAfterTransition() // This should have the same path as normal transition end.
+        handleAfterTransition()
     }
 
     const handleEnterTransition = (el: Element) => {
@@ -82,12 +90,16 @@ export function useWindowTransition (props: ITransitionProps) {
         }
 
         nextTick(() => {
-            // Do not set height if no transition or cancelled.
+            /*********************************************************
+             * Cancelled
+             *
+             * @description
+             * No height is set without a running transition.
+             ********************************************************/
             if (!isTransitioning.value || !window) {
                 return
             }
 
-            // Set transition target height.
             window.transitionHeight.value = convertToUnit(el.clientHeight)
         })
     }

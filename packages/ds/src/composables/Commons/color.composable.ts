@@ -2,13 +2,6 @@ import type { ComputedRef } from 'vue'
 import { computed } from 'vue'
 import type { TColor } from '../../types/Commons/color.type'
 import type { TIntent } from '../../types/Commons/intent.type'
-// Explicit `.ts` extension: a stale sibling `color.util.js` lingers in
-// the source tree (legacy build artefact) and the module resolver picks
-// it up first when no extension is given — that older file lacks the
-// recently-added intent helpers, so they resolve to `undefined` at
-// runtime. Forcing `.ts` here pins the import to the canonical source.
-// The 295 orphan `.js` files across `src/` should be cleaned up in a
-// dedicated pass.
 import {
     getForeground,
     isCssColor,
@@ -36,14 +29,16 @@ function resolveBackground (background: TColor | undefined): IColorBackground {
     const none: IColorBackground = { bgDecl: null, bgIntentFg: null, bgIsGradient: false }
     if (!background) return none
 
-    // Gradient detection runs FIRST. A value like
-    // `linear-gradient(...)` would otherwise fail `isIntent` and
-    // tumble down into `isCssColor` which (deliberately) returns
-    // false → the consumer's gradient would silently vanish.
+    /*********************************************************
+     * Gradients first
+     *
+     * @description
+     * ⛔ A `linear-gradient(...)` value is neither an intent nor what
+     * `isCssColor` accepts: tested later, the consumer's gradient would
+     * silently vanish.
+     ********************************************************/
     if (isGradient(background)) {
         const grad = resolveGradient(background)
-        // Transparent base + `background-image` lets multiple
-        // gradients stack with shorthand declarations later.
         return grad ? { bgDecl: `background-image: ${grad}`, bgIntentFg: null, bgIsGradient: true } : none
     }
     if (isIntent(background as string)) {
@@ -59,7 +54,13 @@ function resolveBackground (background: TColor | undefined): IColorBackground {
     return none
 }
 
-/** Foreground gradient → `background-clip: text` triad, with the original text colour hidden. */
+/*********************************************************
+ * resolveTextGradient
+ *
+ * @description
+ * Foreground gradient: the `background-clip: text` triad, with the original
+ * text colour hidden.
+ ********************************************************/
 function resolveTextGradient (text: TColor): { fgDecl: string | null, gradientStyles: string[] } {
     const grad = resolveGradient(text)
     if (!grad) return { fgDecl: null, gradientStyles: [] }
@@ -69,13 +70,22 @@ function resolveTextGradient (text: TColor): { fgDecl: string | null, gradientSt
     }
 }
 
-/** Intent text colour, with the colour-clash auto-contrast swap. */
+/*********************************************************
+ * resolveIntentText
+ *
+ * @description
+ * Text colour of an intent, with the contrast swap when text and background
+ * clash.
+ ********************************************************/
 function resolveIntentText (colors: { background?: TColor, text?: TColor }, bgIntentFg: string | null): string {
-    // When `text` and `background` resolve to the SAME intent
-    // (e.g. `color="primary" bgColor="primary"`), painting the
-    // fg with `tokenForegroundForIntent` returns a same-hue
-    // shade (primary.fgSubtle = primary.700) — that's hue-on-
-    // hue, unreadable. Swap to the bg's paired contrast token.
+    /*********************************************************
+     * Same intent on text and background
+     *
+     * @description
+     * With `color="primary" bgColor="primary"` the resting foreground is a
+     * shade of the same hue, which is unreadable. The contrast token paired
+     * with the background replaces it.
+     ********************************************************/
     if (
         bgIntentFg &&
         isIntent(colors.background as string) &&
@@ -86,7 +96,12 @@ function resolveIntentText (colors: { background?: TColor, text?: TColor }, bgIn
     return `color: ${tokenForegroundForIntent(colors.text as TIntent)}`
 }
 
-/** Legacy auto-contrast for raw CSS colors (skipped for translucent bgs). */
+/*********************************************************
+ * resolveAutoContrast
+ *
+ * @description
+ * Automatic contrast for raw CSS colours. Translucent backgrounds are skipped.
+ ********************************************************/
 function resolveAutoContrast (background: TColor | undefined): string | null {
     if (
         typeof background === 'string' &&
@@ -122,8 +137,12 @@ function resolveForeground (
         if (typeof text === 'string' && isCssColor(text)) return { fgDecl: `color: ${text}`, gradientStyles: [] }
         return { fgDecl: null, gradientStyles: [] }
     }
-    // bg was an intent and consumer didn't provide an explicit text
-    // colour → pair the intent's matching fg token.
+    /*********************************************************
+     * Background intent without a text colour
+     *
+     * @description
+     * The text takes the foreground token paired with the intent.
+     ********************************************************/
     if (bgIntentFg && !bgIsGradient) return { fgDecl: `color: ${bgIntentFg}`, gradientStyles: [] }
     if (bgDecl && !bgIsGradient) return { fgDecl: resolveAutoContrast(background), gradientStyles: [] }
     return { fgDecl: null, gradientStyles: [] }
@@ -143,17 +162,22 @@ function resolveForeground (
  * algorithm, not a variant of this one.
  ********************************************************/
 export function useColor (colors: ComputedRef<{ background?: TColor, text?: TColor }>) {
-    // Classes-first companion: when bg/text values resolve to a utility
-    // intent, expose the matching `.origam--bg-*` / `.origam--color-*`
-    // class so consumers can opt into the global utility layer in their
-    // `:class` binding. The matching `*Styles` stays populated during
-    // the Phase 2 → Phase 3 transition to guarantee zero visual
-    // regression for components that haven't migrated yet.
+    /*********************************************************
+     * colorClasses
+     *
+     * @description
+     * Exposes the `.origam--bg-*` and `.origam--color-*` utilities when a
+     * value resolves to an intent. The matching styles stay populated next to
+     * them.
+     ********************************************************/
     const colorClasses = computed<string[]>(() => {
         const classes: string[] = []
-        // Gradients live exclusively on the inline-style channel — no
-        // utility class matches a gradient definition, and the resolved
-        // value carries its own intent token references already.
+        /*********************************************************
+         * Gradients have no class
+         *
+         * @description
+         * No utility matches a gradient: it lives on the inline channel only.
+         ********************************************************/
         if (
             colors.value.background &&
             !isGradient(colors.value.background) &&
@@ -175,8 +199,13 @@ export function useColor (colors: ComputedRef<{ background?: TColor, text?: TCol
         const { bgDecl, bgIntentFg, bgIsGradient } = resolveBackground(colors.value.background)
         const { fgDecl, gradientStyles } = resolveForeground(colors.value, bgDecl, bgIntentFg, bgIsGradient)
 
-        // The text-gradient triad goes BEFORE the bg declaration so a
-        // co-located `bgColor` still owns the actual surface.
+        /*********************************************************
+         * Order of the declarations
+         *
+         * @description
+         * The text gradient goes before the background, so a `bgColor` set
+         * with it still owns the surface.
+         ********************************************************/
         const styles: string[] = [...gradientStyles]
         if (bgDecl) styles.push(bgDecl)
         if (fgDecl) styles.push(fgDecl)

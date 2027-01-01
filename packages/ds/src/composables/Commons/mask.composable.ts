@@ -57,7 +57,6 @@ export function useMask (
         complete.value = r.complete
     }
 
-    // Seed
     recompute(unref(modelValue))
 
     if (isRef(modelValue)) {
@@ -68,15 +67,19 @@ export function useMask (
     const isValid = computed<boolean>(() => {
         const cfg = config.value
         if (!cfg) return true
-        // empty + not required → considered valid
+        /*********************************************************
+         * isValid
+         *
+         * @description
+         * An empty value is valid unless the mask is required, and an
+         * incomplete one is invalid when it is. Otherwise the validator
+         * decides, or completeness when there is none.
+         ********************************************************/
         if (!unmasked.value) return !cfg.required
-        // not complete + required → invalid
         if (cfg.required && !complete.value) return false
-        // not complete + not required → defer judgment to validator
         if (cfg.validator) {
             return validatePattern(unmasked.value, cfg.validator)
         }
-        // no validator → valid iff complete OR not required
         return complete.value
     })
 
@@ -95,5 +98,4 @@ export function useMask (
     }
 }
 
-// Re-export for ergonomic import from a single path.
 export type { IMaskOptions, IUseMaskReturn }

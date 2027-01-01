@@ -18,28 +18,27 @@ import { TElevation } from '../../types/Commons/elevation.type'
 import { isCustomBoxShadow } from '../../utils/Commons/elevation.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 
-/**
- * Map a numeric Material-style elevation (0..24) to a token rung in the
- * generated shadow ladder (`--origam-shadow-{none|xs|sm|md|lg|xl}`).
+/*********************************************************
+ * elevationToToken
  *
- * The buckets live in `MATERIAL_ELEVATION_LADDER`
- * (`src/consts/Commons/elevation.const.ts`). `NaN` matches no bucket and
- * falls through to `MATERIAL_ELEVATION_TOP_RUNG`, same as before.
- */
+ * @description
+ * Maps a Material elevation (0 to 24) to a rung of the shadow ladder. The
+ * buckets live in `MATERIAL_ELEVATION_LADDER`. `NaN` matches no bucket and
+ * takes the top rung.
+ ********************************************************/
 function elevationToToken (level: number): string {
     return MATERIAL_ELEVATION_LADDER.find(({maxLevel}) => level <= maxLevel)?.rung
         ?? MATERIAL_ELEVATION_TOP_RUNG
 }
 
-// `ORIGAM_SHADOW_RUNGS` + `UTILITY_SHADOW_RUNGS` live in
-// `src/consts/Commons/elevation.const.ts`.
-
-// Plain `boolean` return (not a `value is string` type predicate) on
-// purpose: `elevation` is typed `TElevation = number | string`, and a
-// positive type-predicate here would make TS negatively narrow `elevation`
-// to `number` in the `else` branch below — which then makes the later
-// `typeof elevation === 'string'` custom-box-shadow check unreachable
-// (`elevation.trim()` on a narrowed `never`).
+/*********************************************************
+ * isOrigamRung
+ *
+ * @description
+ * ⛔ Returns a plain `boolean`, not a `value is string` predicate. `elevation`
+ * is a `number | string`: a predicate would narrow it to `number` in the
+ * `else` branch and make the custom `box-shadow` check below unreachable.
+ ********************************************************/
 function isOrigamRung (value: unknown): boolean {
     return typeof value === 'string' && ORIGAM_SHADOW_RUNGS.has(value)
 }
@@ -81,7 +80,6 @@ function shadowVar (rung: string): string {
 const _bgWarned = new WeakSet<object>()
 function warnBgColorUsage (bgColor: TColor) {
     if (typeof console === 'undefined' || !bgColor) return
-    // Use a sentinel object to avoid spamming the warning per render.
     const sentinel = { _: 'origam-elevation-bg-warn' } as const
     if (_bgWarned.has(sentinel)) return
     _bgWarned.add(sentinel)
@@ -156,7 +154,6 @@ export function useElevation (
     bgColor: Ref<TColor> = ref(ELEVATION_LEGACY_BG_COLOR),
     name = getCurrentInstanceName()
 ) {
-    // Soft-warn the first time a non-default bgColor is provided.
     if (bgColor && bgColor.value && bgColor.value !== ELEVATION_LEGACY_BG_COLOR) {
         warnBgColorUsage(bgColor.value)
     }
@@ -169,24 +166,27 @@ export function useElevation (
 
         classes.push(`${name}${ELEVATED_CLASS_SUFFIX}`)
 
-        // Classes-first companion: when `elevation` resolves to a
-        // utility-backed rung (Phase 1 manifest), emit the matching
-        // global utility class so consumers can opt into the global
-        // shadow layer. `2xl` / `3xl` and Material 0..24 numbers fall
-        // through to the inline-style path below.
+        /*********************************************************
+         * Rung with a utility class
+         *
+         * @description
+         * `2xl`, `3xl` and the Material numbers have none and take the inline
+         * path below.
+         ********************************************************/
         if (isUtilityRung(elevation)) {
             classes.push(`${SHADOW_UTILITY_CLASS_PREFIX}${elevation}`)
         } else if (!isOrigamRung(elevation) && !(typeof elevation === 'string' && isCustomBoxShadow(elevation))) {
-            // Material 0..24 number (string or number) — bridge to the
-            // utility ladder via the same token mapping as the inline
-            // style path. We deliberately skip this branch for origam
-            // rungs not in the utility set (`2xl`, `3xl`) so authors who
-            // pass `elevation="2xl"` get the inline-style path instead
-            // of a wrong utility class via `parseInt('2xl') === 2`. We
-            // also skip it for a free-form custom `box-shadow` string —
-            // `parseInt('0 4px 12px rgba(0,0,0,.24)', 10)` silently reads
-            // as `0` (leading digit) and would otherwise wrongly resolve
-            // to the `none` rung, dropping the custom shadow entirely.
+            /*********************************************************
+             * Material number
+             *
+             * @description
+             * Goes through the same token mapping as the inline path.
+             *
+             * @description
+             * ⛔ Two kinds of strings must not reach `parseInt`: `2xl` and
+             * `3xl`, read as 2 and 3, and a custom `box-shadow`, whose leading
+             * `0` would resolve to the `none` rung and drop the shadow.
+             ********************************************************/
             const numeric = typeof elevation === 'string' ? parseInt(elevation, 10) : elevation
             if (typeof numeric === 'number' && !Number.isNaN(numeric)) {
                 const tokenName = elevationToToken(numeric)
@@ -205,23 +205,28 @@ export function useElevation (
 
         if (elevation == null || flat.value) return styles
 
-        // Origam-native rung shortcut — e.g. `elevation="md"` lands
-        // straight on `var(--origam-shadow---md)` without going through
-        // the Material 0..24 → token mapping. Authors get an explicit
-        // intent ("medium shadow") rather than an opaque number.
+        /*********************************************************
+         * Origam rung
+         *
+         * @description
+         * `elevation="md"` reads `--origam-shadow---md` directly, without the
+         * Material mapping.
+         ********************************************************/
         if (isOrigamRung(elevation)) {
             styles.push(`box-shadow: ${shadowVar(elevation as string)}`)
             return styles
         }
 
-        // Free-form custom `box-shadow` — e.g. `'0 4px 12px rgba(0,0,0,.24)'`,
-        // `'var(--origam-shadow---card)'`, `'inset 0 0 0 2px #fff'`, multiple
-        // comma-separated layers. Checked BEFORE the `parseInt` fallback
-        // below: `parseInt` reads the leading digits of a shadow string
-        // (`parseInt('0 4px 12px rgba(...)', 10) === 0`) and would silently
-        // resolve to the `none` rung — no shadow, no warning. Emitted
-        // verbatim, same passthrough contract as `useRounded`'s
-        // `isCustomBorderRadius` escape hatch.
+        /*********************************************************
+         * Custom box-shadow
+         *
+         * @description
+         * Emitted as written, several layers included.
+         *
+         * @description
+         * ⛔ Tested before the `parseInt` fallback: `parseInt('0 4px 12px …',
+         * 10)` is 0, which would silently give the `none` rung.
+         ********************************************************/
         if (typeof elevation === 'string' && isCustomBoxShadow(elevation)) {
             styles.push(`box-shadow: ${elevation.trim()}`)
             return styles

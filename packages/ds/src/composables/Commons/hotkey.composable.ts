@@ -138,7 +138,12 @@ export function useHotkey (
         }
     }, {immediate: true})
 
-    // Watch for changes in the event type to re-register the listener
+    /*********************************************************
+     * Event type
+     *
+     * @description
+     * The listener is registered again when the event type changes.
+     ********************************************************/
     watch(() => toValue(event), function (newEvent, oldEvent) {
         if (oldEvent && keyGroups && keyGroups.length > 0) {
             window.removeEventListener(oldEvent, handler)
@@ -150,15 +155,12 @@ export function useHotkey (
         getCurrentInstance('useHotkey')
         onBeforeUnmount(cleanup)
     } catch {
-        // Not in Vue setup context
         consoleWarn(HOTKEY_NO_AUTO_CLEANUP_WARNING)
     }
 
     const parseKeyGroup = (group: string) => {
-        // Use the shared combination splitting logic
         const parts = splitKeyCombination(group.toLowerCase())
 
-        // If the combination is invalid, return empty result
         if (parts.length === 0) {
             return {modifiers: Object.fromEntries(KEYBOARD_MODIFIERS.map((m) => [m, false])), actualKey: undefined}
         }

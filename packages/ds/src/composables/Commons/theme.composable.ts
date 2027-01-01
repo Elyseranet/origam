@@ -18,7 +18,14 @@ function writePersisted (theme: TTheme) {
     if (typeof window === 'undefined') return
     try {
         window.localStorage?.setItem(STORAGE_KEY, theme)
-    } catch { /* ignore */ }
+    } catch {
+        /*********************************************************
+         * Storage refused
+         *
+         * @description
+         * Private mode or a full quota: the theme is applied, just not kept.
+         ********************************************************/
+    }
 }
 
 function applyToDocument (theme: TTheme) {
@@ -38,15 +45,27 @@ function writePersistedMode (mode: TMode) {
     if (typeof window === 'undefined') return
     try {
         window.localStorage?.setItem(MODE_STORAGE_KEY, mode)
-    } catch { /* ignore */ }
+    } catch {
+        /*********************************************************
+         * Storage refused
+         *
+         * @description
+         * Private mode or a full quota: the mode is applied, just not kept.
+         ********************************************************/
+    }
 }
 
-/**
- * Apply a CONCRETE mode (`'light'` | `'dark'`) to `<html data-mode>`. The
- * token matrix has no mode-less fallback, so `data-mode` must always carry a
- * concrete value — we never remove the attribute. Callers pass the *resolved*
- * mode (`'auto'` already collapsed to light/dark via `prefers-color-scheme`).
- */
+/*********************************************************
+ * applyModeToDocument
+ *
+ * @description
+ * Writes `light` or `dark` on `<html data-mode>`. Callers pass the resolved
+ * mode, with `auto` already settled by `prefers-color-scheme`.
+ *
+ * @description
+ * ⛔ The attribute is never removed: the token matrix has no rule without a
+ * mode.
+ ********************************************************/
 function applyModeToDocument (resolvedMode: TModeResolved) {
     if (typeof document === 'undefined') return
     document.documentElement.setAttribute(MODE_ATTR, resolvedMode)
@@ -95,9 +114,14 @@ export function useTheme () {
             writePersisted(next)
         }, { immediate: true })
 
-        // The brand attribute follows the raw value (`auto` removes it). The mode
-        // attribute follows the RESOLVED value and stays concrete at all times —
-        // the token matrix has no mode-less fallback.
+        /*********************************************************
+         * Two attributes, two sources
+         *
+         * @description
+         * The brand attribute follows the raw value, and `auto` removes it.
+         * The mode attribute follows the resolved value and always stays
+         * concrete.
+         ********************************************************/
         watch(resolvedMode, (next) => {
             applyModeToDocument(next)
         }, { immediate: true })

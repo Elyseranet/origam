@@ -72,16 +72,13 @@ function hasScrollContainerAncestor (host: HTMLElement): boolean {
     return false
 }
 
-/**
- * Compose the per-frame transform string for a single layer.
+/*********************************************************
+ * composeLayerTransform
  *
- * @param progress    scroll progress in `[0, 1]` (clamped beyond viewport).
- * @param direction   axis selector.
- * @param layer       registered layer descriptor (speed + static offsets).
- * @param hostHeight  host element height (px) — used to convert progress to
- *                    actual translate distance.
- * @param hostWidth   host element width (px).
- */
+ * @description
+ * The transform of one layer for the current frame. The scroll progress, from
+ * 0 to 1, is converted to a distance with the size of the host.
+ ********************************************************/
 function composeLayerTransform (
     progress: number,
     direction: TParallaxDirection,
@@ -89,8 +86,13 @@ function composeLayerTransform (
     hostHeight: number,
     hostWidth: number
 ): string {
-    // Map progress [0, 1] → [-1, 1] so the layer drifts symmetrically across
-    // the viewport (centred at 0 when progress = 0.5).
+    /*********************************************************
+     * Centred progress
+     *
+     * @description
+     * Mapped to -1 to 1, so that the layer drifts symmetrically around the
+     * middle of the viewport.
+     ********************************************************/
     const centred = (progress * 2) - 1
     let tx = layer.offsetX
     let ty = layer.offsetY
@@ -100,8 +102,13 @@ function composeLayerTransform (
             tx += centred * hostWidth * layer.speed
             break
         case PARALLAX_DIRECTION.BOTH:
-            // The pointer is applied separately (`translate`, see
-            // `applyMouse`): here "both" scrolls on Y like "vertical".
+            /*********************************************************
+             * Direction "both"
+             *
+             * @description
+             * The pointer is applied separately, see `applyMouse`. Here "both"
+             * scrolls on Y like "vertical".
+             ********************************************************/
             ty += centred * hostHeight * layer.speed
             break
         case PARALLAX_DIRECTION.VERTICAL:
@@ -167,8 +174,12 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         && (options.origin?.value ?? PARALLAX_ORIGIN.VIEWPORT) === PARALLAX_ORIGIN.VIEWPORT
         && !scrollAncestor.value
     )
-    // `animation-timeline: scroll()` — Chromium-first feature (Chrome 115+,
-    // Edge 115+, Safari TP).
+    /*********************************************************
+     * cssScrollDriven
+     *
+     * @description
+     * Needs `animation-timeline: scroll()`.
+     ********************************************************/
     const cssScrollDriven = computed(() =>
         cssEligible.value && supports('animation-timeline: scroll()')
     )
@@ -184,14 +195,21 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     let rafId: number | null = null
     let progressRafId: number | null = null
     let observer: IntersectionObserver | null = null
-    // Per-layer current (smoothed) position for the spring easing.
+    /*********************************************************
+     * layerLerp
+     *
+     * @description
+     * Current smoothed position of each layer, for the spring easing.
+     ********************************************************/
     const layerLerp = new WeakMap<HTMLElement, { tx: number, ty: number }>()
 
-    /**
-     * Publish the three per-layer custom properties the CSS scroll-driven
-     * path animates against. Shared by `startCss` (viewport-enter) and
-     * `update` (live prop change while that path is already running).
-     */
+    /*********************************************************
+     * publishLayerVars
+     *
+     * @description
+     * The custom properties animated by the CSS path. Called when the host
+     * enters the viewport, and when a prop changes while that path runs.
+     ********************************************************/
     const publishLayerVars = (layer: IParallaxLayerRegistry) => {
         layer.target.style.setProperty(PARALLAX_LAYER_VAR_SPEED, String(layer.speed))
         layer.target.style.setProperty(PARALLAX_LAYER_VAR_OFFSET_X, `${layer.offsetX}px`)
@@ -260,13 +278,16 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         if (p < 0) p = 0
         if (p > 1) p = 1
 
-        // Honour the `threshold` prop — clamp progress to 0 until at least
-        // `threshold` of the host has entered the viewport.
+        /*********************************************************
+         * Threshold
+         *
+         * @description
+         * The progress stays at 0 until that share of the host is visible.
+         ********************************************************/
         const t = options.threshold.value
         if (t > 0 && p < t) {
             p = 0
         } else if (t > 0) {
-            // Re-normalise the remaining range to [0, 1].
             p = (p - t) / (1 - t)
         }
         return p
@@ -304,7 +325,12 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
             : progress.value
 
         for (const layer of layers.value) {
-            // Disabled / reduced-motion → snap to offset only, no movement.
+            /*********************************************************
+             * Disabled or reduced motion
+             *
+             * @description
+             * Only the static offset remains.
+             ********************************************************/
             if (options.disabled.value || reducedMotion.value) {
                 layer.target.style.transform = `translate3d(${layer.offsetX}px, ${layer.offsetY}px, 0)`
                 continue
@@ -323,10 +349,14 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
                 continue
             }
 
-            // Spring easing: lerp the actual position towards the target each
-            // frame with a damping factor. Smooths step changes into a
-            // perceptual spring motion. We re-parse the target translate3d
-            // string here rather than recomputing — keep one source of truth.
+            /*********************************************************
+             * Spring easing
+             *
+             * @description
+             * Each frame moves part of the way to the target. The target is
+             * read back from its transform string, which stays the single
+             * source.
+             ********************************************************/
             const match = /translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(target)
             if (!match) {
                 layer.target.style.transform = target
@@ -442,7 +472,6 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         if (!host) return
         const rect = host.getBoundingClientRect()
         if (!rect.width || !rect.height) return
-        // mouseRatio expressed in [-1, 1] from the centre.
         const x = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2)))
         const y = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2)))
         mouseRatio.value = { x, y }
@@ -487,8 +516,13 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     }
 
     const startCss = () => {
-        // CSS scroll-driven path: layers carry their own animation, the
-        // runtime only needs to publish the per-layer custom properties.
+        /*********************************************************
+         * CSS path
+         *
+         * @description
+         * The layers carry their own animation: only the custom properties
+         * have to be published.
+         ********************************************************/
         const host = options.target.value
         if (!host) return
         for (const layer of layers.value) {
@@ -502,7 +536,13 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
 
         scrollAncestor.value = hasScrollContainerAncestor(host)
 
-        // Intersection observer — fires enter / leave + toggles the rAF loop.
+        /*********************************************************
+         * Intersection observer
+         *
+         * @description
+         * Emits enter and leave, and runs the frame loop only while the host
+         * is visible.
+         ********************************************************/
         observer = new IntersectionObserver((entries) => {
             for (const entry of entries) {
                 if (entry.isIntersecting && !isInViewport) {
@@ -562,9 +602,13 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     watch([mouseEnabled, () => layers.value.length], syncMouse)
     watch(reducedMotion, syncScroll)
 
-    // Watch the direction / easing — if the CSS branch flips at runtime
-    // (very unlikely but possible if a layer is added late), re-publish the
-    // CSS variables and stop the rAF loop.
+    /*********************************************************
+     * Switching path
+     *
+     * @description
+     * When the CSS path becomes available or not at runtime, the custom
+     * properties are published again and the frame loop stops.
+     ********************************************************/
     watch(cssScrollDriven, () => {
         if (cssScrollDriven.value) {
             if (rafId != null) {

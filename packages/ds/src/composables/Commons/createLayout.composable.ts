@@ -95,17 +95,18 @@ export function useCreateLayout (props: { id?: string, overlaps?: Array<string>,
         const right = convertToUnit(mainRect.value.right) ?? LAYOUT_DEFAULT_OFFSET
         const top = convertToUnit(mainRect.value.top) ?? LAYOUT_DEFAULT_OFFSET
         const bottom = convertToUnit(mainRect.value.bottom) ?? LAYOUT_DEFAULT_OFFSET
-        // Emit BOTH:
-        //   • the standard `left / right / top / bottom` props for
-        //     consumers that use `position: absolute` (e.g.
-        //     OrigamMain in scrollable mode, OrigamSnackbar);
-        //   • the matching CSS custom properties so that consumers
-        //     using `padding-inline-start: var(--origam-layout---
-        //     position-left)` (default OrigamMain) actually receive
-        //     the reserved-space values. Without the latter, the
-        //     drawer reserved its width via useLayoutItem but the
-        //     main content never offset → "drawer overlays main
-        //     instead of pushing it" (user report).
+        /*********************************************************
+         * Two forms of the same position
+         *
+         * @description
+         * The plain `left`, `right`, `top` and `bottom` serve the consumers in
+         * `position: absolute`. The custom properties serve those that pad
+         * themselves, such as the default `OrigamMain`.
+         *
+         * @description
+         * ⛔ Without the custom properties, a drawer reserves its width but the
+         * main content never moves: the drawer covers it.
+         ********************************************************/
         return {
             'left': left,
             'right': right,
@@ -168,20 +169,20 @@ export function useCreateLayout (props: { id?: string, overlaps?: Array<string>,
                 disabledTransitions.set(id, disableTransitions)
             }
 
-            // Evict any stale registrations occupying the same (order, position) slot.
-            //
-            // Root cause: in SSR + prod builds, Vue's hydration-mismatch recovery
-            // can abandon a component instance mid-setup (after register() runs but
-            // before onBeforeUnmount ever fires) and remount a fresh one. The
-            // orphaned instance keeps its id in `registered`, so both the orphan and
-            // the fresh instance accumulate — producing 2× the intended offset
-            // (e.g. 480 px instead of 240 px for a 240 px drawer).
-            //
-            // The eviction targets all ids at the exact same (order, position) pair
-            // that differ from the incoming id. In normal operation (no hydration
-            // anomaly) this set is always empty. For truly independent items that
-            // share the same order, their positions will differ, so they are not
-            // affected.
+            /*********************************************************
+             * Stale registrations
+             *
+             * @description
+             * ⛔ When Vue recovers from a hydration mismatch, it can abandon an
+             * instance after `register()` and before `onBeforeUnmount`. Its id
+             * stays registered next to the one of the fresh instance, and the
+             * offset doubles.
+             *
+             * @description
+             * Any other id at the same order and position is therefore
+             * evicted. Without a mismatch there is none: independent items
+             * sharing an order have different positions.
+             ********************************************************/
             const staleIds = registered.value.filter(
                 existingId =>
                     existingId !== id
@@ -325,13 +326,17 @@ export function useCreateLayout (props: { id?: string, overlaps?: Array<string>,
         const right = convertToUnit(mainRect.value.right) ?? LAYOUT_DEFAULT_OFFSET
         const top = convertToUnit(mainRect.value.top) ?? LAYOUT_DEFAULT_OFFSET
         const bottom = convertToUnit(mainRect.value.bottom) ?? LAYOUT_DEFAULT_OFFSET
-        // Expose the layout's reserved-space (drawer width, toolbar height,
-        // …) via CSS custom properties on the LAYOUT ROOT so every
-        // descendant inherits them (toolbar, main, footer, snackbar, …).
-        // Bracket-assignment is used for the `--*` custom properties
-        // because the surrounding object literal cast to `StyleValue`
-        // erases unknown keys at the Vue level otherwise (CSSProperties
-        // typing only allows camelCase known props).
+        /*********************************************************
+         * Reserved space on the layout root
+         *
+         * @description
+         * Exposed as custom properties on the root, so that every descendant
+         * inherits them.
+         *
+         * @description
+         * Bracket assignment is needed because `CSSProperties` only accepts
+         * the camelCase properties it knows.
+         ********************************************************/
         const out: Record<string, unknown> = {
             'z-index': parentLayout ? rootZIndex.value : undefined,
             'position': parentLayout ? 'relative' as const : undefined,

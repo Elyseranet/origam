@@ -53,12 +53,14 @@ import { getStore, pauseTimers, resumeTimers } from '../../utils/Snackbar/snackb
  * @param id Id of the snackbar group.
  ********************************************************/
 export function useSnackbarGroupInternal (id: MaybeRefOrGetter<string> = SNACKBAR_GROUP_DEFAULT_ID) {
-    // Links the component's `defaultDuration` prop to `notify()`'s
-    // resolution above — the two channels used to never meet (see the
-    // `defaultDuration` doc comment on `ISnackbarGroupState`). The host
-    // component calls this from a `watch(() => props.defaultDuration,
-    // …, { immediate: true })` so the store always reflects the
-    // CURRENTLY mounted instance's prop, including live updates.
+    /*********************************************************
+     * registerDefaultDuration
+     *
+     * @description
+     * Gives `notify()` the `defaultDuration` prop of the mounted component.
+     * The component calls it from an immediate watcher, so live changes are
+     * followed.
+     ********************************************************/
     const registerDefaultDuration = (duration: number): void => {
         getStore(toValue(id)).defaultDuration.value = duration
     }

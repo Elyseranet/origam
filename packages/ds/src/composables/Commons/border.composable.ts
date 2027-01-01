@@ -11,11 +11,13 @@ import { formatBorderPositionStylesVar, formatBorderStylesVar, parseBorderPositi
 import { convertToUnit, isEmpty } from '../../utils/Commons/commons.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 
-/**
- * Set of border values for which a global utility class exists in
- * `src/assets/css/tokens/origam-utilities.css` (Phase 1 manifest):
+/*********************************************************
+ * UTILITY_BORDER
+ *
+ * @description
+ * Border values that have a global utility class in `origam-utilities.css`:
  * `.origam--border-none`, `.origam--border-thin`, `.origam--border-thick`.
- */
+ ********************************************************/
 const UTILITY_BORDER: ReadonlySet<TBorderWidthKeyword> = new Set<TBorderWidthKeyword>([
     'none', 'thin', 'thick'
 ])
@@ -231,16 +233,22 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
                 classes.push(`${name}--border-${border}`)
             }
 
-            // Classes-first companion: when `border` is a width keyword
-            // ('none' | 'thin' | 'thick'), emit the matching utility
-            // class. Direction keywords (top/bottom/...) and free-form
-            // strings stay on the inline-style path.
+            /*********************************************************
+             * Width keyword
+             *
+             * @description
+             * Emits the matching utility class. Directions and free-form
+             * strings stay on the inline path.
+             ********************************************************/
             if (isUtilityBorder(border)) {
                 classes.push(`origam--border-${border}`)
             } else if (border === true) {
-                // Legacy boolean opt-in is treated as the default
-                // 'thin' utility — keeps single-state `<x border>` in
-                // sync with the global token.
+                /*********************************************************
+                 * Boolean border
+                 *
+                 * @description
+                 * `true` is the `thin` keyword.
+                 ********************************************************/
                 classes.push('origam--border-thin')
             }
         }
@@ -276,47 +284,47 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
                 })
             }
         } else if (typeof border === 'number') {
-            // A bare numeric width paints nothing: `border-style` defaults to
-            // `none`, so `border-width: 4px` alone is invisible. Mirror the
-            // string path's defaults (solid / currentColor) so a numeric border
-            // actually renders. The standalone `borderStyle` / `borderColor`
-            // props below still override these (pushed after).
+            /*********************************************************
+             * Numeric width
+             *
+             * @description
+             * ⛔ `border-style` defaults to `none`, so `border-width: 4px`
+             * alone paints nothing. Solid is the default here; the
+             * `borderStyle` prop below still overrides it, being pushed after.
+             ********************************************************/
             styles.push(`border-width: ${convertToUnit(border)}`)
             styles.push('border-style: solid')
         }
 
-        // Additive surface for the standalone `borderColor` / `borderStyle`
-        // props declared on `IBorderProps`. The Ref overload only carries
-        // the `border` shorthand value, so these are only consulted when
-        // `props` is the props object (not a Ref). Each is emitted only
-        // when the consumer supplied a non-empty value, so components that
-        // never pass them keep their existing output untouched.
+        /*********************************************************
+         * Standalone borderColor and borderStyle
+         *
+         * @description
+         * The Ref overload only carries the `border` shorthand, so these are
+         * read only when `props` is the props object. Each is emitted only
+         * when the consumer gave a value.
+         ********************************************************/
         if (!isRef(props)) {
             const {borderColor, borderStyle} = props
 
             if (!isEmpty(borderColor)) styles.push(`border-color: ${borderColor}`)
             if (!isEmpty(borderStyle)) styles.push(`border-style: ${borderStyle}`)
 
-            // Logical-axis width/style (bug: `borderBlock` / `borderInline`
-            // were declared on `IBorderProps` but never read here — a
-            // "half-implemented surface", same shape as the pre-#215 gap
-            // on the physical per-side props). Pushed AFTER the global
-            // `border` / `borderColor` / `borderStyle` declarations above,
-            // and BEFORE the physical per-side loop below, so a physical
-            // `borderTop` still wins over `borderBlock` for the top edge
-            // (specific beats general — see the precedence table above).
+            /*********************************************************
+             * Logical axis
+             *
+             * @description
+             * Pushed after the global declarations and before the physical
+             * sides, so `borderTop` wins over `borderBlock` for the top edge:
+             * specific beats general.
+             ********************************************************/
             BORDER_LOGICAL_AXIS_MAP.forEach(({axis, widthProp}) => {
                 const axisValue = props[widthProp]
 
                 if (typeof axisValue === 'number') {
-                    // Mirrors the global/per-side numeric defaulting: a bare
-                    // width alone paints nothing (`border-style` defaults to
-                    // `none`), so default to solid/currentColor.
                     styles.push(`border-${axis}-width: ${convertToUnit(axisValue)}`)
                     styles.push(`border-${axis}-style: solid`)
                 } else if (axisValue === true) {
-                    // Legacy boolean opt-in — same 'thin' design-token width
-                    // as the physical per-side boolean form.
                     styles.push(`border-${axis}-width: var(--origam-border__width---thin)`)
                     styles.push(`border-${axis}-style: solid`)
                 } else if (typeof axisValue === 'string' && axisValue !== '') {
@@ -356,12 +364,13 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
                 pushEdgeDeclarations(styles, side, props[widthProp], props[colorProp])
             })
 
-            // Per-side width/style/color (issue #215) — `borderTop` /
-            // `borderRight` / `borderBottom` / `borderLeft` were declared
-            // on `IBorderProps` but never read here. Pushed AFTER the
-            // global `border` / `borderColor` / `borderStyle` declarations
-            // above so a side-specific value always wins for that physical
-            // side (see the precedence note in the JSDoc above `useBorder`).
+            /*********************************************************
+             * Physical sides
+             *
+             * @description
+             * Pushed last, so a side-specific value always wins for its own
+             * side.
+             ********************************************************/
             BORDER_POSITION_MAP.forEach(({side, widthProp, colorProp}) => {
                 pushEdgeDeclarations(styles, side, props[widthProp], props[colorProp])
             })
