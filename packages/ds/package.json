@@ -132,6 +132,7 @@
     "guards:instance-types": "node scripts/guards/instance-types.mjs",
     "guards:naming": "node scripts/guards/file-naming.mjs",
     "guards:unconsumed-props": "node scripts/guards/unconsumed-props.mjs",
+    "guards:unrendered-slots": "node scripts/guards/unrendered-slots.mjs",
     "guards:emits-completeness": "node scripts/guards/emits-completeness.mjs",
     "guards:no-usedefaults": "node scripts/guards/no-usedefaults-in-components.mjs",
     "guards:token-var-channels": "node scripts/guards/token-var-channels.mjs",

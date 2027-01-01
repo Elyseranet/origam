@@ -10,8 +10,18 @@
 				v-for="item in items"
 				:key="item"
 		>
+			<span
+					v-if="slots['toolbar-item'] && !isLink(item)"
+					class="origam-rich-toolbar__item"
+					@mousedown.prevent
+			>
+				<slot
+						name="toolbar-item"
+						v-bind="itemSlotProps(item)"
+				/>
+			</span>
 			<origam-btn
-					v-if="!isLink(item)"
+					v-else-if="!isLink(item)"
 					size="small"
 					rounded="var(--origam-textarea-field__rich-toolbar-btn---border-radius, 4px)"
 					variant="text"
@@ -33,7 +43,18 @@
 					v-else
 					class="origam-rich-toolbar__link-host"
 			>
+				<span
+						v-if="slots['toolbar-item']"
+						class="origam-rich-toolbar__item"
+						@mousedown.prevent
+				>
+					<slot
+							name="toolbar-item"
+							v-bind="itemSlotProps(item)"
+					/>
+				</span>
 				<origam-btn
+						v-else
 						size="small"
 						rounded="var(--origam-textarea-field__rich-toolbar-btn---border-radius, 4px)"
 						variant="text"
@@ -111,7 +132,7 @@
 		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_UNDERLINE_ICON,
 		TEXTAREA_FIELD_RICH_TOOLBAR_LINK_VARIANT_ICON
 	} from '../../consts/TextareaField/textarea-field-rich-toolbar.const'
-	import { computed, nextTick, ref } from 'vue'
+	import { computed, nextTick, ref, useSlots } from 'vue'
 
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
@@ -133,6 +154,20 @@
 	const emit = defineEmits<ITextareaFieldRichToolbarEmits>()
 
 	defineSlots<ITextareaFieldRichToolbarSlots>()
+
+	const slots = useSlots()
+
+	const itemSlotProps = (command: TTextareaToolbarCommand) => ({
+		command,
+		label: labelFor(command),
+		icon: iconFor(command),
+		isActive: isActive(command),
+		onClick: () => {
+			if (props.disabled) return
+			if (isLink(command)) openLinkPopover()
+			else emit('format', command)
+		}
+	})
 
 	const {t} = useLocale()
 

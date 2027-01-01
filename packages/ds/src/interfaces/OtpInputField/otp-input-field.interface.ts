@@ -175,14 +175,14 @@ export interface IOtpInputFieldEmits extends ICommonsComponentEmits, IFocusEmits
  * @description
  * Slots of `<OrigamOtpInputField>`: those of the field and of the input.
  ********************************************************/
-export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default'> {
+export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default' | 'prepend' | 'append'> {
     /** Generic slot — no slot props. */
     default?: () => any
     /*********************************************************
      * field
      *
      * @description
-     * Replaces the input of a cell.
+     * Replaces all the cells.
      ********************************************************/
     field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any
 }

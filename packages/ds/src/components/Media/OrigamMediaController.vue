@@ -158,6 +158,16 @@
 								data-cy="origam-media-controller-config-btn"
 						/>
 					</template>
+
+					<template
+							v-if="slots.configExtra"
+							#append
+					>
+						<slot
+								name="configExtra"
+								v-bind="{closeMenu: closeConfigMenu}"
+						/>
+					</template>
 				</origam-menu>
 
 				<slot name="append-transport"/>
@@ -565,6 +575,10 @@
 
 		return items
 	})
+
+	function closeConfigMenu (): void {
+		configMenuOpen.value = false
+	}
 
 	function onConfigSelect (item: IConfigMenuItem): void {
 		if (!item) return

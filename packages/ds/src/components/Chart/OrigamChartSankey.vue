@@ -111,7 +111,10 @@
 								dominant-baseline="middle"
 								:data-cy="`origam-chart-sankey-label-${ node.name }`"
 						>
-							{{ node.name }}
+							<slot
+									name="node-label"
+									v-bind="{name: node.name, value: node.value, formatted: node.formatted, color: node.color, column: node.column}"
+							>{{ node.name }}</slot>
 						</text>
 					</template>
 				</g>

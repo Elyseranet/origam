@@ -64,10 +64,23 @@ export interface ITextareaFieldRichToolbarEmits {
  * ITextareaFieldRichToolbarSlots
  *
  * @description
- * `<OrigamTextareaFieldRichToolbar>` renders its own fixed button row
- * (plus the link popover) — no `<slot>` in its template.
+ * `#toolbar-item` replaces each button of the row; the link popover stays.
  ********************************************************/
-export interface ITextareaFieldRichToolbarSlots {}
+export interface ITextareaFieldRichToolbarSlots {
+    /*********************************************************
+     * toolbar-item
+     *
+     * @description
+     * Replaces one toolbar button. `icon` is the button's SVG path.
+     ********************************************************/
+    'toolbar-item'?: (data: {
+        command: TTextareaToolbarCommand
+        label: string
+        icon: string
+        isActive: boolean
+        onClick: () => void
+    }) => any
+}
 
 /**
  * Public payload exposed by the `#toolbar` slot of `OrigamTextareaField`.

@@ -64,7 +64,15 @@
       "source": "types"
     }
   ],
-  "slots": [],
+  "slots": [
+    {
+      "name": "toolbar-item",
+      "label": "toolbar-item",
+      "slotPropsType": "{ command: \"bold\" | \"link\" | \"underline\" | \"italic\" | \"list-bullet\" | \"list-ordered\" | \"heading-1\" | \"heading-2\" | \"heading-3\" | \"heading\" | \"code-inline\" | \"clear-format\"; label: string; icon: string; isActive: boolean; onClick: () => void; }",
+      "description": "toolbar-item",
+      "source": "types"
+    }
+  ],
   "snippets": [],
   "requiresParent": false
 }
