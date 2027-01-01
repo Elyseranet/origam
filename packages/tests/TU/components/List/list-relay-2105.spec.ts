@@ -6,6 +6,7 @@ import { mount } from '@vue/test-utils'
 import OrigamList from '@origam/components/List/OrigamList.vue'
 import OrigamListGroup from '@origam/components/List/OrigamListGroup.vue'
 import OrigamListItem from '@origam/components/List/OrigamListItem.vue'
+import { LIST_GROUP_CHEVRON_DOWN_ICON } from '@origam/consts/List/list-group.const'
 import { createOrigam } from '@origam/origam'
 
 const global = { plugins: [createOrigam()] }
@@ -49,7 +50,7 @@ describe('OrigamList relays expandIcon / collapseIcon', () => {
     })
 
     it('default chevron when unset', () => {
-        expect(icon(mountList({}, () => group()))).toContain('mdi-chevron-down')
+        expect(icon(mountList({}, () => group()))).toContain(LIST_GROUP_CHEVRON_DOWN_ICON)
     })
 })
 
