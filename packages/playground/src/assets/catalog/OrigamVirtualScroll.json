@@ -32,7 +32,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -75,7 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "height",
+      "description": "Height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -89,7 +89,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxHeight",
+      "description": "Maximum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -103,7 +103,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxWidth",
+      "description": "Maximum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -117,7 +117,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minHeight",
+      "description": "Minimum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -131,7 +131,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minWidth",
+      "description": "Minimum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -145,7 +145,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "width",
+      "description": "Width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -190,14 +190,14 @@
       "name": "item",
       "label": "item",
       "slotPropsType": "IVirtualScrollFallbackItemSlotProps",
-      "description": "item",
+      "description": "Renders each entry that has no `item.{index}` slot; receives `item` and\n`index`.",
       "source": "types"
     },
     {
       "name": "item.renderless",
       "label": "item.renderless",
       "slotPropsType": "IVirtualScrollRenderlessFallbackItemSlotProps",
-      "description": "item.renderless",
+      "description": "Renders an item without a wrapper element.",
       "source": "types"
     }
   ],

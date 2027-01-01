@@ -63,7 +63,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "ariaLabel",
+      "description": "Accessible name of the button that switches the colour format. Defaults to a\nlocalised label.",
       "source": "types"
     },
     {
@@ -74,7 +74,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {

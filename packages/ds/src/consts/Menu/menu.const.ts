@@ -19,7 +19,83 @@ export const ORIGAM_MENU_KEY: InjectionKey<IMenuProvide> = Symbol.for('origam:me
  * submenu.
  ********************************************************/
 export const MENU_ROW_ONLY_KEYS = [
-    'active', 'activeClass', 'exact', 'hover', 'hoverClass', 'href', 'link', 'replace', 'subtitle', 'tag', 'to'
+    /*********************************************************
+     * 'active'
+     *
+     * @description
+     * The active item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'active',
+    /*********************************************************
+     * 'activeClass'
+     *
+     * @description
+     * The activeClass item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'activeClass',
+    /*********************************************************
+     * 'exact'
+     *
+     * @description
+     * The exact item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'exact',
+    /*********************************************************
+     * 'hover'
+     *
+     * @description
+     * The hover item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'hover',
+    /*********************************************************
+     * 'hoverClass'
+     *
+     * @description
+     * The hoverClass item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'hoverClass',
+    /*********************************************************
+     * 'href'
+     *
+     * @description
+     * The href item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'href',
+    /*********************************************************
+     * 'link'
+     *
+     * @description
+     * The link item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'link',
+    /*********************************************************
+     * 'replace'
+     *
+     * @description
+     * The replace item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'replace',
+    /*********************************************************
+     * 'subtitle'
+     *
+     * @description
+     * The subtitle item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'subtitle',
+    /*********************************************************
+     * 'tag'
+     *
+     * @description
+     * The tag item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'tag',
+    /*********************************************************
+     * 'to'
+     *
+     * @description
+     * The to item key applies to the menu row only and is not passed to its submenu.
+     ********************************************************/
+    'to'
 ]
 
 /*********************************************************
@@ -30,8 +106,26 @@ export const MENU_ROW_ONLY_KEYS = [
  * not the menu activator.
  ********************************************************/
 export const MENU_WRAPPER_ARIA_RESET = {
+	/*********************************************************
+	 * 'aria-haspopup'
+	 *
+	 * @description
+	 * Removes aria-haspopup from a wrapper that is not the menu activator.
+	 ********************************************************/
 	'aria-haspopup': undefined,
+	/*********************************************************
+	 * 'aria-expanded'
+	 *
+	 * @description
+	 * Removes aria-expanded from a wrapper that is not the menu activator.
+	 ********************************************************/
 	'aria-expanded': undefined,
+	/*********************************************************
+	 * 'aria-owns'
+	 *
+	 * @description
+	 * Removes aria-owns from a wrapper that is not the menu activator.
+	 ********************************************************/
 	'aria-owns': undefined
 } as const
 

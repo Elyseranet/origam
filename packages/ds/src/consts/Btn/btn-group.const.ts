@@ -14,16 +14,58 @@ import type { TVariantPresets } from '../../types/Commons/variant-preset.type'
  * le bouton).
  ********************************************************/
 export const BTN_GROUP_VARIANT_PRESETS: TVariantPresets<TVariant, IBtnGroupProps> = {
+    /*********************************************************
+     * flat
+     *
+     * @description
+     * Props for a flat group: none.
+     ********************************************************/
     flat: {},
+    /*********************************************************
+     * text
+     *
+     * @description
+     * Props for a text group: transparent background.
+     ********************************************************/
     text: { bgColor: 'transparent' },
+    /*********************************************************
+     * elevated
+     *
+     * @description
+     * Props for an elevated group: button shadow.
+     ********************************************************/
     elevated: { elevation: 'var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md))' },
+    /*********************************************************
+     * tonal
+     *
+     * @description
+     * Props for a tonal group: soft overlay background.
+     ********************************************************/
     tonal: { bgColor: 'var(--origam-btn---background-color-tonal, var(--origam-color__surface---overlay))' },
+    /*********************************************************
+     * outlined
+     *
+     * @description
+     * Props for an outlined group: transparent background and a solid border.
+     ********************************************************/
     outlined: {
         bgColor: 'transparent',
         border: 'var(--origam-btn---border-width-outlined,1px) solid',
         borderColor: 'var(--origam-btn---border-color, currentColor)'
     },
+    /*********************************************************
+     * plain
+     *
+     * @description
+     * Props for a plain group: transparent background.
+     ********************************************************/
     plain: { bgColor: 'transparent' },
+    /*********************************************************
+     * ghost
+     *
+     * @description
+     * Props for a ghost group: translucent tinted background, border, glow shadow and backdrop blur.
+     ********************************************************/
     ghost: {
         bgColor: 'var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 12%, transparent))',
         border: 'var(--origam-btn---border-width-ghost,1px) solid',

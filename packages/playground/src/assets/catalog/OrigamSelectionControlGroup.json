@@ -139,7 +139,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "text",
-      "description": "items",
+      "description": "Entries exposed to the `default`, `item` and `item.{index}` slots.",
       "source": "types"
     },
     {
@@ -150,7 +150,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -194,7 +194,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -211,7 +211,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     },
     {
@@ -225,7 +225,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "ripple",
+      "description": "Ripple effect on press; an object adds a CSS class to the ripple.",
       "source": "types"
     }
   ],

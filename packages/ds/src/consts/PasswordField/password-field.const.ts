@@ -80,10 +80,40 @@ export const PASSWORD_STRENGTH_MAX_SCORE = 4
  * fall through to the wrong level.
  ********************************************************/
 export const PASSWORD_STRENGTH_LEVEL_BY_SCORE: Record<TPasswordStrengthScore, TPasswordStrengthLevel> = {
+    /*********************************************************
+     * 0
+     *
+     * @description
+     * A score of 0 is rated weak.
+     ********************************************************/
     0: PASSWORD_STRENGTH_LEVEL.WEAK,
+    /*********************************************************
+     * 1
+     *
+     * @description
+     * A score of 1 is rated weak.
+     ********************************************************/
     1: PASSWORD_STRENGTH_LEVEL.WEAK,
+    /*********************************************************
+     * 2
+     *
+     * @description
+     * A score of 2 is rated fair.
+     ********************************************************/
     2: PASSWORD_STRENGTH_LEVEL.FAIR,
+    /*********************************************************
+     * 3
+     *
+     * @description
+     * A score of 3 is rated good.
+     ********************************************************/
     3: PASSWORD_STRENGTH_LEVEL.GOOD,
+    /*********************************************************
+     * 4
+     *
+     * @description
+     * A score of 4 is rated strong.
+     ********************************************************/
     4: PASSWORD_STRENGTH_LEVEL.STRONG
 }
 
@@ -110,6 +140,12 @@ export const PASSWORD_STRENGTH_LEVEL_BY_SCORE: Record<TPasswordStrengthScore, TP
  * per the global CLAUDE.md "Constants ONLY in `src/consts/`" rule.
  ********************************************************/
 export const DEFAULT_PASSWORD_REQUIREMENTS: IPasswordRequirement[] = [
+    /*********************************************************
+     * min-length
+     *
+     * @description
+     * At least the minimum number of characters.
+     ********************************************************/
     {
         id: 'min-length',
         label: '',
@@ -117,18 +153,36 @@ export const DEFAULT_PASSWORD_REQUIREMENTS: IPasswordRequirement[] = [
         labelParams: {count: PASSWORD_MIN_LENGTH},
         test: (v: string) => (v ?? '').length >= PASSWORD_MIN_LENGTH
     },
+    /*********************************************************
+     * uppercase
+     *
+     * @description
+     * At least one uppercase letter.
+     ********************************************************/
     {
         id: 'uppercase',
         label: '',
         labelKey: 'origam.password_field.requirement_uppercase',
         test: (v: string) => PASSWORD_PATTERN_UPPERCASE.test(v ?? '')
     },
+    /*********************************************************
+     * number
+     *
+     * @description
+     * At least one digit.
+     ********************************************************/
     {
         id: 'number',
         label: '',
         labelKey: 'origam.password_field.requirement_number',
         test: (v: string) => PASSWORD_PATTERN_DIGIT.test(v ?? '')
     },
+    /*********************************************************
+     * special
+     *
+     * @description
+     * At least one special character.
+     ********************************************************/
     {
         id: 'special',
         label: '',
@@ -179,6 +233,12 @@ export const REQUIREMENT_MIN_LENGTH = (length: number) => ({
 
 export const REQUIREMENT_TINY = {
     key: 'tiny',
+    /*********************************************************
+     * messageKey
+     *
+     * @description
+     * Translation key of the lowercase letter validation message.
+     ********************************************************/
     messageKey: 'origam.password_field.message_tiny',
     icon: 'a',
     reg: /(?=.*[a-z])/
@@ -186,6 +246,12 @@ export const REQUIREMENT_TINY = {
 
 export const REQUIREMENT_UPPERCASE = {
     key: 'uppercase',
+    /*********************************************************
+     * messageKey
+     *
+     * @description
+     * Translation key of the uppercase letter validation message.
+     ********************************************************/
     messageKey: 'origam.password_field.message_uppercase',
     icon: 'A',
     reg: /(?=.*[A-Z])/
@@ -193,13 +259,31 @@ export const REQUIREMENT_UPPERCASE = {
 
 export const REQUIREMENT_NUMBER = {
     key: 'number',
+    /*********************************************************
+     * messageKey
+     *
+     * @description
+     * Translation key of the digit validation message.
+     ********************************************************/
     messageKey: 'origam.password_field.message_number',
     icon: '1',
+    /*********************************************************
+     * reg
+     *
+     * @description
+     * Matches a value containing a digit.
+     ********************************************************/
     reg: /(?=.*\d)/
 } as const
 
 export const REQUIREMENT_SPECIAL = {
     key: 'special',
+    /*********************************************************
+     * messageKey
+     *
+     * @description
+     * Translation key of the special character validation message.
+     ********************************************************/
     messageKey: 'origam.password_field.message_special',
     icon: '@',
     reg: /(?=.*[^a-zA-Z0-9\s])/

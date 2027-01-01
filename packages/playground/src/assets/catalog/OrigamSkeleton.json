@@ -19,7 +19,7 @@
         "pill"
       ],
       "control": "select",
-      "description": "shape",
+      "description": "Shape of the placeholder. `circular` is always a circle and ignores the\nradius props.",
       "source": "types"
     },
     {
@@ -46,7 +46,7 @@
         "none"
       ],
       "control": "select",
-      "description": "animation",
+      "description": "How the placeholder moves: `pulse` (default — an opacity breath),\n`wave` (a shimmer sweeping across) or `none`. Left unset, a block\nfollows the `<OrigamSkeletonGroup>` it sits in, and falls back to\n`pulse` outside any group.\nEvery animation stops after a finite number of loops\n(`--origam-skeleton---animation-iterations`, ~10 s) and is switched\noff under `prefers-reduced-motion: reduce` (WCAG 2.2.2).",
       "source": "types"
     },
     {
@@ -58,7 +58,7 @@
       "defaultValue": "origam.loading",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "label",
+      "description": "Accessible label announced on a STANDALONE placeholder\n(`role=\"status\"` + `aria-label`). Carries a LOCALE KEY, not final\ntext — it is resolved through the DS `t()` mechanism, so it follows\nthe active locale out of the box. Defaults to `'origam.loading'`, the\nshared key also used by Progress / Video / Audio / Switch for this\nsame announcement.\nA raw string that matches no key is returned unchanged, so\n`label=\"Loading your invoices\"` still works for consumers who prefer\nto translate on their side.\nIgnored inside an `<OrigamSkeletonGroup>`: the group owns the one\nannouncement and its blocks are `aria-hidden`.",
       "source": "types"
     },
     {
@@ -69,7 +69,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -113,7 +113,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -139,7 +139,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "size",
+      "description": "Size of the component: `x-small`, `small`, `default`, `large`, `x-large`, or a\nnumber of pixels.",
       "source": "types"
     },
     {
@@ -229,7 +229,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartStart",
+      "description": "Radius of the block-start, inline-start corner: top left in left-to-right text.\nThe name reads block then inline. Overrides `rounded`; `roundedTopLeft`\noverrides it.",
       "source": "types"
     },
     {
@@ -244,7 +244,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartEnd",
+      "description": "Radius of the block-start, inline-end corner: top right in left-to-right text.\nOverrides `rounded`; `roundedTopRight` overrides it.",
       "source": "types"
     },
     {
@@ -259,7 +259,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndStart",
+      "description": "Radius of the block-end, inline-start corner: bottom left in left-to-right text.\nOverrides `rounded`; `roundedBottomLeft` overrides it.",
       "source": "types"
     },
     {
@@ -274,7 +274,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndEnd",
+      "description": "Radius of the block-end, inline-end corner: bottom right in left-to-right text.\nOverrides `rounded`; `roundedBottomRight` overrides it.",
       "source": "types"
     },
     {
@@ -288,7 +288,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "height",
+      "description": "Height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -302,7 +302,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxHeight",
+      "description": "Maximum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -316,7 +316,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxWidth",
+      "description": "Maximum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -330,7 +330,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minHeight",
+      "description": "Minimum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -344,7 +344,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minWidth",
+      "description": "Minimum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -358,7 +358,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "width",
+      "description": "Width: a number in pixels or any CSS value.",
       "source": "types"
     }
   ],

@@ -24,7 +24,14 @@ export type TCodeLang = `${CODE_LANG}`
  * `TAnyString` stops the union collapsing to plain `string` and
  * avoids the empty-object intersection Sonar flags.
  ********************************************************/
-export type TCodeLangOpen = TCodeLang | TAnyString
+export type TCodeLangOpen = TCodeLang |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Any other language name.
+     ********************************************************/
+    TAnyString
 
 /*********************************************************
  * TCodeTheme

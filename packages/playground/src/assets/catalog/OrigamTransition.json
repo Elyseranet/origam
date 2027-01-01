@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Turns the transition off.",
       "source": "types"
     },
     {
@@ -27,7 +27,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "text",
-      "description": "transition",
+      "description": "Transition of the component: `false` disables it, a string names a CSS\ntransition, an object picks a component and its props.",
       "source": "types"
     },
     {
@@ -38,7 +38,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "name",
+      "description": "Name of the Vue transition, which prefixes its CSS classes.",
       "source": "types"
     },
     {
@@ -54,7 +54,7 @@
         "default"
       ],
       "control": "select",
-      "description": "mode",
+      "description": "Vue transition mode (`in-out`, `out-in`); ignored with `group`.",
       "source": "types"
     }
   ],
@@ -64,7 +64,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Element that is transitioned.",
       "source": "types"
     }
   ],

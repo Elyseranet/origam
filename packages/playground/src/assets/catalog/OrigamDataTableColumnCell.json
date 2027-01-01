@@ -13,7 +13,7 @@
       "defaultValue": "start",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "align",
+      "description": "Horizontal alignment of the cell content: `start` (default), `end` or\n`center`.",
       "source": "types"
     },
     {
@@ -24,7 +24,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "fixed",
+      "description": "Pins the cell so it stays visible during horizontal scrolling.",
       "source": "types"
     },
     {
@@ -38,7 +38,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fixedOffset",
+      "description": "Left offset of a pinned cell.",
       "source": "types"
     },
     {
@@ -49,7 +49,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "lastFixed",
+      "description": "Draws the separator border after the last pinned column.",
       "source": "types"
     },
     {
@@ -60,7 +60,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "nowrap",
+      "description": "Keeps the cell content on one line and truncates it with an ellipsis.",
       "source": "types"
     },
     {
@@ -71,7 +71,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -112,7 +112,7 @@
       "defaultValue": "td",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -126,7 +126,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "height",
+      "description": "Height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -140,7 +140,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxHeight",
+      "description": "Maximum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -154,7 +154,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "maxWidth",
+      "description": "Maximum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -168,7 +168,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minHeight",
+      "description": "Minimum height: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -182,7 +182,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "minWidth",
+      "description": "Minimum width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -196,7 +196,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "width",
+      "description": "Width: a number in pixels or any CSS value.",
       "source": "types"
     },
     {
@@ -316,7 +316,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-side padding — rung 3 (issue #1013)",
+      "description": "One WRITING-MODE-RELATIVE edge each. They emit the native logical\nlonghands (`padding-inline-start`, …), so the browser flips them\nunder RTL and in vertical writing modes for you.\n`paddingInlineStart` — left in LTR, **right in RTL**.\n`paddingInlineEnd` — right in LTR, **left in RTL**.\n`paddingBlockStart` — top in horizontal-tb.\n`paddingBlockEnd` — bottom in horizontal-tb.\nSame vocabulary as `padding` (`16`, `\"4\"`, `\"8px\"`, `\"var(…)\"`,\n`\"calc(…)\"`). Each overrides `padding` and its axis prop for the one\nedge it targets, and is in turn beaten by the matching PHYSICAL prop\n(`paddingLeft` & co) — see the precedence note above.\nPrefer these over the physical four whenever the value is a\nreading-order offset — an indent, a gutter beside an accent rule —\nrather than a genuinely physical one.",
       "source": "types"
     },
     {
@@ -331,7 +331,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingInlineEnd",
+      "description": "Padding of the inline-end side: right in left-to-right text, left in\nright-to-left. Overrides `padding` and `paddingInline`; `paddingRight` overrides\nit.",
       "source": "types"
     },
     {
@@ -346,7 +346,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingBlockStart",
+      "description": "Padding of the block-start side (top in horizontal writing). Overrides `padding`\nand `paddingBlock`; `paddingTop` overrides it.",
       "source": "types"
     },
     {
@@ -361,7 +361,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingBlockEnd",
+      "description": "Padding of the block-end side (bottom in horizontal writing). Overrides\n`padding` and `paddingBlock`; `paddingBottom` overrides it.",
       "source": "types"
     }
   ],
@@ -371,7 +371,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Content of the cell.",
       "source": "types"
     }
   ],

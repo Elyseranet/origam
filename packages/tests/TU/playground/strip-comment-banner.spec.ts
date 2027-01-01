@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { describeTypes, stripCommentBanner } from '../../../playground/scripts/lib/definition.mjs'
+import { describeTypes, jsDocText, stripCommentBanner } from '../../../playground/scripts/lib/definition.mjs'
 
 describe('stripCommentBanner (#1829)', () => {
     it('drops the star-run banner line and keeps the real JSDoc', () => {
@@ -23,5 +23,16 @@ describe('stripCommentBanner (#1829)', () => {
 
     it('is applied by describeTypes', () => {
         expect(describeTypes({ tsType: 'string', options: null, description: '*****\nfoo' }, {}).description).toBe('foo')
+    })
+})
+
+describe('jsDocText (#1687)', () => {
+    it('takes the @description of a titled block, not the title', () => {
+        expect(jsDocText({ description: '*****\ncolor', tags: [{ name: 'description', text: 'Color of the component.\n*****' }] })).toBe('Color of the component.')
+    })
+
+    it('keeps the plain description without a tag, and null without anything', () => {
+        expect(jsDocText({ description: 'Bottom-right corner only.', tags: [] })).toBe('Bottom-right corner only.')
+        expect(jsDocText({ description: '' })).toBeNull()
     })
 })

@@ -21,21 +21,51 @@ import type { TVariantPresets } from '../../types/Commons/variant-preset.type'
  * theme, so the small size is carried by `fontSize`.
  ********************************************************/
 export const CHIP_VARIANT_PRESETS: TVariantPresets<TChipVariant, IChipProps> = {
+    /*********************************************************
+     * flat
+     *
+     * @description
+     * Props for a flat chip: transparent border.
+     ********************************************************/
     flat: {
         borderColor: 'transparent'
     },
+    /*********************************************************
+     * tonal
+     *
+     * @description
+     * Props for a tonal chip: tonal colors and a transparent border.
+     ********************************************************/
     tonal: {
         tonal: true,
         borderColor: 'transparent'
     },
+    /*********************************************************
+     * outlined
+     *
+     * @description
+     * Props for an outlined chip: transparent background and a solid border.
+     ********************************************************/
     outlined: {
         bgColor: 'var(--origam-chip--outlined---background-color, transparent)',
         border: 'var(--origam-chip---border-width-outlined,1px) solid'
     },
+    /*********************************************************
+     * text
+     *
+     * @description
+     * Props for a text chip: transparent background and border.
+     ********************************************************/
     text: {
         bgColor: 'transparent',
         borderColor: 'transparent'
     },
+    /*********************************************************
+     * status
+     *
+     * @description
+     * Props for a status chip: small uppercase monospace text with wide letter spacing.
+     ********************************************************/
     status: {
         fontFamily: 'var(--origam-font__family---mono, monospace)',
         fontSize: 'var(--origam-chip---font-size-xs, 0.625rem)',

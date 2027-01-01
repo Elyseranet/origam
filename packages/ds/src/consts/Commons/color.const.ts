@@ -47,11 +47,47 @@ export const CSS_NAMED_COLORS = new Set([
 ])
 
 export const COLOR_MAPPERS = {
+    /*********************************************************
+     * rgb
+     *
+     * @description
+     * Builds an RGB color from red, green, blue and alpha.
+     ********************************************************/
     rgb: (r: number, g: number, b: number, a?: number) => ({r, g, b, a}),
+    /*********************************************************
+     * rgba
+     *
+     * @description
+     * Builds an RGB color from red, green, blue and alpha.
+     ********************************************************/
     rgba: (r: number, g: number, b: number, a?: number) => ({r, g, b, a}),
+    /*********************************************************
+     * hsl
+     *
+     * @description
+     * Converts hue, saturation, lightness and alpha to RGB.
+     ********************************************************/
     hsl: (h: number, s: number, l: number, a?: number) => HSLtoRGB({h, s, l, a}),
+    /*********************************************************
+     * hsla
+     *
+     * @description
+     * Converts hue, saturation, lightness and alpha to RGB.
+     ********************************************************/
     hsla: (h: number, s: number, l: number, a?: number) => HSLtoRGB({h, s, l, a}),
+    /*********************************************************
+     * hsv
+     *
+     * @description
+     * Converts hue, saturation, value and alpha to RGB.
+     ********************************************************/
     hsv: (h: number, s: number, v: number, a?: number) => HSVtoRGB({h, s, v, a}),
+    /*********************************************************
+     * hsva
+     *
+     * @description
+     * Converts hue, saturation, value and alpha to RGB.
+     ********************************************************/
     hsva: (h: number, s: number, v: number, a?: number) => HSVtoRGB({h, s, v, a})
 }
 
@@ -120,31 +156,67 @@ export const COLOR_UTILITY_INTENTS: ReadonlySet<string> = new Set(
  * intents have no `bgSubtle` rung and keep their normal surface.
  ********************************************************/
 export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {
+    /*********************************************************
+     * primary
+     *
+     * @description
+     * Soft background, text and border colors of the primary intent.
+     ********************************************************/
     primary: {
         bg: 'var(--origam-color__action--primary---bgSubtle)',
         fg: 'var(--origam-color__action--primary---fgSubtle)',
         border: 'var(--origam-color__action--primary---fgSubtle)'
     },
+    /*********************************************************
+     * accent
+     *
+     * @description
+     * Soft background, text and border colors of the accent intent.
+     ********************************************************/
     accent: {
         bg: 'var(--origam-color__action--accent---bgSubtle)',
         fg: 'var(--origam-color__action--accent---fgSubtle)',
         border: 'var(--origam-color__action--accent---fgSubtle)'
     },
+    /*********************************************************
+     * success
+     *
+     * @description
+     * Soft background, text and border colors of the success intent.
+     ********************************************************/
     success: {
         bg: 'var(--origam-color__feedback--success---bgSubtle)',
         fg: 'var(--origam-color__feedback--success---fgSubtle)',
         border: 'var(--origam-color__feedback--success---border)'
     },
+    /*********************************************************
+     * warning
+     *
+     * @description
+     * Soft background, text and border colors of the warning intent.
+     ********************************************************/
     warning: {
         bg: 'var(--origam-color__feedback--warning---bgSubtle)',
         fg: 'var(--origam-color__feedback--warning---fgSubtle)',
         border: 'var(--origam-color__feedback--warning---border)'
     },
+    /*********************************************************
+     * danger
+     *
+     * @description
+     * Soft background, text and border colors of the danger intent.
+     ********************************************************/
     danger: {
         bg: 'var(--origam-color__feedback--danger---bgSubtle)',
         fg: 'var(--origam-color__feedback--danger---fgSubtle)',
         border: 'var(--origam-color__feedback--danger---border)'
     },
+    /*********************************************************
+     * info
+     *
+     * @description
+     * Soft background, text and border colors of the info intent.
+     ********************************************************/
     info: {
         bg: 'var(--origam-color__feedback--info---bgSubtle)',
         fg: 'var(--origam-color__feedback--info---fgSubtle)',

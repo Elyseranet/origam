@@ -73,7 +73,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "loading",
+      "description": "Shows a loading state: `true` for an indeterminate one, a number from 0 to 100\nfor progress, or an object choosing the `type` (line, circular or skeleton) and\nits props.",
       "source": "types"
     },
     {
@@ -85,7 +85,7 @@
       "defaultValue": "origam.data_iterator.loading_text",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "loadingText",
+      "description": "Accessible label of the loading indicator.",
       "source": "types"
     },
     {
@@ -96,7 +96,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -111,7 +111,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -122,7 +122,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "mobileBreakpoint",
+      "description": "Width below which the component uses its mobile layout: a number of pixels or a\nbreakpoint name. Defaults to the application setting.",
       "source": "types"
     }
   ],
@@ -145,49 +145,49 @@
       "name": "loading",
       "label": "loading",
       "slotPropsType": "any",
-      "description": "loading",
+      "description": "Replaces the loading row.",
       "source": "types"
     },
     {
       "name": "no-data",
       "label": "no-data",
       "slotPropsType": "any",
-      "description": "no-data",
+      "description": "Content shown when there is no row.",
       "source": "types"
     },
     {
       "name": "group-header",
       "label": "group-header",
       "slotPropsType": "IDataTableGroupHeaderSlot<IDataTableGroup<any>>",
-      "description": "group-header",
+      "description": "Replaces the header row of a group.",
       "source": "types"
     },
     {
       "name": "item",
       "label": "item",
       "slotPropsType": "IDataTableItemSlot<any>",
-      "description": "item",
+      "description": "Replaces a whole data row; the content must be a `<tr>`.",
       "source": "types"
     },
     {
       "name": "expanded-row",
       "label": "expanded-row",
       "slotPropsType": "IDataTableItemBaseSlot<any>",
-      "description": "expanded-row",
+      "description": "Content of an expanded row.",
       "source": "types"
     },
     {
       "name": "data-table-group",
       "label": "data-table-group",
       "slotPropsType": "IDataTableGroupHeaderRowGroupSlot<IDataTableGroup<any>>",
-      "description": "data-table-group",
+      "description": "Replaces the expand toggle of a group header row.",
       "source": "types"
     },
     {
       "name": "data-table-select",
       "label": "data-table-select",
       "slotPropsType": "IDataTableGroupHeaderRowSelectSlot",
-      "description": "data-table-select",
+      "description": "Replaces the select-all checkbox of a group header row.",
       "source": "types"
     }
   ],

@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "header",
+      "description": "Text of the header.",
       "source": "types"
     },
     {
@@ -33,7 +33,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -77,7 +77,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -88,7 +88,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendAvatar",
+      "description": "Image of an avatar shown after the content.",
       "source": "types"
     },
     {
@@ -104,7 +104,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendIcon",
+      "description": "Icon shown after the content.",
       "source": "types"
     },
     {
@@ -115,7 +115,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependAvatar",
+      "description": "Image of an avatar shown before the content.",
       "source": "types"
     },
     {
@@ -131,7 +131,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependIcon",
+      "description": "Icon shown before the content.",
       "source": "types"
     },
     {
@@ -142,7 +142,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependAriaLabel",
+      "description": "Accessible name of the prepended icon or avatar.",
       "source": "types"
     },
     {
@@ -153,7 +153,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendAriaLabel",
+      "description": "Accessible name of the appended icon or avatar.",
       "source": "types"
     },
     {
@@ -169,7 +169,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     }
   ],
@@ -186,19 +186,21 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Replaces the header text.",
       "source": "types"
     },
     {
       "name": "prepend",
       "label": "prepend",
       "slotPropsType": "any",
+      "description": "Content before the component.",
       "source": "types"
     },
     {
       "name": "append",
       "label": "append",
       "slotPropsType": "any",
+      "description": "Content after the component.",
       "source": "types"
     }
   ],

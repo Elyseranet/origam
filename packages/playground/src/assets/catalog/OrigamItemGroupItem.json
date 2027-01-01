@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -53,7 +53,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -64,7 +64,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "value",
+      "description": "Value of the item in the group `v-model`.",
       "source": "types"
     },
     {
@@ -75,7 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Prevents the item from being selected.",
       "source": "types"
     },
     {
@@ -86,7 +86,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "selectedClass",
+      "description": "CSS class put on the item when it is selected.",
       "source": "types"
     }
   ],
@@ -103,7 +103,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "IItemGroupItemSlotProps",
-      "description": "default",
+      "description": "Content of the item; receives its selection state and actions.",
       "source": "types"
     }
   ],

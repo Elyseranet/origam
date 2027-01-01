@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
-      "description": "modelValue",
+      "description": "One entry per occurrence.",
       "source": "types"
     },
     {
@@ -24,7 +24,7 @@
       "defaultValue": 0,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "min",
+      "description": "Minimum number of occurrences. The model is filled up to it with new items.",
       "source": "types"
     },
     {
@@ -35,7 +35,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "max",
+      "description": "Maximum number of occurrences. Adding is disabled once reached; extra entries\nare kept.",
       "source": "types"
     },
     {
@@ -46,7 +46,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "addLabel",
+      "description": "Text of the add button. Defaults to a localised label.",
       "source": "types"
     },
     {
@@ -57,7 +57,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "removeLabel",
+      "description": "Text of the remove buttons. Defaults to a localised label.",
       "source": "types"
     },
     {
@@ -68,7 +68,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "itemLabel",
+      "description": "Noun used to name each group: `Address` gives `Address 2`.",
       "source": "types"
     },
     {
@@ -79,7 +79,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "itemFactory",
+      "description": "Returns the value of a new occurrence. Without it, an empty object is added.",
       "source": "types"
     },
     {
@@ -90,7 +90,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -130,7 +130,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Disables every field of the form.",
       "source": "types"
     },
     {
@@ -141,7 +141,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "readonly",
+      "description": "Makes every field of the form read-only.",
       "source": "types"
     }
   ],
@@ -158,21 +158,21 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "{ index: number; item: unknown; remove: () => void; update: (value: unknown) => void; disabled: boolean; readonly: boolean; }",
-      "description": "default",
+      "description": "Fields of one occurrence. Receives its index and value, `remove` and `update`\nfunctions, and the `disabled` and `readonly` states.",
       "source": "types"
     },
     {
       "name": "actions",
       "label": "actions",
       "slotPropsType": "{ add: () => void; canAdd: boolean; }",
-      "description": "actions",
+      "description": "Replaces the add button. Receives `add` and `canAdd`.",
       "source": "types"
     },
     {
       "name": "item-actions",
       "label": "item-actions",
       "slotPropsType": "{ index: number; remove: () => void; canRemove: boolean; }",
-      "description": "item-actions",
+      "description": "Replaces the remove button of one occurrence. Receives its index, `remove` and\n`canRemove`.",
       "source": "types"
     }
   ],

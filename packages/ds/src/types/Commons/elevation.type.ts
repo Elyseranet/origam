@@ -9,4 +9,18 @@
  * A loose `number | string` on purpose: `useElevation` tells the three
  * shapes apart at runtime.
  ********************************************************/
-export type TElevation = number | string
+export type TElevation =
+    /*********************************************************
+     * number
+     *
+     * @description
+     * An elevation level from 0 to 24.
+     ********************************************************/
+    number |
+    /*********************************************************
+     * string
+     *
+     * @description
+     * A shadow step name or CSS box-shadow value.
+     ********************************************************/
+    string

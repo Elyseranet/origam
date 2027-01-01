@@ -149,7 +149,19 @@ export interface IAdjacentEmits {
 
 /** Slot signatures for adjacent prepend/append content. */
 export interface IAdjacentSlots {
+    /*********************************************************
+     * prepend
+     *
+     * @description
+     * Content before the component.
+     ********************************************************/
     prepend?: () => any
+    /*********************************************************
+     * append
+     *
+     * @description
+     * Content after the component.
+     ********************************************************/
     append?: () => any
 }
 
@@ -184,7 +196,25 @@ export interface IAdjacentInnerEmits {
 
 /** Slot signatures for inner adjacent content (renders inside the input). */
 export interface IAdjacentInnerSlots {
+    /*********************************************************
+     * prependInner
+     *
+     * @description
+     * Content inside the field, before the value.
+     ********************************************************/
     prependInner?: () => any
+    /*********************************************************
+     * appendInner
+     *
+     * @description
+     * Content inside the field, after the value.
+     ********************************************************/
     appendInner?: () => any
+    /*********************************************************
+     * clear
+     *
+     * @description
+     * Content of the control that clears the value.
+     ********************************************************/
     clear?: () => any
 }
