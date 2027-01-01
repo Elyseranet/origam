@@ -53,9 +53,23 @@ export type TInnerVal<T> = T extends Array<any> ? Readonly<T> : T
  * @description
  * How to read a value from a list item: a key (dot notation reaches nested objects), an array of keys walked
  * level by level, a function, or a boolean.
+ * @value readonly (string | number)[] :: Path of keys followed through the item.
+ * @value (item: T, fallback?: any) => any :: Function that reads the value from the item.
  ********************************************************/
 export type TSelectItemKey<T = Record<string, any>> =
+    /*********************************************************
+     * boolean
+     *
+     * @description
+     * true returns the item itself; false returns the fallback.
+     ********************************************************/
     | boolean | null | undefined // Ignored
+    /*********************************************************
+     * string
+     *
+     * @description
+     * Property key of the item; dot notation reaches nested objects.
+     ********************************************************/
     | string // Lookup by key, can use dot notation for nested objects
     | Readonly<Array<(string | number)>> // Nested lookup by key, each array item is a key in the next level
     | ((item: T, fallback?: any) => any)
@@ -77,7 +91,14 @@ export type TMaybePick<
  * @description
  * Which element to focus: next, previous, first, last, or an index.
  ********************************************************/
-export type TFocusLocation = `${FOCUS_LOCATION}` | number
+export type TFocusLocation = `${FOCUS_LOCATION}` |
+    /*********************************************************
+     * number
+     *
+     * @description
+     * Index of the element to focus.
+     ********************************************************/
+    number
 
 /*********************************************************
  * TTemplateRef
@@ -141,5 +162,17 @@ export type TFn = () => void
  * Value of the plugin's `autoImport` option: a boolean or an options object.
  ********************************************************/
 export type TOrigamPluginOptionsImport =
+    /*********************************************************
+     * boolean
+     *
+     * @description
+     * Turns automatic import on or off.
+     ********************************************************/
     | boolean
+    /*********************************************************
+     * IOrigamPluginOptionsObject
+     *
+     * @description
+     * Automatic import with options.
+     ********************************************************/
     | IOrigamPluginOptionsObject

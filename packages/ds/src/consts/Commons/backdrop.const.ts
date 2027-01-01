@@ -11,10 +11,40 @@
  * in the codebase rather than a doubling scale, hence `sm` is `6px`.
  ********************************************************/
 export const BACKDROP_BLUR_RUNG_VARS: Readonly<Record<string, string>> = {
+    /*********************************************************
+     * xs
+     *
+     * @description
+     * CSS value of the extra small backdrop blur step.
+     ********************************************************/
     xs: 'var(--origam-blur---xs, 4px)',
+    /*********************************************************
+     * sm
+     *
+     * @description
+     * CSS value of the small backdrop blur step.
+     ********************************************************/
     sm: 'var(--origam-blur---sm, 6px)',
+    /*********************************************************
+     * md
+     *
+     * @description
+     * CSS value of the medium backdrop blur step.
+     ********************************************************/
     md: 'var(--origam-blur---md, 8px)',
+    /*********************************************************
+     * lg
+     *
+     * @description
+     * CSS value of the large backdrop blur step.
+     ********************************************************/
     lg: 'var(--origam-blur---lg, 16px)',
+    /*********************************************************
+     * xl
+     *
+     * @description
+     * CSS value of the extra large backdrop blur step.
+     ********************************************************/
     xl: 'var(--origam-blur---xl, 24px)'
 }
 

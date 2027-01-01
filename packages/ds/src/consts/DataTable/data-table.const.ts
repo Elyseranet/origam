@@ -111,12 +111,54 @@ export const DATA_TABLE_PAGINATION_MISSING_ERROR = 'Missing pagination!'
  * into its `$slots`.
  ********************************************************/
 export const DATA_TABLE_ROWS_SLOT_NAMES = [
+    /*********************************************************
+     * 'loading'
+     *
+     * @description
+     * The loading slot, forwarded by the data table to its rows.
+     ********************************************************/
     'loading',
+    /*********************************************************
+     * 'no-data'
+     *
+     * @description
+     * The no-data slot, forwarded by the data table to its rows.
+     ********************************************************/
     'no-data',
+    /*********************************************************
+     * 'item'
+     *
+     * @description
+     * The item slot, forwarded by the data table to its rows.
+     ********************************************************/
     'item',
+    /*********************************************************
+     * 'group-header'
+     *
+     * @description
+     * The group-header slot, forwarded by the data table to its rows.
+     ********************************************************/
     'group-header',
+    /*********************************************************
+     * 'expanded-row'
+     *
+     * @description
+     * The expanded-row slot, forwarded by the data table to its rows.
+     ********************************************************/
     'expanded-row',
+    /*********************************************************
+     * 'data-table-group'
+     *
+     * @description
+     * The data-table-group slot, forwarded by the data table to its rows.
+     ********************************************************/
     'data-table-group',
+    /*********************************************************
+     * 'data-table-select'
+     *
+     * @description
+     * The data-table-select slot, forwarded by the data table to its rows.
+     ********************************************************/
     'data-table-select'
 ] as const
 
@@ -150,7 +192,19 @@ export const DATA_TABLE_HEADER_SLOT_PREFIX = 'header.'
  * exist.
  ********************************************************/
 export const DATA_TABLE_RESERVED_HEADER_SLOT_NAMES = [
+    /*********************************************************
+     * 'header.mobile'
+     *
+     * @description
+     * The header.mobile slot addresses the table headers, not a column named mobile.
+     ********************************************************/
     'header.mobile',
+    /*********************************************************
+     * 'header.loader'
+     *
+     * @description
+     * The header.loader slot addresses the table headers, not a column named loader.
+     ********************************************************/
     'header.loader'
 ] as const
 

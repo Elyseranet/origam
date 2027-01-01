@@ -31,4 +31,18 @@ export type TCommandPaletteFilterFn = (commands: ReadonlyArray<ICommand>, query:
  * Value of the `filter` prop: `true` for the built-in fuzzy match, `false` to
  * show `commands` as provided, or your own filter function.
  ********************************************************/
-export type TCommandPaletteFilter = boolean | TCommandPaletteFilterFn
+export type TCommandPaletteFilter =
+    /*********************************************************
+     * boolean
+     *
+     * @description
+     * true uses the built-in fuzzy filter; false shows the commands as given.
+     ********************************************************/
+    boolean |
+    /*********************************************************
+     * TCommandPaletteFilterFn
+     *
+     * @description
+     * Custom function that returns the commands to show.
+     ********************************************************/
+    TCommandPaletteFilterFn

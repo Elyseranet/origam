@@ -44,14 +44,32 @@ import type { TKbdVariant } from '../../types/Kbd/kbd.type'
  * nothing, and the `elevation` channel cannot emit the keyword.
  ********************************************************/
 export const KBD_VARIANT_PRESETS: TVariantPresets<TKbdVariant, IKbdProps> = {
+    /*********************************************************
+     * outlined
+     *
+     * @description
+     * Props for an outlined key: raised background and a key-like shadow.
+     ********************************************************/
     outlined: {
         bgColor: 'var(--origam-kbd--outlined---background-color, var(--origam-color__surface---raised, #fff))',
         elevation: '0 1px 0 0 color-mix(in srgb, currentColor 12%, transparent), inset 0 1px 0 0 color-mix(in srgb, white 50%, transparent)'
     },
+    /*********************************************************
+     * filled
+     *
+     * @description
+     * Props for a filled key: overlay background and a soft shadow.
+     ********************************************************/
     filled: {
         bgColor: 'var(--origam-kbd__filled---background-color, var(--origam-color__surface---overlay, #f5f5f5))',
         elevation: '0 1px 2px 0 color-mix(in srgb, currentColor 18%, transparent), inset 0 1px 0 0 color-mix(in srgb, white 60%, transparent)'
     },
+    /*********************************************************
+     * tonal
+     *
+     * @description
+     * Props for a tonal key: light tint, no border and no shadow.
+     ********************************************************/
     tonal: {
         bgColor: 'var(--origam-kbd__tonal---background-color, color-mix(in srgb, currentColor 8%, transparent))',
         border: 'none',

@@ -79,7 +79,7 @@
         class="catalog-tile__desc"
         :class="{ 'catalog-tile__desc--none': !tile.description }"
       >
-        {{ description }}
+        <inline-code-text :text="description" />
       </p>
 
       <p

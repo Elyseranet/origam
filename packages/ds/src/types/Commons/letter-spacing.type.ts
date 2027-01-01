@@ -23,4 +23,11 @@ export type TLetterSpacing = `${LETTER_SPACING}`
  * Free values are emitted verbatim; `TAnyString` keeps the key
  * autocompletion.
  ********************************************************/
-export type TLetterSpacingValue = TLetterSpacing | TAnyString
+export type TLetterSpacingValue = TLetterSpacing |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Any other CSS letter spacing value.
+     ********************************************************/
+    TAnyString

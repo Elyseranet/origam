@@ -15,12 +15,54 @@ import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
  * the `code` value), which would never match.
  ********************************************************/
 export const RATING_FIELD_MUTATING_KEYS: string[] = [
+    /*********************************************************
+     * KEYBOARD_VALUES.UP
+     *
+     * @description
+     * Arrow up key, blocked when the rating is read-only.
+     ********************************************************/
     KEYBOARD_VALUES.UP,
+    /*********************************************************
+     * KEYBOARD_VALUES.DOWN
+     *
+     * @description
+     * Arrow down key, blocked when the rating is read-only.
+     ********************************************************/
     KEYBOARD_VALUES.DOWN,
+    /*********************************************************
+     * KEYBOARD_VALUES.LEFT
+     *
+     * @description
+     * Arrow left key, blocked when the rating is read-only.
+     ********************************************************/
     KEYBOARD_VALUES.LEFT,
+    /*********************************************************
+     * KEYBOARD_VALUES.RIGHT
+     *
+     * @description
+     * Arrow right key, blocked when the rating is read-only.
+     ********************************************************/
     KEYBOARD_VALUES.RIGHT,
+    /*********************************************************
+     * KEYBOARD_VALUES.HOME
+     *
+     * @description
+     * Home key, blocked when the rating is read-only.
+     ********************************************************/
     KEYBOARD_VALUES.HOME,
+    /*********************************************************
+     * KEYBOARD_VALUES.END
+     *
+     * @description
+     * End key, blocked when the rating is read-only.
+     ********************************************************/
     KEYBOARD_VALUES.END,
+    /*********************************************************
+     * KEYBOARD_VALUES.EMPTY
+     *
+     * @description
+     * Space key, blocked when the rating is read-only.
+     ********************************************************/
     KEYBOARD_VALUES.EMPTY
 ]
 

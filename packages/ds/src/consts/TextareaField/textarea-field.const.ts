@@ -27,17 +27,77 @@ export const DEFAULT_TOOLBAR: ReadonlyArray<TTextareaToolbarCommand> = [
 export const ALLOWED_TAGS: ReadonlyArray<string> = [
     'p',
     'br',
+    /*********************************************************
+     * 'strong'
+     *
+     * @description
+     * The strong element is kept by the HTML sanitizer.
+     ********************************************************/
     'strong',
+    /*********************************************************
+     * 'b'
+     *
+     * @description
+     * The b element is kept by the HTML sanitizer.
+     ********************************************************/
     'b',
+    /*********************************************************
+     * 'em'
+     *
+     * @description
+     * The em element is kept by the HTML sanitizer.
+     ********************************************************/
     'em',
+    /*********************************************************
+     * 'i'
+     *
+     * @description
+     * The i element is kept by the HTML sanitizer.
+     ********************************************************/
     'i',
     'u',
     'a',
+    /*********************************************************
+     * 'ul'
+     *
+     * @description
+     * The ul element is kept by the HTML sanitizer.
+     ********************************************************/
     'ul',
+    /*********************************************************
+     * 'ol'
+     *
+     * @description
+     * The ol element is kept by the HTML sanitizer.
+     ********************************************************/
     'ol',
+    /*********************************************************
+     * 'li'
+     *
+     * @description
+     * The li element is kept by the HTML sanitizer.
+     ********************************************************/
     'li',
+    /*********************************************************
+     * 'h1'
+     *
+     * @description
+     * The h1 element is kept by the HTML sanitizer.
+     ********************************************************/
     'h1',
+    /*********************************************************
+     * 'h2'
+     *
+     * @description
+     * The h2 element is kept by the HTML sanitizer.
+     ********************************************************/
     'h2',
+    /*********************************************************
+     * 'h3'
+     *
+     * @description
+     * The h3 element is kept by the HTML sanitizer.
+     ********************************************************/
     'h3',
     'code'
 ]
@@ -51,13 +111,55 @@ export const BLOCKED_TAGS: ReadonlyArray<string> = [
     'script',
     'style',
     'iframe',
+    /*********************************************************
+     * 'object'
+     *
+     * @description
+     * The object element is removed with all its content by the sanitizer.
+     ********************************************************/
     'object',
+    /*********************************************************
+     * 'embed'
+     *
+     * @description
+     * The embed element is removed with all its content by the sanitizer.
+     ********************************************************/
     'embed',
     'form',
+    /*********************************************************
+     * 'svg'
+     *
+     * @description
+     * The svg element is removed with all its content by the sanitizer.
+     ********************************************************/
     'svg',
+    /*********************************************************
+     * 'math'
+     *
+     * @description
+     * The math element is removed with all its content by the sanitizer.
+     ********************************************************/
     'math',
+    /*********************************************************
+     * 'link'
+     *
+     * @description
+     * The link element is removed with all its content by the sanitizer.
+     ********************************************************/
     'link',
+    /*********************************************************
+     * 'meta'
+     *
+     * @description
+     * The meta element is removed with all its content by the sanitizer.
+     ********************************************************/
     'meta',
+    /*********************************************************
+     * 'base'
+     *
+     * @description
+     * The base element is removed with all its content by the sanitizer.
+     ********************************************************/
     'base'
 ]
 
@@ -69,17 +171,83 @@ export const BLOCKED_TAGS: ReadonlyArray<string> = [
 export const ALLOWED_ATTRIBUTES: Readonly<Record<string, ReadonlyArray<string>>> = {
     a: ['href', 'class'],
     p: ['class'],
+    /*********************************************************
+     * ul
+     *
+     * @description
+     * Attributes kept on the ul element: class.
+     ********************************************************/
     ul: ['class'],
+    /*********************************************************
+     * ol
+     *
+     * @description
+     * Attributes kept on the ol element: class.
+     ********************************************************/
     ol: ['class'],
+    /*********************************************************
+     * li
+     *
+     * @description
+     * Attributes kept on the li element: class.
+     ********************************************************/
     li: ['class'],
+    /*********************************************************
+     * h1
+     *
+     * @description
+     * Attributes kept on the h1 element: class.
+     ********************************************************/
     h1: ['class'],
+    /*********************************************************
+     * h2
+     *
+     * @description
+     * Attributes kept on the h2 element: class.
+     ********************************************************/
     h2: ['class'],
+    /*********************************************************
+     * h3
+     *
+     * @description
+     * Attributes kept on the h3 element: class.
+     ********************************************************/
     h3: ['class'],
     code: ['class'],
+    /*********************************************************
+     * strong
+     *
+     * @description
+     * Attributes kept on the strong element: class.
+     ********************************************************/
     strong: ['class'],
+    /*********************************************************
+     * em
+     *
+     * @description
+     * Attributes kept on the em element: class.
+     ********************************************************/
     em: ['class'],
+    /*********************************************************
+     * u
+     *
+     * @description
+     * Attributes kept on the u element: class.
+     ********************************************************/
     u: ['class'],
+    /*********************************************************
+     * b
+     *
+     * @description
+     * Attributes kept on the b element: class.
+     ********************************************************/
     b: ['class'],
+    /*********************************************************
+     * i
+     *
+     * @description
+     * Attributes kept on the i element: class.
+     ********************************************************/
     i: ['class']
 }
 
@@ -110,14 +278,74 @@ export const ALLOWED_CLASS_PREFIX = 'origam-rich--'
  * form.
  ********************************************************/
 export const MARKDOWN_WRAPPERS: Readonly<Record<string, (inner: string) => string>> = {
+    /*********************************************************
+     * strong
+     *
+     * @description
+     * Converts strong text to Markdown bold.
+     ********************************************************/
     strong: (inner) => inner ? `**${inner}**` : '',
+    /*********************************************************
+     * b
+     *
+     * @description
+     * Converts b text to Markdown bold.
+     ********************************************************/
     b: (inner) => inner ? `**${inner}**` : '',
+    /*********************************************************
+     * em
+     *
+     * @description
+     * Converts em text to Markdown italic.
+     ********************************************************/
     em: (inner) => inner ? `*${inner}*` : '',
+    /*********************************************************
+     * i
+     *
+     * @description
+     * Converts i text to Markdown italic.
+     ********************************************************/
     i: (inner) => inner ? `*${inner}*` : '',
+    /*********************************************************
+     * u
+     *
+     * @description
+     * Keeps underlined text in a u tag, which Markdown lacks.
+     ********************************************************/
     u: (inner) => inner ? `<u>${inner}</u>` : '',
+    /*********************************************************
+     * code
+     *
+     * @description
+     * Converts code to Markdown inline code.
+     ********************************************************/
     code: (inner) => inner ? `\`${inner}\`` : '',
+    /*********************************************************
+     * p
+     *
+     * @description
+     * Surrounds a paragraph with blank lines.
+     ********************************************************/
     p: (inner) => inner ? `\n\n${inner}\n\n` : '',
+    /*********************************************************
+     * h1
+     *
+     * @description
+     * Converts h1 to a level 1 Markdown heading.
+     ********************************************************/
     h1: (inner) => inner ? `\n\n# ${inner}\n\n` : '',
+    /*********************************************************
+     * h2
+     *
+     * @description
+     * Converts h2 to a level 2 Markdown heading.
+     ********************************************************/
     h2: (inner) => inner ? `\n\n## ${inner}\n\n` : '',
+    /*********************************************************
+     * h3
+     *
+     * @description
+     * Converts h3 to a level 3 Markdown heading.
+     ********************************************************/
     h3: (inner) => inner ? `\n\n### ${inner}\n\n` : ''
 }

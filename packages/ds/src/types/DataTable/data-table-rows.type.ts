@@ -35,5 +35,7 @@ export type TDataTableItemColumnSlotName = `item.${string}`
  * @description
  * Name of a column slot of the data table rows: `item.{key}` or
  * `header.{key}`.
+ * @value `header.${string}` :: Slot of one column header, named by its key.
+ * @value `item.${string}` :: Slot of one column cell, named by its key.
  ********************************************************/
 export type TDataTableRowSlotName = TDataTableItemColumnSlotName | TDataTableHeaderColumnSlotName

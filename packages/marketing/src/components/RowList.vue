@@ -99,7 +99,7 @@
                 name="description"
                 v-bind="{ descriptionKey: view.item.descriptionKey, descriptionFallback: view.item.descriptionFallback }"
               >
-                <template v-if="view.description">{{ view.description }}</template>
+                <template v-if="view.description"><inline-code-text :text="view.description" /></template>
                 <span
                   v-else-if="!silentUndocumented"
                   class="prop-list__undocumented"
@@ -163,7 +163,10 @@
   // re-narrowing `item.type` (IComponentTypeRef | string | undefined)
   // repeatedly inside the template, which vue-tsc cannot track through a
   // custom type-predicate across `&&` chains in template expressions.
-  const viewItems = computed(() => props.items.map((item, index) => {
+  const svgSuffix = computed(() => ` ${t('reference.row_list.embedded_svg', '(embedded SVG)')}`)
+  const viewItems = computed(() => props.items.map((row, index) => {
+    // A value row carries the "(embedded SVG)" mark in its label: translated for display, never copied.
+    const item = row.label?.includes(EMBEDDED_SVG_SUFFIX) ? { ...row, label: row.label.replace(EMBEDDED_SVG_SUFFIX, svgSuffix.value) } : row
     const isTypeRef = !!item.type && typeof item.type === 'object'
     const suffix = item.label ? item.label.replace(/[^a-z0-9]/gi, '-') : String(index)
     const typeKind = isTypeRef ? (item.type as { kind: string }).kind : 'primitive'
@@ -177,10 +180,10 @@
       typeHref: referenceTypePath(typeKind, typeSlug) ? localeHref(referenceTypePath(typeKind, typeSlug)) : '',
       dataCy: `${props.rowPrefix}-${suffix}`,
       hasDefault: !!item.value && item.value !== 'undefined',
-      defaultText: String(item.value ?? '').replace(EMBEDDED_SVG_SUFFIX, ` ${t('reference.row_list.embedded_svg', '(embedded SVG)')}`),
+      defaultText: String(item.value ?? '').replace(EMBEDDED_SVG_SUFFIX, svgSuffix.value),
       // Sans texte, la ligne le dit (§5.4) plutôt que de laisser une description vide.
       description: ((item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? '').trim(),
-      copyValue: props.copyValue ? props.copyValue(item) : item.label,
+      copyValue: props.copyValue ? props.copyValue(row) : row.label?.replace(EMBEDDED_SVG_SUFFIX, ''),
     }
   }))
 

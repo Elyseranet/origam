@@ -59,4 +59,53 @@ export type TEmptyStateSize = Extract<TRoundedToken, 'sm' | 'md' | 'lg'>
  * in the document outline. `h1` is for a page that is nothing but an empty
  * state (#2097): the component never picks it on its own.
  ********************************************************/
-export type TEmptyStateTitleTag = 'div' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+export type TEmptyStateTitleTag =
+    /*********************************************************
+     * 'div'
+     *
+     * @description
+     * Renders the title as a div.
+     ********************************************************/
+    'div' |
+    /*********************************************************
+     * 'h1'
+     *
+     * @description
+     * Renders the title as a level 1 heading.
+     ********************************************************/
+    'h1' |
+    /*********************************************************
+     * 'h2'
+     *
+     * @description
+     * Renders the title as a level 2 heading.
+     ********************************************************/
+    'h2' |
+    /*********************************************************
+     * 'h3'
+     *
+     * @description
+     * Renders the title as a level 3 heading.
+     ********************************************************/
+    'h3' |
+    /*********************************************************
+     * 'h4'
+     *
+     * @description
+     * Renders the title as a level 4 heading.
+     ********************************************************/
+    'h4' |
+    /*********************************************************
+     * 'h5'
+     *
+     * @description
+     * Renders the title as a level 5 heading.
+     ********************************************************/
+    'h5' |
+    /*********************************************************
+     * 'h6'
+     *
+     * @description
+     * Renders the title as a level 6 heading.
+     ********************************************************/
+    'h6'

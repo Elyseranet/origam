@@ -72,7 +72,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Content that receives the provided defaults.",
       "source": "types"
     }
   ],

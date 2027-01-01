@@ -32,7 +32,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "description",
+      "description": "Body text under the title, replaced by the `#body` slot when provided.",
       "source": "types"
     },
     {
@@ -144,7 +144,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -188,7 +188,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -204,7 +204,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     },
     {
@@ -215,7 +215,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "size",
+      "description": "Size of the component: `x-small`, `small`, `default`, `large`, `x-large`, or a\nnumber of pixels.",
       "source": "types"
     }
   ],
@@ -225,7 +225,7 @@
       "name": "dot",
       "label": "dot",
       "slotPropsType": "any",
-      "description": "dot",
+      "description": "Replaces the content of the dot.",
       "source": "types"
     },
     {
@@ -239,7 +239,7 @@
       "name": "body",
       "label": "body",
       "slotPropsType": "any",
-      "description": "body",
+      "description": "Replaces the `description` text.",
       "source": "types"
     }
   ],

@@ -30,7 +30,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -57,7 +57,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -68,7 +68,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -113,7 +113,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     },
     {
@@ -203,7 +203,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartStart",
+      "description": "Radius of the block-start, inline-start corner: top left in left-to-right text.\nThe name reads block then inline. Overrides `rounded`; `roundedTopLeft`\noverrides it.",
       "source": "types"
     },
     {
@@ -218,7 +218,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartEnd",
+      "description": "Radius of the block-start, inline-end corner: top right in left-to-right text.\nOverrides `rounded`; `roundedTopRight` overrides it.",
       "source": "types"
     },
     {
@@ -233,7 +233,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndStart",
+      "description": "Radius of the block-end, inline-start corner: bottom left in left-to-right text.\nOverrides `rounded`; `roundedBottomLeft` overrides it.",
       "source": "types"
     },
     {
@@ -248,7 +248,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndEnd",
+      "description": "Radius of the block-end, inline-end corner: bottom right in left-to-right text.\nOverrides `rounded`; `roundedBottomRight` overrides it.",
       "source": "types"
     },
     {
@@ -264,7 +264,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "border",
+      "description": "Border of the component: `'none'`, `'thin'`, `'thick'`, `true` for thin, a width\nin pixels, a `\"width style color\"` string, or one side name to draw only that\nside.",
       "source": "types"
     },
     {
@@ -279,7 +279,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderTop",
+      "description": "Border of the top side: `true` for thin, a width in pixels, or a `\"width style\ncolor\"` string.",
       "source": "types"
     },
     {
@@ -294,7 +294,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderLeft",
+      "description": "Border of the left side: `true` for thin, a width in pixels, or a `\"width style\ncolor\"` string.",
       "source": "types"
     },
     {
@@ -309,7 +309,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBottom",
+      "description": "Border of the bottom side: `true` for thin, a width in pixels, or a `\"width\nstyle color\"` string.",
       "source": "types"
     },
     {
@@ -324,7 +324,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderRight",
+      "description": "Border of the right side: `true` for thin, a width in pixels, or a `\"width style\ncolor\"` string.",
       "source": "types"
     },
     {
@@ -339,7 +339,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlock",
+      "description": "Border of both block sides (top and bottom in horizontal writing), with the same\nvalues as `borderTop`. It overrides `border`; a side prop such as `borderTop`\noverrides it.",
       "source": "types"
     },
     {
@@ -354,7 +354,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInline",
+      "description": "Border of both inline sides (left and right in horizontal writing), with the\nsame values and precedence as `borderBlock`.",
       "source": "types"
     },
     {
@@ -369,7 +369,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInlineStart",
+      "description": "Border of the inline-start side: left in left-to-right text, right in\nright-to-left. Same values as `borderTop`; a physical side prop such as\n`borderLeft` still overrides it.",
       "source": "types"
     },
     {
@@ -384,7 +384,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInlineEnd",
+      "description": "Border of the inline-end side: right in left-to-right text, left in\nright-to-left. Same values as `borderTop`; a physical side prop still overrides\nit.",
       "source": "types"
     },
     {
@@ -399,7 +399,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlockStart",
+      "description": "Border of the block-start side (top in horizontal writing). Same values as\n`borderTop`, which overrides it.",
       "source": "types"
     },
     {
@@ -414,7 +414,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlockEnd",
+      "description": "Border of the block-end side (bottom in horizontal writing). Same values as\n`borderTop`; `borderBottom` overrides it.",
       "source": "types"
     },
     {
@@ -425,7 +425,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderColor",
+      "description": "CSS colour of the whole border. Without it, the component keeps its own border\ncolour.",
       "source": "types"
     },
     {
@@ -436,7 +436,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderStyle",
+      "description": "CSS line style of the border, such as `solid` or `dashed`.",
       "source": "types"
     },
     {
@@ -451,7 +451,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderTopColor",
+      "description": "Colour of the top side: an intent name or a CSS colour. It overrides\n`borderColor` and any colour written in `borderTop`. Gradients are ignored.",
       "source": "types"
     },
     {
@@ -466,7 +466,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderRightColor",
+      "description": "Colour of the right side: an intent name or a CSS colour. It overrides\n`borderColor` for that side.",
       "source": "types"
     },
     {
@@ -481,7 +481,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBottomColor",
+      "description": "Colour of the bottom side: an intent name or a CSS colour. It overrides\n`borderColor` for that side.",
       "source": "types"
     },
     {
@@ -496,7 +496,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderLeftColor",
+      "description": "Colour of the left side: an intent name or a CSS colour. It overrides\n`borderColor` for that side.",
       "source": "types"
     },
     {
@@ -511,7 +511,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInlineStartColor",
+      "description": "Colour of the inline-start side: an intent name or a CSS colour. A physical side\ncolour such as `borderLeftColor` overrides it. Gradients are ignored.",
       "source": "types"
     },
     {
@@ -526,7 +526,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderInlineEndColor",
+      "description": "Colour of the inline-end side: an intent name or a CSS colour. A physical side\ncolour such as `borderRightColor` overrides it.",
       "source": "types"
     },
     {
@@ -541,7 +541,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlockStartColor",
+      "description": "Colour of the block-start side: an intent name or a CSS colour. `borderTopColor`\noverrides it.",
       "source": "types"
     },
     {
@@ -556,7 +556,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "borderBlockEndColor",
+      "description": "Colour of the block-end side: an intent name or a CSS colour.\n`borderBottomColor` overrides it.",
       "source": "types"
     },
     {
@@ -676,7 +676,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-side padding — rung 3 (issue #1013)",
+      "description": "One WRITING-MODE-RELATIVE edge each. They emit the native logical\nlonghands (`padding-inline-start`, …), so the browser flips them\nunder RTL and in vertical writing modes for you.\n`paddingInlineStart` — left in LTR, **right in RTL**.\n`paddingInlineEnd` — right in LTR, **left in RTL**.\n`paddingBlockStart` — top in horizontal-tb.\n`paddingBlockEnd` — bottom in horizontal-tb.\nSame vocabulary as `padding` (`16`, `\"4\"`, `\"8px\"`, `\"var(…)\"`,\n`\"calc(…)\"`). Each overrides `padding` and its axis prop for the one\nedge it targets, and is in turn beaten by the matching PHYSICAL prop\n(`paddingLeft` & co) — see the precedence note above.\nPrefer these over the physical four whenever the value is a\nreading-order offset — an indent, a gutter beside an accent rule —\nrather than a genuinely physical one.",
       "source": "types"
     },
     {
@@ -691,7 +691,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingInlineEnd",
+      "description": "Padding of the inline-end side: right in left-to-right text, left in\nright-to-left. Overrides `padding` and `paddingInline`; `paddingRight` overrides\nit.",
       "source": "types"
     },
     {
@@ -706,7 +706,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingBlockStart",
+      "description": "Padding of the block-start side (top in horizontal writing). Overrides `padding`\nand `paddingBlock`; `paddingTop` overrides it.",
       "source": "types"
     },
     {
@@ -721,7 +721,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "paddingBlockEnd",
+      "description": "Padding of the block-end side (bottom in horizontal writing). Overrides\n`padding` and `paddingBlock`; `paddingBottom` overrides it.",
       "source": "types"
     },
     {
@@ -841,7 +841,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-side margin — rung 3 (issue #1013)",
+      "description": "One WRITING-MODE-RELATIVE edge each, emitted as the native logical\nlonghands (`margin-inline-start`, …) so the browser flips them under\nRTL and in vertical writing modes.\n`marginInlineStart` — left in LTR, **right in RTL**.\n`marginInlineEnd` — right in LTR, **left in RTL**.\n`marginBlockStart` — top in horizontal-tb.\n`marginBlockEnd` — bottom in horizontal-tb.\nSame vocabulary as `margin`, the `auto` keyword included — and that\nis their best argument: `marginInlineStart=\"auto\"` pushes an element\nto the far end of its line in BOTH reading directions, where\n`marginLeft=\"auto\"` pushes it the wrong way under RTL.\nEach overrides `margin` and its axis prop for the one edge it\ntargets, and is beaten by the matching PHYSICAL prop.",
       "source": "types"
     },
     {
@@ -856,7 +856,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginInlineEnd",
+      "description": "Margin of the inline-end side: right in left-to-right text, left in\nright-to-left. Overrides `margin` and `marginInline`; `marginRight` overrides\nit.",
       "source": "types"
     },
     {
@@ -871,7 +871,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginBlockStart",
+      "description": "Margin of the block-start side (top in horizontal writing). Overrides `margin`\nand `marginBlock`; `marginTop` overrides it.",
       "source": "types"
     },
     {
@@ -886,7 +886,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginBlockEnd",
+      "description": "Margin of the block-end side (bottom in horizontal writing). Overrides `margin`\nand `marginBlock`; `marginBottom` overrides it.",
       "source": "types"
     },
     {
@@ -897,7 +897,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "eager",
+      "description": "Renders the content at once and keeps it, instead of waiting for the first\nopening.",
       "source": "types"
     },
     {
@@ -912,7 +912,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "loading",
+      "description": "Shows a loading state: `true` for an indeterminate one, a number from 0 to 100\nfor progress, or an object choosing the `type` (line, circular or skeleton) and\nits props.",
       "source": "types"
     },
     {
@@ -923,7 +923,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "loadingText",
+      "description": "Accessible label of the loading indicator.",
       "source": "types"
     }
   ],
@@ -933,14 +933,14 @@
       "name": "loader",
       "label": "loader",
       "slotPropsType": "any",
-      "description": "loader",
+      "description": "Replaces the loading indicator.",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Content of the panel.",
       "source": "types"
     }
   ],

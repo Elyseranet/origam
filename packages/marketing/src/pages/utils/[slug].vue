@@ -68,7 +68,7 @@
           v-if="utilDescFb"
           #intro
         >
-          {{ utilDescFb }}
+          <inline-code-text :text="utilDescFb" />
         </template>
 
         <template #default>
@@ -158,7 +158,7 @@
                 />
               </dt>
               <dd class="prop-list__dd">
-                {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
+                <inline-code-text :text="(item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? ''" />
               </dd>
             </template>
           </row-list>
@@ -247,7 +247,7 @@
                       </div>
 
                       <p class="util-related__card-desc">
-                        {{ relatedEntry(relSlug)?.descriptionFallback ?? '' }}
+                        <inline-code-text :text="relatedEntry(relSlug)?.descriptionFallback ?? ''" />
                       </p>
                     </div>
                   </template>

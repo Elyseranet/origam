@@ -26,7 +26,21 @@ export type TRowGutterRung = `${ROW_GUTTER}`
  * an inline declaration, as `color` and `rounded` do. Numbers are px
  * (`convertToUnit`).
  ********************************************************/
-export type TRowGutter = TRowGutterRung | TAnyString | number
+export type TRowGutter = TRowGutterRung |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Any CSS length for the gutter.
+     ********************************************************/
+    TAnyString |
+    /*********************************************************
+     * number
+     *
+     * @description
+     * The gutter in pixels.
+     ********************************************************/
+    number
 
 /*********************************************************
  * TOrigamRow

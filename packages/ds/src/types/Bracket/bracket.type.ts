@@ -90,16 +90,33 @@ export type TOrigamBracket = InstanceType<typeof OrigamBracket>
  */
 export type TBracketColor = Extract<TColor, string> | null | undefined
 
-/** Corner-radius input — the exact vocabulary of `IRoundedProps['rounded']`. */
+/*********************************************************
+ * TBracketRounded
+ *
+ * @description
+ * Corner-radius input — the exact vocabulary of `IRoundedProps['rounded']`.
+ * @value string :: A radius step name or a CSS radius.
+ * @value number :: A corner radius as a number.
+ * @value false :: Square corners.
+ * @value true :: Default rounded corners.
+ ********************************************************/
 export type TBracketRounded = IRoundedProps['rounded']
 
-/**
+/*********************************************************
+ * TBracketElevation
+ *
+ * @description
  * Elevation input — {@link TElevation} plus the boolean opt-in
  * (`true` → the default `md` rung) and the falsy opt-out.
- */
+ * @value false :: No elevation.
+ * @value true :: Default `md` elevation.
+ ********************************************************/
 export type TBracketElevation = TElevation | boolean | null | undefined
 
-/**
+/*********************************************************
+ * TBracketBorder
+ *
+ * @description
  * Border-width input — the per-side vocabulary of
  * `IBorderProps['borderTop']`, plus the falsy opt-out.
  *
@@ -109,5 +126,13 @@ export type TBracketElevation = TElevation | boolean | null | undefined
  * SELECTOR, not a width. `resolveBracketBorderWidth` resolves a width
  * for one already-chosen edge, so the array form has no meaning at this
  * layer.
- */
+ * @value string :: A border shorthand or keyword.
+ * @value number :: A border width in pixels.
+ * @value false :: No border.
+ * @value true :: Default border.
+ * @value string :: A border shorthand or keyword.
+ * @value number :: A border width in pixels.
+ * @value false :: No border.
+ * @value true :: Default border.
+ ********************************************************/
 export type TBracketBorder = IBorderProps['borderTop'] | null | undefined

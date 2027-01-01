@@ -18,7 +18,28 @@ import type { IGradient } from '../../interfaces/Commons/gradient.interface'
  *      respective design-token CSS variables.
  *   3. `false | null | undefined` — opt-out (no color applied).
  */
-export type TColor = string | IGradient | false | null | undefined
+export type TColor =
+    /*********************************************************
+     * string
+     *
+     * @description
+     * An intent, CSS color or gradient string.
+     ********************************************************/
+    string |
+    /*********************************************************
+     * IGradient
+     *
+     * @description
+     * A structured gradient.
+     ********************************************************/
+    IGradient |
+    /*********************************************************
+     * false
+     *
+     * @description
+     * No color is applied.
+     ********************************************************/
+    false | null | undefined
 
 /*********************************************************
  * TXYZ
@@ -64,7 +85,42 @@ export type THex = string & { __hexBrand: never }
  * Any colour input accepted by the colour utilities: a string, a number or an
  * HSVA, RGBA or HSLA object.
  ********************************************************/
-export type TColorType = string | number | THSVA | TRGBA | THSLA
+export type TColorType =
+    /*********************************************************
+     * string
+     *
+     * @description
+     * A hex, rgb() or hsl() color string.
+     ********************************************************/
+    string |
+    /*********************************************************
+     * number
+     *
+     * @description
+     * A hex color as a number, such as 0xff0000.
+     ********************************************************/
+    number |
+    /*********************************************************
+     * THSVA
+     *
+     * @description
+     * A hue, saturation, value and alpha object.
+     ********************************************************/
+    THSVA |
+    /*********************************************************
+     * TRGBA
+     *
+     * @description
+     * A red, green, blue and alpha object.
+     ********************************************************/
+    TRGBA |
+    /*********************************************************
+     * THSLA
+     *
+     * @description
+     * A hue, saturation, lightness and alpha object.
+     ********************************************************/
+    THSLA
 
 /*********************************************************
  * TBgFgRole

@@ -36,6 +36,12 @@ export const AUDIO_ANALYSER_FFT_SIZE = 256
  ********************************************************/
 export const AUDIO_DEFAULTS = {
     tag: 'div',
+    /*********************************************************
+     * layout
+     *
+     * @description
+     * Default player layout: expanded.
+     ********************************************************/
     layout: AUDIO_LAYOUT.EXPANDED,
     coverPosition: COVER_POSITION.LEFT,
     position: POSITION.RELATIVE,
@@ -44,6 +50,12 @@ export const AUDIO_DEFAULTS = {
     loop: false,
     preload: 'metadata',
     controls: 'custom',
+    /*********************************************************
+     * playbackRates
+     *
+     * @description
+     * Playback speeds offered by default, from 0.5x to 2x.
+     ********************************************************/
     playbackRates: [0.5, 0.75, 1, 1.25, 1.5, 2] as ReadonlyArray<number>,
     playbackRate: 1,
     allowRemotePlayback: false,

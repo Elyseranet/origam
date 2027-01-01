@@ -68,7 +68,7 @@
           v-if="composableDescFb"
           #intro
         >
-          {{ composableDescFb }}
+          <inline-code-text :text="composableDescFb" />
         </template>
 
         <template #default>
@@ -202,7 +202,7 @@
                 />
               </dt>
               <dd class="prop-list__dd">
-                {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
+                <inline-code-text :text="(item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? ''" />
               </dd>
             </template>
           </row-list>
@@ -322,7 +322,7 @@
                       </div>
 
                       <p class="composable-related__card-desc">
-                        {{ composablesCatalog.find(e => e.slug === relSlug)?.descriptionFallback ?? '' }}
+                        <inline-code-text :text="composablesCatalog.find(e => e.slug === relSlug)?.descriptionFallback ?? ''" />
                       </p>
                     </div>
                   </template>

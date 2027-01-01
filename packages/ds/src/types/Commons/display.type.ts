@@ -25,7 +25,21 @@ export type TDisplayThresholds = {
  * Server-side rendering option: `true`, or the client width and height to
  * assume on the server.
  ********************************************************/
-export type TSSROptions = boolean | {
+export type TSSROptions =
+    /*********************************************************
+     * boolean
+     *
+     * @description
+     * true marks a server-side render, where the viewport size is 0.
+     ********************************************************/
+    boolean |
+    /*********************************************************
+     * { clientWidth: number clientHeight?: number }
+     *
+     * @description
+     * Viewport size to assume during server-side rendering.
+     ********************************************************/
+    {
     clientWidth: number
     clientHeight?: number
 }

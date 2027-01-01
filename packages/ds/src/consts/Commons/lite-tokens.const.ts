@@ -25,7 +25,21 @@ export const LITE_TOKENS_BASELINE_FILE = 'origam-tokens-baseline.css'
  * Token stylesheets that are split per component in the Nuxt `lite`
  * mode.
  ********************************************************/
-export const LITE_TOKENS_SHEETS = ['light.css', 'dark.css']
+export const LITE_TOKENS_SHEETS = [
+    /*********************************************************
+     * 'light.css'
+     *
+     * @description
+     * Light theme token sheet read by the lite tokens build.
+     ********************************************************/
+    'light.css',
+    /*********************************************************
+     * 'dark.css'
+     *
+     * @description
+     * Dark theme token sheet read by the lite tokens build.
+     ********************************************************/
+    'dark.css']
 /*********************************************************
  * LITE_TOKENS_UTILITIES_SHEET
  *
@@ -82,7 +96,49 @@ export const LITE_TOKENS_IMPORT_REGEX = /(?:from|import)\s*\(?\s*['"](\.{1,2}\/[
  * @description
  * Suffixes tried to resolve a relative import.
  ********************************************************/
-export const LITE_TOKENS_MODULE_EXTENSIONS = ['', '.ts', '.js', '.mjs', '/index.ts', '/index.js']
+export const LITE_TOKENS_MODULE_EXTENSIONS = [
+    /*********************************************************
+     * ''
+     *
+     * @description
+     * Tries a relative import path as written.
+     ********************************************************/
+    '',
+    /*********************************************************
+     * '.ts'
+     *
+     * @description
+     * Suffix .ts tried when resolving a relative import.
+     ********************************************************/
+    '.ts',
+    /*********************************************************
+     * '.js'
+     *
+     * @description
+     * Suffix .js tried when resolving a relative import.
+     ********************************************************/
+    '.js',
+    /*********************************************************
+     * '.mjs'
+     *
+     * @description
+     * Suffix .mjs tried when resolving a relative import.
+     ********************************************************/
+    '.mjs',
+    /*********************************************************
+     * '/index.ts'
+     *
+     * @description
+     * Suffix /index.ts tried when resolving a relative import.
+     ********************************************************/
+    '/index.ts',
+    /*********************************************************
+     * '/index.js'
+     *
+     * @description
+     * Suffix /index.js tried when resolving a relative import.
+     ********************************************************/
+    '/index.js']
 /*********************************************************
  * LITE_TOKENS_COMPONENT_FILE_REGEX
  *

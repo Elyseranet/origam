@@ -13,7 +13,7 @@
       "defaultValue": "button",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -37,7 +37,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "indicator",
+      "description": "Renders the underline bar of the active tab. Set by `<OrigamTabs>` with\n`variant=\"underline\"`.",
       "source": "types"
     },
     {
@@ -63,7 +63,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -103,7 +103,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "value",
+      "description": "Value of the item in the group `v-model`.",
       "source": "types"
     },
     {
@@ -114,7 +114,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Prevents the item from being selected.",
       "source": "types"
     },
     {
@@ -125,7 +125,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "selectedClass",
+      "description": "CSS class put on the item when it is selected.",
       "source": "types"
     },
     {
@@ -140,7 +140,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -151,7 +151,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     },
     {
@@ -195,7 +195,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendAvatar",
+      "description": "Image of an avatar shown after the content.",
       "source": "types"
     },
     {
@@ -211,7 +211,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendIcon",
+      "description": "Icon shown after the content.",
       "source": "types"
     },
     {
@@ -222,7 +222,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependAvatar",
+      "description": "Image of an avatar shown before the content.",
       "source": "types"
     },
     {
@@ -238,7 +238,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependIcon",
+      "description": "Icon shown before the content.",
       "source": "types"
     },
     {
@@ -249,7 +249,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependAriaLabel",
+      "description": "Accessible name of the prepended icon or avatar.",
       "source": "types"
     },
     {
@@ -260,7 +260,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendAriaLabel",
+      "description": "Accessible name of the appended icon or avatar.",
       "source": "types"
     }
   ],
@@ -277,7 +277,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "ITabSlotProps",
-      "description": "default",
+      "description": "Replaces the `text` label; receives the selection state of the tab.",
       "source": "types"
     }
   ],

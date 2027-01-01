@@ -68,4 +68,18 @@ export type TGridGapSize = Exclude<TRoundedToken, 'none' | '2xl' | 'full'>
  * @description
  * A gap: a size token, any CSS length string, or a number of pixels.
  ********************************************************/
-export type TGridGap = TGridGapSize | TAnyString | number
+export type TGridGap = TGridGapSize |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Any CSS length for the gap.
+     ********************************************************/
+    TAnyString |
+    /*********************************************************
+     * number
+     *
+     * @description
+     * The gap in pixels.
+     ********************************************************/
+    number

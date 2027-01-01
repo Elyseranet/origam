@@ -26,8 +26,20 @@ export const MASONRY_ALIGNS: ReadonlyArray<TMasonryAlign> = [
  */
 export const MASONRY_DEFAULTS = {
     columns: 3,
+    /*********************************************************
+     * gap
+     *
+     * @description
+     * Default gap size: md.
+     ********************************************************/
     gap: 'md' as TGridGapSize,
     animated: true,
+    /*********************************************************
+     * align
+     *
+     * @description
+     * Default alignment: top.
+     ********************************************************/
     align: 'top' as TMasonryAlign,
     tag: 'div'
 } as const
