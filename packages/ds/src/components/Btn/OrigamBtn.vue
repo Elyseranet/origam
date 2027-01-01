@@ -278,6 +278,9 @@
 	// `aria-pressed` in a toggle, `aria-current` in a navigation (#2090, #2093). The caller's own attributes win.
 	const groupAria = computed(() => group?.group.itemAria?.(group.isSelected.value, attrs.role ?? link.tag.value))
 
+	/*********************************************************
+	 * Value
+	 ********************************************************/
 	const valueAttr = computed(() => {
 		if (props.value === undefined || typeof props.value === 'symbol') return undefined
 
