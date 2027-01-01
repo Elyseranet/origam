@@ -55,6 +55,10 @@ export interface IStepperItemSlotProps {
  * Slots of `<OrigamStepperItem>`, adding content around the indicator and
  * label. `<OrigamStepper>` forwards them as `item-prepend` and
  * `item-append`.
+ *
+ * @remarks
+ * Indicator icon, title and subtitle stay derived from props. The forwarding
+ * in `items` mode keeps the connectors.
  ********************************************************/
 export interface IStepperItemSlots {
     /*********************************************************

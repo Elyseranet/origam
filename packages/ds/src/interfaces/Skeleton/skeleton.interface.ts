@@ -16,6 +16,11 @@ export interface ISkeletonProps extends ICommonsComponentProps, IColorProps, IBg
      * @description
      * Shape of the placeholder. `circular` is always a circle and ignores the
      * radius props.
+     *
+     * @remarks
+     * A structural discriminant, not a props preset, hence not named
+     * `variant`. `circular` ignores `rounded` and the corner radius
+     * props whether they come from the element or from a theme.
      ********************************************************/
     shape?: TSkeletonShape
     loading?: boolean

@@ -37,6 +37,10 @@ export interface IRadioSlots extends IAdjacentSlots {
      * @description
      * Content of the control. At input level it receives the id and state of the
      * input; inside the button it receives nothing.
+     *
+     * @remarks
+     * The same slot is forwarded unscoped into `<OrigamRadioBtn>`, hence
+     * the optional parameter.
      ********************************************************/
     default?: (data?: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
     /*********************************************************

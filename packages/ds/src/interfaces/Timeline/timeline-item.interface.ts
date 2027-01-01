@@ -26,6 +26,9 @@ export interface ITimelineItemProps extends ICommonsComponentProps, IColorProps,
      *
      * @description
      * Body text under the title, replaced by the `#body` slot when provided.
+     *
+     * @remarks
+     * With neither, the body element is not rendered.
      ********************************************************/
     description?: string
     icon?: TIcon

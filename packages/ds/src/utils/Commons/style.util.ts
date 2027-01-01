@@ -22,6 +22,10 @@ function maskCssLiterals (value: string): string {
  * @param name CSS property name.
  * @param value CSS value.
  * @returns The declaration, or `null`.
+ *
+ * @remarks
+ * The value is checked on its masked form, so `;` `{` `}` inside a quoted
+ * string or a `url()` body stay allowed.
  ********************************************************/
 export function toSafeCssDeclaration (name: string, value: string): string | null {
     const safe = CSS_PROPERTY_NAME_REGEX.test(name) && !CSS_UNSAFE_VALUE_REGEX.test(maskCssLiterals(value))
@@ -38,6 +42,9 @@ export function toSafeCssDeclaration (name: string, value: string): string | nul
  *
  * @param style Inline style string.
  * @returns The safe declarations.
+ *
+ * @remarks
+ * Never split on a `;` inside a string or a `url()` body.
  ********************************************************/
 export function toSafeCssDeclarations (style: string): string[] {
     const masked = maskCssLiterals(style)

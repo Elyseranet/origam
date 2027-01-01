@@ -18,6 +18,9 @@ export const ORIGAM_TABS_KEY: InjectionKey<IGroupProvide> = Symbol.for('origam:t
  * @description
  * Injection key passing the `color` of `<OrigamTabs>` to each
  * `<OrigamTab>`.
+ *
+ * @remarks
+ * Reactive, so a tab paints its pill surface without a forwarded default.
  ********************************************************/
 export const ORIGAM_TABS_COLOR_KEY: InjectionKey<Ref<TColor | undefined>> = Symbol.for('origam:tabs-color')
 
@@ -42,6 +45,12 @@ export const ORIGAM_TAB_PANELS_CTX_KEY: InjectionKey<ITabPanelsProvide> = Symbol
  * @description
  * Injection key through which `<OrigamTabs>` gives its tabs access
  * to the sibling `<OrigamTabPanels>`, for their ARIA attributes.
+ *
+ * @remarks
+ * Tabs and TabPanels are siblings, so `inject()` (ancestors only) cannot
+ * reach the other. Tabs locates it with `useGroupSiblingLink` and
+ * re-provides it here; the ref is `null` until the sibling has mounted, so
+ * read it in a `computed`.
  ********************************************************/
 export const ORIGAM_TAB_PANELS_LINK_KEY: InjectionKey<Ref<IGroupProvide | null>> = Symbol.for('origam:tab-panels-link')
 

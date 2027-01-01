@@ -137,6 +137,10 @@ export interface ISnackbarGroupTimer {
  *
  * @description
  * Shared state of a snackbar stack, one per `id`.
+ *
+ * @remarks
+ * Held in a module-level map, so every component or composable using the
+ * same `id` shares it.
  ********************************************************/
 export interface ISnackbarGroupState {
     /*********************************************************
@@ -173,6 +177,11 @@ export interface ISnackbarGroupState {
      * @description
      * Duration (ms) for items without their own, set by the mounted
      * `<OrigamSnackbarGroup>`.
+     *
+     * @remarks
+     * Registered by the component (`registerDefaultDuration`) so that
+     * `notify()`, called from anywhere, honours it without each caller
+     * repeating the option.
      ********************************************************/
     defaultDuration: Ref<number>
 }

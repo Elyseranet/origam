@@ -102,6 +102,13 @@ export const BORDER_REGEX = new RegExp(
  * @description
  * Maps each physical side to its width and color border props, such
  * as `borderTop` and `borderTopColor`.
+ *
+ * @remarks
+ * `IBorderProps` names these side props physically, unlike the
+ * 4-value form of the `border` shorthand, which spreads over logical
+ * axes (see `formatBorderStylesVar`). `useBorder` reads this map to
+ * emit physical declarations (`border-top-width`, …), so there is
+ * nothing to translate.
  ********************************************************/
 export const BORDER_POSITION_MAP = [
     {side: BLOCK.TOP, widthProp: 'borderTop', colorProp: 'borderTopColor'},
@@ -116,6 +123,16 @@ export const BORDER_POSITION_MAP = [
  * @description
  * Maps the logical axes to the `borderBlock` and `borderInline`
  * props.
+ *
+ * @remarks
+ * These two props are already logical and map straight onto
+ * `border-block-*` / `border-inline-*`: the browser resolves
+ * start/end from the writing mode.
+ *
+ * There is no `colorProp`: color overrides are defined per edge, not
+ * per axis, and an axis color would be ambiguous about which of its
+ * two edges it paints. This is the axis/edge distinction, not
+ * physical versus logical.
  ********************************************************/
 export const BORDER_LOGICAL_AXIS_MAP: ReadonlyArray<{ axis: TBorderLogicalAxis, widthProp: 'borderBlock' | 'borderInline' }> = [
     {axis: BORDER_LOGICAL_AXIS.BLOCK, widthProp: 'borderBlock'},
@@ -128,6 +145,20 @@ export const BORDER_LOGICAL_AXIS_MAP: ReadonlyArray<{ axis: TBorderLogicalAxis, 
  * @description
  * Maps each logical edge to its width and color border props, such
  * as `borderInlineStart` and `borderInlineStartColor`.
+ *
+ * @remarks
+ * Same shape as `BORDER_POSITION_MAP` on purpose: `useBorder` runs
+ * the same loop body over both, so a `side` of `inline-start` yields
+ * the native `border-inline-start-*` longhands. A physical prop such
+ * as `borderLeft` would break RTL.
+ *
+ * Value grammar and its limits are shared with the other two grids
+ * (`parseBorderPositionValue` and `BORDER_REGEX`): `calc()` and
+ * fractional widths such as `0.5rem solid red` fail the regex, so
+ * nothing is emitted. A tokenised width works only as `var(--x)
+ * <style>`, and a bare number bypasses the regex through
+ * `convertToUnit`. The limits are pinned in
+ * `border-logical-side.spec.ts`.
  ********************************************************/
 export const BORDER_LOGICAL_SIDE_MAP: ReadonlyArray<{
     side: TLogicalSide,
@@ -146,6 +177,14 @@ export const BORDER_LOGICAL_SIDE_MAP: ReadonlyArray<{
  * @description
  * Every border prop name, used by fields to pass borders to the
  * inner field rather than to the outer input.
+ *
+ * @remarks
+ * TextField, TextareaField, PasswordField and FileField hand this
+ * surface to `<origam-field>` and withhold it from `<origam-input>`:
+ * the input is the outer box with no notch, so a border painted
+ * there crosses the floating label. The split is an exclude list for
+ * `filterProps`, named once here because one forgotten key would
+ * silently bring the defect back for that value.
  ********************************************************/
 export const BORDER_PROP_KEYS = [
     'border',
@@ -176,6 +215,13 @@ export const BORDER_PROP_KEYS = [
  *
  * @description
  * CSS width of each `border` keyword: `none`, `thin` and `thick`.
+ *
+ * @remarks
+ * Each width is the same token as the matching
+ * `.origam--border-{kw}` utility in `origam-utilities.css`.
+ * `useBorder` also emits it inline because a component's scoped
+ * rule, `.class[data-v-hash]` (0,2,0), outranks the utility (0,1,0)
+ * whatever the sheet order.
  ********************************************************/
 export const BORDER_KEYWORD_WIDTH: Readonly<Record<TBorderWidthKeyword, string>> = {
     none: 'var(--origam-border__width---0)',

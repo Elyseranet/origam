@@ -11,6 +11,13 @@ import type {
  * @description
  * Surface settings of a bracket match card (background, radius, shadow and border),
  * applied to each card rather than to the bracket root.
+ *
+ * @remarks
+ * Does not extend `IBorderProps` on purpose: its array edge selector is
+ * resolved by `useBorder` on the root and cannot be expressed by the
+ * `--origam-bracket-match---*` custom properties, so it would be typed but
+ * ignored. The value types still derive from the Commons vocabulary
+ * (`TBracket*`). Directional radius and border props target the card too.
  ********************************************************/
 export interface IBracketSurfaceInput {
     /*********************************************************

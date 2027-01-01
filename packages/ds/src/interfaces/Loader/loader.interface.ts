@@ -5,6 +5,10 @@ import type { ILoaderProps } from '../Commons/loader.interface'
  *
  * @description
  * Slots of `<OrigamLoader>`: the loading indicator and the loaded content.
+ *
+ * @remarks
+ * Kept here, not in `Commons/loader.interface.ts`: `ILoaderProps` is shared
+ * by many components, this slot surface has a single consumer.
  ********************************************************/
 export interface ILoaderSlots {
     /*****************************************************
@@ -28,6 +32,10 @@ export interface ILoaderSlots {
  *
  * @description
  * Props of `<OrigamLoader>`: the shared loading props plus `fullscreen`.
+ *
+ * @remarks
+ * `fullscreen` does not belong on the shared `ILoaderProps`: the loading
+ * state of other components is inline, never full viewport.
  ********************************************************/
 export interface ILoaderComponentProps extends ILoaderProps {
     /*****************************************************

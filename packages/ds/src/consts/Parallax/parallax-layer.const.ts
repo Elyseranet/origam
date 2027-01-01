@@ -9,6 +9,11 @@ export const ORIGAM_PARALLAX_LAYER_KEY: InjectionKey<IParallaxLayerProvide> = Sy
  *
  * @description
  * CSS variable holding the speed of a parallax layer.
+ *
+ * @remarks
+ * `useParallaxRuntime` publishes these three variables on the CSS
+ * scroll-driven path and the `@keyframes` of `OrigamParallaxLayer`
+ * read them: the spelling is a contract between the two.
  ********************************************************/
 export const PARALLAX_LAYER_VAR_SPEED = '--origam-parallax__layer---speed'
 /*********************************************************

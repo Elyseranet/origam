@@ -10,6 +10,12 @@ import type { ISkeletonOverrides, ISkeletonProps } from '../../interfaces/Skelet
  * Classes that turn any element into a skeleton placeholder with the
  * given animation.
  *
+ * @remarks
+ * Used by `<OrigamSkeleton>` and by hosts that paint themselves
+ * without adding a node (the placeholder `<td>` of
+ * `<OrigamDataTableRows>`), so the animation-to-class mapping exists
+ * once.
+ *
  * @param animation Skeleton animation.
  * @returns Classes to bind on the element.
  ********************************************************/
@@ -29,6 +35,12 @@ export function getSkeletonHostClasses (animation: TSkeletonAnimation | undefine
  * @description
  * Splits the skeleton options of `loading` between the group
  * (animation, label) and each block (color, background, radius).
+ *
+ * @remarks
+ * `shape`, `loading`, the dimension props and `size` are dropped on
+ * purpose: they describe one block, and applying one value to every
+ * block would flatten a composed silhouette. An explicit `label`
+ * wins over `loadingText`.
  *
  * @param overrides Skeleton options taken from `loading`.
  * @param loadingText Default announcement label.

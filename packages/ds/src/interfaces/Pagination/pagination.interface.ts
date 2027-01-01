@@ -25,6 +25,13 @@ import type { TIcon } from '../../types/Icon/icon.type'
  * @description
  * Props of `<OrigamPagination>`, a page navigation with first, previous,
  * next and last controls and an optional compact or "with info" layout.
+ *
+ * @remarks
+ * Deliberately does not extend `IAdjacentProps`, which models one
+ * leading/trailing pair around one piece of content: pagination has
+ * four navigation icons with distinct roles. `prevIcon` / `nextIcon`
+ * are forwarded as `prependIcon` / `appendIcon` to the internal
+ * `<OrigamBtn>`.
  ********************************************************/
 export interface IPaginationProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IBorderProps, IRoundedProps, IPaddingProps, IMarginProps, IElevationProps, ISizeProps, IDensityProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight'> {
     /*********************************************************
@@ -259,6 +266,10 @@ export interface IPaginationEmits extends ICommonsComponentEmits {
  * @description
  * Slots of `<OrigamPagination>`. The navigation slots receive the props of
  * the button they replace; the page item slots receive nothing.
+ *
+ * @remarks
+ * The navigation scope is a loose `Record` because the bag mixes
+ * button props with internal wiring (`ref`, `onClick`, `ellipsis`).
  ********************************************************/
 export interface IPaginationSlots {
     /*********************************************************

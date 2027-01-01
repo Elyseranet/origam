@@ -18,6 +18,11 @@ export type TLoaderKind = `${LOADER_KIND}`
  * @description
  * Loader configuration: its `type` plus the props of the matching loader
  * component.
+ *
+ * @remarks
+ * `useLoader` strips the `type` discriminant, so downstream code gets a
+ * union TypeScript cannot narrow: read optional fields such as `modelValue`
+ * defensively.
  ********************************************************/
 export type TLoaderConfig =
     | ({ type: `${LOADER_KIND.LINE}` } & Partial<IProgressLinearProps>)

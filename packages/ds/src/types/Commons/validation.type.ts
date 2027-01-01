@@ -17,6 +17,10 @@ export type TValidationRuleResult = boolean | string
  * @description
  * Rule accepted by `rules`: a sync or async function checking the value, or
  * directly a result.
+ *
+ * @remarks
+ * Any non-function is coerced to `() => value`, which allows
+ * `:rules="[serverError || true]"` without a closure.
  ********************************************************/
 export type TValidationRule =
     | ((value: any) => TValidationRuleResult | Promise<TValidationRuleResult>)

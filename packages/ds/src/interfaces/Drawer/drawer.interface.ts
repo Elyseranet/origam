@@ -77,6 +77,11 @@ export interface IDrawerProps extends ITagProps, ICommonsComponentProps, IBorder
      * Where the drawer renders: by default inside the surrounding
      * `<OrigamLayout>` (or inline without one); `true` renders in place, `false`
      * in `body`, a selector or element teleports there.
+     *
+     * @remarks
+     * `null` is the explicit `withDefaults` value so Vue's boolean
+     * casting cannot turn an unset `attach` into `false`. `true` also
+     * bypasses the orphan fallback.
      ****************************************************/
     attach?: boolean | string | Element | null
 }

@@ -121,6 +121,13 @@ export interface IBlockquoteProps extends ICommonsComponentProps, ITagProps, ICo
      * `lang`. The `quoted` variant turns it on; other variants need `padding-top` to
      * leave it room.
      *
+     * @remarks
+     * A prop rather than part of the variant paint because it mounts an
+     * element. The rules that stack the body and attribution above the
+     * glyph are sibling selectors, so they follow the glyph, not the
+     * variant. The extra top padding belongs to the `quoted` preset, not
+     * to this prop.
+     *
      * @default false
      ********************************************************/
     quoteMark?: boolean

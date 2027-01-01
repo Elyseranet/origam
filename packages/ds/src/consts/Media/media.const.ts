@@ -20,6 +20,11 @@ export const MEDIA_DEFAULT_VOLUME = 1
  * @description
  * Lowest value of the media volume scale; raising the volume above
  * it unmutes the player.
+ *
+ * @remarks
+ * `setVolume` clamps to these bounds because the native `volume` setter
+ * throws `IndexSizeError` outside them, which a slider bound to unvalidated
+ * input would trigger.
  ********************************************************/
 export const MEDIA_MIN_VOLUME = 0
 /*********************************************************
@@ -43,6 +48,10 @@ export const MEDIA_DEFAULT_PLAYBACK_RATE = 1
  *
  * @description
  * Lowest playback speed accepted by `setPlaybackRate`.
+ *
+ * @remarks
+ * Negative rates are not supported by every engine, and rates above 4 are
+ * typically inaudible.
  ********************************************************/
 export const MEDIA_MIN_PLAYBACK_RATE = 0.25
 /*********************************************************
@@ -82,5 +91,10 @@ export const MEDIA_AUTOPLAY_SUPPRESSED_WARNING = '[origam:media] `autoplay` requ
  * @description
  * Smallest range used to position the scrubber, so an unknown
  * duration does not divide by zero.
+ *
+ * @remarks
+ * The range is empty from mount to `loadedmetadata` (`max` is 0), which
+ * would paint `NaN%` offsets. Floor the denominator only, never the declared
+ * maximum: it would leak `aria-valuemax="1e-7"`.
  ********************************************************/
 export const MEDIA_SCRUBBER_MIN_RANGE = 0.0000001

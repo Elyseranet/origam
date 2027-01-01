@@ -9,6 +9,11 @@ import type { IStateEffectConfig } from './state-effect.interface'
  * @description
  * Options of `useStateFlag`: which state it tracks (`state`), which prop it reads
  * (`source`) and the component name used in the emitted class (`name`).
+ *
+ * @remarks
+ * `props` stays a positional argument of `useStateFlag`; options are named
+ * so two strings cannot swap meaning at a call site. `state` is a closed
+ * union (`TStateName`), which makes such a mistake a TS2322.
  ********************************************************/
 export interface IStateFlagOptions<S extends TStateName> {
     /*********************************************************
@@ -23,6 +28,10 @@ export interface IStateFlagOptions<S extends TStateName> {
      *
      * @description
      * Prop read on the component. Defaults to `state`.
+     *
+     * @remarks
+     * The `focus` axis passes `focused`; Alert, BottomNav and Badge pass
+     * `modelValue`.
      ********************************************************/
     source?: string
     /*********************************************************
@@ -67,6 +76,10 @@ export interface IStateFlagReturn {
      *
      * @description
      * Engages the state and emits the `v-model` update.
+     *
+     * @remarks
+     * Writes through the `v-model` for a boolean or undefined prop, so a
+     * plain `v-model:hover` / `v-model:active` keeps emitting.
      ********************************************************/
     set: () => void
     /*********************************************************
@@ -82,6 +95,10 @@ export interface IStateFlagReturn {
      * @description
      * Flips the state. With `true` or `false`, forces the internal value without
      * emitting a `v-model` update.
+     *
+     * @remarks
+     * Without argument: a `v-model` write for a boolean or undefined prop,
+     * an internal flip for a config object.
      ********************************************************/
     toggle: (force?: boolean | null) => void
 }

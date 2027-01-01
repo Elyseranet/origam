@@ -26,6 +26,10 @@ export interface IItemGroupItemProps extends ICommonsComponentProps, ITagProps, 
  * @description
  * Events of `<OrigamItemGroupItem>`: `group:selected` whenever its selection
  * state changes.
+ *
+ * @remarks
+ * Emitted by `useGroupItem` on the calling component instance, each
+ * time the group toggles this item.
  ********************************************************/
 export interface IItemGroupItemEmits {
     (e: 'group:selected', value: { value: boolean }): void

@@ -18,6 +18,10 @@ export interface IRadioGroupProps extends ICommonsComponentProps, TRadioGroupInh
      * @description
      * Segmented look: the radios sit side by side in one bordered track, the
      * radio glyph is hidden and the checked segment is filled.
+     *
+     * @remarks
+     * A layout discriminant, not a `variant` preset. CSS only
+     * (`:has(:checked)`); the native radio input stays.
      ********************************************************/
     segmented?: boolean
 }

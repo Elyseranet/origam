@@ -38,6 +38,11 @@ export interface IExpansionPanelProps extends ITagProps, ICommonsComponentProps,
  * @description
  * What an expansion panel shares with its header and content: its group
  * selection state and the DOM ids that link them for assistive technologies.
+ *
+ * @remarks
+ * Header and content do not register in a group, they inject this object.
+ * Each writes its own resolved id and reads the other's: guessing from the
+ * generated naming scheme breaks as soon as either gets an `id` prop.
  ********************************************************/
 export interface IExpansionPanelGroupItemProvide extends IGroupItemProvide {
     /*****************************************************

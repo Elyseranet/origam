@@ -12,6 +12,10 @@ import type {
  * @description
  * Minimum password length counted by the strength score and the
  * default requirements.
+ *
+ * @remarks
+ * Also the length of the default `min-length` requirement, so the
+ * checklist and the strength bar cannot drift apart.
  ********************************************************/
 export const PASSWORD_MIN_LENGTH = 8
 /*********************************************************
@@ -27,6 +31,10 @@ export const PASSWORD_STRONG_LENGTH = 12
  *
  * @description
  * Tests for a digit in a password.
+ *
+ * @remarks
+ * No `g` flag on any of these patterns: a global or sticky regex
+ * would carry `lastIndex` between `.test()` calls.
  ********************************************************/
 export const PASSWORD_PATTERN_DIGIT = /\d/
 /*********************************************************
@@ -66,6 +74,10 @@ export const PASSWORD_STRENGTH_MAX_SCORE = 4
  *
  * @description
  * Strength level shown for each password score from 0 to 4.
+ *
+ * @remarks
+ * The whole 0..4 domain is enumerated so a new score cannot silently
+ * fall through to the wrong level.
  ********************************************************/
 export const PASSWORD_STRENGTH_LEVEL_BY_SCORE: Record<TPasswordStrengthScore, TPasswordStrengthLevel> = {
     0: PASSWORD_STRENGTH_LEVEL.WEAK,

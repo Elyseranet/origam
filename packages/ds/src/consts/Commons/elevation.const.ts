@@ -43,6 +43,13 @@ export const UTILITY_SHADOW_RUNGS: ReadonlySet<string> = new Set([
  * @description
  * Fallback shadow for the sizes without their own token: `2xl` and
  * `3xl` look like `xl`.
+ *
+ * @remarks
+ * No sheet declares `2xl` / `3xl`, and an unresolvable `var()` does not just
+ * fail to paint, it destroys the shadow the component already had. The
+ * fallback must be a real shadow (`none` computes the same as the bug), and
+ * a `var()` of `xl` rather than a literal so it cannot drift; it goes inert
+ * once the tokens exist. Adding real rungs is a design decision.
  ********************************************************/
 export const SHADOW_RUNG_FALLBACK: Readonly<Record<string, string>> = {
     '2xl': 'var(--origam-shadow---xl)',
@@ -54,6 +61,11 @@ export const SHADOW_RUNG_FALLBACK: Readonly<Record<string, string>> = {
  *
  * @description
  * Maps a numeric elevation from 0 to 24 to a shadow size.
+ *
+ * @remarks
+ * The first entry whose `maxLevel` is >= the level wins; above the last one,
+ * `MATERIAL_ELEVATION_TOP_RUNG`. Tuned against the usage in Card, Badge and
+ * Chip.
  ********************************************************/
 export const MATERIAL_ELEVATION_LADDER: ReadonlyArray<{ maxLevel: number, rung: string }> = [
     {maxLevel: 0, rung: 'none'},
@@ -125,5 +137,10 @@ export const ELEVATION_BG_COLOR_DEPRECATION_WARNING =
  * @description
  * Detects a free-form `box-shadow` value, such as `0 4px 12px
  * rgba(0,0,0,.24)` or a `var()` reference.
+ *
+ * @remarks
+ * Deliberately permissive, not a grammar validator: it only looks for a CSS
+ * function, a hex colour, a length with unit or `inset`. Anything else is
+ * silently dropped.
  ********************************************************/
 export const CUSTOM_BOX_SHADOW_REGEX = /(?:var|calc|clamp|min|max|env|rgb|rgba|hsl|hsla|hwb|lab|lch|oklab|oklch|color-mix)\(|#[0-9a-f]{3,8}\b|[\d.]+(?:px|pt|pc|in|cm|mm|q|em|rem|ex|ch|cap|ic|lh|rlh|vw|vh|vi|vb|vmin|vmax|%)|\binset\b/i

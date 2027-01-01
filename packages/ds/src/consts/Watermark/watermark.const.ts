@@ -29,6 +29,11 @@ export const WATERMARK_DEFAULT_POINTER_EVENTS: 'none' | 'auto' = 'none'
  * @description
  * Smallest font size used to build the watermark pattern, so the
  * tile never has zero size.
+ *
+ * @remarks
+ * `gap + fontSize` must stay strictly positive: `fontSize: 0`
+ * collapses the tile to `gap × gap`, and with `gap: 0` to a
+ * zero-sized SVG the browser refuses to paint.
  ********************************************************/
 export const WATERMARK_MIN_FONT_SIZE_PX = 1
 /*********************************************************
@@ -36,6 +41,10 @@ export const WATERMARK_MIN_FONT_SIZE_PX = 1
  *
  * @description
  * Smallest size an image watermark is drawn at.
+ *
+ * @remarks
+ * A logo scaled down to a text-sized box is unreadable, hence the
+ * floor even when `fontSize` is lower.
  ********************************************************/
 export const WATERMARK_MIN_IMAGE_SIZE_PX = 16
 

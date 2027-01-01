@@ -9,6 +9,15 @@ import type { TVariantPresets } from '../../types/Commons/variant-preset.type'
  * @description
  * Background, shadow and radius applied by each `variant` of Field.
  * A prop passed by you or by a theme wins over the preset.
+ *
+ * @remarks
+ * Lowest rank: call site > theme > preset > `withDefaults`. Partial by
+ * construction; `OrigamField.vue` keeps under `--variant-*`: the outline
+ * legs, floating label and `plain`'s `display: none` (BEM children no prop
+ * targets), the border width and opacity (floors those legs read, which a
+ * directional `border` relies on and a preset prop would erase; opacity has
+ * no prop) and the vertical padding of `solo` / `filled` on `__input`.
+ * `underlined` and `plain` paint nothing on the root.
  ********************************************************/
 export const FIELD_VARIANT_PRESETS: TVariantPresets<TVariantInput, IFieldProps> = {
     outlined: {

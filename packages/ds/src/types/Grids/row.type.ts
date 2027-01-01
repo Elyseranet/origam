@@ -20,6 +20,11 @@ export type TRowGutterRung = `${ROW_GUTTER}`
  *
  * @description
  * Gutter of a row: a named step, a number of pixels or any CSS length.
+ *
+ * @remarks
+ * A named step goes through a utility class, a free length through
+ * an inline declaration, as `color` and `rounded` do. Numbers are px
+ * (`convertToUnit`).
  ********************************************************/
 export type TRowGutter = TRowGutterRung | TAnyString | number
 

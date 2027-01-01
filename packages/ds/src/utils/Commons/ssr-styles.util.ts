@@ -174,6 +174,11 @@ function groupSsrRules (rules: string[]): string[] {
  *
  * @param app Application instance.
  * @returns The stylesheet text.
+ *
+ * @remarks
+ * One tag instead of one per instance. Deduplicated by rule text, the key
+ * the client's shared sheet uses; blocks shared by several instances are
+ * written once.
  ********************************************************/
 export function getSsrSharedCss (app: App): string {
     return groupSsrRules([...new Set(getSsrStyles(app).map(({ css }) => css))]).join('\n')

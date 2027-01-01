@@ -13,6 +13,11 @@ export type TOrigamDataTableRows = InstanceType<typeof OrigamDataTableRows>
  *
  * @description
  * Name of the header slot of a column: `header.{key}`.
+ *
+ * @remarks
+ * A dynamic slot name must stay a template literal type, never `string`, so
+ * TypeScript can index the target slots interface (otherwise TS7053 on each
+ * relay). These types are the output of `utils/DataTable/slot-name.util.ts`.
  ********************************************************/
 export type TDataTableHeaderColumnSlotName = `header.${string}`
 

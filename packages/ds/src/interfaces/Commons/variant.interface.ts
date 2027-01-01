@@ -10,6 +10,10 @@ import type {
  * @description
  * Variant prop of action surfaces such as buttons: `text`, `flat`, `elevated`,
  * `tonal`, `outlined`, `plain` or `ghost`.
+ *
+ * @remarks
+ * Kept apart from the input family on purpose: a single union let
+ * every consumer accept values it never renders.
  ********************************************************/
 export interface IActionVariantProps {
     /*********************************************************

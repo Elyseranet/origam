@@ -188,6 +188,10 @@ export function themeToCss (theme: IOrigamTheme): string {
  * @param cookieValue Value of the mode cookie.
  * @param defaultMode Configured default mode.
  * @returns `true` when either is `light` or `dark`.
+ *
+ * @remarks
+ * Shared by both Nuxt plugins so server and client never disagree. `auto`,
+ * absent or junk values are not pinned.
  ********************************************************/
 export function isModePinned (cookieValue: string | null | undefined, defaultMode: string | undefined): boolean {
     const concrete = (v: string | null | undefined) => v === 'light' || v === 'dark'
@@ -204,6 +208,11 @@ export function isModePinned (cookieValue: string | null | undefined, defaultMod
  * @param value Brand cookie value.
  * @param themes Installed themes.
  * @returns The brand, or `null` when unknown.
+ *
+ * @remarks
+ * Trust boundary for the cookie: keep the whitelist scan (`some`), never a
+ * property lookup, so `__proto__` / `constructor` are just unknown names.
+ * Shared by both Nuxt plugins.
  ********************************************************/
 export function knownBrand (value: string | null | undefined, themes: readonly { name?: string }[] | undefined): string | null {
     if (!value) {
@@ -222,6 +231,15 @@ export function knownBrand (value: string | null | undefined, themes: readonly {
  *
  * @param theme Theme to serialize.
  * @returns The CSS, or an empty string for a theme with no mode.
+ *
+ * @remarks
+ * Light is wrapped in `@media not (prefers-color-scheme: dark)`, dark in
+ * `@media (prefers-color-scheme: dark)`. Selectors are root-only with
+ * `:not([data-mode])`, so they stop matching once a mode is pinned; no
+ * sub-tree form, so a nested `<OrigamThemeProvider>` never matches them.
+ * Specificity: named brand (0,4,0), unnamed
+ * `html:not([data-theme]):not([data-mode])` (0,2,1), above the built-in dark
+ * rule (0,2,0) and below every named brand.
  ********************************************************/
 export function themeToUnpinnedCss (theme: IOrigamTheme): string {
     if (theme.mode !== 'light' && theme.mode !== 'dark') return ''

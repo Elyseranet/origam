@@ -12,6 +12,10 @@ export enum ALIGN {
  * @description
  * Physical text alignment values (left, center, right), as opposed to the
  * logical box alignment of `ALIGN` (start, end, …).
+ *
+ * @remarks
+ * The two vocabularies are not interchangeable. `OrigamBlockquote` takes the
+ * full set, `OrigamEmptyState` only `left` / `center` (`TEmptyStateAlign`).
  ********************************************************/
 export enum TEXT_ALIGN {
     LEFT = 'left',

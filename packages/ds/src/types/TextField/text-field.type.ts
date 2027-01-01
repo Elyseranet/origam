@@ -51,6 +51,10 @@ export type TOrigamTextField = InstanceType<typeof OrigamTextField>
  *
  * @description
  * Name of a mask preset shipped with the DS.
+ *
+ * @remarks
+ * New presets must be added to `BUILT_IN_PATTERN` and to
+ * `BUILT_IN_PATTERNS`.
  ********************************************************/
 export type TBuiltInPattern = typeof BUILT_IN_PATTERN[keyof typeof BUILT_IN_PATTERN]
 

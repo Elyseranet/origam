@@ -86,6 +86,9 @@ export interface IDatePickerMonthSlots {
  * Events of `<OrigamDatePickerMonth>`: `update:date` on selection,
  * `update:month` and `update:year` when keyboard navigation changes the
  * shown month.
+ *
+ * @remarks
+ * The emits come from `useVModel` in `useDatePickerCalendar`.
  ********************************************************/
 export interface IDatePickerMonthEmits {
     (e: 'update:date', value: ReadonlyArray<unknown> | Array<unknown>): void

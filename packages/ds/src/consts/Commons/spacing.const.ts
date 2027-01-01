@@ -10,6 +10,11 @@ import type { TBorderLogicalAxis } from '../../types/Commons/border.type'
  * @description
  * Spacing scale steps that have utility classes. Pass them as
  * strings (`padding="4"`); a number is read as pixels.
+ *
+ * @remarks
+ * Each step resolves to `var(--origam-space---{step})` (`.origam--p-*` /
+ * `.origam--m-*`). Shared by `usePadding` and `useMargin`: the scale belongs
+ * to the token set, not to an axis.
  ********************************************************/
 export const SPACING_SCALE_STEPS: ReadonlyArray<string> = [
     '0', '1', '2', '3', '4', '5', '6', '8', '10', '12'
@@ -20,6 +25,11 @@ export const SPACING_SCALE_STEPS: ReadonlyArray<string> = [
  *
  * @description
  * Maps each physical side to its `padding` prop.
+ *
+ * @remarks
+ * Physical props emit physical CSS (`padding-top`). The 4-value `padding`
+ * shorthand differs: it spreads over LOGICAL axes, in top / left / bottom /
+ * right order.
  ********************************************************/
 export const PADDING_POSITION_MAP: ReadonlyArray<{ side: TDirectionBoth, prop: 'paddingTop' | 'paddingRight' | 'paddingBottom' | 'paddingLeft' }> = [
     {side: BLOCK.TOP, prop: 'paddingTop'},
@@ -34,6 +44,10 @@ export const PADDING_POSITION_MAP: ReadonlyArray<{ side: TDirectionBoth, prop: '
  * @description
  * Maps the logical axes to the `paddingBlock` and `paddingInline`
  * props.
+ *
+ * @remarks
+ * Native CSS logical shorthands (`padding-block` / `padding-inline`), so RTL
+ * works without translation.
  ********************************************************/
 export const PADDING_LOGICAL_AXIS_MAP: ReadonlyArray<{ axis: TBorderLogicalAxis, prop: 'paddingBlock' | 'paddingInline' }> = [
     {axis: BORDER_LOGICAL_AXIS.BLOCK, prop: 'paddingBlock'},
@@ -46,6 +60,11 @@ export const PADDING_LOGICAL_AXIS_MAP: ReadonlyArray<{ axis: TBorderLogicalAxis,
  * @description
  * Maps each logical edge to its `padding` prop, such as
  * `paddingInlineStart`.
+ *
+ * @remarks
+ * Precedence: pushed after the logical axis, so `paddingInlineStart` beats
+ * `paddingInline`, and before the physical side, so `paddingLeft` still
+ * beats it.
  ********************************************************/
 export const PADDING_LOGICAL_SIDE_MAP: ReadonlyArray<{ side: TLogicalSide, prop: 'paddingBlockStart' | 'paddingBlockEnd' | 'paddingInlineStart' | 'paddingInlineEnd' }> = [
     {side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.START}`, prop: 'paddingBlockStart'},
@@ -85,6 +104,11 @@ export const MARGIN_LOGICAL_AXIS_MAP: ReadonlyArray<{ axis: TBorderLogicalAxis, 
  * @description
  * Maps each logical edge to its `margin` prop, such as
  * `marginInlineStart`.
+ *
+ * @remarks
+ * Same precedence as `PADDING_LOGICAL_SIDE_MAP`. Accepts `auto`:
+ * `marginInlineStart="auto"` pushes a flex child to the far end correctly
+ * under RTL, unlike `marginLeft`.
  ********************************************************/
 export const MARGIN_LOGICAL_SIDE_MAP: ReadonlyArray<{ side: TLogicalSide, prop: 'marginBlockStart' | 'marginBlockEnd' | 'marginInlineStart' | 'marginInlineEnd' }> = [
     {side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.START}`, prop: 'marginBlockStart'},
@@ -98,6 +122,10 @@ export const MARGIN_LOGICAL_SIDE_MAP: ReadonlyArray<{ side: TLogicalSide, prop: 
  *
  * @description
  * Maps each physical corner to its `rounded` prop.
+ *
+ * @remarks
+ * The 4-value `rounded` shorthand emits logical corners; these physical
+ * declarations are pushed last so they win by declaration order.
  ********************************************************/
 export const ROUNDED_CORNER_MAP: ReadonlyArray<{ corner: string, prop: 'roundedTopLeft' | 'roundedTopRight' | 'roundedBottomLeft' | 'roundedBottomRight' }> = [
     {corner: 'top-left', prop: 'roundedTopLeft'},
@@ -112,6 +140,12 @@ export const ROUNDED_CORNER_MAP: ReadonlyArray<{ corner: string, prop: 'roundedT
  * @description
  * Maps each logical corner to its `rounded` prop, such as
  * `roundedStartStart`.
+ *
+ * @remarks
+ * Corner names are `{block}-{inline}` as in CSS (`start-start` is top-left
+ * in LTR), not a clockwise order: swapping the halves addresses the opposite
+ * corner. Precedence: after the `rounded` shorthand, before the physical
+ * corners.
  ********************************************************/
 export const ROUNDED_LOGICAL_CORNER_MAP: ReadonlyArray<{ corner: TLogicalCorner, prop: 'roundedStartStart' | 'roundedStartEnd' | 'roundedEndStart' | 'roundedEndEnd' }> = [
     {corner: `${START_END.START}-${START_END.START}`, prop: 'roundedStartStart'},
@@ -126,6 +160,11 @@ export const ROUNDED_LOGICAL_CORNER_MAP: ReadonlyArray<{ corner: TLogicalCorner,
  * @description
  * Radius token of each named size, from `x-small` to `x-large`,
  * shared by `rounded` and the per-corner props.
+ *
+ * @remarks
+ * One table so `roundedTopLeft="large"` and `rounded="large"` cannot drift.
+ * `shaped` / `shaped-invert` are absent: corner-asymmetric, owned by
+ * component SCSS.
  ********************************************************/
 export const NAMED_RADIUS_TOKEN: Readonly<Record<string, string>> = {
     'x-small': 'var(--origam-radius---xs, 2px)',
@@ -142,6 +181,10 @@ export const NAMED_RADIUS_TOKEN: Readonly<Record<string, string>> = {
  * @description
  * Fallback length of each radius size, used when a theme declares no
  * token for it.
+ *
+ * @remarks
+ * An undeclared `var()` without fallback is invalid and dropped, so the
+ * component's default radius would win.
  ********************************************************/
 export const UTILITY_RADIUS_FALLBACK: Readonly<Record<string, string>> = {
     none: '0',

@@ -28,6 +28,10 @@ export function consoleError (message: string): void {
  * @param context Where the promise came from.
  * @param err Rejection reason.
  * @returns Nothing; logs the warning.
+ *
+ * @remarks
+ * `NotAllowedError` and `AbortError` are expected outcomes of
+ * `HTMLMediaElement.play()`. Vue's `warn` is a no-op in production.
  ********************************************************/
 export function warnAsyncRejection (context: string, err: unknown): void {
     const name = err instanceof Error ? err.name : ''

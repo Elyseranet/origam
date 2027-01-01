@@ -6,6 +6,10 @@ import type { ICommonsComponentProps } from '../Commons/commons.interface'
  * @description
  * Props of `<OrigamAudioWaveform>`, the decorative peak bars painted behind the audio
  * scrubber.
+ *
+ * @remarks
+ * It owns no audio state and reads no media element: the parent computes
+ * `progress`. Decorative, so it must never throw on malformed input.
  ********************************************************/
 export interface IAudioWaveformProps extends ICommonsComponentProps {
     /*********************************************************

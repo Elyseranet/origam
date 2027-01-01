@@ -105,6 +105,11 @@ export function isParsableColor (color: string): boolean {
  *
  * @param color Typed color.
  * @returns `true` when the color is syntactically complete.
+ *
+ * @remarks
+ * `isCssColor` only checks the `#` prefix for hex, which is harmless for
+ * styling but wrong for a commit gate: typing `#ff00aa` goes through `#f`,
+ * `#ff`…
  ********************************************************/
 export function isCompleteCssColor (color: string): boolean {
     if (!color) return false
@@ -872,6 +877,10 @@ export function intentFgExpr (intent: TIntent, _role: TBgFgRole): string {
  *
  * @param intent Intent of the mark.
  * @returns A CSS color expression.
+ *
+ * @remarks
+ * Every intent but `accent` uses its `bg` token. Labels drawn on an accent
+ * mark take `indicatorFg`.
  ********************************************************/
 export function intentIndicatorExpr (intent: TIntent): string {
     return intent === INTENT.ACCENT ? ACCENT_INDICATOR : intentBgExpr(intent, 'default')
@@ -994,6 +1003,9 @@ export function tokenForegroundForIntent (intent: TIntent): string {
  *
  * @param intent Intent to look up.
  * @returns Its tonal tokens, or `null`.
+ *
+ * @remarks
+ * Those intents have no `bgSubtle` token.
  ********************************************************/
 export function tonalTokensForIntent (intent: TIntent): ITonalTokens | null {
     return TONAL_TOKENS[intent] ?? null

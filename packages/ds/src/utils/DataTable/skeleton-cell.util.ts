@@ -9,6 +9,10 @@ import type { IInternalDataTableHeader } from '../../interfaces/DataTable/data-t
  * Placeholder shape of a table cell: control for select and expand
  * columns, end-aligned value or text.
  *
+ * @remarks
+ * The column descriptor has no type, so the shape is read from its
+ * reserved keys and its alignment.
+ *
  * @param column Column key and alignment.
  * @returns The cell shape.
  ********************************************************/

@@ -179,6 +179,13 @@ export interface IOrigamTheme {
      * variant: `{ 'origam-btn': { outlined: { border: 3 } } }`. Values override the
      * built-in preset prop by prop, and any prop written on the component or set by
      * `components` still wins.
+     *
+     * @remarks
+     * A sibling of `components`, not nested in it: `components` maps a
+     * component to its props, so a variant level there would make `{
+     * 'origam-btn': { outlined: … } }` ambiguous with a prop named
+     * `outlined`. Follows the active theme and mode, as `components`
+     * does.
      ********************************************************/
     variants?: TVariantPresetRegistry
 }

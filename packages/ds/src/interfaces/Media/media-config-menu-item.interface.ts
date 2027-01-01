@@ -4,6 +4,10 @@
  * @description
  * One row of the `<OrigamMediaController>` settings menu (playback speed,
  * quality, subtitles, download). Internal shape, not exported.
+ *
+ * @remarks
+ * Deliberately not re-exported from `interfaces/index.ts`: only
+ * `OrigamMediaController.vue` consumes it.
  ********************************************************/
 export interface IConfigMenuItem {
     /*********************************************************

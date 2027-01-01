@@ -107,6 +107,12 @@ export function resolveCodeGroupSlotItems (nodes: VNode[] | undefined): ICodeGro
  * @param options Code component, group label, translate function and
  * display options.
  * @returns The items, each with the VNode to render.
+ *
+ * @remarks
+ * `items` is `readonly unknown[]` on purpose: the published `.vue` has its
+ * types stripped, so the prop arrives as `unknown[]` and an
+ * `ICodeGroupItem[]` parameter would be a type error for consumers that
+ * check it.
  ********************************************************/
 export function resolveCodeGroupItems (
     items: readonly unknown[],

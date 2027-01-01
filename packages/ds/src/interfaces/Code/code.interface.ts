@@ -32,6 +32,9 @@ export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderPr
      *
      * @description
      * Background of the header bar only: an intent name or a CSS colour.
+     *
+     * @remarks
+     * Unset, the component token keeps painting the header.
      ********************************************************/
     headerBgColor?: TColor
     /**
@@ -155,6 +158,13 @@ export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderPr
  * App-level options of `<OrigamCode>`, passed through `createOrigam({ code })`: a
  * custom shiki-compatible `highlighter` and the `langs` to load. Both are read once,
  * by the first code block that mounts.
+ *
+ * @remarks
+ * Its own interface rather than a bare function on `IOrigamOptions`,
+ * so another code-wide setting can be added without a breaking
+ * change. With a `highlighter` supplied, the DS never imports
+ * `shiki` itself. `useCode()` is a module-level singleton: the first
+ * code block to mount decides for the whole page.
  ********************************************************/
 export interface ICodeOptions {
     /*********************************************************

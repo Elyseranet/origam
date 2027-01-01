@@ -38,6 +38,11 @@ export interface ICommandPaletteProps extends ICommonsComponentProps, Pick<ITypo
      * sorted by score. `false`: shown as given, for lists already filtered elsewhere.
      * A function `(commands, query)`: shows what it returns. Outside the default,
      * results are a flat list without highlighting while a query is typed.
+     *
+     * @remarks
+     * With `false` or a function, `commands` is honoured even when empty (no
+     * fallback to the `useCommand()` registry). A server or full-text engine
+     * feeds it from the `query` event.
      ********************************************************/
     filter?: TCommandPaletteFilter
     /** Placeholder of the search input (already-translated string). */

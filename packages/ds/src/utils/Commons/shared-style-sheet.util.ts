@@ -143,6 +143,11 @@ function indexServerRules (server: IServerSheet): Map<string, CSSStyleRule[]> {
  * Removes the server-rendered copy of one instance's style rule once
  * the client rule is in place.
  *
+ * @remarks
+ * `useStyle()` calls it at load, after the client rule is in place.
+ * In a rule shared by several ids only this one leaves the selector
+ * list: the others may hydrate much later.
+ *
  * @param doc Target document.
  * @param selector `#id` selector of the instance.
  * @returns Nothing.
@@ -187,6 +192,11 @@ function sharedSheetFor (doc: Document): ISharedStyleSheet {
  * @description
  * Adds a CSS rule to the document's shared stylesheet, reusing
  * identical ones, and returns the function that releases it.
+ *
+ * @remarks
+ * The release is bound to the sheet it was taken from, so a holder
+ * that outlived a head wipe never decrements a rule of the new
+ * sheet.
  *
  * @param doc Target document.
  * @param css Text of one CSS rule.
@@ -239,6 +249,11 @@ export function acquireSharedStyleRule (doc: Document, css: string): () => void 
  * @description
  * Text of the rules in the document's shared stylesheet, as they
  * were written.
+ *
+ * @remarks
+ * The CSSOM re-serialises what it parses (`#ff0000` reads back as
+ * `rgb(255, 0, 0)`, an invalid declaration is gone), so ask here for
+ * what was emitted, not `cssRules`.
  *
  * @param doc Target document.
  * @returns Rule texts in sheet order.

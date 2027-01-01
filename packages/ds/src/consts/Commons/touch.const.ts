@@ -25,6 +25,9 @@ export const TOUCH_DRAG_THRESHOLD_PX = 3
  * @description
  * Horizontal swipe speed above which releasing opens or closes
  * according to the swipe direction.
+ *
+ * @remarks
+ * The two axes deliberately do not share a value.
  ********************************************************/
 export const TOUCH_FLING_VELOCITY_X = 400
 

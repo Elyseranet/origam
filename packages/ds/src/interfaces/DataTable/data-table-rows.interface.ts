@@ -68,6 +68,11 @@ export interface IDataTableRowsProps extends Omit<ILoaderProps, 'class' | 'style
  * @description
  * Slots of `<OrigamDataTableRows>`: loading, no-data, item, group and
  * expanded rows, plus the per-column `item.{key}` cells.
+ *
+ * @remarks
+ * `data-table-group` and `data-table-select` are only forwarded to
+ * `OrigamDataTableGroupHeaderRow`; `item.{key}` and the mobile column titles
+ * to `OrigamDataTableRow`.
  ********************************************************/
 export interface IDataTableRowsSlots<T = any> {
     /*****************************************************
@@ -111,6 +116,11 @@ export interface IDataTableRowsSlots<T = any> {
  * @description
  * Events of `<OrigamDataTableRows>`: `expand` and `select`, re-emitted
  * unchanged from each row.
+ *
+ * @remarks
+ * Group interaction goes through the shared provide/inject state
+ * (`useExpanded`, `useSelection`, `useGroupBy`) and forwarded attrs;
+ * `expand` / `select` are row events only this component can carry up.
  ********************************************************/
 export interface IDataTableRowsEmits {
     (e: 'expand', payload?: { item: IDataTableItem, value: boolean }): void

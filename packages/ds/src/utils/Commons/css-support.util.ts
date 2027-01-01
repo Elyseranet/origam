@@ -23,6 +23,10 @@ const _cache = new Map<string, boolean>()
  *
  * @param query Query accepted by `CSS.supports`.
  * @returns Whether the browser supports it.
+ *
+ * @remarks
+ * Does not split or rewrite the query (`selector(...)`, boolean
+ * expressions): the caller phrases it.
  ********************************************************/
 export function rawSupports (query: string): boolean {
     if (typeof window === 'undefined' || typeof CSS === 'undefined' || !CSS.supports) {

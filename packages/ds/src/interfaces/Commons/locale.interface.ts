@@ -26,6 +26,11 @@ export interface ILocaleOptions {
  * @description
  * Shape of the `vue-i18n` global instance that the DS uses, declared locally because
  * `vue-i18n` is an optional peer dependency.
+ *
+ * @remarks
+ * Even an `import type` would fail the type check of a project without
+ * `vue-i18n` when `skipLibCheck` is false. A real instance satisfies these
+ * shapes structurally.
  ********************************************************/
 export interface IVueI18nGlobalLike {
     /*********************************************************

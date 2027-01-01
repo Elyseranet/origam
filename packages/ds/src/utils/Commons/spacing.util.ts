@@ -22,6 +22,13 @@ const SCALE_STEP_REGEX = /^\d+$/
  *
  * @param value Spacing step, number or CSS value.
  * @returns The CSS value, or `null`.
+ *
+ * @remarks
+ * Same vocabulary as the `padding` / `margin` shorthands. A bare integer
+ * outside the scale (`"7"`) emits nothing rather than an undeclared `var()`,
+ * as the shorthand does. `true` is a no-op: on the shorthand it selects the
+ * legacy `--padded` / `--marged` class, which has no per-side equivalent and
+ * no rule to borrow a default from.
  ********************************************************/
 export function resolveSpacingValue (value: boolean | number | string | null | undefined): string | null {
     if (value == null || typeof value === 'boolean') return null
@@ -48,6 +55,12 @@ export function resolveSpacingValue (value: boolean | number | string | null | u
  *
  * @param value Radius size, number or CSS value.
  * @returns The CSS value, or `null`.
+ *
+ * @remarks
+ * Resolved through the same tables as the `rounded` shorthand so they cannot
+ * drift. `shaped` / `shaped-invert` are corner-asymmetric and belong to
+ * component SCSS. `true` selects the legacy `--rounded` class on the
+ * shorthand, which has no per-corner counterpart.
  ********************************************************/
 export function resolveRoundedCornerValue (value: boolean | number | string | null | undefined): string | null {
     if (value == null || typeof value === 'boolean') return null

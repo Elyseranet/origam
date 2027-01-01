@@ -56,6 +56,13 @@ export interface IRoundedProps {
      * Radius of the block-start, inline-start corner: top left in left-to-right text.
      * The name reads block then inline. Overrides `rounded`; `roundedTopLeft`
      * overrides it.
+     *
+     * @remarks
+     * The four logical corners emit the native
+     * `border-start-start-radius` family, like the 4-value `rounded`.
+     * The name is not a clockwise walk: swapping its two halves silently
+     * rounds the opposite corner. `shaped` and `shaped-invert` are not
+     * accepted, being asymmetric by definition.
      ********************************************************/
     roundedStartStart?: TBoxValue
     /*********************************************************

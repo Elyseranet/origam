@@ -88,6 +88,10 @@ export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderPr
      * @description
      * DOM id of the title element, so another element such as a dialog can point
      * `aria-labelledby` at it.
+     *
+     * @remarks
+     * Forwarded to `OrigamCardHeader`; kept apart from `id`, already the
+     * card's root and style id.
      ********************************************************/
     titleId?: string
 }

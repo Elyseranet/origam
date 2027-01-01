@@ -99,6 +99,10 @@ export interface ICodeGroupRenderedItem extends Omit<ICodeGroupResolvedItem, 'vn
  * What `resolveCodeGroupItems` needs from the group: its `label` and `t` to name each
  * code scroller, `lineNumbers` and `wrap` to forward to every block, and the
  * `OrigamCode` component itself.
+ *
+ * @remarks
+ * `codeComponent` is passed in so that `utils/` never imports an
+ * SFC.
  ********************************************************/
 export interface ICodeGroupResolveOptions {
     /*********************************************************

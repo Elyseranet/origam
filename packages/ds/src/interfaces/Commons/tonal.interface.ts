@@ -4,6 +4,11 @@
  * @description
  * Tonal look of an intent: pale background, matching text and border. The intent comes
  * from `bgColor`, `color` or `status`.
+ *
+ * @remarks
+ * Not a `variant` preset: a preset is a static bag of props and the tonal
+ * surface depends on a dynamic intent. Consumed once, in `useStateEffect`.
+ * Intents without a `border` colour use `fgSubtle`.
  ********************************************************/
 export interface ITonalProps {
     /*********************************************************

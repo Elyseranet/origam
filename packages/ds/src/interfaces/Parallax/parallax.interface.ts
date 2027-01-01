@@ -61,6 +61,9 @@ export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColo
      * Deprecated alias of `duration` (ms), removed in v3.0.0. It wins over
      * `duration` when both are set.
      * @deprecated Use `duration` instead.
+     *
+     * @remarks
+     * A one-shot console warning is emitted when it is used.
      ********************************************************/
     animationDuration?: number
     /**
@@ -219,6 +222,9 @@ export interface IParallaxLayerProvide {
      * @description
      * Whether the CSS scroll-driven path is running instead of the JavaScript
      * loop.
+     *
+     * @remarks
+     * Layers may skip their JavaScript work while it is true.
      ********************************************************/
     cssScrollDriven: Ref<boolean>
     /*********************************************************
@@ -258,6 +264,12 @@ export interface IParallaxLayerProvide {
      * @description
      * Updates the speed, offsets and pointer amplitudes of a registered layer in
      * place.
+     *
+     * @remarks
+     * `register()` runs only once, at mount, and the rAF loop and CSS
+     * animation read the registry entry directly, not through Vue
+     * reactivity: without `update()` a later prop change would never reach
+     * them.
      ********************************************************/
     update: (id: symbol, patch: Pick<IParallaxLayerRegistry, 'speed' | 'offsetX' | 'offsetY' | 'mouseX' | 'mouseY'>) => void
 }

@@ -43,6 +43,12 @@ export interface IRippleHtmlElementRipple {
      *
      * @description
      * Pending ripple animation timers, cancelled when the element is unmounted.
+     *
+     * @remarks
+     * The three timeouts of `RIPPLES.show` / `hide` drive the `--enter`,
+     * `--in` and `--out` phases and can outlive a button removed by its
+     * own click. The owner is the element (a directive), not a Vue
+     * scope, so the handles live with the rest of the ripple state.
      ********************************************************/
     timers?: Set<ReturnType<typeof setTimeout>>
 }

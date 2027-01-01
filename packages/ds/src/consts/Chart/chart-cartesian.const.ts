@@ -23,6 +23,11 @@ export const CHART_ZOOM_WHEEL_STEP = 0.15
  * @description
  * Minimum width of the "Reset zoom" pill, in SVG user units. The
  * pill widens to fit longer labels.
+ *
+ * @remarks
+ * Do not turn it back into a fixed width: the centred label of longer
+ * languages overflows the pill on both sides. The floor only avoids a tiny
+ * click target.
  ********************************************************/
 export const CHART_ZOOM_RESET_MIN_WIDTH = 64
 

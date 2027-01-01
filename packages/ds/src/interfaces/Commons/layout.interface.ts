@@ -72,6 +72,10 @@ export interface ILayoutItemProps extends ICommonsComponentProps {
      * @description
      * Stacking order of the item in the parent layout. When omitted, one is derived
      * automatically.
+     *
+     * @remarks
+     * Keep it optional: requiring it raised `[Vue warn]: Missing required
+     * prop` on every standalone Drawer, BottomNav or AppBar.
      ********************************************************/
     order?: string | number
     /*********************************************************

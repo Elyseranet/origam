@@ -112,6 +112,12 @@ export const COLOR_UTILITY_INTENTS: ReadonlySet<string> = new Set(
  * @description
  * Background, text and border tokens of the tonal version of each
  * intent. `secondary`, `neutral` and `ghost` have none.
+ *
+ * @remarks
+ * Written out in full rather than assembled from the intent name, so
+ * `ts-token-refs` checks each name against the sheets. `primary` and
+ * `accent` declare no `border` rung and take `fgSubtle`; the absent
+ * intents have no `bgSubtle` rung and keep their normal surface.
  ********************************************************/
 export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {
     primary: {
@@ -178,6 +184,10 @@ export const LO_CLIP = 0.001
  * @description
  * Color of thin data marks painted with `accent` (slider, gauge,
  * chart marks), dark enough to stay visible on light surfaces.
+ *
+ * @remarks
+ * The plain `accent` fill does not reach 3:1 on light surfaces.
+ * Filled buttons, chips and badges keep `action--accent---bg`.
  ********************************************************/
 export const ACCENT_INDICATOR = 'var(--origam-color__action--accent---indicator)'
 

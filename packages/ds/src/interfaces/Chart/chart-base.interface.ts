@@ -52,6 +52,11 @@ export interface IChartBaseProps
      * @description
      * Toggles the legend block. The default depends on the chart type. The gauge chart
      * has no legend and ignores it.
+     *
+     * @remarks
+     * Passing it to `OrigamChartGauge` warns once in dev
+     * (`useUnsupportedProp`): the gauge reads only `series[0].data[0]`
+     * and has no legend markup.
      ********************************************************/
     showLegend?: boolean
     /*********************************************************
@@ -60,6 +65,9 @@ export interface IChartBaseProps
      * @description
      * Position of the legend block. Default `'bottom'`. Ignored by the gauge chart,
      * which has no legend.
+     *
+     * @remarks
+     * Same reason as `showLegend`: the gauge has no legend to anchor.
      ********************************************************/
     legendPosition?: TChartLegendPosition
     /*********************************************************
@@ -68,6 +76,10 @@ export interface IChartBaseProps
      * @description
      * Toggles the hover tooltip. Default `true`, `false` on sparklines. The gauge
      * chart has no tooltip and ignores it.
+     *
+     * @remarks
+     * `IChartGaugeSlots` also `Omit`s the `tooltip` slot. Passing the
+     * prop to the gauge warns once in dev.
      ********************************************************/
     showTooltip?: boolean
     /*********************************************************
@@ -87,6 +99,12 @@ export interface IChartBaseProps
      * Colours cycled over series that set no `color`: intent names or CSS colours.
      * Ignored by the bullet, candlestick and heatmap charts; on the map chart the
      * first two entries colour the areas and the first the lines.
+     *
+     * @remarks
+     * Bullet, candlestick and heatmap each have their own colour model
+     * (uniform fill and range palette, bullish/bearish, continuous
+     * gradient) and warn once in dev when given this prop. On the map,
+     * an explicit `colorRange` or `lineColor` takes precedence.
      ********************************************************/
     colorScheme?: Array<TIntent | string>
     /**
@@ -121,6 +139,11 @@ export interface IChartBaseSlots {
      *
      * @description
      * Replaces the default tooltip body.
+     *
+     * @remarks
+     * The parameter is typed `any` so sub-chart interfaces can narrow
+     * the binding: a stricter type here would fail the
+     * function-parameter assignability check (TS2430).
      ********************************************************/
     tooltip?: (bindings: any) => any
     /** Replace one legend entry. */

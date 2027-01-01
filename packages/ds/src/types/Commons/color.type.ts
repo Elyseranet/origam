@@ -71,5 +71,10 @@ export type TColorType = string | number | THSVA | TRGBA | THSLA
  *
  * @description
  * Visual state used to resolve a colour: `default`, `hover` or `active`.
+ *
+ * @remarks
+ * `hover` and `active` use `bgHover` / `bgActive`, falling back to
+ * `color-mix` with black. There is no `disabled` rung, see
+ * `BG_FG_ROLE`.
  ********************************************************/
 export type TBgFgRole = `${BG_FG_ROLE}`

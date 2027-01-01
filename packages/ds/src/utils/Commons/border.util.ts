@@ -44,6 +44,16 @@ export function formatBorderStylesVar (values: Array<string>, type: string) {
  * style defaults to `solid`. Returns `null` when nothing can be
  * read.
  *
+ * @remarks
+ * Uses `BORDER_REGEX`, the same grammar as the `border` shorthand,
+ * so both read a value alike. A per-side value describes one side
+ * only.
+ *
+ * An omitted color stays empty, so the component token, else
+ * `currentColor`, paints it. An unparsable or empty value returns
+ * `null` so the caller does not emit a blank declaration such as
+ * `border-top-width: `.
+ *
  * @param value Border value such as `2px dashed red`.
  * @returns Width, style and color, or `null`.
  ********************************************************/
@@ -69,6 +79,12 @@ export function parseBorderPositionValue (value: string): { width: string, style
  * Builds the CSS border declarations of one side or logical axis
  * from its width, style and color.
  *
+ * @remarks
+ * Physical sides, logical axes and logical sides all share the
+ * `border-{position}-{width,style,color}` template, hence one
+ * formatter. The 1/2/4-value distribution of the `border` shorthand
+ * is a separate concern (`formatBorderStylesVar`).
+ *
  * @param position Side or logical axis, such as `top` or
  * `inline-start`.
  * @param facets Width, style and color to declare.
@@ -90,6 +106,13 @@ export function formatBorderPositionStylesVar (position: TDirectionBoth | TBorde
  * @description
  * Resolves an intent or CSS color into a border color; returns
  * `null` for gradients and unknown values.
+ *
+ * @remarks
+ * A border is a stroke, not a filled surface, so an intent resolves
+ * through `tokenForegroundForIntent`, the token family of the
+ * `color` prop, not a background token. CSS `border-color` has no
+ * gradient form (only `border-image` does), hence gradients are
+ * dropped.
  *
  * @param value Intent or CSS color.
  * @returns The CSS color, or `null`.

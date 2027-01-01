@@ -52,6 +52,11 @@ export interface IDataItem extends IAdjacentProps {
  * @description
  * `<OrigamDataList>` emits nothing: both layouts are purely presentational
  * and driven by the `items` prop.
+ *
+ * @remarks
+ * The emits interface is left empty and does not extend
+ * `ICommonsComponentEmits`, which would declare a phantom
+ * `update:modelValue`.
  ********************************************************/
 export interface IDataListEmits {}
 
@@ -61,6 +66,12 @@ export interface IDataListEmits {}
  * @description
  * Slots of `<OrigamDataList>`. Per-row variants prefixed with `item-{index}`
  * take precedence over the unindexed ones.
+ *
+ * @remarks
+ * Per-row names are only known at runtime, hence the
+ * template-literal signatures next to the unindexed fallbacks. Both
+ * layouts share `default` with a different scope, so it is typed as
+ * the union.
  ********************************************************/
 export interface IDataListSlots {
     /*****************************************************

@@ -115,6 +115,13 @@ export interface IMediaScrubberProps extends ICommonsComponentProps, IColorProps
      * @description
      * `data-cy` selector of the host element. Defaults to
      * `'origam-media-scrubber'`; `<OrigamMediaController>` passes its own value.
+     *
+     * @remarks
+     * Declaring it as a prop removes it from `$attrs`, so the template
+     * renders it explicitly. `<OrigamVideo>` and `<OrigamAudio>` always
+     * receive a composed name, so target that in tests, not the fallback
+     * literal.
+     *
      * @default 'origam-media-scrubber'
      ********************************************************/
     dataCy?: string

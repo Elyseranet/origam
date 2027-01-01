@@ -40,6 +40,11 @@ export interface ITransitionComponentProps {
  * @description
  * Transition surface of `<OrigamTransition>`, which adds `disabled` to the
  * `transition` prop.
+ *
+ * @remarks
+ * `disabled` is deliberately not on `ITransitionComponentProps`: components
+ * accepting a `transition` override pass their own computed `disabled`, so
+ * declaring the prop there would promise an effect that does not exist.
  ********************************************************/
 export interface ITransitionHostProps extends ITransitionComponentProps {
     /*********************************************************
@@ -57,5 +62,9 @@ export interface ITransitionHostProps extends ITransitionComponentProps {
  * @description
  * Props of `<OrigamTransition>`: the transition settings plus the `name` and `mode`
  * passed to the wrapped transition.
+ *
+ * @remarks
+ * Kept apart from `ITransitionHostProps`, which `OrigamOverlayScrim` also
+ * extends and which would then declare two props it never reads.
  ********************************************************/
 export interface ITransitionDispatcherProps extends ITransitionHostProps, Pick<ITransitionProps, 'name' | 'mode'> {}

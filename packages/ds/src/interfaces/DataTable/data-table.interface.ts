@@ -137,6 +137,13 @@ export interface IDataTableEmits extends ICommonsComponentEmits {
  * @description
  * Slots of `<OrigamDataTable>`, including the per-column `item.{key}` (cell)
  * and `header.{key}` (header) families.
+ *
+ * @remarks
+ * `item.data-table-select` and `item.data-table-expand` address the system
+ * columns. `header.{key}` reaches both the `<th>` and the cell title of the
+ * mobile layout; `header.mobile` and `header.loader` are not part of that
+ * family. `data-table-group` and `data-table-select` travel two hops,
+ * through `OrigamDataTableRows` to `OrigamDataTableGroupHeaderRow`.
  ********************************************************/
 export interface IDataTableSlots<T = any> {
     /*****************************************************

@@ -20,5 +20,9 @@ export type TRounded = `${ROUNDED}` | `${ROUNDED_TOKEN}`
  * @description
  * Radius token step, from `none` to `full`. Other size scales of the DS reuse
  * part of these names.
+ *
+ * @remarks
+ * Size scales using these abbreviations (`TGridGapSize`, `TEmptyStateSize`)
+ * derive from this type instead of redeclaring the strings.
  ********************************************************/
 export type TRoundedToken = `${ROUNDED_TOKEN}`

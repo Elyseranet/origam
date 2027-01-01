@@ -11,6 +11,11 @@ import { themeToCss, themeToUnpinnedCss } from './apply-theme.util'
  * @param themes Installed themes.
  * @param options Active `theme` and `mode`.
  * @returns CSS text.
+ *
+ * @remarks
+ * Same selection as the Nuxt server plugin. Unpinned mode: mode-agnostic
+ * blocks, then light, then dark, the last two under `prefers-color-scheme`
+ * so dark wins.
  ********************************************************/
 export function renderThemeCss (themes: readonly IOrigamTheme[], options: IRenderThemeCssOptions = {}): string {
     const brand = options.theme && options.theme !== 'auto' ? options.theme : ''

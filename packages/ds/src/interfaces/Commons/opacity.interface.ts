@@ -5,6 +5,11 @@ import type { TOpacity } from '../../types/Commons/opacity.type'
  *
  * @description
  * Opacity of the whole element.
+ *
+ * @remarks
+ * Reuses the existing `--origam-opacity---{rung}` ladder of
+ * `primitive.css`: do not declare a second token group.
+ * `useOpacity(props)` returns classes and styles, both to be bound.
  ********************************************************/
 export interface IOpacityProps {
     /*********************************************************

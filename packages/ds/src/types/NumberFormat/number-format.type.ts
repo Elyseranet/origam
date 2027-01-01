@@ -62,6 +62,10 @@ export type TNumberFormatSignDisplay = `${NUMBER_FORMAT_SIGN_DISPLAY}`
  *
  * @description
  * Thousands-separator strategy: a boolean, `always`, `auto` or `min2`.
+ *
+ * @remarks
+ * The boolean is the original `Intl.NumberFormat` form, the strings the
+ * newer one.
  ********************************************************/
 export type TNumberFormatUseGrouping = boolean | `${NUMBER_FORMAT_USE_GROUPING}`
 

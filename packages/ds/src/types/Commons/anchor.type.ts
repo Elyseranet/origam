@@ -47,6 +47,12 @@ export type TDirectionBoth = TBlock | TInline
  * @description
  * Logical box side: `block-start`, `block-end`, `inline-start` or
  * `inline-end`. It follows the writing direction.
+ *
+ * @remarks
+ * Built from `BORDER_LOGICAL_AXIS` and `START_END` so logical sides
+ * cannot drift from the axis props reading the same members. The
+ * axis enum is border-named but not border-scoped: padding and
+ * margin maps use it too.
  ********************************************************/
 export type TLogicalSide = `${BORDER_LOGICAL_AXIS}-${START_END}`
 
@@ -56,6 +62,10 @@ export type TLogicalSide = `${BORDER_LOGICAL_AXIS}-${START_END}`
  * @description
  * Logical box corner: `start-start`, `start-end`, `end-start` or `end-end`,
  * block side first, as in CSS `border-start-start-radius`.
+ *
+ * @remarks
+ * Order of the native `border-{block}-{inline}-radius` names: block
+ * end first, then inline end.
  ********************************************************/
 export type TLogicalCorner = `${START_END}-${START_END}`
 

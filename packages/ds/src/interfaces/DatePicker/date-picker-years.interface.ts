@@ -38,6 +38,11 @@ export interface IDatePickerYearsItem {
  *
  * @description
  * Props of the default year button, returned ready to bind on a custom tile.
+ *
+ * @remarks
+ * `ref` is `unknown`, not `TTemplateRef`: Vue treats an object's `ref` key
+ * as a reserved vnode binding and rewrites its type at the template
+ * boundary. The field is for spreading, not for reading.
  ********************************************************/
 export interface IDatePickerYearsButtonProps {
     /*****************************************************

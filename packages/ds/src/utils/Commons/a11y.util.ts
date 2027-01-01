@@ -21,6 +21,10 @@ const _warnedCommandNameKeys = new Set<string>()
  * Warns once in development that a clickable zone has no accessible
  * name, so it is not exposed as a button.
  *
+ * @remarks
+ * A zone the DS would have promoted to `role="button"` gets no role
+ * and no tab stop from `useAccessibleCommand` while unnamed.
+ *
  * @param component Component name shown in the warning.
  * @param zone Clickable zone concerned.
  * @param prop Prop that provides the name.
@@ -55,6 +59,12 @@ const _warnedNativeCommandKeys = new Set<string>()
  * Warns once in development that a native button or link has no
  * accessible name.
  *
+ * @remarks
+ * Unlike a role the DS adds itself, a native control cannot be
+ * withdrawn: it is already a control. No label is fabricated, since
+ * a guessed one silences axe while telling the user nothing, and can
+ * override a visible `<label for>`.
+ *
  * @param component Component name shown in the warning.
  * @param hint Which control has no name.
  * @returns Nothing; logs the warning.
@@ -85,6 +95,13 @@ const _warnedLandmarkKeys = new Set<string>()
  * @description
  * Warns once in development that a component has no accessible name,
  * so it does not declare its landmark role.
+ *
+ * @remarks
+ * `region` requires an accessible name (WAI-ARIA 1.2), and a
+ * `<section>` maps to `region` only when named; an
+ * `aria-roledescription` on a nameless one describes nothing. No
+ * default name is invented: every instance on a page would get the
+ * same one, and only the consumer holds a distinguishing string.
  *
  * @param component Component name shown in the warning.
  * @param role Landmark role that was not set.

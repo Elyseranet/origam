@@ -73,6 +73,11 @@ export interface IDialogEmits extends ICommonsComponentEmits, IClickOutsideEmits
  * @description
  * Slots of `<OrigamDialog>`: the activator, the dialog content and the
  * sections of its card.
+ *
+ * @remarks
+ * The card slots are re-exposed under the dialog's own hyphenated
+ * names. `activator` forwards only `props`, not the overlay's
+ * `isActive`, as the template does.
  ********************************************************/
 export interface IDialogSlots {
     /*****************************************************

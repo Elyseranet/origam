@@ -4,6 +4,11 @@
  * @description
  * One choice of the quality menu of a media player: its identifier, label and
  * optional source.
+ *
+ * @remarks
+ * Shared by `OrigamVideo` and `OrigamMediaController`, hence `types/Media/`
+ * rather than one component's folder; not `Commons/` because it is media
+ * specific.
  ********************************************************/
 export type TQualityOption = {
     /** Stable identifier exposed via `quality-change` (e.g. `"1080p"`). */

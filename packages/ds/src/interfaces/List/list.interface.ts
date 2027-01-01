@@ -73,6 +73,12 @@ export interface IListProps extends ITagProps, ICommonsComponentProps, IElevatio
      * @description
      * Number of rows shown while collapsed, for lists built from `items`; adds a
      * show all toggle.
+     *
+     * @remarks
+     * Only the `items` path, since slotted children cannot be counted. The
+     * list is then wrapped in a frame with the toggle after it, and hidden
+     * rows stay in the DOM (`display: none`); without `limit` the DOM is
+     * unchanged.
      ****************************************************/
     limit?: number
     /*****************************************************
@@ -159,6 +165,11 @@ export interface IListShowAllSlotProps {
  * @description
  * Slots of `<OrigamList>`. All but `default` and `show-all` are forwarded to
  * the rows built from `items`.
+ *
+ * @remarks
+ * `divider`, `subheader`, `group` and `item` receive `itemProps` spread as
+ * the scope (`v-bind="itemProps"`, not wrapped in an object); `childrenItem`
+ * mirrors the `children` slot of `OrigamListChildren`.
  ********************************************************/
 export interface IListSlots {
     /*****************************************************

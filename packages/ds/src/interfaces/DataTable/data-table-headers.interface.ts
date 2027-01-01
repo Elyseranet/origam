@@ -42,6 +42,11 @@ export interface IDataTableHeadersSlotProps {
  * @description
  * Slots of `<OrigamDataTableHeaders>`. `header.{key}` customises one
  * column's header cell.
+ *
+ * @remarks
+ * `header.{key}` is rendered nowhere in this component: it is relayed to
+ * `OrigamDataTableHeadersCell`, then to `OrigamDataTableHeaderCell`, which
+ * owns the `<slot>`. `loader` has no scope.
  ********************************************************/
 export interface IDataTableHeadersSlots {
     /*****************************************************

@@ -42,6 +42,9 @@ export interface ITabProps extends ICommonsComponentProps, ITagProps, IGroupItem
      * Renders the underline bar of the active tab. Set by `<OrigamTabs>` with
      * `variant="underline"`.
      * @default false
+     *
+     * @remarks
+     * A structural discriminant (ADR-005 family B), not a style preset.
      ********************************************************/
     indicator?: boolean
     /**

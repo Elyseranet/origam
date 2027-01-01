@@ -23,6 +23,10 @@ export interface IStateEffectOptions {
      *
      * @description
      * Removes the elevation shadow while true.
+     *
+     * @remarks
+     * Empties `elevationClasses` / `elevationStyles`, the second argument of
+     * `useElevation`, so `flat` overrides `elevation`.
      ********************************************************/
     flat?: Ref<boolean> | ComputedRef<boolean>
     /*********************************************************
@@ -31,6 +35,10 @@ export interface IStateEffectOptions {
      * @description
      * `false` lets the component draw its own status surface and lets an explicit
      * `color` or `bgColor` win. Default `true`.
+     *
+     * @remarks
+     * `false` is for a component that paints its status from its own
+     * `--{name}--{status}---bg/fg` tokens.
      ********************************************************/
     statusForcesIntent?: boolean
     /*********************************************************
@@ -39,6 +47,11 @@ export interface IStateEffectOptions {
      * @description
      * Tells whether a prop value comes from a variant preset, in which case it does
      * not darken on hover and gives way to explicit colours.
+     *
+     * @remarks
+     * A preset paints like the CSS rule it replaced: its background is not
+     * darkened on hover or active, and its `color` / `borderColor` give way
+     * to those implied by an explicit prop.
      ********************************************************/
     isPreset?: (key: string) => boolean
 }
@@ -86,6 +99,10 @@ export interface IStateEffectConfig {
      *
      * @description
      * Border colour applied in this state.
+     *
+     * @remarks
+     * The `border` shorthand cannot carry a colour alone, which `outlined`
+     * active needs.
      ********************************************************/
     borderColor?: IBorderProps['borderColor']
     /** Corner radius override. */
@@ -103,6 +120,10 @@ export interface IStateEffectConfig {
      *
      * @description
      * Opacity applied in this state.
+     *
+     * @remarks
+     * Lets a preset express a dimmed-until-hover look: `{ opacity: 70,
+     * hover: { opacity: 100 } }`.
      ********************************************************/
     opacity?: IOpacityProps['opacity']
 }

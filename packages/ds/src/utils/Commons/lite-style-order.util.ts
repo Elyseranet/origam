@@ -10,6 +10,13 @@ import { LITE_THEME_STYLE_SELECTOR } from '../../consts/Commons/lite-tokens.cons
  *
  * @param doc Document to observe.
  * @returns The observer, to disconnect when done.
+ *
+ * @remarks
+ * In Nuxt `lite` a component's token block arrives with its chunk, after the
+ * theme blocks; equal-specificity selectors (`[data-mode="light"]` and a
+ * sub-tree `[data-theme="X"]`) then let the sheet win over the brand. Full
+ * mode loads all tokens before the themes. Moving a `<style>` re-parses it,
+ * no network.
  ********************************************************/
 export function keepThemeStylesLast (doc: Document): MutationObserver {
     const isOtherSheet = (node: Node) => node instanceof doc.defaultView!.HTMLElement

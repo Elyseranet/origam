@@ -7,6 +7,18 @@ import type { TValidationRule } from '../../types/Commons/validation.type'
  * Runs validation rules on a value and returns the error messages,
  * up to `maxErrors`.
  *
+ * @remarks
+ * Single rule loop shared by `useValidation` and `useInlineEdit`, so
+ * the two cannot diverge on the `false` case. A rule may be a plain
+ * value (coerced to a function), `false` fails with an empty
+ * message, and a verdict that is neither boolean nor string is
+ * reported then ignored.
+ *
+ * The value is read once, before the loop: one validation pass
+ * judges one value, even if the model changes while an async rule is
+ * pending. Pure and non-reactive, so `useInlineEdit` can use it
+ * without coupling to the form provider.
+ *
  * @param rules Validation rules to run in order.
  * @param value Value to validate.
  * @param maxErrors Maximum number of messages; 1 by default.

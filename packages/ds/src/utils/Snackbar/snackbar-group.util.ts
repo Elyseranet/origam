@@ -146,6 +146,10 @@ export const clearTimer = (state: ISnackbarGroupState, itemId: string): void => 
  * @description
  * Clears all snackbar group state and timers; meant for tests.
  *
+ * @remarks
+ * The state is a module singleton: specs wipe it so counters and
+ * timers do not leak between them. Not for product code.
+ *
  * @returns Nothing.
  ********************************************************/
 export function resetSnackbarGroupForTesting (): void {

@@ -5,6 +5,11 @@ import type { TTransitionMode } from '../../types/Transition/transition.type'
  *
  * @description
  * Props shared by the `<Origam*>` transition components.
+ *
+ * @remarks
+ * Only the CSS class differs between the wrappers, hence one shared
+ * interface rather than one empty `extends` per component. The "accepts a
+ * `transition` prop" mixin is `ITransitionComponentProps`, in `Commons/`.
  ********************************************************/
 export interface ITransitionProps {
     /*********************************************************
@@ -65,6 +70,10 @@ export interface ITransitionProps {
  * @description
  * Transition props supported by `<OrigamTranslateScale>`: no `group`,
  * `mode`, `hideOnLeave` or `leaveAbsolute`.
+ *
+ * @remarks
+ * It calls neither `useCssTransition` nor `useWindowTransition`: it
+ * implements its own hooks and reads only `origin`, `target` and `disabled`.
  ********************************************************/
 export interface ITransitionTranslateScaleProps extends Omit<ITransitionProps, 'group' | 'mode' | 'hideOnLeave' | 'leaveAbsolute'> {}
 

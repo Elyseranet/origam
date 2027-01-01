@@ -30,6 +30,10 @@ export interface ISectionProps extends ICommonsComponentProps, ITagProps, IDimen
      * Layout of the section: `hero` (tall, centred), `split` (content and
      * `#media` side by side from 48rem of section width), `centered` (narrow,
      * centred) or `full-bleed` (no max width, no inline padding).
+     *
+     * @remarks
+     * Not named `variant`, which is reserved for props presets. `split`
+     * puts the columns side by side from 48rem of section width.
      ********************************************************/
     layout?: TSectionLayout
     /*********************************************************

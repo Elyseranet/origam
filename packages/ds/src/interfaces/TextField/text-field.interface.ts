@@ -127,6 +127,12 @@ export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, ID
      *
      * @description
      * Native `autocomplete` string, such as `'off'` or `'email'`.
+     *
+     * @remarks
+     * `autocomplete` is the native string; `ISelectProps` keeps its own
+     * boolean (combobox mode) and omits this one. The HTML `size`
+     * attribute is deliberately absent: it collides with the DS `size`
+     * prop.
      ********************************************************/
     autocomplete?: string
     /*********************************************************

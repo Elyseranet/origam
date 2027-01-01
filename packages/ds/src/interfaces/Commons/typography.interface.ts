@@ -69,6 +69,14 @@ export interface ITypographyProps {
      *
      * @description
      * CSS `font-style` keyword, such as `italic`, applied as is.
+     *
+     * @remarks
+     * A passthrough, not a token key: `italic`, `normal` and `oblique`
+     * are CSS keywords and no `--origam-font__style---*` group exists.
+     * Typed `string` like `IBorderProps.borderStyle`, so `oblique 10deg`
+     * is allowed. It paints only if the component reads the generic
+     * `--origam-{prefix}---font-style`: a state-modifier variable such
+     * as the one of `OrigamBracketCompetitor` does not count.
      ********************************************************/
     fontStyle?: string
     /*********************************************************
@@ -77,6 +85,12 @@ export interface ITypographyProps {
      * @description
      * CSS `text-transform` keyword (`none`, `uppercase`, `lowercase`, `capitalize`).
      * Honoured by Chip, Title, TextMask and Blockquote.
+     *
+     * @remarks
+     * Also a passthrough (a CSS keyword, not a scale). It paints only if
+     * the component's SCSS reads `--origam-{prefix}---text-transform`:
+     * do not add the prop to a component without wiring that and
+     * checking it in a browser.
      ********************************************************/
     textTransform?: TTextTransform
 }

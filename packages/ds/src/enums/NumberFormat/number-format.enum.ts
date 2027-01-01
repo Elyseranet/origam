@@ -77,6 +77,10 @@ export enum NUMBER_FORMAT_SIGN_DISPLAY {
  * @description
  * Thousands-separator strategy of `Intl.NumberFormat`: always, auto or only
  * from two leading digits (`min2`).
+ *
+ * @remarks
+ * `TNumberFormatUseGrouping` also accepts a `boolean`, for the
+ * original `Intl.NumberFormat` API.
  ********************************************************/
 export enum NUMBER_FORMAT_USE_GROUPING {
     ALWAYS = 'always',

@@ -125,6 +125,10 @@ export const DATA_TABLE_ROWS_SLOT_NAMES = [
  *
  * @description
  * Prefix of the per-column cell slots, such as `item.name`.
+ *
+ * @remarks
+ * Column slot names are only known at runtime, one per column, so
+ * every relay matches on the prefix instead of an enumerated list.
  ********************************************************/
 export const DATA_TABLE_ITEM_SLOT_PREFIX = 'item.'
 /*********************************************************

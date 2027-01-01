@@ -59,6 +59,28 @@ export const BLOCKQUOTE_DEFAULTS = {
  * @description
  * Props applied by each `variant` of Blockquote. A prop passed by
  * you or by a theme wins over the preset.
+ *
+ * @remarks
+ * Precedence, strongest first: call-site prop, theme default, this
+ * preset, `withDefaults`. A preset rather than SCSS so that the
+ * typography props stay effective on every variant.
+ *
+ * Values carry the literal `var()` chain, calc() and widths
+ * included, so the theme override channel survives.
+ *
+ * `pull` sets no `paddingInline`: it would repeat the base rule, and
+ * as an inline declaration it would beat the utility class of a
+ * consumer `padding`.
+ *
+ * Public tokens are named rather than the component's
+ * `---resolved-*` variables, except `---resolved-accent-color`: the
+ * `--accent-{intent}` modifiers redeclare it, so naming the
+ * underlying token would break `accentColor`. Its fallback stays a
+ * flat `currentColor`: the `color` group of `BORDER_REGEX` stops at
+ * the first `)`, so a nested fallback matches nothing.
+ *
+ * `--origam-blockquote__minimal---accent-width` is declared in the
+ * sheets, so a brand can change that rule width.
  ********************************************************/
 export const BLOCKQUOTE_VARIANT_PRESETS: TVariantPresets<TBlockquoteVariant, IBlockquoteProps> = {
     default: {

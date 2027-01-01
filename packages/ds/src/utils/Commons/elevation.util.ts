@@ -12,6 +12,9 @@ import { convertToUnit, normalize, roundTo } from './commons.util'
  *
  * @param value Value to test.
  * @returns `true` for a free-form shadow.
+ *
+ * @remarks
+ * Signal-based detection, not a grammar parser, like `isCustomBorderRadius`.
  ********************************************************/
 export function isCustomBoxShadow (value: string): boolean {
     return CUSTOM_BOX_SHADOW_REGEX.test(value.trim())

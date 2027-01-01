@@ -21,6 +21,13 @@ export const ORIGAM_THEMES_KEY: InjectionKey<TInstalledThemes> = Symbol.for('ori
  * Injection key of the resolver returning a theme's default
  * component props, so `<OrigamThemeProvider>` can apply them to its
  * sub-tree.
+ *
+ * @remarks
+ * `createOrigam` provides the closure over the full install list
+ * (baseline `origam` merged with the named brand, in install order).
+ * The provider applies it through `provideDefaults`, so props-first
+ * theming works in a sub-tree too, not only the CSS variables
+ * re-scoped by `data-theme`.
  ********************************************************/
 export const ORIGAM_THEME_DEFAULTS_KEY: InjectionKey<(brand: string, mode?: TModeResolved) => IDefault> = Symbol.for('origam:theme-defaults')
 

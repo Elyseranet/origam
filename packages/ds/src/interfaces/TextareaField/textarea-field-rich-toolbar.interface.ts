@@ -10,6 +10,10 @@ import type { ITextareaRichActiveState } from './textarea-field-rich.interface'
  *
  * @description
  * Props of the internal formatting toolbar of `<OrigamTextareaField>`.
+ *
+ * @remarks
+ * Private to the package (reached through the `OrigamTextareaField`
+ * slots), so its API can change without breaking consumers.
  ********************************************************/
 export interface ITextareaFieldRichToolbarProps {
     /*********************************************************

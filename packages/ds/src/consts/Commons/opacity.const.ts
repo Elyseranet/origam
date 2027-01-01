@@ -3,6 +3,13 @@
  *
  * @description
  * CSS `var()` value of each opacity step, keyed by percent.
+ *
+ * @remarks
+ * Whole literal strings on purpose, not prefix plus key:
+ * `token-var-channels` scans `.ts` sources for the literal
+ * `var(--origam-…)` text, so a concatenated name would be reported
+ * dormant. The literal fallback keeps the declaration alive if
+ * component CSS ships without the token sheet.
  ********************************************************/
 export const OPACITY_RUNG_VARS: Readonly<Record<string, string>> = {
     '0': 'var(--origam-opacity---0, 0)',

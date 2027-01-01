@@ -11,6 +11,10 @@ export const ROOT_ZINDEX = 1000
  *
  * @description
  * Prefix of the generated layout id when no `id` is passed.
+ *
+ * @remarks
+ * The uid is appended. Drawer teleports to `#{id}`, so the id is part of the
+ * DOM contract.
  ********************************************************/
 export const LAYOUT_ID_PREFIX = 'layout-'
 
@@ -92,6 +96,10 @@ export const LAYOUT_FULL_HEIGHT_CLASS = 'origam-layout--full-height'
  * @description
  * CSS variables holding the space reserved by drawers and toolbars
  * on each side of the layout.
+ *
+ * @remarks
+ * Emitted on both the layout root and the main rect, read by Main, Snackbar
+ * and Toolbar. `as const` keeps the computed style keys exact.
  ********************************************************/
 export const LAYOUT_POSITION_VARS = {
     left: '--origam-layout---position-left',

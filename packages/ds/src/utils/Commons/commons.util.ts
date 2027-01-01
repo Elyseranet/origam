@@ -107,6 +107,12 @@ toKebabCase.cache = new Map<string, string>()
  * @description
  * Converts a `kebab-case` name to `camelCase`.
  *
+ * @remarks
+ * Used to recognise props passed as kebab-case attributes on the
+ * parent vnode. Shared by `usePassedProps` / `useDefaults` and
+ * `theme-props-resolver`, which must match `vnode.props` keys by the
+ * exact same rule.
+ *
  * @param str `kebab-case` name.
  * @returns The `camelCase` name.
  ********************************************************/
@@ -431,6 +437,13 @@ export function omit<
  * Returns a copy without the keys whose value is `undefined`, so
  * they do not override theme defaults when merged.
  *
+ * @remarks
+ * A key present with value `undefined` is not an absent one:
+ * `for...in` still lists it, so `mergeDeep` overwrites the theme
+ * default with `undefined`. Components forwarding `slotDefaults`
+ * through `<OrigamDefaultsProvider>` (AvatarGroup, BtnGroup) must
+ * pass their objects through this first.
+ *
  * @param obj Object to filter.
  * @returns A copy without `undefined` values.
  ********************************************************/
@@ -565,6 +578,10 @@ export function focusableChildren (el: Element, filterByTabIndex = true) {
  * Whether the element listening to a keyboard event is its target,
  * rather than a focusable descendant.
  *
+ * @remarks
+ * A key event bubbling up from a focusable descendant (slot content)
+ * belongs to that descendant.
+ *
  * @param e Keyboard event.
  * @returns `true` when the event targets the listening element.
  ********************************************************/
@@ -577,6 +594,10 @@ export function ownsKey (e: Event) {
  *
  * @description
  * Descendants of an element that `Tab` can actually reach.
+ *
+ * @remarks
+ * Skips invisible and inert elements and those taken out of the tab
+ * order, such as rows with a negative `tabindex`.
  *
  * @param el Container element.
  * @returns Its tabbable descendants.
@@ -591,6 +612,10 @@ export function tabbableChildren (el: Element) {
  *
  * @description
  * Keeps `Tab` and `Shift+Tab` focus looping inside an element.
+ *
+ * @remarks
+ * `el` itself holding focus counts as outside; with nothing
+ * focusable, focus stays.
  *
  * @param e Keydown event.
  * @param el Element that keeps the focus.
@@ -633,6 +658,9 @@ export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
  * Whether closing an element should move focus: focus is still
  * inside it or was lost.
  *
+ * @remarks
+ * Focus the user moved elsewhere is left alone.
+ *
  * @param el Element being closed.
  * @returns `true` when focus should be moved.
  ********************************************************/
@@ -648,6 +676,11 @@ export function holdsFocus (el?: Element | null) {
  * @description
  * Whether a layer fills the whole viewport rather than a box inside
  * the page.
+ *
+ * @remarks
+ * "Boxed" means `contained`, or `attach` into a block. One pixel of
+ * slack: on a fractional device scale the rect (633.64) misses the
+ * rounded `clientHeight` (634).
  *
  * @param el Layer to measure.
  * @returns `true` when it fills the viewport.

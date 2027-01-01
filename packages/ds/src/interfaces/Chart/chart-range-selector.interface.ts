@@ -45,6 +45,11 @@ export interface IChartRangeSelector {
  * Props of `<OrigamChartRangeSelector>`, the toolbar of preset ranges shown above a
  * cartesian chart. It is a standalone control, distinct from the `rangeSelector`
  * configuration object given to the chart.
+ *
+ * @remarks
+ * Deliberately does not extend `IChartBaseProps`: it plots nothing,
+ * and would inherit layout, legend, tooltip and animation props it
+ * silently ignores.
  ********************************************************/
 export interface IChartRangeSelectorProps {
     /** Buttons to render, in order. */

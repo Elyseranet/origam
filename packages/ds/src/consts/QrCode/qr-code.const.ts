@@ -46,6 +46,9 @@ export const QR_CODE_DEFAULT_LOGO_PADDING = 6
  * @description
  * Default module color of a QR code: `currentColor`, the surrounding
  * text color.
+ *
+ * @remarks
+ * Follows the theme without a token lookup.
  ********************************************************/
 export const QR_CODE_DEFAULT_FOREGROUND = 'currentColor'
 /*********************************************************
@@ -54,6 +57,9 @@ export const QR_CODE_DEFAULT_FOREGROUND = 'currentColor'
  * @description
  * Default background of a QR code: transparent, so the surface
  * behind shows through.
+ *
+ * @remarks
+ * Avoids a white rectangle on a dark theme.
  ********************************************************/
 export const QR_CODE_DEFAULT_BACKGROUND = 'transparent'
 
@@ -72,6 +78,11 @@ export const QR_CODE_DEFAULT_CORNER_RADIUS = 0
  * @description
  * Plate painted behind a QR code logo when neither `logo.background`
  * nor a solid `background` is given.
+ *
+ * @remarks
+ * Scanners need an opaque plate under the logo. It cannot be a theme token:
+ * it is embedded verbatim in the SVG string, where a `var()` would resolve
+ * against the host, or nothing once exported.
  ********************************************************/
 export const QR_CODE_DEFAULT_LOGO_BACKGROUND = '#ffffff'
 

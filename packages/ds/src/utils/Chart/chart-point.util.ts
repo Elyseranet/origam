@@ -21,6 +21,10 @@ export function chartPointValue (raw: unknown): number {
  * Like `chartPointValue`, but non-finite and negative values also
  * give 0.
  *
+ * @remarks
+ * The clamped shape is the one the pictorial chart sizes its icons
+ * from.
+ *
  * @param raw Number or `{ y }` point.
  * @returns A finite, non-negative number.
  ********************************************************/

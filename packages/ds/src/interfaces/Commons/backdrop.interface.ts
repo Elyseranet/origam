@@ -6,6 +6,10 @@ import type { TBackdropBlur } from '../../types/Commons/backdrop.type'
  * @description
  * Backdrop filter of a surface, for a frosted-glass effect: a blur step or any free
  * `backdrop-filter` value.
+ *
+ * @remarks
+ * Consumed with `useBackdrop(props)`. The blur steps are the
+ * `--origam-blur---{xs,sm,md,lg,xl}` primitives.
  ********************************************************/
 export interface IBackdropProps {
     /*********************************************************

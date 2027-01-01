@@ -4,6 +4,10 @@
  * @description
  * Prefix of the virtual CSS modules that serve component tokens per
  * component in the Nuxt `lite` mode.
+ *
+ * @remarks
+ * The entry stylesheet keeps only the baseline: every non-component token,
+ * plus the ones the utilities sheet reads.
  ********************************************************/
 export const LITE_TOKENS_VIRTUAL_PREFIX = 'virtual:origam-tokens/'
 /*********************************************************
@@ -94,5 +98,9 @@ export const LITE_TOKENS_COMPONENT_FILE_REGEX = /^Origam(\w+)\.vue$/
  * @description
  * Selector of the runtime theme `<style>` blocks, kept after later
  * stylesheets so theme overrides still win.
+ *
+ * @remarks
+ * The blocks written by `applyTheme()`. In lite they are kept after later
+ * lazy-chunk `<link>` and dev `<style>` tags, the order full mode has.
  ********************************************************/
 export const LITE_THEME_STYLE_SELECTOR = 'style[data-origam-theme]'

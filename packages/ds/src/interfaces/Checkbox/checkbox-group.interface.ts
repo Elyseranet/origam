@@ -17,6 +17,11 @@ import type { ISelectionControlGroupProps } from '../SelectionControl/selection-
  * @description
  * Props of `<OrigamCheckboxGroup>`, the checkbox counterpart of `<OrigamRadioGroup>`:
  * it allows several selected values, since `multiple` defaults to `true`.
+ *
+ * @remarks
+ * `IRadioGroupProps` omits `multiple` and the radio group hardcodes
+ * it to `false`; here it is kept. `multiple={false}` stays valid and
+ * gives an exclusive choice made of checkboxes.
  ********************************************************/
 export interface ICheckboxGroupProps extends ICommonsComponentProps, TCheckboxGroupInheritedProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IInputProps, Partial<ISelectionControlGroupProps> {
 

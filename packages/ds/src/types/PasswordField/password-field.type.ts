@@ -16,6 +16,11 @@ export type TOrigamPasswordField = InstanceType<typeof OrigamPasswordField>
  *
  * @description
  * Password strength level: weak, fair, good or strong.
+ *
+ * @remarks
+ * Also the CSS modifier of the bar segments
+ * (`origam-password-field__strength-segment--{level}`) and the key of the
+ * `--origam-password-field__strength---bg-{level}` token.
  ********************************************************/
 export type TPasswordStrengthLevel = `${PASSWORD_STRENGTH_LEVEL}`
 
@@ -33,5 +38,8 @@ export type TPasswordStrengthScore = 0 | 1 | 2 | 3 | 4
  *
  * @description
  * Text field props accepted by the password field.
+ *
+ * @remarks
+ * The omitted keys never had any effect on this component.
  ********************************************************/
 export type TPasswordFieldTextFieldProps = Omit<ITextFieldProps, 'min' | 'max' | 'step' | 'list' | 'multiple' | 'accept' | 'mask' | 'modelModifiers'>

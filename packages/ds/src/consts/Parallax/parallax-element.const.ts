@@ -15,6 +15,10 @@
  *
  * @description
  * Default `strength` of a parallax element.
+ *
+ * @remarks
+ * `OrigamParallaxElement` repeats the literal in `withDefaults()`; the const
+ * serves the composable.
  ********************************************************/
 export const PARALLAX_ELEMENT_DEFAULT_STRENGTH = 10
 
@@ -54,6 +58,13 @@ export const PARALLAX_ELEMENT_DEPTH_TRANSLATE_FACTOR = 2
  * @description
  * CSS variable holding the horizontal movement of a `type="custom"`
  * parallax element, as a unitless number.
+ *
+ * @remarks
+ * The value is the per-axis movement after `strength`, `axis`, `min`, `max`
+ * and `cycle`, as the built-in types use it. Unitless on purpose (px for
+ * translate, deg for rotate, a ratio for scale):
+ * `rotate(calc(var(--origam-parallax__element---x) * 1deg))`. These names
+ * are a contract with consumer stylesheets.
  ********************************************************/
 export const PARALLAX_ELEMENT_VAR_X = '--origam-parallax__element---x'
 /*********************************************************

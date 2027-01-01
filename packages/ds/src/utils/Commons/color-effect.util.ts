@@ -248,6 +248,10 @@ function resolveForeground (
  * @param bgColor Background color.
  * @param bgRole State whose color tokens are used.
  * @returns CSS declarations.
+ *
+ * @remarks
+ * A `bgDeclOverride` (gradient foreground) replaces the background, it does
+ * not add to it.
  ********************************************************/
 export function resolveColorStyles (color: TColor | undefined, bgColor: TColor | undefined, bgRole: TBgFgRole): string[] {
     const [bgDeclBase, bgIntentFg, bgIsGradient] = resolveBackground(bgColor, bgRole)
@@ -274,6 +278,10 @@ export function resolveColorStyles (color: TColor | undefined, bgColor: TColor |
  * @param color Text color.
  * @param bgColor Background color.
  * @returns Utility classes for the intent values.
+ *
+ * @remarks
+ * Callers return `[]` on hover, active and disabled: the resolved token is
+ * no longer the one the class names.
  ********************************************************/
 export function resolveColorClasses (color: TColor | undefined, bgColor: TColor | undefined): string[] {
     const classes: string[] = []

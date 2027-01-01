@@ -11,6 +11,11 @@ import { KBD_VARIANT_PRESETS } from '../Kbd/kbd.const'
  *
  * @description
  * Name of the prop that selects a variant preset.
+ *
+ * @remarks
+ * Also the anti-recursion guard: the getter installed on a prop reads
+ * `props.variant` to pick the entry, so a preset never sets `variant` and
+ * `patchThemedPropSlot` skips that key on the preset channel.
  ********************************************************/
 export const VARIANT_PROP_KEY = 'variant'
 
@@ -20,6 +25,10 @@ export const VARIANT_PROP_KEY = 'variant'
  * @description
  * Reserved key of the component defaults holding the `variants` of
  * the active theme.
+ *
+ * @remarks
+ * It lives in the same map as the theme's `components`, so a brand switch or
+ * an `<OrigamThemeProvider>` sub-tree swaps both together.
  ********************************************************/
 export const THEME_VARIANTS_KEY = 'variants'
 
@@ -29,6 +38,9 @@ export const THEME_VARIANTS_KEY = 'variants'
  * @description
  * Maps each CSS property a variant preset can paint to the prop that
  * carries it.
+ *
+ * @remarks
+ * Read by `useVariantPreset`.
  ********************************************************/
 export const PRESET_DECLARATION_PROPS: Readonly<Record<string, string>> = {
     'background-color': 'bgColor',
@@ -53,6 +65,13 @@ export const PRESET_DECLARATION_PROPS: Readonly<Record<string, string>> = {
  * @description
  * Variant presets shipped with the library, by component name. A
  * theme can override them through its `variants` key.
+ *
+ * @remarks
+ * A theme overrides these, it does not constitute them. Only what a prop on
+ * the painted element can express goes in a preset: what targets BEM
+ * children or a CSS state stays in SCSS (see the notes on each table). `npm
+ * run audit:kbd-preset` and `audit:btn-preset` in `@origam/tests` compare
+ * computed styles across themes and modes.
  ********************************************************/
 export const VARIANT_PRESETS: TVariantPresetRegistry = {
     'origam-blockquote': BLOCKQUOTE_VARIANT_PRESETS,

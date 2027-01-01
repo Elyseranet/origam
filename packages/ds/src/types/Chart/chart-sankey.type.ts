@@ -14,6 +14,10 @@ export type TOrigamChartSankey = InstanceType<typeof OrigamChartSankey>
  * @description
  * Layout data of one Sankey link: source and target, value, colour, and the
  * band heights and Y positions of the ribbon at both ends.
+ *
+ * @remarks
+ * The band data sorts the links so ribbons leave each source in target-Y
+ * order and reach each target in source-Y order.
  ********************************************************/
 export type TChartSankeyLinkSpec = {
     index: number

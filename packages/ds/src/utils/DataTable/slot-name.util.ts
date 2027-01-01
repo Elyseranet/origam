@@ -17,6 +17,17 @@ import type {
  * @description
  * Whether a slot name is a per-column cell slot (`item.*`).
  *
+ * @remarks
+ * `<OrigamDataTable>` mounts the headers and rows components, which
+ * mount their cells and rows in turn: each link must forward the
+ * slots that are not its own, or the consumer content never reaches
+ * the element that renders it. These predicates are the only place
+ * that split is described.
+ *
+ * They are type guards on purpose: a dynamic slot name typed
+ * `string` cannot index the target slots interface (`vue-tsc`
+ * TS7053).
+ *
  * @param name Slot name.
  * @returns `true` for a column cell slot.
  ********************************************************/
@@ -31,6 +42,11 @@ export function isDataTableItemColumnSlot (name: string): name is TDataTableItem
  * @description
  * Whether a slot name is a per-column header slot (`header.*`),
  * excluding `header.mobile` and `header.loader`.
+ *
+ * @remarks
+ * `header.mobile` and `header.loader` address slots of
+ * `<OrigamDataTableHeaders>` itself, forwarded by name; no column
+ * can have those keys.
  *
  * @param name Slot name.
  * @returns `true` for a column header slot.

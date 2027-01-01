@@ -68,6 +68,17 @@ export interface IBorderProps {
      * Border of the inline-start side: left in left-to-right text, right in
      * right-to-left. Same values as `borderTop`; a physical side prop such as
      * `borderLeft` still overrides it.
+     *
+     * @remarks
+     * Prefer it to `borderLeft` whenever the intent is "the edge where
+     * text starts" (quote accent rule, nav indicator, tree guide):
+     * `borderLeft` pins the paint to the physical left and silently
+     * mirrors the design wrongly in RTL. When both target the same edge,
+     * specificity is equal and the last declaration pushed wins
+     * (precedence table in `useBorder`).
+     *
+     * Shares the `BORDER_REGEX` limits: `calc()` or a fractional width
+     * such as `0.5rem solid red` does not parse and emits nothing.
      ********************************************************/
     borderInlineStart?: TBoxValue
     /*********************************************************
@@ -148,6 +159,13 @@ export interface IBorderProps {
      * @description
      * Colour of the inline-start side: an intent name or a CSS colour. A physical side
      * colour such as `borderLeftColor` overrides it. Gradients are ignored.
+     *
+     * @remarks
+     * A border is a stroke, so an intent resolves through the foreground
+     * token family, as the `color` prop does, not a background one. It
+     * also overrides the color written in `borderInlineStart`, the axis
+     * color of `borderInline` and the global `borderColor` / `border`,
+     * for this edge only.
      ********************************************************/
     borderInlineStartColor?: TColor
     /*********************************************************

@@ -9,6 +9,10 @@ import { REDUCED_MOTION_ANIMATION_DURATION, REDUCED_MOTION_QUERY } from '../../c
  * Whether the user asked the system to reduce motion; `false` during
  * server rendering.
  *
+ * @remarks
+ * Also `false` without `matchMedia`. Shared with `useMediaPlayer`,
+ * which must not keep its own copy.
+ *
  * @returns `true` when reduced motion is requested.
  ********************************************************/
 export function prefersReducedMotion (): boolean {

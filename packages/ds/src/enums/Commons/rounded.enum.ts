@@ -22,6 +22,11 @@ export enum ROUNDED {
  * @description
  * Radius token steps accepted by `rounded`, from `none` to `full`. `full`
  * gives a circle or a pill.
+ *
+ * @remarks
+ * Separate from `ROUNDED` on purpose: that one names a component scale and
+ * intent (`shaped`), this one a radius step. `x-small` and `xs` are not
+ * interchangeable.
  ********************************************************/
 export enum ROUNDED_TOKEN {
     NONE = 'none',
