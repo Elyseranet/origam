@@ -1130,13 +1130,13 @@
     {
       "name": "update:active",
       "label": "update:active",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {
       "name": "click",
       "label": "click",
-      "payloadType": "[event: MouseEvent | KeyboardEvent]",
+      "payloadType": "[domEvent: MouseEvent | KeyboardEvent]",
       "source": "types"
     }
   ],

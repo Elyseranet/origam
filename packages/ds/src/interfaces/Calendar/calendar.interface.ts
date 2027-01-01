@@ -137,7 +137,7 @@ export interface IResolvedCalendarOptions {
 export interface ICalendarEmits {
     (e: 'update:view', view: TCalendarView): void
     (e: 'update:currentDate', date: Date): void
-    (e: 'event-click', event: IEvent, originalDOMEvent: MouseEvent): void
+    (e: 'event-click', calendarEvent: IEvent, originalDOMEvent: MouseEvent): void
     (e: 'date-click', date: Date): void
     (e: 'range-select', start: Date, end: Date): void
     (e: 'create-event-request', start: Date, end: Date): void

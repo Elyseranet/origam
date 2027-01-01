@@ -86,9 +86,9 @@ export interface IBracketMatchProps extends ICommonsComponentProps, ITagProps, I
  * ⛔ #1152 — idem pour `update:hover` : `set()` / `unset()` cables sur
  * `@mouseenter` / `@mouseleave`, prouve dans le meme fichier. */
 export interface IBracketMatchEmits extends IActiveEmits, IHoverEmits {
-    (e: 'click', match: IBracketMatch, event: MouseEvent): void
-    (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, side: 'A' | 'B', event: MouseEvent | KeyboardEvent): void
-    (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, event: MouseEvent | KeyboardEvent): void
+    (e: 'click', match: IBracketMatch, domEvent: MouseEvent): void
+    (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, side: 'A' | 'B', domEvent: MouseEvent | KeyboardEvent): void
+    (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
 }
 
 /** Scope for the `competitor` slot — one side (`A` or `B`) of the match.

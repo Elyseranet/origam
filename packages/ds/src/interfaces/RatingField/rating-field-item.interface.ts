@@ -48,10 +48,10 @@ export interface IRatingFieldItemProps extends ICommonsComponentProps, ITagProps
  *  written. The parent also uses this channel to cancel the native arrow /
  *  `Space` default while `readonly`. */
 export interface IRatingFieldItemEmits extends IClickEmits {
-    (e: 'mouseenter', event: MouseEvent): void
-    (e: 'mouseleave', event: MouseEvent): void
-    (e: 'change', event: Event): void
-    (e: 'keydown', event: KeyboardEvent): void
+    (e: 'mouseenter', domEvent: MouseEvent): void
+    (e: 'mouseleave', domEvent: MouseEvent): void
+    (e: 'change', domEvent: Event): void
+    (e: 'keydown', domEvent: KeyboardEvent): void
 }
 
 /** Slot signatures for `<OrigamRatingFieldItem>`. */

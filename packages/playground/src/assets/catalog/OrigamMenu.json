@@ -1504,7 +1504,7 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {
@@ -1516,7 +1516,7 @@
     {
       "name": "contextmenu",
       "label": "contextmenu",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     }
   ],

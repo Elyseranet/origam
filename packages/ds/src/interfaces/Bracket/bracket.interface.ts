@@ -116,9 +116,9 @@ export interface IBracketProps extends ICommonsComponentProps, ITagProps, IDensi
  *  competitor across every round (single-elim tree, both double-elim
  *  trees, or the round-robin matrix). */
 export interface IBracketEmits {
-    (e: 'match-click', match: IBracketMatch, round: IBracketRound, event: MouseEvent): void
-    (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, event: MouseEvent | KeyboardEvent): void
-    (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, event: MouseEvent | KeyboardEvent): void
+    (e: 'match-click', match: IBracketMatch, round: IBracketRound, domEvent: MouseEvent): void
+    (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
+    (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
 }
 
 /** Scope for the `connector` slot — one measured SVG link between two

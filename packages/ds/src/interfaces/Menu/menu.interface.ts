@@ -70,7 +70,7 @@ export interface IMenuProps extends TMenuOverlayProps, TMenuListProps, TMenuList
  *  was picked is to hang an `onClick` on every item object. Rows that
  *  open a submenu do NOT emit — they are navigation, not a choice. */
 export interface IMenuEmits extends ICommonsComponentEmits {
-    (e: 'contextmenu', event: MouseEvent): void
+    (e: 'contextmenu', domEvent: MouseEvent): void
 
     (e: 'select', item: IListItemProps): void
 }

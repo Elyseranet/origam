@@ -167,7 +167,7 @@
     {
       "name": "click",
       "label": "click",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     }
   ],
