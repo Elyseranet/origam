@@ -4,12 +4,7 @@ import type { TListItemType } from '../../types/List/list-item.type'
 export interface IListItemChildren {
     items: Array<IInternalListItemChildren>
     returnObject?: boolean
-    /*****************************************************
-     * hiddenFrom
-     *
-     * @description
-     * Index from which rows are collapsed.
-     ****************************************************/
+    /** Index from which rows are collapsed. */
     hiddenFrom?: number
 }
 
@@ -47,60 +42,20 @@ export interface IListChildrenEmits {}
  *  resolved item's `props` bag, spread onto whichever DS component
  *  renders that row. */
 export interface IListChildrenSlots<T = any> {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Replaces all rows.
-     ****************************************************/
+    /** Replaces all rows. */
     default?: () => any
-    /*****************************************************
-     * children
-     *
-     * @description
-     * Replaces each row wrapper; receives the item and its index.
-     ****************************************************/
+    /** Replaces each row wrapper; receives the item and its index. */
     children?: (data: { item: IInternalListItemChildren<T>, index: number }) => any
-    /*****************************************************
-     * divider
-     *
-     * @description
-     * Replaces divider rows.
-     ****************************************************/
+    /** Replaces divider rows. */
     divider?: (data: { itemProps: IInternalListItem<T>['props'] }) => any
-    /*****************************************************
-     * subheader
-     *
-     * @description
-     * Replaces subheader rows.
-     ****************************************************/
+    /** Replaces subheader rows. */
     subheader?: (data: { itemProps: IInternalListItem<T>['props'] }) => any
-    /*****************************************************
-     * subheaderTitle
-     *
-     * @description
-     * Replaces the title of subheader rows.
-     ****************************************************/
+    /** Replaces the title of subheader rows. */
     subheaderTitle?: (data: { title?: string }) => any
-    /*****************************************************
-     * group
-     *
-     * @description
-     * Replaces group rows.
-     ****************************************************/
+    /** Replaces group rows. */
     group?: (data: { itemProps: IInternalListItem<T>['props'] }) => any
-    /*****************************************************
-     * groupActivator
-     *
-     * @description
-     * Replaces the row that opens and closes a group.
-     ****************************************************/
+    /** Replaces the row that opens and closes a group. */
     groupActivator?: (data: IListGroupActivatorSlotProps) => any
-    /*****************************************************
-     * item
-     *
-     * @description
-     * Replaces item rows.
-     ****************************************************/
+    /** Replaces item rows. */
     item?: (data: { itemProps: IInternalListItem<T>['props'] }) => any
 }

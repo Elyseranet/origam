@@ -74,75 +74,25 @@ export interface IDataListEmits {}
  * the union.
  ********************************************************/
 export interface IDataListSlots {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Replaces the whole list content; receives `items`.
-     ****************************************************/
+    /** Replaces the whole list content; receives `items`. */
     default?: (data: { items: Array<IDataItem> } | { items: Array<IDataListKVItem> }) => any
-    /*****************************************************
-     * key
-     *
-     * @description
-     * Content of the key cell in `kv` mode.
-     ****************************************************/
+    /** Content of the key cell in `kv` mode. */
     key?: (data: { key: string, item: IDataListKVItem, index: number }) => any
-    /*****************************************************
-     * value
-     *
-     * @description
-     * Content of the value cell in `kv` mode.
-     ****************************************************/
+    /** Content of the value cell in `kv` mode. */
     value?: (data: { key: string, value: IDataListKVItem['value'], item: IDataListKVItem, index: number }) => any
-    /*****************************************************
-     * item
-     *
-     * @description
-     * Replaces one row in `avatar` mode.
-     ****************************************************/
+    /** Replaces one row in `avatar` mode. */
     item?: (data: { item: IDataItem, index: number }) => any
-    /*********************************************************
-     * item.title
-     *
-     * @description
-     * Title of an item.
-     ********************************************************/
+    /** Title of an item. */
     'item.title'?: (data: Record<string, unknown>) => any
-    /*********************************************************
-     * item.title.append
-     *
-     * @description
-     * Content after the title of an item.
-     ********************************************************/
+    /** Content after the title of an item. */
     'item.title.append'?: () => any
-    /*********************************************************
-     * item.title.prepend
-     *
-     * @description
-     * Content before the title of an item.
-     ********************************************************/
+    /** Content before the title of an item. */
     'item.title.prepend'?: () => any
-    /*********************************************************
-     * item.text
-     *
-     * @description
-     * Text of an item.
-     ********************************************************/
+    /** Text of an item. */
     'item.text'?: () => any
-    /*****************************************************
-     * item.text.append
-     *
-     * @description
-     * Appended content of each text line in `avatar` mode.
-     ****************************************************/
+    /** Appended content of each text line in `avatar` mode. */
     'item.text.append'?: () => any
-    /*****************************************************
-     * item.text.prepend
-     *
-     * @description
-     * Prepended content of each text line in `avatar` mode.
-     ****************************************************/
+    /** Prepended content of each text line in `avatar` mode. */
     'item.text.prepend'?: () => any
     [key: `item-${number}.key`]: ((data: { key: string, item: IDataListKVItem, index: number }) => any) | undefined
     [key: `item-${number}.value`]: ((data: { key: string, value: IDataListKVItem['value'], item: IDataListKVItem, index: number }) => any) | undefined

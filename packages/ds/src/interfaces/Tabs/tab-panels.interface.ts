@@ -48,22 +48,12 @@ export interface ITabPanelsEmits extends ICommonsComponentEmits {}
  *  unwrapped from the `ComputedRef` returned by `useGroup` into the
  *  plain array. */
 export interface ITabPanelsSlotProps extends Pick<IGroupProvide, 'isSelected' | 'select' | 'next' | 'prev' | 'selected'> {
-    /*********************************************************
-     * items
-     *
-     * @description
-     * Panels registered in the group.
-     ********************************************************/
+    /** Panels registered in the group. */
     items: IGroupProvide['items']['value']
 }
 
 /** Slot signatures for `<OrigamTabPanels>`. */
 export interface ITabPanelsSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Panels; receives the selection API of the group.
-     ********************************************************/
+    /** Panels; receives the selection API of the group. */
     default?: (data: ITabPanelsSlotProps) => any
 }

@@ -6,32 +6,12 @@
  * as is.
  ********************************************************/
 export enum TEXT_TRANSFORM {
-    /*********************************************************
-     * NONE
-     *
-     * @description
-     * Text as written.
-     ********************************************************/
+    /** Text as written. */
     NONE = 'none',
-    /*********************************************************
-     * UPPERCASE
-     *
-     * @description
-     * All capitals.
-     ********************************************************/
+    /** All capitals. */
     UPPERCASE = 'uppercase',
-    /*********************************************************
-     * LOWERCASE
-     *
-     * @description
-     * All lowercase.
-     ********************************************************/
+    /** All lowercase. */
     LOWERCASE = 'lowercase',
-    /*********************************************************
-     * CAPITALIZE
-     *
-     * @description
-     * First letter of each word in capitals.
-     ********************************************************/
+    /** First letter of each word in capitals. */
     CAPITALIZE = 'capitalize'
 }

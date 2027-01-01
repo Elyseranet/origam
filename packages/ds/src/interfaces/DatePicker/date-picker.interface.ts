@@ -31,26 +31,11 @@ export interface IDatePickerProps extends ICommonsComponentProps, IColorProps, I
 /** Emits fired by `<OrigamDatePicker>` — main v-model + the three navigation
  *  channels (month / year / viewMode) the controls and tables push up. */
 export interface IDatePickerEmits extends ICommonsComponentEmits {
-    /*********************************************************
-     * update:month
-     *
-     * @description
-     * The displayed month changed.
-     ********************************************************/
+    /** The displayed month changed. */
     (e: 'update:month', value: number): void
-    /*********************************************************
-     * update:year
-     *
-     * @description
-     * The displayed year changed.
-     ********************************************************/
+    /** The displayed year changed. */
     (e: 'update:year', value: number): void
-    /*********************************************************
-     * update:viewMode
-     *
-     * @description
-     * Fired when the view changes (month → months → year → month).
-     ********************************************************/
+    /** Fired when the view changes (month → months → year → month). */
     (e: 'update:viewMode', value: TDateMode): void
 }
 
@@ -58,19 +43,9 @@ export interface IDatePickerEmits extends ICommonsComponentEmits {
  *  reverse-aware transition wrapper (`OrigamTranslatePicker` /
  *  `OrigamReverseTranslatePicker`) driving its enter/leave direction. */
 export interface IDatePickerHeaderSlot {
-    /*****************************************************
-     * header
-     *
-     * @description
-     * Formatted header text.
-     ****************************************************/
+    /** Formatted header text. */
     header: string
-    /*****************************************************
-     * transition
-     *
-     * @description
-     * Transition matching the navigation direction.
-     ****************************************************/
+    /** Transition matching the navigation direction. */
     transition: TTransitionProps
 }
 
@@ -79,32 +54,12 @@ export interface IDatePickerHeaderSlot {
  *  years panels internally); `header` forwards `<OrigamDatePickerHeader>`'s
  *  computed text + transition so a custom render can reuse them. */
 export interface IDatePickerSlots {
-    /*****************************************************
-     * title
-     *
-     * @description
-     * Replaces the title of the picker.
-     ****************************************************/
+    /** Replaces the title of the picker. */
     title?: () => any
-    /*****************************************************
-     * header
-     *
-     * @description
-     * Replaces the header showing the selected date.
-     ****************************************************/
+    /** Replaces the header showing the selected date. */
     header?: (props: IDatePickerHeaderSlot) => any
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Replaces the body of the picker (controls and calendar views).
-     ****************************************************/
+    /** Replaces the body of the picker (controls and calendar views). */
     default?: () => any
-    /*****************************************************
-     * actions
-     *
-     * @description
-     * Action area at the bottom of the picker.
-     ****************************************************/
+    /** Action area at the bottom of the picker. */
     actions?: () => any
 }

@@ -12,67 +12,22 @@
  * `--origam-{component}--{intent}---{prop}`.
  ********************************************************/
 export enum INTENT {
-    /*********************************************************
-     * NEUTRAL
-     *
-     * @description
-     * Neutral colours, without a particular meaning.
-     ********************************************************/
+    /** Neutral colours, without a particular meaning. */
     NEUTRAL = 'neutral',
-    /*********************************************************
-     * PRIMARY
-     *
-     * @description
-     * Primary action colour.
-     ********************************************************/
+    /** Primary action colour. */
     PRIMARY = 'primary',
-    /*********************************************************
-     * SECONDARY
-     *
-     * @description
-     * Secondary action colour.
-     ********************************************************/
+    /** Secondary action colour. */
     SECONDARY = 'secondary',
-    /*********************************************************
-     * ACCENT
-     *
-     * @description
-     * Accent colour.
-     ********************************************************/
+    /** Accent colour. */
     ACCENT = 'accent',
-    /*********************************************************
-     * GHOST
-     *
-     * @description
-     * Ghost action colour.
-     ********************************************************/
+    /** Ghost action colour. */
     GHOST = 'ghost',
-    /*********************************************************
-     * SUCCESS
-     *
-     * @description
-     * Success feedback.
-     ********************************************************/
+    /** Success feedback. */
     SUCCESS = 'success',
-    /*********************************************************
-     * WARNING
-     *
-     * @description
-     * Warning feedback.
-     ********************************************************/
+    /** Warning feedback. */
     WARNING = 'warning',
-    /*********************************************************
-     * DANGER
-     *
-     * @description
-     * Error or destructive action.
-     ********************************************************/
+    /** Error or destructive action. */
     DANGER = 'danger',
-    /*********************************************************
-     * INFO
-     *
-     * @description
-     * Information feedback.
-     ********************************************************/
+    /** Information feedback. */
     INFO = 'info'
 }

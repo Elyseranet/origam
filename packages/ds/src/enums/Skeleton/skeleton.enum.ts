@@ -7,33 +7,13 @@
  * its own anatomy, inside an `<OrigamSkeletonGroup>`.
  ********************************************************/
 export enum SKELETON_SHAPE {
-    /*********************************************************
-     * TEXT
-     *
-     * @description
-     * Line of text.
-     ********************************************************/
+    /** Line of text. */
     TEXT = 'text',
-    /*********************************************************
-     * RECTANGULAR
-     *
-     * @description
-     * Rectangle.
-     ********************************************************/
+    /** Rectangle. */
     RECTANGULAR = 'rectangular',
-    /*********************************************************
-     * CIRCULAR
-     *
-     * @description
-     * Circle.
-     ********************************************************/
+    /** Circle. */
     CIRCULAR = 'circular',
-    /*********************************************************
-     * PILL
-     *
-     * @description
-     * Pill.
-     ********************************************************/
+    /** Pill. */
     PILL = 'pill'
 }
 
@@ -50,25 +30,10 @@ export enum SKELETON_SHAPE {
  * which is `<OrigamLoader>`'s job.
  ********************************************************/
 export enum SKELETON_ANIMATION {
-    /*********************************************************
-     * PULSE
-     *
-     * @description
-     * Calm opacity breath.
-     ********************************************************/
+    /** Calm opacity breath. */
     PULSE = 'pulse',
-    /*********************************************************
-     * WAVE
-     *
-     * @description
-     * Shimmer sweeping across the block.
-     ********************************************************/
+    /** Shimmer sweeping across the block. */
     WAVE = 'wave',
-    /*********************************************************
-     * NONE
-     *
-     * @description
-     * Static placeholder.
-     ********************************************************/
+    /** Static placeholder. */
     NONE = 'none'
 }

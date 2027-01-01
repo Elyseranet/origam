@@ -38,12 +38,7 @@ export interface ITreeviewProps extends ICommonsComponentProps, IColorProps, IBg
     expandedValue?: string[]
     selectMode?: TTreeviewSelectMode
     selectableNodes?: TTreeviewSelectableNodes
-    /*********************************************************
-     * mandatory
-     *
-     * @description
-     * Prevents unselecting the last selected node.
-     ********************************************************/
+    /** Prevents unselecting the last selected node. */
     mandatory?: boolean
     showLines?: boolean
     expandOnClick?: boolean
@@ -58,33 +53,13 @@ export interface ITreeviewProps extends ICommonsComponentProps, IColorProps, IBg
 /** Emits fired by `<OrigamTreeview>` — v-model echoes (selection,
  *  expansion) and node select/toggle lifecycle. */
 export interface ITreeviewEmits {
-    /*********************************************************
-     * update:modelValue
-     *
-     * @description
-     * The bound value changed.
-     ********************************************************/
+    /** The bound value changed. */
     (e: 'update:modelValue', value: string[] | string): void
-    /*********************************************************
-     * update:expandedValue
-     *
-     * @description
-     * Fired when a node is expanded or collapsed.
-     ********************************************************/
+    /** Fired when a node is expanded or collapsed. */
     (e: 'update:expandedValue', value: string[]): void
-    /*********************************************************
-     * select
-     *
-     * @description
-     * A node was selected; carries its id.
-     ********************************************************/
+    /** A node was selected; carries its id. */
     (e: 'select', id: string): void
-    /*********************************************************
-     * toggle
-     *
-     * @description
-     * Fired when a node is expanded/collapsed. Payload: (id, expanded).
-     ********************************************************/
+    /** Fired when a node is expanded/collapsed. Payload: (id, expanded). */
     (e: 'toggle', id: string, expanded: boolean): void
 }
 
@@ -99,13 +74,10 @@ export interface ITreeviewEmits {
  * it through every recursion level.
  ********************************************************/
 export interface ITreeviewSlots {
-    /*********************************************************
-     * node
-     *
-     * @description
+    /**
      * Extra content under each node row; receives the node, its depth and its
      * state.
-     ********************************************************/
+     */
     node?: (props: {
         node: ITreeviewNode
         depth: number

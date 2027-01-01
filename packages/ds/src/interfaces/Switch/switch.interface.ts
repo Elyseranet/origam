@@ -32,25 +32,10 @@ export interface ISwitchEmits extends ICommonsComponentEmits, IFocusEmits, IInde
  *  slots of the same name; `loader` overrides the circular spinner
  *  painted on the thumb during an async toggle. */
 export interface ISwitchSlots {
-    /*********************************************************
-     * track.true
-     *
-     * @description
-     * Content of the track for the on state.
-     ********************************************************/
+    /** Content of the track for the on state. */
     'track.true'?: (props: ISwitchTrackSlotsProps) => any
-    /*********************************************************
-     * track.false
-     *
-     * @description
-     * Content of the track for the off state.
-     ********************************************************/
+    /** Content of the track for the off state. */
     'track.false'?: (props: ISwitchTrackSlotsProps) => any
-    /*********************************************************
-     * loader
-     *
-     * @description
-     * Replaces the spinner shown on the thumb while loading.
-     ********************************************************/
+    /** Replaces the spinner shown on the thumb while loading. */
     loader?: () => any
 }

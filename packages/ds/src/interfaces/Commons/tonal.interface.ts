@@ -11,13 +11,10 @@
  * Intents without a `border` colour use `fgSubtle`.
  ********************************************************/
 export interface ITonalProps {
-    /*********************************************************
-     * tonal
-     *
-     * @description
+    /**
      * Draws the tonal form of the intent. `secondary`, `neutral` and `ghost` have no
      * pale surface and look as usual.
-     ********************************************************/
+     */
     tonal?: boolean
 }
 
@@ -28,25 +25,10 @@ export interface ITonalProps {
  * The three `var()` expressions of the tonal form of one intent.
  ********************************************************/
 export interface ITonalTokens {
-    /*********************************************************
-     * bg
-     *
-     * @description
-     * Background `var()` expression.
-     ********************************************************/
+    /** Background `var()` expression. */
     bg: string
-    /*********************************************************
-     * fg
-     *
-     * @description
-     * Text `var()` expression.
-     ********************************************************/
+    /** Text `var()` expression. */
     fg: string
-    /*********************************************************
-     * border
-     *
-     * @description
-     * Border colour `var()` expression.
-     ********************************************************/
+    /** Border colour `var()` expression. */
     border: string
 }

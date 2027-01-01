@@ -6,32 +6,12 @@
  * pan, rotate, pulse or zoom.
  ********************************************************/
 export enum TEXT_MASK_ANIMATION {
-    /*********************************************************
-     * PAN
-     *
-     * @description
-     * The background moves across the text.
-     ********************************************************/
+    /** The background moves across the text. */
     PAN = 'pan',
-    /*********************************************************
-     * ROTATE
-     *
-     * @description
-     * The background rotates.
-     ********************************************************/
+    /** The background rotates. */
     ROTATE = 'rotate',
-    /*********************************************************
-     * PULSE
-     *
-     * @description
-     * The background pulses.
-     ********************************************************/
+    /** The background pulses. */
     PULSE = 'pulse',
-    /*********************************************************
-     * ZOOM
-     *
-     * @description
-     * The background zooms.
-     ********************************************************/
+    /** The background zooms. */
     ZOOM = 'zoom'
 }

@@ -10,18 +10,8 @@ import type { TCardContentDisplay } from '../../types/Card/card.type'
  * slot. Unset, the `--origam-{cmp}__content---display|gap` tokens apply.
  ********************************************************/
 export interface IContentProps {
-    /*********************************************************
-     * contentDisplay
-     *
-     * @description
-     * `display` of the content wrapper. `contents` flattens it into the host's own layout.
-     ********************************************************/
+    /** `display` of the content wrapper. `contents` flattens it into the host's own layout. */
     contentDisplay?: TCardContentDisplay
-    /*********************************************************
-     * contentGap
-     *
-     * @description
-     * `gap` between the blocks of the content wrapper — a CSS length, or a number read as px. Needs `flex` / `grid`.
-     ********************************************************/
+    /** `gap` between the blocks of the content wrapper — a CSS length, or a number read as px. Needs `flex` / `grid`. */
     contentGap?: string | number
 }

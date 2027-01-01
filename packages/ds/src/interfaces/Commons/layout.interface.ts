@@ -59,37 +59,19 @@ export interface ILayerItem extends ILayer {
 }
 
 export interface ILayoutItemProps extends ICommonsComponentProps {
-    /*********************************************************
-     * name
-     *
-     * @description
-     * Identifier of the item in the layout.
-     ********************************************************/
+    /** Identifier of the item in the layout. */
     name?: string
-    /*********************************************************
-     * order
-     *
-     * @description
+    /**
      * Stacking order of the item in the parent layout. When omitted, one is derived
      * automatically.
      *
      * @remarks
      * Keep it optional: requiring it raised `[Vue warn]: Missing required
      * prop` on every standalone Drawer, BottomNav or AppBar.
-     ********************************************************/
+     */
     order?: string | number
-    /*********************************************************
-     * absolute
-     *
-     * @description
-     * Positions the item `absolute` instead of `fixed`.
-     ********************************************************/
+    /** Positions the item `absolute` instead of `fixed`. */
     absolute?: boolean
-    /*********************************************************
-     * location
-     *
-     * @description
-     * Side of the layout the item is docked to.
-     ********************************************************/
+    /** Side of the layout the item is docked to. */
     location?: TDirectionBoth
 }

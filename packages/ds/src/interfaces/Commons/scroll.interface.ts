@@ -15,13 +15,10 @@ export interface IScrollProps {
      * multi-token combinations.
      */
     scrollBehavior?: TScrollBehavior | TAnyString
-    /*********************************************************
-     * scrollTarget
-     *
-     * @description
+    /**
      * CSS selector of the scrolling element watched by the component. Defaults to the
      * window.
-     ********************************************************/
+     */
     scrollTarget?: string
     scrollThreshold?: string | number
 }
@@ -31,20 +28,12 @@ export interface IScrollArguments {
 }
 
 export interface IScrollStrategyProps {
-    /*********************************************************
-     * scrollStrategy
-     *
-     * @description
+    /**
      * What the overlay does when the page scrolls: `none`, `close`, `block`,
      * `reposition`, or a custom function.
-     ********************************************************/
+     */
     scrollStrategy?: TScrollStrategy | TScrollStrategyFn
-    /*********************************************************
-     * contained
-     *
-     * @description
-     * Keeps the overlay inside its parent element instead of covering the viewport.
-     ********************************************************/
+    /** Keeps the overlay inside its parent element instead of covering the viewport. */
     contained?: boolean
 }
 
@@ -63,25 +52,10 @@ export interface IScrollStrategyData {
  * One locked element: how many modals hold it, and the inline styles to give back.
  ********************************************************/
 export interface IScrollLock {
-    /*********************************************************
-     * count
-     *
-     * @description
-     * Number of modals holding the lock.
-     ********************************************************/
+    /** Number of modals holding the lock. */
     count: number
-    /*********************************************************
-     * overflow
-     *
-     * @description
-     * Inline `overflow` value to restore.
-     ********************************************************/
+    /** Inline `overflow` value to restore. */
     overflow: string
-    /*********************************************************
-     * scrollbarGutter
-     *
-     * @description
-     * Inline `scrollbar-gutter` value to restore.
-     ********************************************************/
+    /** Inline `scrollbar-gutter` value to restore. */
     scrollbarGutter: string
 }

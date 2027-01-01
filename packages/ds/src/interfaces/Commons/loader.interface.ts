@@ -26,21 +26,13 @@ import type {
  * transverse.
  ********************************************************/
 export interface ILoaderProps extends ICommonsComponentProps, ITagProps, IColorProps {
-    /*********************************************************
-     * loading
-     *
-     * @description
+    /**
      * Shows a loading state: `true` for an indeterminate one, a number from 0 to 100
      * for progress, or an object choosing the `type` (line, circular or skeleton) and
      * its props.
-     ********************************************************/
+     */
     loading?: TLoadingValue
-    /*********************************************************
-     * loadingText
-     *
-     * @description
-     * Accessible label of the loading indicator.
-     ********************************************************/
+    /** Accessible label of the loading indicator. */
     loadingText?: string
 }
 
@@ -54,13 +46,10 @@ export interface ILoaderProps extends ICommonsComponentProps, ITagProps, IColorP
  * (see `TControlLoaderConfig`).
  ********************************************************/
 export interface IControlLoaderProps extends Omit<ILoaderProps, 'loading'> {
-    /*********************************************************
-     * loading
-     *
-     * @description
+    /**
      * Shows a loading state: `true`, a progress number from 0 to 100, or an object
      * choosing a line or circular loader and its props.
-     ********************************************************/
+     */
     loading?: TControlLoadingValue
 }
 

@@ -16,13 +16,10 @@ import type {
  * every consumer accept values it never renders.
  ********************************************************/
 export interface IActionVariantProps {
-    /*********************************************************
-     * variant
-     *
-     * @description
+    /**
      * Visual style: `text`, `flat`, `elevated`, `tonal`, `outlined`, `plain` or
      * `ghost`.
-     ********************************************************/
+     */
     variant?: TVariant | TAnyString
 }
 
@@ -33,11 +30,6 @@ export interface IActionVariantProps {
  * Variant prop of fields: `underlined`, `filled`, `solo`, `outlined` or `plain`.
  ********************************************************/
 export interface IInputVariantProps {
-    /*********************************************************
-     * variant
-     *
-     * @description
-     * Field style: `underlined`, `filled`, `solo`, `outlined` or `plain`.
-     ********************************************************/
+    /** Field style: `underlined`, `filled`, `solo`, `outlined` or `plain`. */
     variant?: TVariantInput
 }

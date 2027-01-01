@@ -41,18 +41,8 @@ export interface IColorPickerFieldSlots extends Omit<IFieldSlots, 'default'>, IA
  * (`ColorPickerField:update:menu,update:modelValue`).
  ********************************************************/
 export interface IColorPickerFieldEmits {
-    /*********************************************************
-     * update:modelValue
-     *
-     * @description
-     * The bound value changed.
-     ********************************************************/
+    /** The bound value changed. */
     (e: 'update:modelValue', value: TColor): void
-    /*********************************************************
-     * update:menu
-     *
-     * @description
-     * The menu was opened or closed.
-     ********************************************************/
+    /** The menu was opened or closed. */
     (e: 'update:menu', value: boolean): void
 }

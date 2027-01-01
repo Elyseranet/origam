@@ -50,19 +50,9 @@ export interface IGroupProvide {
     }>>
     disabled: Ref<boolean | undefined>
     getItemIndex: (value: unknown) => number
-    /*********************************************************
-     * getItemElement
-     *
-     * @description
-     * Returns the DOM element of the item with this id.
-     ********************************************************/
+    /** Returns the DOM element of the item with this id. */
     getItemElement: (id: number) => HTMLElement | undefined
-    /*********************************************************
-     * itemAria
-     *
-     * @description
-     * How an item announces its selection: a toggle gives `aria-pressed`, a navigation `aria-current`.
-     ********************************************************/
+    /** How an item announces its selection: a toggle gives `aria-pressed`, a navigation `aria-current`. */
     itemAria?: (selected: boolean, tag: unknown) => Record<string, unknown> | undefined
 }
 
@@ -70,81 +60,31 @@ export interface IGroupItem {
     id: number
     value: Ref<unknown>
     disabled: Ref<boolean | undefined>
-    /*********************************************************
-     * domId
-     *
-     * @description
-     * DOM id of the item.
-     ********************************************************/
+    /** DOM id of the item. */
     domId?: string
 }
 
 export interface IGroupProps {
-    /*********************************************************
-     * disabled
-     *
-     * @description
-     * Disables every item of the group.
-     ********************************************************/
+    /** Disables every item of the group. */
     disabled?: boolean
-    /*********************************************************
-     * modelValue
-     *
-     * @description
-     * Selected value or values (`v-model`).
-     ********************************************************/
+    /** Selected value or values (`v-model`). */
     modelValue?: any
-    /*********************************************************
-     * multiple
-     *
-     * @description
-     * Allows several items to be selected.
-     ********************************************************/
+    /** Allows several items to be selected. */
     multiple?: boolean
-    /*********************************************************
-     * mandatory
-     *
-     * @description
-     * Keeps at least one item selected.
-     ********************************************************/
+    /** Keeps at least one item selected. */
     mandatory?: boolean
-    /*********************************************************
-     * max
-     *
-     * @description
-     * Largest number of items that can be selected.
-     ********************************************************/
+    /** Largest number of items that can be selected. */
     max?: number
-    /*********************************************************
-     * selectedClass
-     *
-     * @description
-     * CSS class put on selected items.
-     ********************************************************/
+    /** CSS class put on selected items. */
     selectedClass?: string
 }
 
 export interface IGroupItemProps {
-    /*********************************************************
-     * value
-     *
-     * @description
-     * Value of the item in the group `v-model`.
-     ********************************************************/
+    /** Value of the item in the group `v-model`. */
     value?: any
-    /*********************************************************
-     * disabled
-     *
-     * @description
-     * Prevents the item from being selected.
-     ********************************************************/
+    /** Prevents the item from being selected. */
     disabled?: boolean
-    /*********************************************************
-     * selectedClass
-     *
-     * @description
-     * CSS class put on the item when it is selected.
-     ********************************************************/
+    /** CSS class put on the item when it is selected. */
     selectedClass?: string
 }
 
@@ -161,11 +101,6 @@ export interface IGroupItemProvide {
 
 /** Emit signature for components that are part of a selectable group. */
 export interface IGroupEmits {
-    /*********************************************************
-     * group:selected
-     *
-     * @description
-     * The item was selected or unselected in its group.
-     ********************************************************/
+    /** The item was selected or unselected in its group. */
     (e: 'group:selected', value: { value: boolean }): void
 }

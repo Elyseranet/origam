@@ -12,13 +12,10 @@ export interface IColorPickerEditProps extends ICommonsComponentProps {
     disabled?: boolean
     mode?: TColorModes
     modes?: Array<TColorModes>
-    /*********************************************************
-     * ariaLabel
-     *
-     * @description
+    /**
      * Accessible name of the button that switches the colour format. Defaults to a
      * localised label.
-     ********************************************************/
+     */
     ariaLabel?: string
 }
 

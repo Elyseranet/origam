@@ -26,12 +26,7 @@ export interface IClientOnlyEmits {}
 
 /** Slot signatures for `<OrigamClientOnly>`. */
 export interface IClientOnlySlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content rendered only in the browser, once mounted.
-     ********************************************************/
+    /** Content rendered only in the browser, once mounted. */
     default?: () => any
     /** SSR / pre-hydration placeholder, shown until the component mounts. */
     fallback?: () => any

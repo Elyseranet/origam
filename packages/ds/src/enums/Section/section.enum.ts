@@ -5,32 +5,12 @@
  * Layouts of `<OrigamSection>`: hero, split, centered or full-bleed.
  ********************************************************/
 export enum SECTION_LAYOUT {
-    /*********************************************************
-     * HERO
-     *
-     * @description
-     * Hero section.
-     ********************************************************/
+    /** Hero section. */
     HERO = 'hero',
-    /*********************************************************
-     * SPLIT
-     *
-     * @description
-     * Two columns.
-     ********************************************************/
+    /** Two columns. */
     SPLIT = 'split',
-    /*********************************************************
-     * CENTERED
-     *
-     * @description
-     * Centred content.
-     ********************************************************/
+    /** Centred content. */
     CENTERED = 'centered',
-    /*********************************************************
-     * FULL_BLEED
-     *
-     * @description
-     * Content across the full width.
-     ********************************************************/
+    /** Content across the full width. */
     FULL_BLEED = 'full-bleed'
 }

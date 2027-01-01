@@ -24,11 +24,6 @@ export interface IListActivatorEmits {}
  * Slot signatures for `<OrigamListGroupActivator>`.
  ********************************************************/
 export interface IListActivatorSlots {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Activator content.
-     ****************************************************/
+    /** Activator content. */
     default?: () => any
 }

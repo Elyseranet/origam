@@ -22,12 +22,7 @@ export interface IStepperItemProps extends ICommonsComponentProps {
 
 /** Emits fired by `<OrigamStepperItem>` — click on a clickable step. */
 export interface IStepperItemEmits {
-    /*********************************************************
-     * click
-     *
-     * @description
-     * The element was clicked.
-     ********************************************************/
+    /** The element was clicked. */
     (e: 'click', index: number): void
 }
 
@@ -38,19 +33,9 @@ export interface IStepperItemEmits {
  * Scope of the `prepend` and `append` slots of `<OrigamStepperItem>`.
  ********************************************************/
 export interface IStepperItemSlotProps {
-    /*********************************************************
-     * index
-     *
-     * @description
-     * Position of the step, starting at 0.
-     ********************************************************/
+    /** Position of the step, starting at 0. */
     index: number
-    /*********************************************************
-     * status
-     *
-     * @description
-     * State of the step.
-     ********************************************************/
+    /** State of the step. */
     status: TStepperItemStatus
 }
 
@@ -67,18 +52,8 @@ export interface IStepperItemSlotProps {
  * in `items` mode keeps the connectors.
  ********************************************************/
 export interface IStepperItemSlots {
-    /*********************************************************
-     * prepend
-     *
-     * @description
-     * Content before the step indicator.
-     ********************************************************/
+    /** Content before the step indicator. */
     prepend?: (props: IStepperItemSlotProps) => any
-    /*********************************************************
-     * append
-     *
-     * @description
-     * Content after the step label.
-     ********************************************************/
+    /** Content after the step label. */
     append?: (props: IStepperItemSlotProps) => any
 }

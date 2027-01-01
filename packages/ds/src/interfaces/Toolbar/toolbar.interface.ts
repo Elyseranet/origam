@@ -23,12 +23,7 @@ export interface IToolbarProps extends ITagProps, ICommonsComponentProps, IBorde
     collapse?: boolean
     flat?: boolean
     floating?: boolean
-    /*********************************************************
-     * title
-     *
-     * @description
-     * Title shown in the bar.
-     ********************************************************/
+    /** Title shown in the bar. */
     title?: string
     modelValue?: boolean
 }

@@ -26,15 +26,12 @@ export interface ITooltipEmits extends ICommonsComponentEmits {}
 
 /** Slot signatures for `<OrigamTooltip>`. */
 export interface ITooltipSlots {
-    /*********************************************************
-     * activator
-     *
-     * @description
+    /**
      * Element that opens the tooltip; bind the received `props` on it.
      *
      * @remarks
      * Unlike the Menu activator, no `isActive` flag is forwarded.
-     ********************************************************/
+     */
     activator?: (data: { props: Record<string, unknown> }) => any
     /** Tooltip body. Falls back to the `text` prop when omitted. */
     default?: () => any

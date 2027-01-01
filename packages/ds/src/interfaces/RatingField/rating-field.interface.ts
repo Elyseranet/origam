@@ -27,12 +27,7 @@ import type { TIcon } from '../../types/Icon/icon.type'
  ********************************************************/
 export interface IRatingFieldProps extends IInputProps, IRippleProps, ITagProps, TRatingFieldLabelProps {
     name?: string
-    /*********************************************************
-     * label
-     *
-     * @description
-     * Label shown above the stars.
-     ********************************************************/
+    /** Label shown above the stars. */
     label?: string
     itemAriaLabel?: string
     clearable?: boolean
@@ -59,48 +54,20 @@ export interface IRatingFieldEmits extends ICommonsComponentEmits {}
  * per-item labels.
  ********************************************************/
 export interface IRatingFieldSlots extends IAdjacentSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content of the input; receives its id and state.
-     ********************************************************/
+    /** Content of the input; receives its id and state. */
     default?: (data: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
-    /*********************************************************
-     * label
-     *
-     * @description
-     * Replaces the field label.
-     ********************************************************/
+    /** Replaces the field label. */
     label?: () => any
-    /*********************************************************
-     * itemLabel
-     *
-     * @description
+    /**
      * Replaces the label of every item; receives `label` (from `itemLabels`) and
      * `index`.
-     ********************************************************/
+     */
     itemLabel?: (data: { label?: string, index: number }) => any
-    /*********************************************************
-     * details
-     *
-     * @description
-     * Replaces the details area under the field.
-     ********************************************************/
+    /** Replaces the details area under the field. */
     details?: (props: any) => any
-    /*********************************************************
-     * messages
-     *
-     * @description
-     * Replaces the list of validation and hint messages.
-     ********************************************************/
+    /** Replaces the list of validation and hint messages. */
     messages?: (data: { hasMessages: boolean, messages: Array<string> | Record<string, string> }) => any
-    /*********************************************************
-     * message
-     *
-     * @description
-     * Replaces the rendering of each message.
-     ********************************************************/
+    /** Replaces the rendering of each message. */
     message?: (data: { message: any }) => any
     [key: `itemLabel.${number}`]: ((data: { label?: string, index: number }) => any) | undefined
 }

@@ -1,24 +1,9 @@
 export enum LIST_ITEM_TYPE {
-    /*********************************************************
-     * ITEM
-     *
-     * @description
-     * A standard interactive or display list item.
-     ********************************************************/
+    /** A standard interactive or display list item. */
     ITEM = 'item',
-    /*********************************************************
-     * SUBHEADER
-     *
-     * @description
-     * A non-interactive label that groups items beneath it.
-     ********************************************************/
+    /** A non-interactive label that groups items beneath it. */
     SUBHEADER = 'subheader',
-    /*********************************************************
-     * DIVIDER
-     *
-     * @description
-     * A visual separator between list sections.
-     ********************************************************/
+    /** A visual separator between list sections. */
     DIVIDER = 'divider'
 }
 
@@ -32,25 +17,10 @@ export enum LIST_ITEM_TYPE {
  * `ORIGAM_LIST_KEY`.
  ********************************************************/
 export enum LIST_ITEM_ROLE {
-    /*********************************************************
-     * LISTITEM
-     *
-     * @description
-     * Row of a plain list.
-     ********************************************************/
+    /** Row of a plain list. */
     LISTITEM = 'listitem',
-    /*********************************************************
-     * OPTION
-     *
-     * @description
-     * Row of a listbox.
-     ********************************************************/
+    /** Row of a listbox. */
     OPTION = 'option',
-    /*********************************************************
-     * MENUITEM
-     *
-     * @description
-     * Row of a menu.
-     ********************************************************/
+    /** Row of a menu. */
     MENUITEM = 'menuitem'
 }

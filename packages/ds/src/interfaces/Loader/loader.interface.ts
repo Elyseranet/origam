@@ -11,19 +11,9 @@ import type { ILoaderProps } from '../Commons/loader.interface'
  * by many components, this slot surface has a single consumer.
  ********************************************************/
 export interface ILoaderSlots {
-    /*****************************************************
-     * loader
-     *
-     * @description
-     * Replaces the spinner shown while loading.
-     ****************************************************/
+    /** Replaces the spinner shown while loading. */
     loader?: () => any
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Content shown when not loading.
-     ****************************************************/
+    /** Content shown when not loading. */
     default?: () => any
 }
 
@@ -38,12 +28,7 @@ export interface ILoaderSlots {
  * state of other components is inline, never full viewport.
  ********************************************************/
 export interface ILoaderComponentProps extends ILoaderProps {
-    /*****************************************************
-     * fullscreen
-     *
-     * @description
-     * Makes the loader cover the whole viewport.
-     ****************************************************/
+    /** Makes the loader cover the whole viewport. */
     fullscreen?: boolean
 }
 

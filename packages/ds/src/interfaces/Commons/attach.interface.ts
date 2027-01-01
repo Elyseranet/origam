@@ -9,10 +9,7 @@
  * DS.
  ********************************************************/
 export interface IAttachProps {
-    /*********************************************************
-     * attach
-     *
-     * @description
+    /**
      * `true` renders in place; unset or `false` uses `document.body`; a CSS selector
      * or an element is used as the container. `null` selects the own default container
      * of components that have one, such as the drawer.
@@ -22,6 +19,6 @@ export interface IAttachProps {
      * component declares no default, so unset and `false` are the same.
      * A component whose default is not `body` therefore needs `null` as
      * a third state.
-     ********************************************************/
+     */
     attach?: boolean | string | Element | null
 }

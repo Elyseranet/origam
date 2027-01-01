@@ -29,18 +29,8 @@ export interface IExpansionPanelContentEmits {}
 
 /** Slot signatures for `<OrigamExpansionPanelContent>`. */
 export interface IExpansionPanelContentSlots {
-    /*****************************************************
-     * loader
-     *
-     * @description
-     * Replaces the loading indicator.
-     ****************************************************/
+    /** Replaces the loading indicator. */
     loader?: () => any
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Content of the panel.
-     ****************************************************/
+    /** Content of the panel. */
     default?: () => any
 }

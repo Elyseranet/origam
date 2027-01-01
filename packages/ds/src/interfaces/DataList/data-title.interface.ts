@@ -27,11 +27,6 @@ export interface IDataTitleEmits extends IAdjacentEmits {}
 
 /** Slot signatures for `<OrigamDataTitle>`. */
 export interface IDataTitleSlots extends IAdjacentSlots {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Replaces the title text; receives `text`.
-     ****************************************************/
+    /** Replaces the title text; receives `text`. */
     default?: (data: { text?: string | number }) => any
 }

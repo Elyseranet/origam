@@ -1,23 +1,8 @@
 export enum DENSITY {
-    /*********************************************************
-     * DEFAULT
-     *
-     * @description
-     * Standard padding.
-     ********************************************************/
+    /** Standard padding. */
     DEFAULT = 'default',
-    /*********************************************************
-     * COMPACT
-     *
-     * @description
-     * Reduced padding — useful in tables and toolbars.
-     ********************************************************/
+    /** Reduced padding — useful in tables and toolbars. */
     COMPACT = 'compact',
-    /*********************************************************
-     * COMFORTABLE
-     *
-     * @description
-     * Increased padding — comfortable for forms and cards.
-     ********************************************************/
+    /** Increased padding — comfortable for forms and cards. */
     COMFORTABLE = 'comfortable',
 }

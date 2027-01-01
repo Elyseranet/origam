@@ -109,10 +109,7 @@ export interface IMediaScrubberProps extends ICommonsComponentProps, IColorProps
      * Mapped to `aria-valuetext`.
      */
     ariaValueText?: string
-    /*********************************************************
-     * dataCy
-     *
-     * @description
+    /**
      * `data-cy` selector of the host element. Defaults to
      * `'origam-media-scrubber'`; `<OrigamMediaController>` passes its own value.
      *
@@ -123,7 +120,7 @@ export interface IMediaScrubberProps extends ICommonsComponentProps, IColorProps
      * literal.
      *
      * @default 'origam-media-scrubber'
-     ********************************************************/
+     */
     dataCy?: string
 }
 

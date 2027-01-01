@@ -93,57 +93,22 @@ export interface ISnackbarItemProps extends ICommonsComponentProps, Pick<ITypogr
 /** Emits fired by `<OrigamSnackbarItem>` — dismissal and action-button
  *  activation. */
 export interface ISnackbarItemEmits {
-    /*********************************************************
-     * dismiss
-     *
-     * @description
-     * Fired when the user clicks the dismiss button.
-     ********************************************************/
+    /** Fired when the user clicks the dismiss button. */
     (e: 'dismiss'): void
-    /*********************************************************
-     * action
-     *
-     * @description
-     * Fired when the user clicks an action button, forwarding the action descriptor.
-     ********************************************************/
+    /** Fired when the user clicks an action button, forwarding the action descriptor. */
     (e: 'action', action: ISnackbarGroupItemAction): void
 }
 
 /** Slot signatures for `<OrigamSnackbarItem>`. */
 export interface ISnackbarItemSlots {
-    /*********************************************************
-     * prepend
-     *
-     * @description
-     * Replaces the leading icon.
-     ********************************************************/
+    /** Replaces the leading icon. */
     prepend?: () => any
-    /*********************************************************
-     * title
-     *
-     * @description
-     * Replaces the title.
-     ********************************************************/
+    /** Replaces the title. */
     title?: () => any
-    /*********************************************************
-     * message
-     *
-     * @description
-     * Replaces the body text.
-     ********************************************************/
+    /** Replaces the body text. */
     message?: () => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Custom content of the notification.
-     ********************************************************/
+    /** Custom content of the notification. */
     default?: () => any
-    /*********************************************************
-     * actions
-     *
-     * @description
-     * Replaces the action buttons.
-     ********************************************************/
+    /** Replaces the action buttons. */
     actions?: () => any
 }

@@ -23,19 +23,9 @@ import type { TIntent } from '../../types/Commons/intent.type'
  * in the future without touching the type.
  */
 export interface IEmptyStatePresetConfig {
-    /*********************************************************
-     * icon
-     *
-     * @description
-     * Icon of the preset.
-     ********************************************************/
+    /** Icon of the preset. */
     icon: TIcon
-    /*********************************************************
-     * intent
-     *
-     * @description
-     * Intent color of the preset.
-     ********************************************************/
+    /** Intent color of the preset. */
     intent: TIntent
 }
 
@@ -87,14 +77,11 @@ export interface IEmptyStateProps extends ICommonsComponentProps, ITagProps, Pic
      * slot still wins.
      */
     icon?: TIcon | false
-    /*********************************************************
-     * titleTag
-     *
-     * @description
+    /**
      * Element rendered for the title. `div` (default) keeps the
      * historical markup; `h2`..`h6` render a real heading with the
      * same look.
-     ********************************************************/
+     */
     titleTag?: TEmptyStateTitleTag
     /**
      * Override the preset's icon color (the semantic intent that maps

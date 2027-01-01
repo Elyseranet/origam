@@ -48,11 +48,6 @@ export interface IThemeProviderEmits {}
 
 /** Slot signatures for `<OrigamThemeProvider>`. */
 export interface IThemeProviderSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content of the themed sub-tree.
-     ********************************************************/
+    /** Content of the themed sub-tree. */
     default?: () => any
 }

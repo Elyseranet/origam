@@ -12,25 +12,10 @@
  * as `CODE_THEME`).
  ********************************************************/
 export enum COLOR_MODE {
-    /*********************************************************
-     * AUTO
-     *
-     * @description
-     * Follows the closest ancestor, then the system preference.
-     ********************************************************/
+    /** Follows the closest ancestor, then the system preference. */
     AUTO = 'auto',
-    /*********************************************************
-     * LIGHT
-     *
-     * @description
-     * Light mode.
-     ********************************************************/
+    /** Light mode. */
     LIGHT = 'light',
-    /*********************************************************
-     * DARK
-     *
-     * @description
-     * Dark mode.
-     ********************************************************/
+    /** Dark mode. */
     DARK = 'dark'
 }

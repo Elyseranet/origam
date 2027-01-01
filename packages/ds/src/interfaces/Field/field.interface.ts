@@ -46,73 +46,34 @@ import type { IInputVariantProps } from '../Commons/variant.interface'
  * read, so the notch keeps opening under `--active` / `--focused`.
  ********************************************************/
 export interface IFieldProps extends ICommonsComponentProps, IControlLoaderProps, IColorProps, IBgColorProps, IAdjacentInnerProps, IBorderProps, IFocusProps, IDensityProps, ILabelProps, IActiveProps, IInputVariantProps, IRoundedProps, IElevationProps, ISizeProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
-    /*****************************************************
-     * centerAffix
-     *
-     * @description
+    /**
      * Vertically centers the inner icons and clear button, and the resting label
      * (default `true`).
-     ****************************************************/
+     */
     centerAffix?: boolean
-    /*****************************************************
-     * dirty
-     *
-     * @description
+    /**
      * Marks the field as holding a value: it turns active and the clear button
      * becomes available.
-     ****************************************************/
+     */
     dirty?: boolean
     disabled?: boolean
-    /*****************************************************
-     * error
-     *
-     * @description
+    /**
      * Puts the field in error state; a string is also used as the message by
      * fields that display it.
-     ****************************************************/
+     */
     error?: string | boolean
-    /*****************************************************
-     * inline
-     *
-     * @description
-     * Borderless compact style: hides the outline and the label.
-     ****************************************************/
+    /** Borderless compact style: hides the outline and the label. */
     inline?: boolean
     label?: string
-    /*****************************************************
-     * prefix
-     *
-     * @description
-     * Text shown before the input value.
-     ****************************************************/
+    /** Text shown before the input value. */
     prefix?: string
-    /*****************************************************
-     * suffix
-     *
-     * @description
-     * Text shown after the input value.
-     ****************************************************/
+    /** Text shown after the input value. */
     suffix?: string
-    /*****************************************************
-     * persistentClear
-     *
-     * @description
-     * Keeps the clear button visible when the field is not focused.
-     ****************************************************/
+    /** Keeps the clear button visible when the field is not focused. */
     persistentClear?: boolean
-    /*****************************************************
-     * singleLine
-     *
-     * @description
-     * Disables the floating label.
-     ****************************************************/
+    /** Disables the floating label. */
     singleLine?: boolean
-    /*****************************************************
-     * required
-     *
-     * @description
-     * Sets `aria-required` on the input.
-     ****************************************************/
+    /** Sets `aria-required` on the input. */
     required?: boolean
 }
 
@@ -154,12 +115,7 @@ export interface IFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IActiveEm
  */
 export interface IFieldDefaultSlotProps {
     id: string
-    /*********************************************************
-     * aria-describedby
-     *
-     * @description
-     * Id of the element that describes the input.
-     ********************************************************/
+    /** Id of the element that describes the input. */
     'aria-describedby': string
     isActive: boolean
     isFocused: boolean | undefined
@@ -170,47 +126,19 @@ export interface IFieldDefaultSlotProps {
 
 /** Slot signatures for `<OrigamField>` (default + label/prefix/suffix). */
 export interface IFieldSlots extends IAdjacentInnerSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
+    /**
      * Content of the field control; receives the field state and the class to
      * put on the control.
-     ********************************************************/
+     */
     default?: (props: { class?: string | Array<string> } & IFieldDefaultSlotProps) => any
-    /*****************************************************
-     * loader
-     *
-     * @description
-     * Replaces the loading indicator of the field.
-     ****************************************************/
+    /** Replaces the loading indicator of the field. */
     loader?: () => any
-    /*****************************************************
-     * label
-     *
-     * @description
-     * Replaces the label; receives the label props.
-     ****************************************************/
+    /** Replaces the label; receives the label props. */
     label?: (props: ILabelProps) => any
-    /*****************************************************
-     * floatingLabel
-     *
-     * @description
-     * Replaces the floating label; receives the label props.
-     ****************************************************/
+    /** Replaces the floating label; receives the label props. */
     floatingLabel?: (props: ILabelProps) => any
-    /*****************************************************
-     * prefix
-     *
-     * @description
-     * Replaces the prefix text.
-     ****************************************************/
+    /** Replaces the prefix text. */
     prefix?: () => any
-    /*****************************************************
-     * suffix
-     *
-     * @description
-     * Replaces the suffix text.
-     ****************************************************/
+    /** Replaces the suffix text. */
     suffix?: () => any
 }

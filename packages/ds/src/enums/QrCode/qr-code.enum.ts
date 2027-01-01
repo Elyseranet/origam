@@ -4,32 +4,12 @@
  * the recovery-rate / use-case table.
  */
 export enum QR_CODE_ERROR_CORRECTION_LEVEL {
-    /*********************************************************
-     * L
-     *
-     * @description
-     * Low error correction.
-     ********************************************************/
+    /** Low error correction. */
     L = 'L',
-    /*********************************************************
-     * M
-     *
-     * @description
-     * Medium error correction.
-     ********************************************************/
+    /** Medium error correction. */
     M = 'M',
-    /*********************************************************
-     * Q
-     *
-     * @description
-     * Quartile error correction.
-     ********************************************************/
+    /** Quartile error correction. */
     Q = 'Q',
-    /*********************************************************
-     * H
-     *
-     * @description
-     * High error correction.
-     ********************************************************/
+    /** High error correction. */
     H = 'H'
 }

@@ -6,25 +6,10 @@
  * a counter.
  ********************************************************/
 export enum FILE_FIELD_DISPLAY {
-    /*********************************************************
-     * LIST
-     *
-     * @description
-     * One line per file.
-     ********************************************************/
+    /** One line per file. */
     LIST = 'list',
-    /*********************************************************
-     * CHIPS
-     *
-     * @description
-     * One chip per file.
-     ********************************************************/
+    /** One chip per file. */
     CHIPS = 'chips',
-    /*********************************************************
-     * COUNTER
-     *
-     * @description
-     * Number of selected files.
-     ********************************************************/
+    /** Number of selected files. */
     COUNTER = 'counter'
 }

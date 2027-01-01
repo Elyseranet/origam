@@ -123,32 +123,12 @@ export interface IChartTreemapSlots extends IChartBaseSlots {
  * Rectangle in SVG coordinates used by the treemap layout algorithms.
  ********************************************************/
 export interface IChartTreemapRect {
-    /*********************************************************
-     * x
-     *
-     * @description
-     * Left edge.
-     ********************************************************/
+    /** Left edge. */
     x: number
-    /*********************************************************
-     * y
-     *
-     * @description
-     * Top edge.
-     ********************************************************/
+    /** Top edge. */
     y: number
-    /*********************************************************
-     * w
-     *
-     * @description
-     * Width.
-     ********************************************************/
+    /** Width. */
     w: number
-    /*********************************************************
-     * h
-     *
-     * @description
-     * Height.
-     ********************************************************/
+    /** Height. */
     h: number
 }

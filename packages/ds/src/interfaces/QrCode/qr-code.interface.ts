@@ -196,46 +196,16 @@ export interface IQrCodeEmits {}
  * all-optional shape a caller passes in.
  */
 export interface IQrCodeResolvedOptions {
-    /*********************************************************
-     * errorCorrectionLevel
-     *
-     * @description
-     * Reed-Solomon redundancy level.
-     ********************************************************/
+    /** Reed-Solomon redundancy level. */
     errorCorrectionLevel: TQrCodeErrorCorrectionLevel
-    /*********************************************************
-     * foreground
-     *
-     * @description
-     * CSS colour of the dark modules.
-     ********************************************************/
+    /** CSS colour of the dark modules. */
     foreground: string
-    /*********************************************************
-     * background
-     *
-     * @description
-     * CSS colour behind the matrix.
-     ********************************************************/
+    /** CSS colour behind the matrix. */
     background: string
-    /*********************************************************
-     * margin
-     *
-     * @description
-     * Quiet zone around the matrix, in modules.
-     ********************************************************/
+    /** Quiet zone around the matrix, in modules. */
     margin: number
-    /*********************************************************
-     * cornerRadius
-     *
-     * @description
-     * Corner radius of each module, in module units (0 square, 0.5 round).
-     ********************************************************/
+    /** Corner radius of each module, in module units (0 square, 0.5 round). */
     cornerRadius: number
-    /*********************************************************
-     * logo
-     *
-     * @description
-     * Image drawn over the centre of the matrix.
-     ********************************************************/
+    /** Image drawn over the centre of the matrix. */
     logo?: IQrCodeLogo
 }

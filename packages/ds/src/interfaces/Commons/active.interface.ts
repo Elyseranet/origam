@@ -29,22 +29,12 @@ export interface IActiveProps {
      * `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one.
      ********************************************************/
     active?: boolean | IStateEffectConfig
-    /*********************************************************
-     * activeClass
-     *
-     * @description
-     * CSS class added while the component is active.
-     ********************************************************/
+    /** CSS class added while the component is active. */
     activeClass?: string
 }
 
 /** Emit signature for components that propagate their active state. */
 export interface IActiveEmits {
-    /*********************************************************
-     * update:active
-     *
-     * @description
-     * The active state changed.
-     ********************************************************/
+    /** The active state changed. */
     (e: 'update:active', value: any): void
 }

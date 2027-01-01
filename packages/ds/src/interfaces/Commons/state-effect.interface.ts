@@ -18,33 +18,24 @@ import type { ComputedRef, Ref } from 'vue'
  * variant preset.
  ********************************************************/
 export interface IStateEffectOptions {
-    /*********************************************************
-     * flat
-     *
-     * @description
+    /**
      * Removes the elevation shadow while true.
      *
      * @remarks
      * Empties `elevationClasses` / `elevationStyles`, the second argument of
      * `useElevation`, so `flat` overrides `elevation`.
-     ********************************************************/
+     */
     flat?: Ref<boolean> | ComputedRef<boolean>
-    /*********************************************************
-     * statusForcesIntent
-     *
-     * @description
+    /**
      * `false` lets the component draw its own status surface and lets an explicit
      * `color` or `bgColor` win. Default `true`.
      *
      * @remarks
      * `false` is for a component that paints its status from its own
      * `--{name}--{status}---bg/fg` tokens.
-     ********************************************************/
+     */
     statusForcesIntent?: boolean
-    /*********************************************************
-     * isPreset
-     *
-     * @description
+    /**
      * Tells whether a prop value comes from a variant preset, in which case it does
      * not darken on hover and gives way to explicit colours.
      *
@@ -52,7 +43,7 @@ export interface IStateEffectOptions {
      * A preset paints like the CSS rule it replaced: its background is not
      * darkened on hover or active, and its `color` / `borderColor` give way
      * to those implied by an explicit prop.
-     ********************************************************/
+     */
     isPreset?: (key: string) => boolean
 }
 
@@ -94,16 +85,13 @@ export interface IStateEffectConfig {
     bgColor?: TColor
     /** Border width / style / direction override. */
     border?: IBorderProps['border']
-    /*********************************************************
-     * borderColor
-     *
-     * @description
+    /**
      * Border colour applied in this state.
      *
      * @remarks
      * The `border` shorthand cannot carry a colour alone, which `outlined`
      * active needs.
-     ********************************************************/
+     */
     borderColor?: IBorderProps['borderColor']
     /** Corner radius override. */
     rounded?: IRoundedProps['rounded']
@@ -115,16 +103,13 @@ export interface IStateEffectConfig {
     margin?: IMarginProps['margin']
     /** Gap (flex/grid) override. Components that expose a `gap` prop pick it up. */
     gap?: boolean | number | string
-    /*********************************************************
-     * opacity
-     *
-     * @description
+    /**
      * Opacity applied in this state.
      *
      * @remarks
      * Lets a preset express a dimmed-until-hover look: `{ opacity: 70,
      * hover: { opacity: 100 } }`.
-     ********************************************************/
+     */
     opacity?: IOpacityProps['opacity']
 }
 

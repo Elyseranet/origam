@@ -5,54 +5,19 @@
  * raw `Intl` options themselves for the 95% case.
  */
 export enum NUMBER_FORMAT_FORMAT {
-    /*********************************************************
-     * DECIMAL
-     *
-     * @description
-     * Plain number.
-     ********************************************************/
+    /** Plain number. */
     DECIMAL = 'decimal',
-    /*********************************************************
-     * CURRENCY
-     *
-     * @description
-     * Amount with a currency.
-     ********************************************************/
+    /** Amount with a currency. */
     CURRENCY = 'currency',
-    /*********************************************************
-     * PERCENT
-     *
-     * @description
-     * Percentage.
-     ********************************************************/
+    /** Percentage. */
     PERCENT = 'percent',
-    /*********************************************************
-     * UNIT
-     *
-     * @description
-     * Number with a unit.
-     ********************************************************/
+    /** Number with a unit. */
     UNIT = 'unit',
-    /*********************************************************
-     * COMPACT
-     *
-     * @description
-     * Compact notation, such as 1.2K.
-     ********************************************************/
+    /** Compact notation, such as 1.2K. */
     COMPACT = 'compact',
-    /*********************************************************
-     * SCIENTIFIC
-     *
-     * @description
-     * Scientific notation.
-     ********************************************************/
+    /** Scientific notation. */
     SCIENTIFIC = 'scientific',
-    /*********************************************************
-     * ENGINEERING
-     *
-     * @description
-     * Engineering notation.
-     ********************************************************/
+    /** Engineering notation. */
     ENGINEERING = 'engineering'
 }
 
@@ -61,33 +26,13 @@ export enum NUMBER_FORMAT_FORMAT {
  * `currencyDisplay` option.
  */
 export enum NUMBER_FORMAT_CURRENCY_DISPLAY {
-    /*********************************************************
-     * SYMBOL
-     *
-     * @description
-     * Localised symbol, such as €.
-     ********************************************************/
+    /** Localised symbol, such as €. */
     SYMBOL = 'symbol',
-    /*********************************************************
-     * NARROW_SYMBOL
-     *
-     * @description
-     * Narrow symbol, such as $ instead of US$.
-     ********************************************************/
+    /** Narrow symbol, such as $ instead of US$. */
     NARROW_SYMBOL = 'narrowSymbol',
-    /*********************************************************
-     * CODE
-     *
-     * @description
-     * ISO currency code.
-     ********************************************************/
+    /** ISO currency code. */
     CODE = 'code',
-    /*********************************************************
-     * NAME
-     *
-     * @description
-     * Currency name.
-     ********************************************************/
+    /** Currency name. */
     NAME = 'name'
 }
 
@@ -100,26 +45,11 @@ export enum NUMBER_FORMAT_CURRENCY_DISPLAY {
  * as separate option domains, and only this one carries `narrow`.
  */
 export enum NUMBER_FORMAT_UNIT_DISPLAY {
-    /*********************************************************
-     * SHORT
-     *
-     * @description
-     * Short unit, such as 16 l.
-     ********************************************************/
+    /** Short unit, such as 16 l. */
     SHORT = 'short',
-    /*********************************************************
-     * LONG
-     *
-     * @description
-     * Full unit, such as 16 litres.
-     ********************************************************/
+    /** Full unit, such as 16 litres. */
     LONG = 'long',
-    /*********************************************************
-     * NARROW
-     *
-     * @description
-     * Narrowest unit, such as 16l.
-     ********************************************************/
+    /** Narrowest unit, such as 16l. */
     NARROW = 'narrow'
 }
 
@@ -128,19 +58,9 @@ export enum NUMBER_FORMAT_UNIT_DISPLAY {
  * `compactDisplay` option. Only applies when `notation === 'compact'`.
  */
 export enum NUMBER_FORMAT_COMPACT_DISPLAY {
-    /*********************************************************
-     * SHORT
-     *
-     * @description
-     * Short suffix, such as 1.2K.
-     ********************************************************/
+    /** Short suffix, such as 1.2K. */
     SHORT = 'short',
-    /*********************************************************
-     * LONG
-     *
-     * @description
-     * Full word, such as 1.2 thousand.
-     ********************************************************/
+    /** Full word, such as 1.2 thousand. */
     LONG = 'long'
 }
 
@@ -149,33 +69,13 @@ export enum NUMBER_FORMAT_COMPACT_DISPLAY {
  * `format: 'decimal'` but still want scientific / engineering output.
  */
 export enum NUMBER_FORMAT_NOTATION {
-    /*********************************************************
-     * STANDARD
-     *
-     * @description
-     * Plain notation.
-     ********************************************************/
+    /** Plain notation. */
     STANDARD = 'standard',
-    /*********************************************************
-     * COMPACT
-     *
-     * @description
-     * Compact notation.
-     ********************************************************/
+    /** Compact notation. */
     COMPACT = 'compact',
-    /*********************************************************
-     * SCIENTIFIC
-     *
-     * @description
-     * Scientific notation.
-     ********************************************************/
+    /** Scientific notation. */
     SCIENTIFIC = 'scientific',
-    /*********************************************************
-     * ENGINEERING
-     *
-     * @description
-     * Engineering notation.
-     ********************************************************/
+    /** Engineering notation. */
     ENGINEERING = 'engineering'
 }
 
@@ -184,40 +84,15 @@ export enum NUMBER_FORMAT_NOTATION {
  * `signDisplay` option.
  */
 export enum NUMBER_FORMAT_SIGN_DISPLAY {
-    /*********************************************************
-     * AUTO
-     *
-     * @description
-     * Sign on negative numbers only.
-     ********************************************************/
+    /** Sign on negative numbers only. */
     AUTO = 'auto',
-    /*********************************************************
-     * ALWAYS
-     *
-     * @description
-     * Sign on every number.
-     ********************************************************/
+    /** Sign on every number. */
     ALWAYS = 'always',
-    /*********************************************************
-     * EXCEPT_ZERO
-     *
-     * @description
-     * Sign on every number but zero.
-     ********************************************************/
+    /** Sign on every number but zero. */
     EXCEPT_ZERO = 'except-zero',
-    /*********************************************************
-     * NEGATIVE
-     *
-     * @description
-     * Sign on negative numbers, without negative zero.
-     ********************************************************/
+    /** Sign on negative numbers, without negative zero. */
     NEGATIVE = 'negative',
-    /*********************************************************
-     * NEVER
-     *
-     * @description
-     * Never a sign.
-     ********************************************************/
+    /** Never a sign. */
     NEVER = 'never'
 }
 
@@ -233,25 +108,10 @@ export enum NUMBER_FORMAT_SIGN_DISPLAY {
  * original `Intl.NumberFormat` API.
  ********************************************************/
 export enum NUMBER_FORMAT_USE_GROUPING {
-    /*********************************************************
-     * ALWAYS
-     *
-     * @description
-     * Always groups thousands.
-     ********************************************************/
+    /** Always groups thousands. */
     ALWAYS = 'always',
-    /*********************************************************
-     * AUTO
-     *
-     * @description
-     * The locale decides.
-     ********************************************************/
+    /** The locale decides. */
     AUTO = 'auto',
-    /*********************************************************
-     * MIN_2
-     *
-     * @description
-     * Groups when the leading group has at least two digits.
-     ********************************************************/
+    /** Groups when the leading group has at least two digits. */
     MIN_2 = 'min2'
 }
