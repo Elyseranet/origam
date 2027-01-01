@@ -135,11 +135,20 @@ function getJsDocBlock (node) {
     for (const j of ts.getJSDocCommentsAndTags(node)) {
         if (ts.isJSDoc(j)) return parseJsDocBlock(j.getText())
     }
-    return { description: '', examples: [] }
+    return { description: '', examples: [], params: {}, returns: '' }
 }
 
 function getJsDoc (node) {
     return getJsDocBlock(node).description
+}
+
+/** `@param` / `@returns` of the function banner, carried to the parameter rows and the (single) return row of a util. */
+function withTagDocs (entry, block) {
+    return {
+        ...entry,
+        params: entry.params.map(p => ({ ...p, jsdoc: block.params[p.name] ?? '' })),
+        returnsJsdoc: block.returns,
+    }
 }
 
 function printNode (printer, sourceFile, node) {
@@ -377,7 +386,9 @@ export function extractFile (domainKey, file, program, checker) {
                 if (!ts.isIdentifier(decl.name)) continue
                 const init = decl.initializer
                 if (init && (ts.isArrowFunction(init) || ts.isFunctionExpression(init))) {
-                    results.push({ ...buildUtilEntry(sf, checker, decl.name.text, init, category, sourceFile, getJsDoc(node), 'const', slugStyle, kind), jsdocExamples: getJsDocBlock(node).examples })
+                    const block = getJsDocBlock(node)
+                    const built = buildUtilEntry(sf, checker, decl.name.text, init, category, sourceFile, block.description, 'const', slugStyle, kind)
+                    results.push(withTagDocs({ ...built, jsdocExamples: block.examples }, block))
                 }
             }
         }
@@ -406,7 +417,7 @@ export function extractFile (domainKey, file, program, checker) {
             entry.returnType = merged.returnType
             entry.returns = merged.returns
         }
-        results.push(entry)
+        results.push(withTagDocs(entry, getJsDocBlock(decls[0])))
     }
 
     if (kind === 'composable') return [composableOfFile(file, results)].filter(Boolean)
