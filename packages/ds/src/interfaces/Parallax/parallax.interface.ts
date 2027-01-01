@@ -27,11 +27,6 @@ import type { TPoint } from '../../types/Commons/point.type'
 import type { Ref } from 'vue'
 import type { TAnyString } from '../../types/Commons/commons.type'
 
-// `IColorProps` exposes `color` / `bgColor` hooks. The Parallax SCSS
-// already reads `var(--origam-parallax---background-color)` and
-// `--color` from the design tokens (added in 2931d43); declaring the
-// props here lets the consumer override them per-instance via inline
-// styles, matching every other coloured component.
 /*********************************************************
  * IParallaxProps
  *
@@ -79,8 +74,6 @@ export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColo
     event?: TParallaxEvent
     active?: boolean
     duration?: number
-
-    // Phase 4 — multi-layer parallax.
 
     /**
      * Direction of the parallax effect.

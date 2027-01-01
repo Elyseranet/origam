@@ -15,11 +15,6 @@ import { TIconOptions } from '../../types/Icon/icon.type'
 import { TOrigamPluginOptionsImport } from '../../types/Commons/commons.type'
 import { TSSROptions } from '../../types/Commons/display.type'
 
-/**
- * Runtime text-contrast guard config (consumed by the `v-contrast` directive).
- * `enabled` toggles the whole feature; `threshold` is the minimum acceptable
- * WCAG contrast ratio (default 4.5:1 — AA for normal text).
- */
 /*********************************************************
  * IContrastScheduled
  *

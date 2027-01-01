@@ -68,11 +68,8 @@ export const COUNTRY_CENTROIDS: Record<string, [number, number]> = {
  */
 export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>>> = {
 
-    // ─── North America ────────────────────────────────────────────────────────
-
     US: [
         [
-            // Contiguous mainland — clockwise from NW corner
             [-124.7, 48.4],
             [-117.0, 49.0],
             [-95.1, 49.0],
@@ -105,7 +102,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [-124.7, 48.4]
         ],
         [
-            // Alaska mainland
             [-141.0, 60.3],
             [-141.0, 69.6],
             [-156.5, 71.3],
@@ -123,7 +119,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [-141.0, 60.3]
         ],
         [
-            // Hawaii (Big Island approximation)
             [-156.1, 18.9],
             [-154.8, 19.0],
             [-154.8, 19.5],
@@ -135,7 +130,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     CA: [
         [
-            // Southern mainland + east
             [-95.2, 49.0],
             [-76.5, 44.5],
             [-74.7, 45.0],
@@ -246,8 +240,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
         ]
     ],
 
-    // ─── South America ────────────────────────────────────────────────────────
-
     BR: [
         [
             [-34.8, -8.3],
@@ -290,7 +282,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [-34.8, -8.3]
         ],
         [
-            // Western border with Peru / Bolivia / Colombia
             [-70.0, -9.5],
             [-72.5, -9.5],
             [-73.8, -10.5],
@@ -459,11 +450,8 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
         ]
     ],
 
-    // ─── Europe ───────────────────────────────────────────────────────────────
-
     GB: [
         [
-            // Great Britain mainland
             [-5.7, 50.1],
             [-3.3, 51.2],
             [-3.1, 51.6],
@@ -504,7 +492,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [-5.7, 50.1]
         ],
         [
-            // Northern Ireland (simplified)
             [-8.2, 54.1],
             [-6.0, 54.0],
             [-5.6, 54.7],
@@ -531,7 +518,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     FR: [
         [
-            // Metropolitan France mainland
             [-1.8, 43.4],
             [1.8, 43.3],
             [3.2, 43.5],
@@ -572,7 +558,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [-1.8, 43.4]
         ],
         [
-            // Corsica
             [8.6, 41.4],
             [9.6, 43.0],
             [9.4, 43.0],
@@ -612,7 +597,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     IT: [
         [
-            // Boot mainland (north to heel to toe)
             [6.6, 44.1],
             [7.5, 43.8],
             [8.0, 44.4],
@@ -671,7 +655,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [6.6, 44.1]
         ],
         [
-            // Sicily
             [12.3, 38.1],
             [15.7, 38.2],
             [15.5, 37.9],
@@ -680,7 +663,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [12.3, 38.1]
         ],
         [
-            // Sardinia
             [8.1, 39.1],
             [9.8, 41.2],
             [9.6, 40.1],
@@ -711,7 +693,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [-9.4, 43.3]
         ],
         [
-            // Balearic Islands (Mallorca)
             [2.3, 39.3],
             [3.5, 39.8],
             [3.5, 39.1],
@@ -905,7 +886,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     DK: [
         [
-            // Jutland
             [8.6, 54.9],
             [10.5, 57.8],
             [10.7, 57.3],
@@ -914,7 +894,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [8.6, 54.9]
         ],
         [
-            // Zealand (Sjælland)
             [11.5, 55.2],
             [12.7, 56.1],
             [12.7, 55.5],
@@ -1009,7 +988,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     RU: [
         [
-            // European Russia (simplified rectangle-ish)
             [27.5, 55.5],
             [31.0, 60.0],
             [28.8, 61.0],
@@ -1033,7 +1011,12 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [27.5, 55.5]
         ],
         [
-            // Asian Russia (very simplified — spans 180° meridian!)
+            /*********************************************************
+             * Asian Russia
+             *
+             * @description
+             * Very simplified: the real outline crosses the 180° meridian.
+             ********************************************************/
             [60.0, 64.0],
             [60.5, 55.0],
             [68.0, 54.0],
@@ -1108,7 +1091,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     GR: [
         [
-            // Mainland
             [20.5, 41.9],
             [22.5, 42.3],
             [24.0, 43.7],
@@ -1123,7 +1105,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [20.5, 41.9]
         ],
         [
-            // Crete
             [23.5, 35.2],
             [26.3, 35.6],
             [26.3, 35.1],
@@ -1131,8 +1112,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [23.5, 35.2]
         ]
     ],
-
-    // ─── Middle East ──────────────────────────────────────────────────────────
 
     TR: [
         [
@@ -1254,7 +1233,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     KZ: [
         [
-            // Simplified — Kazakhstan is enormous
             [50.3, 46.1],
             [53.0, 51.7],
             [60.0, 55.0],
@@ -1270,8 +1248,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [50.3, 46.1]
         ]
     ],
-
-    // ─── Asia ─────────────────────────────────────────────────────────────────
 
     CN: [
         [
@@ -1353,7 +1329,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     JP: [
         [
-            // Honshu (main island)
             [130.9, 34.0],
             [132.7, 34.3],
             [135.8, 34.6],
@@ -1373,7 +1348,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [130.9, 34.0]
         ],
         [
-            // Kyushu
             [130.2, 31.5],
             [131.5, 31.5],
             [132.0, 33.0],
@@ -1381,7 +1355,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [130.2, 31.5]
         ],
         [
-            // Hokkaido
             [141.0, 43.5],
             [145.0, 43.8],
             [145.5, 44.8],
@@ -1391,7 +1364,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [141.0, 43.5]
         ],
         [
-            // Shikoku
             [132.5, 33.5],
             [134.5, 34.0],
             [134.5, 33.5],
@@ -1507,7 +1479,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     PH: [
         [
-            // Luzon
             [120.0, 18.5],
             [121.8, 18.5],
             [122.5, 17.0],
@@ -1518,7 +1489,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [120.0, 18.5]
         ],
         [
-            // Mindanao
             [123.5, 9.8],
             [125.5, 8.5],
             [126.0, 7.5],
@@ -1529,7 +1499,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [123.5, 9.8]
         ],
         [
-            // Visayas (Cebu simplified)
             [123.5, 10.5],
             [124.0, 11.2],
             [124.8, 11.0],
@@ -1540,7 +1509,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     MY: [
         [
-            // Peninsular Malaysia
             [100.0, 6.4],
             [102.1, 6.2],
             [103.5, 1.5],
@@ -1552,7 +1520,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [100.0, 6.4]
         ],
         [
-            // Sarawak (Borneo)
             [110.5, 1.5],
             [114.0, 4.0],
             [115.5, 5.0],
@@ -1575,7 +1542,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     ID: [
         [
-            // Sumatra
             [95.3, 5.5],
             [98.5, 4.2],
             [100.5, 2.5],
@@ -1588,7 +1554,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [95.3, 5.5]
         ],
         [
-            // Java
             [106.0, -6.1],
             [108.5, -6.5],
             [111.0, -7.0],
@@ -1601,7 +1566,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [106.0, -6.1]
         ],
         [
-            // Borneo (Kalimantan)
             [108.5, 0.9],
             [114.0, 4.0],
             [117.0, 5.0],
@@ -1616,7 +1580,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [108.5, 0.9]
         ],
         [
-            // Sulawesi (simplified K-shape)
             [121.0, 1.0],
             [124.0, 0.5],
             [122.5, -2.5],
@@ -1625,8 +1588,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [121.0, 1.0]
         ]
     ],
-
-    // ─── Africa ───────────────────────────────────────────────────────────────
 
     EG: [
         [
@@ -1787,11 +1748,8 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
         ]
     ],
 
-    // ─── Oceania ──────────────────────────────────────────────────────────────
-
     AU: [
         [
-            // Mainland Australia
             [114.0, -22.0],
             [116.0, -20.5],
             [118.0, -20.0],
@@ -1834,7 +1792,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
 
     NZ: [
         [
-            // North Island
             [173.0, -34.5],
             [178.5, -37.7],
             [178.5, -39.5],
@@ -1844,7 +1801,6 @@ export const WORLD_GEOGRAPHIC_DATA: Record<string, Array<Array<[number, number]>
             [173.0, -34.5]
         ],
         [
-            // South Island
             [172.5, -40.5],
             [174.5, -41.3],
             [173.0, -43.5],

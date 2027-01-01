@@ -180,23 +180,18 @@ export enum TEXT_FIELD_TYPE {
     /** URL input — browser may validate format. */
     URL = 'url',
 
-    // IMAGE
     /** Image submit button. */
     IMAGE = 'image',
 
-    // RANGE
     /** Range slider input. */
     RANGE = 'range',
 
-    // FILE
     /** File picker input. */
     FILE = 'file',
 
-    // COLOR
     /** Colour picker input. */
     COLOR = 'color',
 
-    // BUTTONS
     /** Form submit button. */
     SUBMIT = 'submit',
     /** Generic button (no default behaviour). */
@@ -204,13 +199,11 @@ export enum TEXT_FIELD_TYPE {
     /** Form reset button — clears all fields to their default values. */
     RESET = 'reset',
 
-    // CHECKBOX & RADIO
     /** Checkbox toggle input. */
     CHECKBOX = 'checkbox',
     /** Radio button input. */
     RADIO = 'radio',
 
-    // DATE & TIME
     /** Time input (HH:MM). */
     TIME = 'time',
     /** Date-and-time input (datetime-local). */

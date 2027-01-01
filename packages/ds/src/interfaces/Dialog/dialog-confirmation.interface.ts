@@ -28,13 +28,6 @@ export interface IDialogConfirmationProps extends IDialogProps {
     validateTextKey?: string
 }
 
-/* `handleValidate` / `handleCancel` referment le dialogue en écrivant
- * `isActive.value = false`, où `isActive = useVModel(props, 'modelValue')`.
- * L'émission `update:modelValue` partait donc sans être déclarée (seuls
- * `validate` et `cancel` l'étaient) : Vue avertissait à chaque
- * confirmation ou annulation, et `onUpdate:modelValue` restait dans
- * `$attrs`. Même défaut que `IFormEmits` (commit 5b8ef33f). Prouvé au
- * runtime dans `packages/tests/TU/origam/relay-emits-declaration.spec.ts`. */
 /*********************************************************
  * IDialogConfirmationEmits
  *

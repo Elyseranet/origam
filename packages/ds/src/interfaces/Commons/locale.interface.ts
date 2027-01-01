@@ -35,9 +35,13 @@ export interface ILocaleOptions {
 export interface IVueI18nGlobalLike {
     /** Current locale. */
     locale: Ref<string>
-    // `fallbackLocale` et `messages` sont des unions larges cote vue-i18n
-    // (FallbackLocale, LocaleMessages<…>). On les prend en `unknown` : le DS
-    // les re-type par assertion au point d'usage, comme il le faisait deja.
+    /*********************************************************
+     * unknown
+     *
+     * @description
+     * The vue-i18n types are wide unions: the DS narrows them where it reads
+     * them.
+     ********************************************************/
     /** Locale used when a key is missing. */
     fallbackLocale: unknown
     /** Translation messages by locale. */

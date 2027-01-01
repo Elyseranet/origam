@@ -28,9 +28,6 @@ export interface IToolbarProps extends ITagProps, ICommonsComponentProps, IBorde
     modelValue?: boolean
 }
 
-/** Slot signatures for `<OrigamToolbar>`. None are scoped — every slot
- *  is a plain content override on top of the default wrapper layout
- *  (prepend / title / content / append). */
 /*********************************************************
  * IToolbarEmits
  *

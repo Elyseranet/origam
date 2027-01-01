@@ -8,10 +8,6 @@ import type {
 } from '../Commons/commons.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
-// `IColorProps` exposes `color` / `bgColor` hooks. Pre-fix the
-// PickerTitle SCSS read `var(--origam-picker-title---color)` from
-// tokens, but the consumer-facing `<origam-picker-title color="primary">`
-// was a silent no-op because the prop wasn't declared on the interface.
 export interface IPickerTitleProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'letterSpacing'> {
     /** Title text, replaced by the default slot when provided. */
     title?: string

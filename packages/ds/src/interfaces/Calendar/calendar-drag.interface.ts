@@ -1,9 +1,10 @@
-/**
- * Internal implementation detail of `<OrigamCalendar>`'s click + drag-select
- * wiring — NOT part of the component's public props/emits/slots surface.
- * Deliberately not re-exported from `src/interfaces/index.ts`: nothing
- * outside `OrigamCalendar.vue` consumes these shapes.
- */
+/*********************************************************
+ * Internal
+ *
+ * @description
+ * ⛔ Not exported by `interfaces/index.ts`: only `OrigamCalendar.vue` uses
+ * these shapes.
+ ********************************************************/
 
 /** In-progress month-view drag-select range (day granularity). */
 export interface IDragMonthState {

@@ -80,11 +80,6 @@ export interface IBracketMatchProps extends ICommonsComponentProps, ITagProps, I
 /** Emits fired by `<OrigamBracketMatch>` — click on the card itself
  *  (outside a competitor row), and the two per-competitor channels the
  *  card re-emits on behalf of its `competitor` slot / default rows. */
-/* Même défaut que `IBracketCompetitorEmits` : `useActive(props)` émet
- * `update:active` via `onActive()`, câblé sur le clic. Prouvé au runtime
- * dans `packages/tests/TU/origam/relay-emits-declaration.spec.ts`.
- * ⛔ #1152 — idem pour `update:hover` : `set()` / `unset()` cables sur
- * `@mouseenter` / `@mouseleave`, prouve dans le meme fichier. */
 export interface IBracketMatchEmits extends IActiveEmits, IHoverEmits {
     /** The element was clicked. */
     (e: 'click', match: IBracketMatch, domEvent: MouseEvent): void

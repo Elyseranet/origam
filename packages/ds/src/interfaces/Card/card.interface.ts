@@ -31,18 +31,6 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { IContentProps } from '../Commons/content.interface'
 
 
-// `IColorProps` exposes `color` / `bgColor` / hover / active colour
-// hooks. Pre-fix `ICardProps` did NOT extend it, so a consumer
-// `<origam-card color="primary">` was silently a no-op despite Card's
-// SCSS reading `var(--origam-card---color)` / `--background`.
-// Reported by the user in the audit pass that surfaced the Switch
-// `color` regression.
-//
-// `IActiveProps` adds `active?: boolean | IStateEffectConfig` /
-// `activeClass?: string` so `useStateFlag` can vmodel the pressed state
-// and `useStateEffect` resolves the `active` object's `color` /
-// `bgColor` overrides. `IHoverProps` types `hover` as `boolean | IStateEffectConfig`
-// (#1100) — the runtime already read the object form.
 export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, IDensityProps, IDimensionProps, IElevationProps, ILoaderProps, ILocationProps, IPositionProps, IRoundedProps, IMarginProps, IPaddingProps, ILinkProps, IRippleProps, IAdjacentProps, IActiveProps, IHoverProps, IContentProps {
     disabled?: boolean
     /**

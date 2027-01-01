@@ -23,17 +23,6 @@ export interface IRadioGroupProps extends ICommonsComponentProps, TRadioGroupInh
     segmented?: boolean
 }
 
-/* `<OrigamRadioGroup>` ne déclarait AUCUN emit alors que son
- * `useVModel(props, 'modelValue')` est lié en v-model sur trois enfants
- * (`origam-input`, `origam-selection-control-group`, `origam-radio`) :
- * sélectionner une option écrit dans le model et émet
- * `update:modelValue`. Vue reste SILENCIEUX dans ce cas — son
- * avertissement ne se déclenche que si le composant a une option `emits`
- * qui omet l'événement, jamais s'il n'en a aucune. Le symptôme observable
- * était donc `onUpdate:modelValue` bloqué dans `$attrs`, réinjecté sur
- * `<origam-input>` par le spread `rootAttrs` — le handler du consommateur
- * était appelé DEUX fois par sélection. Prouvé au runtime dans
- * `packages/tests/TU/origam/relay-emits-declaration.spec.ts`. */
 /** Emits fired by `<OrigamRadioGroup>` — v-model de la valeur choisie. */
 export interface IRadioGroupEmits extends ICommonsComponentEmits {}
 
