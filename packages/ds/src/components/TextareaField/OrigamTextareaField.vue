@@ -18,6 +18,10 @@
 		</template>
 
 		<template #default="{id, isDisabled, isDirty, isReadonly, isValid}">
+			<slot
+					name="field"
+					v-bind="{id, isDisabled, isDirty, isValid, isReadonly}"
+			>
 			<origam-field
 					:id="id"
 					ref="origamFieldRef"
@@ -92,7 +96,17 @@
 										:position="toolbarPosition"
 										:disabled="isDisabled"
 										@format="handleRichFormat"
-								/>
+								>
+									<template
+											v-if="slots['toolbar-item']"
+											#toolbar-item="itemProps"
+									>
+										<slot
+												name="toolbar-item"
+												v-bind="itemProps"
+										/>
+									</template>
+								</origam-textarea-field-rich-toolbar>
 							</slot>
 							<div
 									ref="richHostRef"
@@ -125,7 +139,17 @@
 										:position="toolbarPosition"
 										:disabled="isDisabled"
 										@format="handleRichFormat"
-								/>
+								>
+									<template
+											v-if="slots['toolbar-item']"
+											#toolbar-item="itemProps"
+									>
+										<slot
+												name="toolbar-item"
+												v-bind="itemProps"
+										/>
+									</template>
+								</origam-textarea-field-rich-toolbar>
 							</slot>
 						</template>
 						<textarea
@@ -191,6 +215,7 @@
 					<slot name="clear"/>
 				</template>
 			</origam-field>
+			</slot>
 		</template>
 
 		<template
@@ -284,6 +309,7 @@
 
 	import { BORDER_PROP_KEYS } from '../../consts/Commons/border.const'
 	import { DEFAULT_TOOLBAR } from '../../consts/TextareaField/textarea-field.const'
+	import { CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Commons/icon-path.const'
 
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 
@@ -311,7 +337,7 @@
 
 	const props = withDefaults(defineProps<ITextareaFieldProps>(), {
 		density: DENSITY.DEFAULT,
-		clearIcon: 'mdi:mdi-close-circle-outline',
+		clearIcon: CLOSE_CIRCLE_OUTLINE_ICON,
 		rounded: true,
 		rows: 3,
 		mode: TEXTAREA_MODE.PLAIN,

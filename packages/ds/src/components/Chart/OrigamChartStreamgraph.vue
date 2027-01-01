@@ -182,6 +182,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartStreamgraph
+	 *
+	 * @description
+	 * Streamgraph: stacked area series flowing around a central
+	 * baseline.
+	 ********************************************************/
+
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

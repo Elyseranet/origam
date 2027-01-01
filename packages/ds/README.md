@@ -59,7 +59,9 @@ The module is **lite by default** (#1130): only the components a template uses
 are bundled, with their CSS, and the entry stylesheet no longer carries every
 component's CSS (3 components: 1.29 MB -> 153 KB raw, 164 KB -> 18 KB gzip).
 Consequences: directives are not registered globally, and the MDI icon font is
-opt-in (`css: ['@mdi/font/css/materialdesignicons.css']`, or SVG icons). Set
+opt-in. The icons components set themselves are embedded SVG and need no font;
+to use your own `mdi-*` names, add `css: ['@mdi/font/css/materialdesignicons.css']`
+(or pass SVG icons). Set
 `origam: { lite: false }` to get the full build back.
 
 ## Theming
@@ -120,3 +122,6 @@ const origam = createOrigam({
 ## License
 
 [MIT](https://github.com/Elyseranet/origam/blob/main/LICENSE) © Prioul Arnaud
+
+Embedded icons come from Material Design Icons (Apache-2.0), see
+[ATTRIBUTION.md](https://github.com/Elyseranet/origam/blob/main/packages/ds/ATTRIBUTION.md).

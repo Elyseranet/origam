@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "active",
       "source": "types"
     },
     {
@@ -22,6 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -62,6 +64,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -72,6 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -86,6 +90,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "text",
+      "description": "transition",
       "source": "types"
     },
     {
@@ -100,6 +105,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "scrim",
       "source": "types"
     }
   ],
@@ -107,19 +113,19 @@
     {
       "name": "click",
       "label": "click",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     },
     {
       "name": "mouseenter",
       "label": "mouseenter",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     },
     {
       "name": "mouseleave",
       "label": "mouseleave",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     }
   ],

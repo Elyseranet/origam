@@ -12,6 +12,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamWindowYTranslate
+	 *
+	 * @description
+	 * Window transition sliding vertically: new content enters from the
+	 * bottom, old content leaves to the top.
+	 ********************************************************/
+
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useWindowTransition } from '../../composables/Transition/windowTransition.composable'
 

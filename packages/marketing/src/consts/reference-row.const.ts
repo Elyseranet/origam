@@ -22,3 +22,10 @@ export const CUSTOMIZE_TOKEN_REF = /^\{([^{}]+)\}$/
 
 /** À partir de ce nombre de props sans description dans un groupe, elles se replient en une seule ligne (§4.2). */
 export const ROW_LIST_FOLD_MIN = 2
+
+/**
+ * Constants and types whose entries are data, not API (#1687): icon paths, generated token names, a day
+ * per locale and map geometry. Their rows carry no description by decision, so the page does not
+ * announce one as missing.
+ */
+export const REFERENCE_DATA_SYMBOLS = ['MDI_ICONS', 'TTokenName', 'FIRST_DAY', 'WORLD_GEOGRAPHIC_DATA', 'WORLD_MAP_PATHS', 'COUNTRY_CENTROIDS']

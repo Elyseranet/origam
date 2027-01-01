@@ -172,9 +172,11 @@ export function addMonths (date: Date, amount: number) {
  * @description
  * Same day of the month `amount` months away, clamped to that month's length
  * (31 January + 1 → 28 February), unlike `addMonths` which lands on the 1st.
- * @param date   …
- * @param amount …
- *********************************************************/
+ *
+ * @param date Start date.
+ * @param amount Number of months, possibly negative.
+ * @returns The new date.
+ ********************************************************/
 export function addMonthsKeepDay (date: Date, amount: number) {
     const d = addMonths(date, amount)
 

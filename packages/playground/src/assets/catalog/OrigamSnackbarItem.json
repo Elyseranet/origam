@@ -149,6 +149,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -188,7 +189,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Font size token. Maps to `--origam-font__size---{fontSize}`\n(xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a\nfree CSS length (`0.9375rem`) emitted verbatim — also settable from a\ntheme's `components` block (#1104).\nWhen unset, the component keeps its theme / density font-size.",
+      "description": "fontSize",
       "source": "types"
     }
   ],
@@ -211,30 +212,35 @@
       "name": "prepend",
       "label": "prepend",
       "slotPropsType": "any",
+      "description": "prepend",
       "source": "types"
     },
     {
       "name": "title",
       "label": "title",
       "slotPropsType": "any",
+      "description": "title",
       "source": "types"
     },
     {
       "name": "message",
       "label": "message",
       "slotPropsType": "any",
+      "description": "message",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
+      "description": "default",
       "source": "types"
     },
     {
       "name": "actions",
       "label": "actions",
       "slotPropsType": "any",
+      "description": "actions",
       "source": "types"
     }
   ],

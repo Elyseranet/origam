@@ -66,27 +66,63 @@ export interface IDataTableRowsProps extends Omit<ILoaderProps, 'class' | 'style
  * IDataTableRowsSlots
  *
  * @description
- * Signatures de slots pour `<OrigamDataTableRows>` — le rendu au niveau de
- * la liste : lignes de chargement, d'absence de donnees, d'items, de groupes
- * et de depliage.
+ * Slots of `<OrigamDataTableRows>`: loading, no-data, item, group and
+ * expanded rows, plus the per-column `item.{key}` cells.
  *
- * @description
- * ⛔ Quatre entrees ne sont rendues par AUCUN `<slot>` de ce composant : elles
- * sont declarees ici pour que leur nom survive au saut depuis
- * `<OrigamDataTable>`. `data-table-group` (la bascule du groupe) et
- * `data-table-select` (sa case tout selectionner) repartent vers
- * `<OrigamDataTableGroupHeaderRow>` ; la famille indexee `item.{cle}` — ou
- * `{cle}` est la `key` d'une definition de colonne, connue au seul runtime —
- * et le titre de colonne de la disposition mobile repartent vers
- * `<OrigamDataTableRow>`.
+ * @remarks
+ * `data-table-group` and `data-table-select` are only forwarded to
+ * `OrigamDataTableGroupHeaderRow`; `item.{key}` and the mobile column titles
+ * to `OrigamDataTableRow`.
  ********************************************************/
 export interface IDataTableRowsSlots<T = any> {
+    /*****************************************************
+     * loading
+     *
+     * @description
+     * Replaces the loading row.
+     ****************************************************/
     loading?: () => any
+    /*********************************************************
+     * no-data
+     *
+     * @description
+     * Content shown when there is no row.
+     ********************************************************/
     'no-data'?: () => any
+    /*********************************************************
+     * group-header
+     *
+     * @description
+     * Replaces the header row of a group.
+     ********************************************************/
     'group-header'?: (props: IDataTableGroupHeaderSlot) => any
+    /*****************************************************
+     * item
+     *
+     * @description
+     * Replaces a whole data row; the content must be a `<tr>`.
+     ****************************************************/
     item?: (props: IDataTableItemSlot<T>) => any
+    /*********************************************************
+     * expanded-row
+     *
+     * @description
+     * Content of an expanded row.
+     ********************************************************/
     'expanded-row'?: (props: IDataTableItemBaseSlot<T>) => any
+    /*****************************************************
+     * data-table-group
+     *
+     * @description
+     * Replaces the expand toggle of a group header row.
+     ****************************************************/
     'data-table-group'?: (props: IDataTableGroupHeaderRowGroupSlot) => any
+    /*****************************************************
+     * data-table-select
+     *
+     * @description
+     * Replaces the select-all checkbox of a group header row.
+     ****************************************************/
     'data-table-select'?: (props: IDataTableGroupHeaderRowSelectSlot) => any
     [key: `item.${string}`]: ((props: IDataTableItemKey) => any) | undefined
     [key: `header.${string}`]: ((props: IDataTableHeaderCellColumnSlot) => any) | undefined
@@ -96,17 +132,27 @@ export interface IDataTableRowsSlots<T = any> {
  * IDataTableRowsEmits
  *
  * @description
- * Group interaction travels through `useExpanded` / `useSelection` /
- * `useGroupBy` (shared provide/inject state) and the `:row.*` /
- * `:group-header.*` attr-forwarded handlers.
+ * Events of `<OrigamDataTableRows>`: `expand` and `select`, re-emitted
+ * unchanged from each row.
  *
- * @description
- * `expand` / `select` are the exception: they are ROW-level events, and
- * `<OrigamDataTableRow>` is mounted here, so this component is the only
- * place that can carry them up to `<OrigamDataTable>`. Both are re-fired
- * verbatim — same payload, no enrichment.
+ * @remarks
+ * Group interaction goes through the shared provide/inject state
+ * (`useExpanded`, `useSelection`, `useGroupBy`) and forwarded attrs;
+ * `expand` / `select` are row events only this component can carry up.
  ********************************************************/
 export interface IDataTableRowsEmits {
+    /*********************************************************
+     * expand
+     *
+     * @description
+     * A row was expanded or collapsed.
+     ********************************************************/
     (e: 'expand', payload?: { item: IDataTableItem, value: boolean }): void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * A row was selected or unselected.
+     ********************************************************/
     (e: 'select', payload?: { item: IDataTableItem, value: boolean }): void
 }

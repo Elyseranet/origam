@@ -3,15 +3,19 @@ import type { IChartAxisLabelSlot } from '../../interfaces/Chart/chart-axis.inte
 import type { IChartTick } from '../../interfaces/Chart/chart.interface'
 
 /*********************************************************
- * measureWidestAxisLabel (#1325)
+ * measureWidestAxisLabel
  *
  * @description
- * Largeur réelle (getComputedTextLength) de la plus longue étiquette X
- * sous `root`, ou `null` quand rien n'est mesurable (SSR, jsdom, aucun
- * label, largeur nulle) : l'appelant retombe alors sur l'estimation.
- * Ces fonctions vivent hors du .vue : le paquet publié expose les
- * .vue sans types, et un `ref<…>` ou un lambda typé y devient erreur
- * pour tout consommateur qui les vérifie.
+ * Measured width of the longest X-axis label under `root`, or `null`
+ * when it cannot be measured (server rendering, no labels).
+ *
+ * @param root Element containing the X-axis labels.
+ * @returns The width in SVG units, or `null`.
+ *
+ * @remarks
+ * These helpers live outside the `.vue`: the published `.vue` files have no
+ * types, so a typed ref or lambda there would be an error for consumers who
+ * type-check them.
  ********************************************************/
 export function measureWidestAxisLabel (root: ParentNode | null): number | null {
     if (!root) return null
@@ -25,13 +29,22 @@ export function measureWidestAxisLabel (root: ParentNode | null): number | null 
 }
 
 /*********************************************************
- * decimateAxisTicks (#1325)
+ * decimateAxisTicks
  *
  * @description
- * Une étiquette sur N : N = ceil((largeur + écart minimal) / plus petit
- * écart entre graduations). `measured` (px) l'emporte ; sinon la largeur
- * est estimée (caractères × CHART_AXIS_LABEL_CHAR_WIDTH), identique côté
- * serveur et client.
+ * Marks which X-axis labels to show, keeping one label in N so that
+ * neighbouring labels never overlap.
+ *
+ * @param ticks Axis ticks with their positions.
+ * @param format Formats a tick value into its label.
+ * @param measured Measured width of the longest label, or `null` to
+ * estimate it.
+ * @returns Each tick with its index and whether its label is shown.
+ *
+ * @remarks
+ * N = ceil((label width + minimum gap) / smallest tick spacing). The
+ * estimate (characters x `CHART_AXIS_LABEL_CHAR_WIDTH`) is identical on
+ * server and client.
  ********************************************************/
 export function decimateAxisTicks (
     ticks: Array<IChartTick>,

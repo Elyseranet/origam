@@ -8,5 +8,11 @@
  * points (mount, update, focus).
  ********************************************************/
 export interface IChartRoving {
+    /*********************************************************
+     * onKeydown
+     *
+     * @description
+     * Keyboard handler that moves the focus between the data points of the chart.
+     ********************************************************/
     onKeydown: (event: KeyboardEvent) => void
 }

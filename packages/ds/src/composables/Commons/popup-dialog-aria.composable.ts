@@ -16,6 +16,10 @@ import type { Ref } from 'vue'
  * color picker), pas une liste de `menuitem` : le menu recoit `id` +
  * `role="dialog"` + `aria-label` (`menuAriaProps`), le combobox pointe
  * dessus par `aria-controls` (`comboboxAriaAttrs`). #1382 / #1458
+ *
+ * @param name Component name, used to build the menu id.
+ * @param label Getter of the dialog's accessible label.
+ * @param expanded Whether the menu is open.
  ********************************************************/
 export function usePopupDialogAria (name: string, label: () => string | undefined, expanded: Ref<boolean>) {
     const menuId = `${name}-menu-${getUid()}`

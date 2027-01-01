@@ -146,6 +146,7 @@
           <row-list
             :items="displayDoc?.values ?? []"
             row-prefix="type-value"
+            :silent-undocumented="REFERENCE_DATA_SYMBOLS.includes(typeName)"
             data-cy="type-values-list"
           />
         </catalog-band>
@@ -225,6 +226,7 @@
 </template>
 
 <script setup lang="ts">
+import { REFERENCE_DATA_SYMBOLS } from '~/consts/reference-row.const'
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'

@@ -24,11 +24,27 @@ import type { IStateEffectConfig } from './state-effect.interface'
  * `useStateFlag({ state: 'active' })`.
  */
 export interface IActiveProps {
+    /*********************************************************
+     * Active state: `true` forces it, an object overrides props while it is engaged. OrigamBtn darkens
+     * `bgColor` in this state; `{ bgColor, color }` with a CSS colour paints the exact one.
+     ********************************************************/
     active?: boolean | IStateEffectConfig
+    /*********************************************************
+     * activeClass
+     *
+     * @description
+     * CSS class added while the component is active.
+     ********************************************************/
     activeClass?: string
 }
 
 /** Emit signature for components that propagate their active state. */
 export interface IActiveEmits {
-    (e: 'update:active', event: any): void
+    /*********************************************************
+     * update:active
+     *
+     * @description
+     * The active state changed.
+     ********************************************************/
+    (e: 'update:active', value: any): void
 }

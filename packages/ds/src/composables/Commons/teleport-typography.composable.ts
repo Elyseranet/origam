@@ -36,6 +36,16 @@ import type { Ref } from 'vue'
  * Seule une divergence REELLE (stylesheet consommateur, wrapper de champ
  * different) republie les tokens. Origine : `OrigamSelect` (commit
  * `8354407c`), extrait ici pour eviter la reimplementation.
+ *
+ * @param fieldRef Ref of the field whose typography is measured.
+ * @param isOpen Open state of the teleported surface; measuring runs
+ * when it opens.
+ * @param extraVars Builds additional styles from the measured font
+ * size.
+ * @param measureSelector Selector of the measured element inside the
+ * field.
+ * @param neutralFontSize Font size meaning nothing needs to be
+ * copied.
  ********************************************************/
 export function useTeleportTypography (
     fieldRef: Ref<{ $el?: HTMLElement } | undefined>,

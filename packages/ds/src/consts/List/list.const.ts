@@ -2,6 +2,13 @@ import { ComputedRef, InjectionKey, Ref } from 'vue'
 
 import type { TListItemRole } from '../../types/List/list-item.type'
 
+/*********************************************************
+ * ORIGAM_LIST_KEY
+ *
+ * @description
+ * Injection key of the context a list gives to its rows: whether a prepend or append column is used, and
+ * `itemRole`, the ARIA role of every row (`option` in a `listbox`, `listitem` in a `list`).
+ ********************************************************/
 export const ORIGAM_LIST_KEY: InjectionKey<{
     hasPrepend: Ref<boolean>
     updateHasPrepend: (value: ComputedRef<boolean>) => void

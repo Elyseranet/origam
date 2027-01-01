@@ -14,10 +14,13 @@ export interface ISkeletonProps extends ICommonsComponentProps, IColorProps, IBg
      * shape
      *
      * @description
-     * Silhouette of the placeholder: a structural discriminant (ADR-005, family B), not a
-     * props preset, hence not named `variant`. `circular` always renders a circle
-     * and ignores `rounded` and the per-corner radius props, whether set on the
-     * element or by a theme (#1796).
+     * Shape of the placeholder. `circular` is always a circle and ignores the
+     * radius props.
+     *
+     * @remarks
+     * A structural discriminant, not a props preset, hence not named
+     * `variant`. `circular` ignores `rounded` and the corner radius
+     * props whether they come from the element or from a theme.
      ********************************************************/
     shape?: TSkeletonShape
     loading?: boolean
@@ -76,6 +79,18 @@ export interface ISkeletonEmits {}
  * primitive it contains (per block).
  ********************************************************/
 export interface ISkeletonOverrides {
+    /*********************************************************
+     * group
+     *
+     * @description
+     * Props applied to the skeleton group of the zone.
+     ********************************************************/
     group: ISkeletonGroupProps
+    /*********************************************************
+     * block
+     *
+     * @description
+     * Colour and radius props applied to each skeleton block.
+     ********************************************************/
     block: Pick<ISkeletonProps, 'color' | 'bgColor' | 'rounded'>
 }

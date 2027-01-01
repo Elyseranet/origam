@@ -15,10 +15,15 @@ let inTransition = false
  * (e.g. a Dialog / Sheet / Bottom-sheet) can intercept the native
  * back-button gesture and run its own close callback instead of
  * letting the browser navigate away.
- * `cb` suit la convention des gardes vue-router : elle renvoie `false` pour
- * ANNULER la navigation, toute autre valeur la laisse passer (plus de `next`).
+ * `cb` follows the vue-router guard convention: returning `false` cancels the navigation, any other
+ * value lets it through.
  * Independent from `useRoute` / `useRouter` / `useLink` — does not
  * delegate to any of them.
+ *
+ * @param router Router whose navigation is guarded; without one only
+ * `popstate` is listened to.
+ * @param cb Called on a back navigation; return `false` to cancel
+ * it.
  ********************************************************/
 export function useBackButton (router: Router | undefined, cb: () => boolean | void) {
     let popped = false

@@ -7,6 +7,38 @@ const TAG_PATTERN = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>/g
 
 const MARKER_PATTERN = /<circle\b[^>]*>\s*<text\b[^>]*>\s*(\d+)\s*<\/text>/g
 
+const MARKER_PARTS = /<circle\b([^>]*?)(\/?)>(\s*)<text\b([^>]*)>(\s*(\d+)\s*)<\/text>/g
+
+/** Au-delà, un cercle numéroté est un élément dessiné (jour sélectionné, pastille de badge), pas une pastille. */
+const MARKER_MAX_RADIUS = 10
+
+const attr = (attrs: string, name: string) => Number(new RegExp(`\\b${name}="([\\d.]+)"`).exec(attrs)?.[1])
+
+/** Classe les pastilles pour que la page les peigne toutes pareil, quelle que soit la couleur écrite dans le schéma. */
+export function anatomyTagMarkers (svg: string, legend: readonly IComponentAnatomyLegendItem[]): string {
+    const nums = new Set(legend.map(item => item.num))
+
+    return svg.replace(MARKER_PARTS, (match, circle: string, slash: string, gap: string, text: string, label: string, num: string) =>
+        nums.has(Number(num)) && attr(circle, 'r') <= MARKER_MAX_RADIUS
+            ? `<circle class="anatomy-marker"${circle}${slash}>${gap}<text class="anatomy-marker-num"${text}>${label}</text>`
+            : match)
+}
+
+/** Paires de pastilles de légende qui se recouvrent. */
+export function anatomyMarkerOverlaps (svg: string, legend: readonly IComponentAnatomyLegendItem[]): Array<[number, number]> {
+    const nums = new Set(legend.map(item => item.num))
+    const markers = [...svg.matchAll(MARKER_PARTS)]
+        .map(match => ({ num: Number(match[6]), x: attr(match[1]!, 'cx'), y: attr(match[1]!, 'cy'), r: attr(match[1]!, 'r') }))
+        .filter(marker => nums.has(marker.num) && marker.r <= MARKER_MAX_RADIUS)
+
+    return markers.flatMap((a, i) => markers.slice(i + 1)
+        .filter(b => Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r)
+        .map((b): [number, number] => [a.num, b.num]))
+}
+
+/** `.a__header / origam-a-header` nomme deux classes : chacune doit retrouver la zone. */
+export const anatomyLegendClasses = (cls: string) => cls.split(/[\s/()]+/).map(part => part.replace(/^\./, '')).filter(Boolean)
+
 /** Numéros des pastilles réellement dessinées dans le schéma SVG. */
 export function anatomyMarkerNums (svg: string): Set<number> {
     return new Set([...svg.matchAll(MARKER_PATTERN)].map(match => Number(match[1])))
@@ -24,7 +56,7 @@ export function anatomyMarkerNums (svg: string): Set<number> {
  * on ne promet pas un surlignage que personne ne verrait.
  */
 export function anatomySlotZones (code: string, legend: readonly IComponentAnatomyLegendItem[], markers?: ReadonlySet<number>): Record<string, number[]> {
-    const numByClass = new Map(legend.map(item => [item.cls.replace(/^\./, ''), item.num]))
+    const numByClass = new Map(legend.flatMap(item => anatomyLegendClasses(item.cls).map((cls): [string, number] => [cls, item.num])))
     const stack: Array<{ tag: string, num?: number }> = []
     const zones: Record<string, number[]> = {}
 
@@ -71,3 +103,8 @@ export function anatomySlotZones (code: string, legend: readonly IComponentAnato
 
     return zones
 }
+
+/** Seules les paires `<code>…</code>` restent des balises : un `<code>` cité dans le texte, jamais refermé, avalait la suite de la page (#2114). */
+export const sanitizeAnatomyHtml = (html: string) => html
+    .replaceAll('<', '&lt;')
+    .replace(/&lt;code>((?:(?!&lt;code>).)*?)&lt;\/code>/gis, '<code>$1</code>')

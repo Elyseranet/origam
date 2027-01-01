@@ -568,3 +568,19 @@ test.describe('OrigamTextareaField', () => {
         await expect(ta).toHaveAttribute('aria-describedby', /aria-ta-error/)
     })
 })
+
+test.describe('OrigamTextareaField — #field and #toolbar-item (#2109)', () => {
+    test('both slots render, and a toolbar item keeps the editor selection', async ({ page }) => {
+        await openBench(page, instance('test:TextareaFieldGhostSlots'))
+
+        await expect(page.locator('[data-cy="mine-field"]')).toBeVisible()
+
+        const editor = page.locator('[data-cy="textarea-toolbar-item-slot"] [contenteditable]')
+        await editor.click()
+        await page.keyboard.press('ControlOrMeta+a')
+        await page.locator('[data-cy="mine-bold"]').click()
+
+        await expect(editor.locator('b, strong')).toHaveCount(1)
+        await expect(page.locator('[data-cy="mine-bold"]')).toHaveAttribute('aria-pressed', 'true')
+    })
+})

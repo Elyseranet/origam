@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -52,6 +53,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -62,6 +64,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -72,6 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -82,6 +86,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "multiple",
       "source": "types"
     },
     {
@@ -92,6 +97,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "mandatory",
       "source": "types"
     },
     {
@@ -102,6 +108,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "max",
       "source": "types"
     },
     {
@@ -113,6 +120,7 @@
       "defaultValue": "origam-item--selected",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "selectedClass",
       "source": "types"
     }
   ],
@@ -120,7 +128,7 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     }
   ],
@@ -129,6 +137,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "Pick<IGroupProvide, \"next\" | \"select\" | \"prev\" | \"isSelected\" | \"selected\">",
+      "description": "default",
       "source": "types"
     }
   ],

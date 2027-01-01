@@ -93,7 +93,12 @@
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import { ORIGAM_WINDOW_GROUP_KEY, ORIGAM_WINDOW_KEY } from '../../consts/Window/window.const'
+	import {
+		ORIGAM_WINDOW_GROUP_KEY,
+		ORIGAM_WINDOW_KEY,
+		WINDOW_CHEVRON_LEFT_ICON,
+		WINDOW_CHEVRON_RIGHT_ICON
+	} from '../../consts/Window/window.const'
 
 	import { warnMissingLandmarkName } from '../../utils/Commons/a11y.util'
 
@@ -122,8 +127,8 @@
 		 * Affix icons were swapped: prev pointed right, next pointed left.
 		 * Reversed so the chevrons match the scroll/navigation direction.
 		 ********************************************************/
-		prevIcon: 'mdi:mdi-chevron-left',
-		nextIcon: 'mdi:mdi-chevron-right',
+		prevIcon: WINDOW_CHEVRON_LEFT_ICON,
+		nextIcon: WINDOW_CHEVRON_RIGHT_ICON,
 		touch: undefined,
 		direction: DIRECTION.HORIZONTAL,
 		selectedClass: 'origam-window-item--active',

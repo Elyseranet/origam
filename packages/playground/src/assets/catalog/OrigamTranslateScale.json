@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "target",
       "source": "types"
     },
     {
@@ -22,6 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -33,6 +35,7 @@
       "defaultValue": "origam-transition--transform-scale",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "name",
       "source": "types"
     },
     {
@@ -43,6 +46,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "origin",
       "source": "types"
     }
   ],
@@ -52,6 +56,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
+      "description": "default",
       "source": "types"
     }
   ],

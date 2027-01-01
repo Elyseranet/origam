@@ -85,6 +85,12 @@ export interface IChartHeatmapProps extends IChartBaseProps {
  * clickable/keyboard-activatable (see `onCellActivate` in the component).
  */
 export interface IChartHeatmapEmits {
+    /*********************************************************
+     * point-click
+     *
+     * @description
+     * A data point was clicked or activated from the keyboard.
+     ********************************************************/
     (e: 'point-click', point: IChartPoint, originalEvent: MouseEvent | KeyboardEvent): void
 }
 

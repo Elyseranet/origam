@@ -119,8 +119,20 @@ export interface IPasswordFieldProps extends TPasswordFieldTextFieldProps {
  * `unemitted-declarations`, `PasswordField:update:active`).
  ********************************************************/
 export interface IPasswordFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
-    (e: 'click:control', event: MouseEvent): void
-    (e: 'mousedown:control', event: MouseEvent): void
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
+    (e: 'click:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * mousedown:control
+     *
+     * @description
+     * The mouse button was pressed on the field control.
+     ********************************************************/
+    (e: 'mousedown:control', domEvent: MouseEvent): void
     /** Fires when the computed strength level changes (v-model:strength). */
     (e: 'update:strength', value: TPasswordStrengthLevel): void
 }

@@ -12,4 +12,10 @@ import type { TDirectionBoth } from '../Commons/anchor.type'
  */
 export type TChartLegendPosition = TDirectionBoth
 
+/*********************************************************
+ * TOrigamChartLegend
+ *
+ * @description
+ * Instance type of `<OrigamChartLegend>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamChartLegend = InstanceType<typeof OrigamChartLegend>

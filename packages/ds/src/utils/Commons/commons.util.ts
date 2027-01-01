@@ -28,6 +28,16 @@ import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 import { TClientPosition, TFn, TFocusLocation, TNotAUnion, TSelectItemKey, TTemplateRef, TWrapInArrayResult } from '../../types/Commons/commons.type'
 import { getLifeCycleTarget } from './getCurrentInstance.util'
 
+/*********************************************************
+ * track
+ *
+ * @description
+ * Returns its argument unchanged; call it to register a reactive
+ * dependency inside a computed.
+ *
+ * @param dep Reactive value read.
+ * @returns The same value.
+ ********************************************************/
 export function track<T> (dep: T): T {
     return dep
 }
@@ -91,20 +101,21 @@ export function toKebabCase (str = '') {
 
 toKebabCase.cache = new Map<string, string>()
 
-/**
- * `kebab-case` → `camelCase`. Used to recognise prop names that were passed
- * as kebab-case attributes on the parent vnode.
+/*********************************************************
+ * camelize
  *
- * Shared by `usePassedProps` / `useDefaults` (defaults.composable.ts) AND
- * `theme-props-resolver.composable.ts` — both need to match `vnode.props`
- * keys against declared prop names with the EXACT same rule (see ADR-005).
- * Two independent implementations of this matching rule is exactly the
- * kind of drift the "reuse before writing" policy exists to prevent, so
- * it lives here as the single shared primitive rather than in either
- * composable.
+ * @description
+ * Converts a `kebab-case` name to `camelCase`.
  *
- * @param str …
- */
+ * @remarks
+ * Used to recognise props passed as kebab-case attributes on the
+ * parent vnode. Shared by `usePassedProps` / `useDefaults` and
+ * `theme-props-resolver`, which must match `vnode.props` keys by the
+ * exact same rule.
+ *
+ * @param str `kebab-case` name.
+ * @returns The `camelCase` name.
+ ********************************************************/
 export function camelize (str: string): string {
     return str.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())
 }
@@ -419,23 +430,23 @@ export function omit<
     return clone
 }
 
-/**
- * Omit undefined.
+/*********************************************************
+ * omitUndefined
  *
  * @description
- * Strips every own key whose value is `undefined` (a key that is merely
- * *present but unset* is NOT the same as an *absent* key for `mergeDeep` —
- * `for...in` still enumerates it, so `mergeDeep(theme, {border: undefined})`
- * silently overwrites a theme default with `undefined`). Components that
- * build a `slotDefaults` map to forward down via `<OrigamDefaultsProvider>`
- * (e.g. `OrigamAvatarGroup`, `OrigamBtnGroup`) must run their per-component
- * defaults object through this before handing it to the provider, so an
- * unset prop is simply absent rather than an explicit `undefined` that
- * clobbers an ancestor/theme default.
+ * Returns a copy without the keys whose value is `undefined`, so
+ * they do not override theme defaults when merged.
  *
- * @param obj …
- * @returns …
- */
+ * @remarks
+ * A key present with value `undefined` is not an absent one:
+ * `for...in` still lists it, so `mergeDeep` overwrites the theme
+ * default with `undefined`. Components forwarding `slotDefaults`
+ * through `<OrigamDefaultsProvider>` (AvatarGroup, BtnGroup) must
+ * pass their objects through this first.
+ *
+ * @param obj Object to filter.
+ * @returns A copy without `undefined` values.
+ ********************************************************/
 export function omitUndefined<T extends object> (obj: T): Partial<T> {
     const out = {} as Partial<T>
 
@@ -564,8 +575,15 @@ export function focusableChildren (el: Element, filterByTabIndex = true) {
  * ownsKey
  *
  * @description
- * Whether the element bound to the listener is itself the target: a key that
- * bubbles up from a focusable descendant (slot content) belongs to it (#614, #2050).
+ * Whether the element listening to a keyboard event is its target,
+ * rather than a focusable descendant.
+ *
+ * @remarks
+ * A key event bubbling up from a focusable descendant (slot content)
+ * belongs to that descendant.
+ *
+ * @param e Keyboard event.
+ * @returns `true` when the event targets the listening element.
  ********************************************************/
 export function ownsKey (e: Event) {
     return e.target === e.currentTarget
@@ -575,8 +593,14 @@ export function ownsKey (e: Event) {
  * tabbableChildren
  *
  * @description
- * What `Tab` actually reaches among `focusableChildren`: visible, not inert,
- * and not taken out of the tab order (`tabindex="-2"` rows, #2051).
+ * Descendants of an element that `Tab` can actually reach.
+ *
+ * @remarks
+ * Skips invisible and inert elements and those taken out of the tab
+ * order, such as rows with a negative `tabindex`.
+ *
+ * @param el Container element.
+ * @returns Its tabbable descendants.
  ********************************************************/
 export function tabbableChildren (el: Element) {
     return focusableChildren(el).filter(child => child.tabIndex >= 0 && !child.closest('[inert]') &&
@@ -587,8 +611,15 @@ export function tabbableChildren (el: Element) {
  * trapFocus
  *
  * @description
- * Keeps `Tab` inside `el`, looping in both directions. `el` itself holding the
- * focus counts as "outside"; with nothing focusable it keeps the focus (#1454, #2051).
+ * Keeps `Tab` and `Shift+Tab` focus looping inside an element.
+ *
+ * @remarks
+ * `el` itself holding focus counts as outside; with nothing
+ * focusable, focus stays.
+ *
+ * @param e Keydown event.
+ * @param el Element that keeps the focus.
+ * @returns Nothing; moves focus when needed.
  ********************************************************/
 export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
     if (e.key !== KEYBOARD_VALUES.TAB) return
@@ -624,8 +655,14 @@ export function trapFocus (e: KeyboardEvent, el: HTMLElement) {
  * holdsFocus
  *
  * @description
- * Whether closing `el` should move the focus: it is still inside, or already
- * lost on `body`. A focus the user moved elsewhere is left alone (#2051).
+ * Whether closing an element should move focus: focus is still
+ * inside it or was lost.
+ *
+ * @remarks
+ * Focus the user moved elsewhere is left alone.
+ *
+ * @param el Element being closed.
+ * @returns `true` when focus should be moved.
  ********************************************************/
 export function holdsFocus (el?: Element | null) {
     const active = document.activeElement
@@ -637,10 +674,16 @@ export function holdsFocus (el?: Element | null) {
  * coversViewport
  *
  * @description
- * Whether a layer fills the whole viewport, i.e. is not confined to a box of
- * the page (`contained`, or `attach` into a containing block). One pixel of
- * slack: at a fractional device scale the rect (633.64) misses the rounded
- * `clientHeight` (634).
+ * Whether a layer fills the whole viewport rather than a box inside
+ * the page.
+ *
+ * @remarks
+ * "Boxed" means `contained`, or `attach` into a block. One pixel of
+ * slack: on a fractional device scale the rect (633.64) misses the
+ * rounded `clientHeight` (634).
+ *
+ * @param el Layer to measure.
+ * @returns `true` when it fills the viewport.
  ********************************************************/
 export function coversViewport (el: Element) {
     const rect = el.getBoundingClientRect()

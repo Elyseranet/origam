@@ -182,6 +182,12 @@
 		lang="ts"
 		setup
 >
+	import {
+		PAGINATION_CHEVRON_DOUBLE_LEFT_ICON,
+		PAGINATION_CHEVRON_DOUBLE_RIGHT_ICON,
+		PAGINATION_CHEVRON_LEFT_ICON,
+		PAGINATION_CHEVRON_RIGHT_ICON
+	} from '../../consts/Pagination/pagination.const'
 	import { ComponentPublicInstance, computed, nextTick, ref, shallowRef, StyleValue } from "vue"
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 
@@ -217,10 +223,10 @@
 	 * Props, emits and filterProps for the Pagination component.
 	 ********************************************************/
 	const props = withDefaults(defineProps<IPaginationProps>(), {
-		prevIcon: 'mdi:mdi-chevron-left',
-		nextIcon: 'mdi:mdi-chevron-right',
-		firstIcon: 'mdi:mdi-chevron-double-left',
-		lastIcon: 'mdi:mdi-chevron-double-right',
+		prevIcon: PAGINATION_CHEVRON_LEFT_ICON,
+		nextIcon: PAGINATION_CHEVRON_RIGHT_ICON,
+		firstIcon: PAGINATION_CHEVRON_DOUBLE_LEFT_ICON,
+		lastIcon: PAGINATION_CHEVRON_DOUBLE_RIGHT_ICON,
 		tag: 'nav',
 		ellipsis: '...',
 		length: 1,

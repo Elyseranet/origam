@@ -10,15 +10,19 @@ import type { TIntent } from '../../types/Commons/intent.type'
  */
 export const CHART_Y_TICK_COUNT = 5
 
-/**
- * Static default of the `animationDuration` prop, mirrored verbatim in
- * every `OrigamChart*.vue`'s `withDefaults()` call (which MUST inline the
- * literal — see the repo's `withDefaults()` rule, imported consts are not
- * statically resolvable there). Kept here as the single comparison point
- * `useChartAnimationStyle` uses to tell "resolves to the untouched default"
- * apart from "a theme or the consumer changed it" — see that composable's
- * doc for why the distinction matters (#505).
- */
+/*********************************************************
+ * CHART_ANIMATION_DURATION_DEFAULT
+ *
+ * @description
+ * Default value, in milliseconds, of the charts' `animationDuration`
+ * prop.
+ *
+ * @remarks
+ * Every `OrigamChart*.vue` repeats the literal in `withDefaults()`, which
+ * cannot resolve an imported const. `useChartAnimationStyle` compares
+ * against it to tell the untouched default from a value set by a theme or
+ * the consumer.
+ ********************************************************/
 export const CHART_ANIMATION_DURATION_DEFAULT = 600
 
 /**
@@ -38,13 +42,15 @@ export const CHART_RANGE_SELECTOR_DEFAULT_BUTTONS = [
 ] as const
 
 /*********************************************************
- * CHART_DEFAULT_PALETTE — couleurs de série par défaut
+ * CHART_DEFAULT_PALETTE
  *
  * @description
- * Palette parcourue en boucle par `useChart` quand une série ne fixe pas
- * son propre `color` et que le consommateur ne passe pas de `colorScheme`.
- * Reprend les huit membres de `INTENT` ; la résolution vers du CSS a lieu
- * dans `resolveColor`, à l'intérieur de `chart.composable.ts`.
+ * Default series colors, used in a loop when a series has no `color`
+ * and no `colorScheme` is passed.
+ *
+ * @remarks
+ * The eight `INTENT` members; `resolveColor` in `chart.composable.ts` turns
+ * them into CSS.
  ********************************************************/
 export const CHART_DEFAULT_PALETTE: Array<TIntent> = [
     INTENT.PRIMARY,
@@ -58,149 +64,241 @@ export const CHART_DEFAULT_PALETTE: Array<TIntent> = [
 ]
 
 /*********************************************************
- * CHART_COLOR_FALLBACK — couleur de dernier recours
+ * CHART_COLOR_FALLBACK
  *
  * @description
- * Utilisée dès qu'une couleur de graphique ne se résout pas : valeur vide,
- * ou chaîne qui n'est ni une couleur CSS brute ni un nom d'`INTENT` connu.
- * Hérite de la couleur de texte environnante, donc la forme reste visible
- * sur les deux thèmes.
+ * Color used when a chart color is empty or is neither a CSS color
+ * nor an intent name. It follows the surrounding text color.
  ********************************************************/
 export const CHART_COLOR_FALLBACK = 'currentColor'
 
 /*********************************************************
- * CHART_EPSILON — plancher des diviseurs
+ * CHART_EPSILON
  *
  * @description
- * Appliqué à toute amplitude avant de s'en servir comme diviseur. Les
- * amplitudes viennent des données et s'effondrent légitimement à `0`
- * (série à un seul point, valeurs toutes égales) ; diviser par cette
- * valeur donne un ratio énorme mais FINI, que les bornages alentour
- * absorbent, là où `0` propagerait `Infinity` / `NaN` dans les attributs
- * SVG.
+ * Smallest divisor used when scaling data, so that a single-point or
+ * flat series never produces `Infinity` or `NaN`.
+ *
+ * @remarks
+ * Ranges legitimately collapse to 0. This divisor gives a huge but finite
+ * ratio that the surrounding clamps absorb, where 0 would put `Infinity` or
+ * `NaN` in SVG attributes.
  ********************************************************/
 export const CHART_EPSILON = 1e-9
 
 /*********************************************************
- * CHART_DASH_ARRAY_* — motifs de tirets SVG
+ * CHART_DASH_ARRAY_SOLID
  *
  * @description
- * Valeurs de `stroke-dasharray` derrière `IChartPlotLine['dash']`. SVG
- * attend un couple longueur de tiret / longueur d'espace ; `'none'` est le
- * mot-clé du trait continu.
+ * `stroke-dasharray` of a solid plot line.
+ *
+ * @remarks
+ * These are the values behind `IChartPlotLine['dash']`: SVG expects a dash
+ * length and a gap length, and `none` is the keyword for a continuous line.
  ********************************************************/
 export const CHART_DASH_ARRAY_SOLID = 'none'
+/*********************************************************
+ * CHART_DASH_ARRAY_DASHED
+ *
+ * @description
+ * `stroke-dasharray` of a dashed plot line.
+ ********************************************************/
 export const CHART_DASH_ARRAY_DASHED = '6 4'
+/*********************************************************
+ * CHART_DASH_ARRAY_DOTTED
+ *
+ * @description
+ * `stroke-dasharray` of a dotted plot line.
+ ********************************************************/
 export const CHART_DASH_ARRAY_DOTTED = '2 4'
 
 /*********************************************************
- * CHART_PLOT_BAND_DEFAULT_OPACITY — opacité de bande
+ * CHART_PLOT_BAND_DEFAULT_OPACITY
  *
  * @description
- * Opacité de remplissage appliquée à une bande qui ne fixe pas la sienne.
- * Assez basse pour que les séries dessinées par-dessus restent lisibles.
+ * Fill opacity of a plot band that sets none.
+ *
+ * @remarks
+ * Low enough for the series drawn over the band to stay readable.
  ********************************************************/
 export const CHART_PLOT_BAND_DEFAULT_OPACITY = 0.15
 
 /*********************************************************
- * CHART_PLOT_LINE_* — ligne de seuil et son étiquette
+ * CHART_PLOT_LINE_DEFAULT_WIDTH
  *
  * @description
- * `DEFAULT_WIDTH` est l'épaisseur d'une ligne de seuil qui ne fixe pas la
- * sienne.
- * @description
- * `LABEL_OFFSET` est l'écart, en unités SVG, entre la ligne et son
- * étiquette — au-dessus d'une ligne horizontale, à droite d'une verticale.
- * @description
- * `LABEL_TOP_OFFSET` est la distance entre le haut du plot et la ligne de
- * base de l'étiquette d'une ligne verticale, pour que le texte dégage le
- * bord du plot.
+ * Stroke width of a plot line that sets none.
  ********************************************************/
 export const CHART_PLOT_LINE_DEFAULT_WIDTH = 1.5
+/*********************************************************
+ * CHART_PLOT_LINE_LABEL_OFFSET
+ *
+ * @description
+ * Gap, in SVG user units, between a plot line and its label.
+ *
+ * @remarks
+ * The label sits above a horizontal line and to the right of a vertical one.
+ ********************************************************/
 export const CHART_PLOT_LINE_LABEL_OFFSET = 4
+/*********************************************************
+ * CHART_PLOT_LINE_LABEL_TOP_OFFSET
+ *
+ * @description
+ * Distance, in SVG user units, from the top of the plot to the label
+ * of a vertical plot line.
+ *
+ * @remarks
+ * Keeps the text clear of the plot edge.
+ ********************************************************/
 export const CHART_PLOT_LINE_LABEL_TOP_OFFSET = 12
 
 /*********************************************************
- * CHART_ANNOTATION_DEFAULT_* — valeurs par défaut d'annotation
+ * CHART_ANNOTATION_DEFAULT_WIDTH
  *
  * @description
- * `WIDTH` est l'épaisseur de trait d'une annotation qui ne fixe pas la
- * sienne. `DY` est le décalage vertical du texte par rapport à son point
- * d'ancrage — négatif, l'étiquette se place donc au-dessus du point par
- * défaut. `RADIUS` est le rayon d'une annotation `'circle'` sans rayon
- * explicite.
+ * Stroke width of an annotation that sets none.
  ********************************************************/
 export const CHART_ANNOTATION_DEFAULT_WIDTH = 1.5
+/*********************************************************
+ * CHART_ANNOTATION_DEFAULT_DY
+ *
+ * @description
+ * Default vertical offset of an annotation's text from its anchor
+ * point; negative places it above.
+ ********************************************************/
 export const CHART_ANNOTATION_DEFAULT_DY = -14
+/*********************************************************
+ * CHART_ANNOTATION_DEFAULT_RADIUS
+ *
+ * @description
+ * Radius of a `circle` annotation that sets none.
+ ********************************************************/
 export const CHART_ANNOTATION_DEFAULT_RADIUS = 12
 
 /*********************************************************
- * CHART_ANNOTATION_ARROWHEAD_* — pointe de flèche
+ * CHART_ANNOTATION_ARROWHEAD_MIN_SIZE
  *
  * @description
- * Dimensionnement de la pointe de l'annotation `'arrow'` : le triangle
- * grandit avec l'épaisseur du trait (`WIDTH_FACTOR`) mais ne descend jamais
- * sous `MIN_SIZE`, et ses deux barbes s'ouvrent à `± SPREAD` radians de
- * part et d'autre de la hampe.
- * @description
- * `PRECISION` est le nombre de décimales conservées à la sérialisation du
- * polygone dans son attribut `points` — assez pour le sous-pixel, sans
- * gonfler le DOM.
+ * Smallest size of the head of an `arrow` annotation.
+ *
+ * @remarks
+ * The head grows with the stroke width (`WIDTH_FACTOR`) but never goes below
+ * this.
  ********************************************************/
 export const CHART_ANNOTATION_ARROWHEAD_MIN_SIZE = 6
+/*********************************************************
+ * CHART_ANNOTATION_ARROWHEAD_WIDTH_FACTOR
+ *
+ * @description
+ * Factor applied to the stroke width to size the head of an `arrow`
+ * annotation.
+ ********************************************************/
 export const CHART_ANNOTATION_ARROWHEAD_WIDTH_FACTOR = 4
+/*********************************************************
+ * CHART_ANNOTATION_ARROWHEAD_SPREAD
+ *
+ * @description
+ * Opening angle, in radians, of each side of an arrow annotation's
+ * head relative to its shaft.
+ ********************************************************/
 export const CHART_ANNOTATION_ARROWHEAD_SPREAD = Math.PI / 5
+/*********************************************************
+ * CHART_ANNOTATION_ARROWHEAD_PRECISION
+ *
+ * @description
+ * Number of decimals kept in the coordinates of an arrow
+ * annotation's head.
+ *
+ * @remarks
+ * Enough for sub-pixel accuracy without bloating the `points` attribute.
+ ********************************************************/
 export const CHART_ANNOTATION_ARROWHEAD_PRECISION = 2
 
 /*********************************************************
- * CHART_ANNOTATION_LABEL_* — bulle de l'annotation `'label'`
+ * CHART_ANNOTATION_LABEL_CHAR_WIDTH
  *
  * @description
- * La largeur est estimée depuis la longueur du texte — SVG n'offre ici
- * aucune API de mesure synchrone — via une chasse moyenne
- * (`CHAR_WIDTH`) plus un `PADDING` horizontal de chaque côté, plancher à
- * `MIN_WIDTH` pour que les libellés courts restent lisibles. `HEIGHT` est
- * fixe.
+ * Average character width used to estimate the width of a `label`
+ * annotation bubble.
+ *
+ * @remarks
+ * SVG offers no synchronous text measurement here, so the width is the
+ * character count times this, plus `PADDING` on each side, floored at
+ * `MIN_WIDTH` so short labels stay readable. The height is fixed.
  ********************************************************/
 export const CHART_ANNOTATION_LABEL_CHAR_WIDTH = 7
+/*********************************************************
+ * CHART_ANNOTATION_LABEL_PADDING
+ *
+ * @description
+ * Horizontal padding on each side of a `label` annotation bubble.
+ ********************************************************/
 export const CHART_ANNOTATION_LABEL_PADDING = 8
+/*********************************************************
+ * CHART_ANNOTATION_LABEL_MIN_WIDTH
+ *
+ * @description
+ * Minimum width of a `label` annotation bubble.
+ ********************************************************/
 export const CHART_ANNOTATION_LABEL_MIN_WIDTH = 48
+/*********************************************************
+ * CHART_ANNOTATION_LABEL_HEIGHT
+ *
+ * @description
+ * Height of a `label` annotation bubble.
+ ********************************************************/
 export const CHART_ANNOTATION_LABEL_HEIGHT = 24
 
 /*********************************************************
- * CHART_PERCENT_* — axe d'un empilement `'percent'`
+ * CHART_PERCENT_MIN
  *
  * @description
- * Plage Y canonique d'un graphique empilé en pourcentage. L'axe est cloué
- * à `0 → 100` quelles que soient les données, et les surcharges `yMin` /
- * `yMax` sont délibérément ignorées pour que l'échelle reste comparable
- * d'un graphique à l'autre.
- * @description
- * `TICK_STEP` est l'incrément de graduation sur cet axe fixe : cinq
- * lignes de grille.
+ * Lower bound of the Y axis of a percent-stacked chart; `yMin` is
+ * ignored in that mode.
+ *
+ * @remarks
+ * The axis is pinned to 0-100 whatever the data, so scales stay comparable
+ * between charts.
  ********************************************************/
 export const CHART_PERCENT_MIN = 0
+/*********************************************************
+ * CHART_PERCENT_MAX
+ *
+ * @description
+ * Upper bound of the Y axis of a percent-stacked chart; `yMax` is
+ * ignored in that mode.
+ ********************************************************/
 export const CHART_PERCENT_MAX = 100
+/*********************************************************
+ * CHART_PERCENT_TICK_STEP
+ *
+ * @description
+ * Tick increment of the Y axis of a percent-stacked chart.
+ *
+ * @remarks
+ * Five grid lines on the fixed axis.
+ ********************************************************/
 export const CHART_PERCENT_TICK_STEP = 25
 
 /*********************************************************
- * CHART_TICK_LABEL_PRECISION_FACTOR — arrondi des libellés
+ * CHART_TICK_LABEL_PRECISION_FACTOR
  *
  * @description
- * Arrondi appliqué aux libellés de graduation numériques :
- * `Math.round(v * F) / F` rogne le bruit flottant laissé par
- * l'accumulation de `niceStep`, en gardant trois décimales.
+ * Factor used to round numeric tick labels to three decimals.
  ********************************************************/
 export const CHART_TICK_LABEL_PRECISION_FACTOR = 1000
 
 /*********************************************************
- * CHART_NICE_STEP_LADDER — échelle d'arrondi des graduations
+ * CHART_NICE_STEP_LADDER
  *
  * @description
- * Échelle d'incréments de l'arrondi « nice » façon D3 : le ratio brut
- * amplitude / nombre de graduations est normalisé dans `[1, 10)`, puis
- * remonté au premier barreau dont il franchit la borne `below`. Le dernier
- * barreau n'a pas de borne supérieure.
+ * Steps used to round axis ticks to readable values (1, 2, 5 or 10
+ * times a power of ten).
+ *
+ * @remarks
+ * D3-like: the raw range / tick count ratio is normalised into [1, 10) and
+ * takes the first rung whose `below` bound it fits; the last rung has no
+ * upper bound.
  ********************************************************/
 export const CHART_NICE_STEP_LADDER = [
     { below: 1.5, step: 1 },
@@ -210,63 +308,108 @@ export const CHART_NICE_STEP_LADDER = [
 ] as const
 
 /*********************************************************
- * CHART_BAR_SLOT_FILL_RATIO — remplissage d'un créneau
+ * CHART_BAR_SLOT_FILL_RATIO
  *
  * @description
- * Fraction d'un créneau catégoriel réellement occupée par sa ou ses
- * barres. Le reste devient la gouttière entre créneaux voisins ; en mode
- * groupé (non empilé), cette largeur est ensuite partagée entre les séries
- * visibles.
+ * Fraction of a category slot occupied by its bars; the rest is the
+ * gap between categories.
+ *
+ * @remarks
+ * In grouped (non-stacked) mode the filled width is then shared between the
+ * visible series.
  ********************************************************/
 export const CHART_BAR_SLOT_FILL_RATIO = 0.7
 
 /*********************************************************
- * CHART_POINT_MARKER_RADIUS / CHART_RADAR_MARKER_RADIUS
+ * CHART_POINT_MARKER_RADIUS
  *
  * @description
- * Rayon des marqueurs de point dessinés sur les séries line / area /
- * spline, et rayon — plus petit — de ceux posés sur chaque axe d'un radar.
+ * Radius of the point markers on line, area and spline series.
  ********************************************************/
 export const CHART_POINT_MARKER_RADIUS = 4
+/*********************************************************
+ * CHART_RADAR_MARKER_RADIUS
+ *
+ * @description
+ * Radius of the point markers on a radar chart.
+ ********************************************************/
 export const CHART_RADAR_MARKER_RADIUS = 3.5
 
 /*********************************************************
- * CHART_PIE_* / CHART_RADAR_* — rayon des familles circulaires
+ * CHART_PIE_MIN_RADIUS
  *
  * @description
- * Rayon extérieur d'un camembert / donut : la moitié du plus petit côté du
- * plot, retirée d'un `INSET` pour que l'anneau ne touche jamais le cadre,
- * et plancher à `MIN_RADIUS` pour qu'un plot minuscule affiche encore un
- * disque visible.
- * @description
- * Le radar suit la même règle avec un `INSET` plus large, qui laisse la
- * place aux libellés d'axes.
+ * Smallest outer radius of a pie or donut.
+ *
+ * @remarks
+ * Outer radius = half the smallest side of the plot, minus
+ * `CHART_PIE_RADIUS_INSET` so the ring never touches the frame, floored here
+ * so a tiny plot still shows a disc.
  ********************************************************/
 export const CHART_PIE_MIN_RADIUS = 10
+/*********************************************************
+ * CHART_PIE_RADIUS_INSET
+ *
+ * @description
+ * Space left between a pie or donut and the edge of the plot.
+ ********************************************************/
 export const CHART_PIE_RADIUS_INSET = 4
+/*********************************************************
+ * CHART_RADAR_MIN_RADIUS
+ *
+ * @description
+ * Smallest radius of a radar chart.
+ ********************************************************/
 export const CHART_RADAR_MIN_RADIUS = 10
+/*********************************************************
+ * CHART_RADAR_RADIUS_INSET
+ *
+ * @description
+ * Space left around a radar chart for its axis labels.
+ *
+ * @remarks
+ * Same rule as the pie radius, with a wider inset.
+ ********************************************************/
 export const CHART_RADAR_RADIUS_INSET = 8
 
 /*********************************************************
- * CHART_SCATTER_*_RADIUS — taille des points de nuage
+ * CHART_SCATTER_DEFAULT_RADIUS
  *
  * @description
- * Les points sans valeur `z` gardent le rayon fixe `DEFAULT`. Dès qu'un
- * point du graphique porte un `z`, les rayons sont mis à l'échelle
- * linéairement depuis la plage Z globale vers `[MIN..MAX]`.
+ * Radius of scatter points that have no `z` value.
  ********************************************************/
 export const CHART_SCATTER_DEFAULT_RADIUS = 5
+/*********************************************************
+ * CHART_SCATTER_MIN_RADIUS
+ *
+ * @description
+ * Smallest bubble radius when scatter points are sized by their `z`
+ * value.
+ *
+ * @remarks
+ * As soon as one point has a `z`, radii are scaled linearly from the
+ * chart-wide Z range to `MIN`..`MAX`.
+ ********************************************************/
 export const CHART_SCATTER_MIN_RADIUS = 5
+/*********************************************************
+ * CHART_SCATTER_MAX_RADIUS
+ *
+ * @description
+ * Largest bubble radius when scatter points are sized by their `z`
+ * value.
+ ********************************************************/
 export const CHART_SCATTER_MAX_RADIUS = 36
 
 /*********************************************************
- * CHART_SLICE_LABEL_PREFIX — libellé de secours d'une part
+ * CHART_SLICE_LABEL_PREFIX
  *
  * @description
- * Préfixe du libellé synthétique donné à une part de camembert / donut qui
- * n'a ni entrée correspondante dans `categories`, ni donnée en forme
- * d'objet porteuse d'un libellé `x`. Suffixé par l'index de la part, en
- * base 1.
+ * Prefix of the fallback label of a pie or donut slice with no
+ * category, followed by its 1-based index.
+ *
+ * @remarks
+ * Used only when the slice has neither a `categories` entry nor an object
+ * datum with an `x` label.
  ********************************************************/
 export const CHART_SLICE_LABEL_PREFIX = 'Slice'
 
@@ -274,13 +417,14 @@ export const CHART_SLICE_LABEL_PREFIX = 'Slice'
  * CHART_SVG_ROLE
  *
  * @description
- * Role of the root `<svg>` of every chart whose data points are focusable
- * (`role="button"`, one roving tab stop per chart, #1333). It is `group`, never `img`: an `img`
- * renders its subtree presentational, so a screen reader announces only the
- * picture while the keyboard stops on each point (axe `nested-interactive`,
- * WCAG 4.1.2, #1318 and #1153).
- * A named `group` keeps the accessible name (`aria-label`) and lets the
- * focusable points be announced.
+ * ARIA role of the root `<svg>` of charts with focusable data
+ * points: `group` keeps its accessible name and still announces the
+ * points.
+ *
+ * @remarks
+ * Never `img`: it makes its subtree presentational, so a screen reader would
+ * announce only the picture while the keyboard stops on each point (axe
+ * `nested-interactive`, WCAG 4.1.2).
  ********************************************************/
 export const CHART_SVG_ROLE = 'group'
 
@@ -288,10 +432,12 @@ export const CHART_SVG_ROLE = 'group'
  * CHART_POINT_ATTR
  *
  * @description
- * Boolean data attribute carried by every focusable data point of a chart
- * (`role="button"`). It is what `useChartRoving` selects: the other
- * `role="button"` of a chart (the zoom-reset control) keep their own tab
- * stop (#1333).
+ * Data attribute carried by every focusable data point of a chart,
+ * used for keyboard navigation.
+ *
+ * @remarks
+ * `useChartRoving` selects on it: the other `role="button"` elements of a
+ * chart, such as zoom reset, keep their own tab stop.
  ********************************************************/
 export const CHART_POINT_ATTR = 'data-chart-point'
 
@@ -307,11 +453,13 @@ export const CHART_POINT_SELECTOR = `[${ CHART_POINT_ATTR }]`
  * CHART_SERIES_ATTR
  *
  * @description
- * Optional data attribute naming the series (or row) a point belongs to.
- * ArrowUp / ArrowDown move between these groups at the same position.
- * Points without it form a single series, for which the vertical arrows
- * behave like ArrowLeft / ArrowRight (the listbox / radio-group pattern),
- * so a vertical key is never dead.
+ * Data attribute naming the series of a point; ArrowUp and ArrowDown
+ * move between series. Without it they behave like ArrowLeft and
+ * ArrowRight.
+ *
+ * @remarks
+ * Points without it form one series, so a vertical arrow key is never dead
+ * (the listbox / radio group pattern).
  ********************************************************/
 export const CHART_SERIES_ATTR = 'data-chart-series'
 
@@ -319,10 +467,12 @@ export const CHART_SERIES_ATTR = 'data-chart-series'
  * CHART_ROVING_KEY_ACTIONS
  *
  * @description
- * Keyboard model of the single tab stop of a chart (#1333):
- * Left/Right = previous/next point, Up/Down = previous/next series,
- * Home/End = first/last point. Enter and Space stay handled by each point
- * (same emit as a click); Tab is left to the browser and exits the chart.
+ * Keyboard navigation of a chart: Left/Right move between points,
+ * Up/Down between series, Home/End jump to the first or last point.
+ *
+ * @remarks
+ * The chart has a single tab stop. Enter and Space are handled by each point
+ * (same emit as a click); Tab is left to the browser and leaves the chart.
  ********************************************************/
 export const CHART_ROVING_KEY_ACTIONS: Readonly<Record<string, TChartRovingAction>> = {
     ArrowRight: 'next',
@@ -334,30 +484,39 @@ export const CHART_ROVING_KEY_ACTIONS: Readonly<Record<string, TChartRovingActio
 }
 
 /*********************************************************
- * CHART_AXIS_LABEL_CHAR_WIDTH / CHART_AXIS_LABEL_MIN_GAP — décimation (#1325)
+ * CHART_AXIS_LABEL_CHAR_WIDTH
  *
  * @description
- * Repli (SSR, avant mesure) pour la largeur d'une étiquette de l'axe X (px par caractère,
- * pour la police 0.75rem par défaut, taillée sur le glyphe large) et
- * espace minimal exigé entre deux étiquettes voisines. Servent à calculer
- * le pas de décimation « une étiquette sur N ». Après montage la largeur est mesurée :
- * la largeur par caractère ne sert plus qu'au premier rendu (l'écart reste utilisé), où un
- * `--origam-chart__axis-label---font-size` très supérieur au défaut peut sous-estimer.
+ * Estimated width of one X-axis label character, used to decide how
+ * many labels to skip before the text is measured.
+ *
+ * @remarks
+ * Pixels per character, sized on a wide glyph of the default 0.75rem font;
+ * only used before mount (SSR), so a much larger
+ * `--origam-chart__axis-label---font-size` can be underestimated on that
+ * first render. `CHART_AXIS_LABEL_MIN_GAP` still applies once measured.
  ********************************************************/
 export const CHART_AXIS_LABEL_CHAR_WIDTH = 8
+/*********************************************************
+ * CHART_AXIS_LABEL_MIN_GAP
+ *
+ * @description
+ * Minimum space between two X-axis labels; labels are skipped to
+ * keep it.
+ ********************************************************/
 export const CHART_AXIS_LABEL_MIN_GAP = 8
 
 /*********************************************************
- * CHART_SIZE_FALLBACK (#1324)
+ * CHART_SIZE_FALLBACK
  *
  * @description
- * Taille de la surface de dessin d'un chart tant que rien n'est mesure
- * (SSR, avant montage, boite nulle) : c'est l'ancien `viewBox` fige,
- * conserve comme repli pour que le premier rendu serveur et client
- * restent identiques. Une fois la boite du conteneur mesuree
- * (`useChartSize`), ces valeurs ne servent plus.
- * Les charts a rapport impose (`CHART_ASPECT_RATIO`) gardent un repli
- * a ce meme rapport.
+ * Drawing size of each chart until its container is measured, such
+ * as during server rendering.
+ *
+ * @remarks
+ * Also used when the box measures zero. Server and client first renders stay
+ * identical; charts with an imposed `CHART_ASPECT_RATIO` keep a fallback at
+ * that same ratio.
  ********************************************************/
 export const CHART_SIZE_FALLBACK = {
     boxPlot: { width: 600, height: 400 },
@@ -381,13 +540,15 @@ export const CHART_SIZE_FALLBACK = {
 } as const
 
 /*********************************************************
- * CHART_ASPECT_RATIO (#1324)
+ * CHART_ASPECT_RATIO
  *
  * @description
- * Rapport hauteur / largeur impose a la surface de dessin des charts
- * dont la geometrie ne se deforme pas (`useChartSize`, option
- * `aspectRatio`). `radial` : cercle, 1:1. `gauge` : demi-anneau, rapport
- * historique 280 / 360. `map` : planisphere 2:1.
+ * Height-to-width ratio enforced on charts whose geometry must not
+ * be distorted (radial, gauge, map).
+ *
+ * @remarks
+ * Applied by `useChartSize` (`aspectRatio` option): `radial` is a circle
+ * (1:1), `gauge` a half ring (280 / 360), `map` a 2:1 planisphere.
  ********************************************************/
 export const CHART_ASPECT_RATIO = {
     radial: 1,

@@ -30,6 +30,10 @@ import { flattenItems, groupItems } from '../../utils/DataTable/group.util'
  * const sortedItems = computed(() => [] as Array<IDataTableGroupableItem>)
  * const { flatItems } = useGroupedItems(sortedItems, groupBy, opened)
  * ```
+ *
+ * @param items Items to group.
+ * @param groupBy Grouping keys.
+ * @param opened Ids of the expanded groups.
  ********************************************************/
 export function useGroupedItems<T extends IDataTableGroupableItem> (
     items: ComputedRef<Array<T>>,

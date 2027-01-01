@@ -36,27 +36,27 @@ export function formatBorderStylesVar (values: Array<string>, type: string) {
     return styles
 }
 
-/**
- * Parse a single per-side border value (`borderTop` / `borderRight` /
- * `borderBottom` / `borderLeft`, issue #215) into width / style / color
- * facets.
+/*********************************************************
+ * parseBorderPositionValue
  *
- * Reuses `BORDER_REGEX` — the SAME grammar the global `border` shorthand
- * parses in `useBorder` — so a value like `"2px dashed red"` resolves
- * consistently with what `border="2px dashed red"` would produce. Unlike
- * the global shorthand (which can distribute 1/2/4 values across several
- * positions, see `formatBorderStylesVar`), a per-side value always
- * describes exactly ONE side, so each facet resolves to a single token.
+ * @description
+ * Parses a single-side border value into width, style and color;
+ * style defaults to `solid`. Returns `null` when nothing can be
+ * read.
  *
- * Mirrors the global string-parsing defaults in `useBorder`: an omitted
- * style defaults to `solid`, an omitted color stays empty (#1847/#1853: the
- * component token, else the CSS initial `currentColor`, paints it; a bare
- * width alone would otherwise paint nothing — `border-style` defaults to
- * `none` per the CSS spec). Unlike the global path, an
- * entirely unparsable / empty value returns `null` instead of emitting
- * blank declarations — the caller skips emission rather than pushing
- * `border-top-width: ` onto the style array.
- */
+ * @remarks
+ * Uses `BORDER_REGEX`, the same grammar as the `border` shorthand,
+ * so both read a value alike. A per-side value describes one side
+ * only.
+ *
+ * An omitted color stays empty, so the component token, else
+ * `currentColor`, paints it. An unparsable or empty value returns
+ * `null` so the caller does not emit a blank declaration such as
+ * `border-top-width: `.
+ *
+ * @param value Border value such as `2px dashed red`.
+ * @returns Width, style and color, or `null`.
+ ********************************************************/
 export function parseBorderPositionValue (value: string): { width: string, style: string, color: string } | null {
     const match = BORDER_REGEX.exec(value)?.groups
     if (!match) return null
@@ -72,31 +72,24 @@ export function parseBorderPositionValue (value: string): { width: string, style
     return {width, style, color}
 }
 
-/**
- * Format the width/style/color facets resolved by `parseBorderPositionValue`
- * into per-side CSS declarations (`border-{position}-{type}`).
+/*********************************************************
+ * formatBorderPositionStylesVar
  *
- * `position` accepts either a PHYSICAL side (`TDirectionBoth` —
- * `borderTop` / `borderRight` / `borderBottom` / `borderLeft`, already
- * named physically on `IBorderProps`, so the emitted CSS property stays
- * physical too: no logical/physical mismatch for the consumer to
- * mentally translate) or a LOGICAL axis (`TBorderLogicalAxis` —
- * `borderBlock` / `borderInline`, which map onto the native CSS logical
- * properties `border-block-*` / `border-inline-*` verbatim) or a LOGICAL
- * SIDE (`TLogicalSide` — `borderInlineStart` / `borderInlineEnd` /
- * `borderBlockStart` / `borderBlockEnd`, issue #1013, mapping onto
- * `border-inline-start-*` and friends). All three share the exact same
- * `border-{position}-{width,style,color}` template, so one function
- * covers all of them without duplicating the formatting logic (unlike
- * `formatBorderStylesVar`'s 2/4-value output for the global `border`
- * shorthand, which distributes ACROSS axes from a single value list — a
- * different concern).
+ * @description
+ * Builds the CSS border declarations of one side or logical axis
+ * from its width, style and color.
  *
- * #1013 widened the `position` union by one member and changed NOTHING
- * else here: `'inline-start'` interpolates into the same template and
- * yields the correct native longhands. That is the whole reason the
- * logical-per-side grid needed no new formatter.
- */
+ * @remarks
+ * Physical sides, logical axes and logical sides all share the
+ * `border-{position}-{width,style,color}` template, hence one
+ * formatter. The 1/2/4-value distribution of the `border` shorthand
+ * is a separate concern (`formatBorderStylesVar`).
+ *
+ * @param position Side or logical axis, such as `top` or
+ * `inline-start`.
+ * @param facets Width, style and color to declare.
+ * @returns One declaration per provided facet.
+ ********************************************************/
 export function formatBorderPositionStylesVar (position: TDirectionBoth | TBorderLogicalAxis | TLogicalSide, facets: { width?: string, style?: string, color?: string }): Array<string> {
     const styles: Array<string> = []
 
@@ -107,22 +100,23 @@ export function formatBorderPositionStylesVar (position: TDirectionBoth | TBorde
     return styles
 }
 
-/**
- * Resolve a {@link TColor} value (semantic intent | raw CSS color |
- * gradient | falsy opt-out) into a single CSS color for a
- * `border-{side}-color` declaration (issue #215's `borderTopColor` /
- * `borderRightColor` / `borderBottomColor` / `borderLeftColor`).
+/*********************************************************
+ * resolveBorderSideColor
  *
- * A border is a STROKE, not a filled surface — so an intent resolves via
- * `tokenForegroundForIntent`, the SAME token family the `color` prop
- * (foreground-only) uses, rather than a background token.
+ * @description
+ * Resolves an intent or CSS color into a border color; returns
+ * `null` for gradients and unknown values.
  *
- * Gradients are NOT supported: native CSS `border-color` has no gradient
- * form (only `border-image` does, which is a different, unrelated CSS
- * property and out of scope for this ticket). A gradient value is
- * silently ignored — this is documented on `IBorderProps` so it's not a
- * silent surprise.
- */
+ * @remarks
+ * A border is a stroke, not a filled surface, so an intent resolves
+ * through `tokenForegroundForIntent`, the token family of the
+ * `color` prop, not a background token. CSS `border-color` has no
+ * gradient form (only `border-image` does), hence gradients are
+ * dropped.
+ *
+ * @param value Intent or CSS color.
+ * @returns The CSS color, or `null`.
+ ********************************************************/
 export function resolveBorderSideColor (value: TColor): string | null {
     if (!value) return null
     if (isGradient(value)) return null

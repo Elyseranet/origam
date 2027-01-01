@@ -13,28 +13,46 @@ import type { ComputedRef, Ref } from 'vue'
  * IStateEffectOptions
  *
  * @description
- * Component-level switches of `useStateEffect`.
- *
- * @description
- * `flat` — when `true`, `elevationClasses` / `elevationStyles` resolve to empty
- * (no shadow). Bridges the `useElevation` second-arg contract so Card / Btn keep
- * "flat overrides elevation".
- *
- * @description
- * `statusForcesIntent` (#1654) — `false` stops `status` from forcing the colour
- * axis: the component owns its status surface through its own
- * `--{name}--{status}---bg/fg` tokens, and an explicit `color` / `bgColor` wins.
- * Default `true`.
- *
- * @description
- * `isPreset` (#1027) — true when nobody passed that prop, so its value comes
- * from a variant preset. A preset paints like the CSS rule it replaced: its
- * background is not darkened on hover / active, and its `color` /
- * `borderColor` give way to the ones implied by an explicit prop.
+ * Component-level switches of `useStateEffect`: removing the shadow (`flat`), letting
+ * explicit colours win over `status`, and treating some values as coming from a
+ * variant preset.
  ********************************************************/
 export interface IStateEffectOptions {
+    /*********************************************************
+     * flat
+     *
+     * @description
+     * Removes the elevation shadow while true.
+     *
+     * @remarks
+     * Empties `elevationClasses` / `elevationStyles`, the second argument of
+     * `useElevation`, so `flat` overrides `elevation`.
+     ********************************************************/
     flat?: Ref<boolean> | ComputedRef<boolean>
+    /*********************************************************
+     * statusForcesIntent
+     *
+     * @description
+     * `false` lets the component draw its own status surface and lets an explicit
+     * `color` or `bgColor` win. Default `true`.
+     *
+     * @remarks
+     * `false` is for a component that paints its status from its own
+     * `--{name}--{status}---bg/fg` tokens.
+     ********************************************************/
     statusForcesIntent?: boolean
+    /*********************************************************
+     * isPreset
+     *
+     * @description
+     * Tells whether a prop value comes from a variant preset, in which case it does
+     * not darken on hover and gives way to explicit colours.
+     *
+     * @remarks
+     * A preset paints like the CSS rule it replaced: its background is not
+     * darkened on hover or active, and its `color` / `borderColor` give way
+     * to those implied by an explicit prop.
+     ********************************************************/
     isPreset?: (key: string) => boolean
 }
 
@@ -80,17 +98,11 @@ export interface IStateEffectConfig {
      * borderColor
      *
      * @description
-     * Border COLOUR override, independent of the `border` shorthand.
+     * Border colour applied in this state.
      *
-     * @description
-     * ⚠️ ADR-005's D6 audit missed this one. It lists `opacity` as the
-     * single gap on this interface, having checked the variants that set
-     * a border WIDTH; `outlined --active` sets a border-COLOUR, which the
-     * `border` shorthand above cannot carry.
-     *
-     * @description
-     * Found by remeasuring D6 rather than by reading it, and recorded
-     * here because the ADR's own table is incomplete on this row.
+     * @remarks
+     * The `border` shorthand cannot carry a colour alone, which `outlined`
+     * active needs.
      ********************************************************/
     borderColor?: IBorderProps['borderColor']
     /** Corner radius override. */
@@ -107,13 +119,11 @@ export interface IStateEffectConfig {
      * opacity
      *
      * @description
-     * Opacity override. This is the half of `OrigamBtn`'s `plain` variant
-     * that a preset could not express.
+     * Opacity applied in this state.
      *
-     * @description
-     * `plain` is `opacity: var(--origam-opacity---70)` at rest plus
-     * `:hover { opacity: 1 }` — i.e. `{ opacity: 70, hover: { opacity: 100 } }`
-     * once this key exists (ADR-005 D6).
+     * @remarks
+     * Lets a preset express a dimmed-until-hover look: `{ opacity: 70,
+     * hover: { opacity: 100 } }`.
      ********************************************************/
     opacity?: IOpacityProps['opacity']
 }

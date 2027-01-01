@@ -114,7 +114,11 @@
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
-	import { CODE_DEFAULTS } from '../../consts/Code/code.const'
+	import {
+		CODE_CHECK_ICON,
+		CODE_CONTENT_COPY_ICON,
+		CODE_DEFAULTS
+	} from '../../consts/Code/code.const'
 	import { CODE_LANG } from '../../enums/Code/code.enum'
 
 	import type { ICodeEmits, ICodeProps, ICodeSlots } from '../../interfaces/Code/code.interface'
@@ -435,7 +439,7 @@
 	 * to a check mark while the "copied" feedback window is open so the inline
 	 * pill never grows / reflows (a text label would).
 	 */
-	const compactCopyIcon = computed(() => copied.value ? 'mdi-check' : 'mdi-content-copy')
+	const compactCopyIcon = computed(() => copied.value ? CODE_CHECK_ICON : CODE_CONTENT_COPY_ICON)
 
 	/**
 	 * `<figcaption>` is only valid as a child of `<figure>` (W3C HTML5 Living

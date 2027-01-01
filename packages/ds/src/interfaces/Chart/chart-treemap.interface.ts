@@ -116,16 +116,39 @@ export interface IChartTreemapSlots extends IChartBaseSlots {
     }) => any
 }
 
-/**
- * Plain SVG-space rectangle (`x`, `y`, `w`, `h`) shared by both layout
- * algorithms (`squarify` / `sliceDice`). Moved out of
- * `OrigamChartTreemap.vue` (was a bare `interface Rect` local to the
- * `<script setup>`) so the `.vue` file only imports it, per the
- * "no declarations in .vue" rule.
- */
+/*********************************************************
+ * IChartTreemapRect
+ *
+ * @description
+ * Rectangle in SVG coordinates used by the treemap layout algorithms.
+ ********************************************************/
 export interface IChartTreemapRect {
+    /*********************************************************
+     * x
+     *
+     * @description
+     * Left edge.
+     ********************************************************/
     x: number
+    /*********************************************************
+     * y
+     *
+     * @description
+     * Top edge.
+     ********************************************************/
     y: number
+    /*********************************************************
+     * w
+     *
+     * @description
+     * Width.
+     ********************************************************/
     w: number
+    /*********************************************************
+     * h
+     *
+     * @description
+     * Height.
+     ********************************************************/
     h: number
 }

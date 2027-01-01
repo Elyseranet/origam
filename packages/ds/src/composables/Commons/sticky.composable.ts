@@ -31,6 +31,11 @@ import type { CSSProperties } from 'vue'
  * compensation etait morte. Corrige le 2026-09-06 ; le test
  * `TU/composables/position-sticky-556-557.spec.ts` verrouille l'accord entre
  * le nom pose et le nom lu.
+ *
+ * @param rootEl Ref of the element to keep in view.
+ * @param isSticky Enables the sticky behaviour.
+ * @param layoutItemStyles Styles of the surrounding layout item,
+ * used for its top offset.
  ********************************************************/
 export function useSticky ({rootEl, isSticky, layoutItemStyles}: ISticky) {
     const isStuck = shallowRef<boolean | 'top' | 'bottom'>(false)

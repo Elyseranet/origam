@@ -22,10 +22,10 @@
 				aria-hidden="true"
 		>
 			<template v-if="resolvedStatus === STEPPER_ITEM_STATUS.DONE">
-				<origam-icon :icon="'mdi:mdi-check'" />
+				<origam-icon :icon="STEPPER_ITEM_CHECK_ICON" />
 			</template>
 			<template v-else-if="resolvedStatus === STEPPER_ITEM_STATUS.ERROR">
-				<origam-icon :icon="'mdi:mdi-exclamation'" />
+				<origam-icon :icon="STEPPER_ITEM_EXCLAMATION_ICON" />
 			</template>
 			<template v-else-if="icon">
 				<origam-icon :icon="icon" />
@@ -62,6 +62,7 @@
 
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 	import { ORIGAM_STEPPER_KEY } from '../../consts/Stepper/stepper.const'
+	import { STEPPER_ITEM_CHECK_ICON, STEPPER_ITEM_EXCLAMATION_ICON } from '../../consts/Stepper/stepper-item.const'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 	import { STEPPER_ITEM_STATUS } from '../../enums/Stepper/stepper.enum'
 	import { useLocale } from '../../composables/Commons/locale.composable'

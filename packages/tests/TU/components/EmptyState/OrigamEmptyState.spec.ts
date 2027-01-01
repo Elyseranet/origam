@@ -105,8 +105,16 @@ describe('OrigamEmptyState — optional icon and heading-level title (#1869)', (
         expect(mountEmptyState().find('.origam-empty-state__title').element.tagName).toBe('DIV')
     })
 
-    it.each(['h2', 'h3', 'h4', 'h5', 'h6'])('titleTag="%s" renders a real heading', (tag) => {
+    it.each(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'])('titleTag="%s" renders a real heading', (tag) => {
         expect(mountEmptyState({ titleTag: tag }).find('.origam-empty-state__title').element.tagName).toBe(tag.toUpperCase())
+    })
+})
+
+// #2097 — the type is what was missing: the catalogue is extracted from it (`meta:catalog`).
+describe.each(['OrigamEmptyState', 'OrigamSection'])('%s titleTag type (#2097)', (name) => {
+    it('accepts h1', async () => {
+        const meta = await import(`../../../../playground/src/assets/catalog/${ name }.json`)
+        expect(meta.default.props.find((prop: { name: string }) => prop.name === 'titleTag').options).toContain('h1')
     })
 })
 

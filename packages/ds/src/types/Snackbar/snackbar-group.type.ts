@@ -1,6 +1,12 @@
 import type OrigamSnackbarGroup from '../../components/Snackbar/OrigamSnackbarGroup.vue'
 import { SNACKBAR_GROUP_DIRECTION, SNACKBAR_GROUP_LOCATION } from '../../enums/Snackbar/snackbar-group.enum'
 
+/*********************************************************
+ * TOrigamSnackbarGroup
+ *
+ * @description
+ * Instance type of `<OrigamSnackbarGroup>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamSnackbarGroup = InstanceType<typeof OrigamSnackbarGroup>
 
 

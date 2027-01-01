@@ -146,6 +146,11 @@ function resolveBgRole (isHover: boolean, isActive: boolean, hoverHasOwnBg: bool
  * plat, qui figerait la valeur au moment de l'appel et casserait la
  * reactivite sur un changement de prop ulterieur (meme piege que
  * `pickEffective` documente plus haut pour la valeur de repos).
+ *
+ * @param statusForcesIntent Let the `status` prop override the
+ * colors; `true` by default.
+ * @param isPreset Tells whether a prop value comes from a variant
+ * preset.
  ********************************************************/
 export function useStateEffect (
     props: TStateEffectProps,

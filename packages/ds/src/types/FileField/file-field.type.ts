@@ -13,4 +13,10 @@ export type TFile = Array<File> | File | null
  */
 export type TFileFieldDisplay = `${FILE_FIELD_DISPLAY}`
 
+/*********************************************************
+ * TOrigamFileField
+ *
+ * @description
+ * Instance type of `<OrigamFileField>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamFileField = InstanceType<typeof OrigamFileField>

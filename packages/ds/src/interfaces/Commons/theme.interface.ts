@@ -15,9 +15,33 @@ import type { IDefault } from '../DefaultsProvider/defaults-provider.interface'
  * concurrent requests). See `theme.composable.ts` for the full rationale.
  */
 export interface IOrigamThemeSingletonState {
+    /*********************************************************
+     * theme
+     *
+     * @description
+     * Active theme name.
+     ********************************************************/
     theme: Ref<TTheme> | null
+    /*********************************************************
+     * mode
+     *
+     * @description
+     * Selected colour mode.
+     ********************************************************/
     mode: Ref<TMode> | null
+    /*********************************************************
+     * systemPrefersDark
+     *
+     * @description
+     * Whether the system asks for a dark colour scheme.
+     ********************************************************/
     systemPrefersDark: Ref<boolean> | null
+    /*********************************************************
+     * mediaInitDone
+     *
+     * @description
+     * Set once the system colour-scheme listener is installed.
+     ********************************************************/
     mediaInitDone: boolean
 }
 
@@ -151,31 +175,17 @@ export interface IOrigamTheme {
      * variants
      *
      * @description
-     * ADR-005 D4 — redefinit en PROPS ce qu'un `variant` veut dire, par
-     * composant puis par valeur de variant :
+     * What each `variant` value means, expressed as props, per component then per
+     * variant: `{ 'origam-btn': { outlined: { border: 3 } } }`. Values override the
+     * built-in preset prop by prop, and any prop written on the component or set by
+     * `components` still wins.
      *
-     *     variants: {
-     *         'origam-btn': { outlined: { border: 3, rounded: 'lg' } }
-     *     }
-     *
-     * @description
-     * C'est ce qui rend les variants conformes a la regle PROPS-D'ABORD :
-     * un theme retune `outlined` en changeant des valeurs de props, et ne
-     * descend a `vars` / `cssVars` que pour ce que les props n'expriment
-     * pas. Les variants etaient le seul API du DS a violer cette regle
-     * structurellement.
-     *
-     * @description
-     * FRERE de `components`, pas une cle imbriquee dedans : `components`
-     * est type `IDefault` (composant -> map de props), donc y nicher un
-     * niveau de variant rendrait `{ 'origam-btn': { outlined: … } }`
-     * ambigu avec un prop qui s'appellerait litteralement `outlined`.
-     *
-     * @description
-     * Suit la marque et le mode ACTIFS, comme `components`, et gagne prop par
-     * prop sur la table livree par le DS (#1017). Le preset resultant reste le rang
-     * LE PLUS FAIBLE de la resolution (arbitrage Q2) : un prop ecrit au
-     * site d'appel, comme un defaut de `components`, le battent tous deux.
+     * @remarks
+     * A sibling of `components`, not nested in it: `components` maps a
+     * component to its props, so a variant level there would make `{
+     * 'origam-btn': { outlined: … } }` ambiguous with a prop named
+     * `outlined`. Follows the active theme and mode, as `components`
+     * does.
      ********************************************************/
     variants?: TVariantPresetRegistry
 }
@@ -190,6 +200,19 @@ export interface IOrigamTheme {
  * `@media (prefers-color-scheme: dark)`.
  ********************************************************/
 export interface IRenderThemeCssOptions {
+    /*********************************************************
+     * theme
+     *
+     * @description
+     * Theme the page is served with. Absent or `'auto'` means the default theme.
+     ********************************************************/
     theme?: TTheme
+    /*********************************************************
+     * mode
+     *
+     * @description
+     * Colour mode the page is served with. Absent or `'auto'` renders both modes and
+     * follows the system preference.
+     ********************************************************/
     mode?: TMode
 }

@@ -158,6 +158,16 @@
 								data-cy="origam-media-controller-config-btn"
 						/>
 					</template>
+
+					<template
+							v-if="slots.configExtra"
+							#append
+					>
+						<slot
+								name="configExtra"
+								v-bind="{closeMenu: closeConfigMenu}"
+						/>
+					</template>
 				</origam-menu>
 
 				<slot name="append-transport"/>
@@ -172,6 +182,18 @@
 		lang="ts"
 		setup
 >
+	import {
+		MEDIA_CONTROLLER_CAST_ICON,
+		MEDIA_CONTROLLER_COG_ICON,
+		MEDIA_CONTROLLER_DOWNLOAD_ICON,
+		MEDIA_CONTROLLER_PAUSE_ICON,
+		MEDIA_CONTROLLER_PLAY_ICON,
+		MEDIA_CONTROLLER_REPEAT_ICON,
+		MEDIA_CONTROLLER_REPEAT_ONCE_ICON,
+		MEDIA_CONTROLLER_SHUFFLE_ICON,
+		MEDIA_CONTROLLER_SKIP_NEXT_ICON,
+		MEDIA_CONTROLLER_SKIP_PREVIOUS_ICON
+	} from '../../consts/Media/media-controller.const'
 	import { computed, type CSSProperties, onBeforeUnmount, ref, useSlots } from 'vue'
 
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
@@ -241,16 +263,16 @@
 	 * Icon refs — single source of truth for every transport glyph.
 	 ********************************************************/
 	const ICONS = {
-		PLAY: 'mdi:mdi-play',
-		PAUSE: 'mdi:mdi-pause',
-		PREVIOUS: 'mdi:mdi-skip-previous',
-		NEXT: 'mdi:mdi-skip-next',
-		LOOP: 'mdi:mdi-repeat',
-		LOOP_ONE: 'mdi:mdi-repeat-once',
-		SHUFFLE: 'mdi:mdi-shuffle',
-		COG: 'mdi:mdi-cog',
-		CAST: 'mdi:mdi-cast',
-		DOWNLOAD: 'mdi:mdi-download'
+		PLAY: MEDIA_CONTROLLER_PLAY_ICON,
+		PAUSE: MEDIA_CONTROLLER_PAUSE_ICON,
+		PREVIOUS: MEDIA_CONTROLLER_SKIP_PREVIOUS_ICON,
+		NEXT: MEDIA_CONTROLLER_SKIP_NEXT_ICON,
+		LOOP: MEDIA_CONTROLLER_REPEAT_ICON,
+		LOOP_ONE: MEDIA_CONTROLLER_REPEAT_ONCE_ICON,
+		SHUFFLE: MEDIA_CONTROLLER_SHUFFLE_ICON,
+		COG: MEDIA_CONTROLLER_COG_ICON,
+		CAST: MEDIA_CONTROLLER_CAST_ICON,
+		DOWNLOAD: MEDIA_CONTROLLER_DOWNLOAD_ICON
 	}
 
 	/*********************************************************
@@ -553,6 +575,10 @@
 
 		return items
 	})
+
+	function closeConfigMenu (): void {
+		configMenuOpen.value = false
+	}
 
 	function onConfigSelect (item: IConfigMenuItem): void {
 		if (!item) return

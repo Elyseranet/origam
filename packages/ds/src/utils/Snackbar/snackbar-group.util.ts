@@ -23,6 +23,16 @@ import type { ISnackbarGroupState } from '../../interfaces/Snackbar/snackbar-gro
 
 const STORES = new Map<string, ISnackbarGroupState>()
 
+/*********************************************************
+ * getStore
+ *
+ * @description
+ * Returns the shared state of a snackbar group, creating it on first
+ * use.
+ *
+ * @param id Snackbar group id.
+ * @returns The group state.
+ ********************************************************/
 export const getStore = (id: string): ISnackbarGroupState => {
     let store = STORES.get(id)
 
@@ -41,18 +51,50 @@ export const getStore = (id: string): ISnackbarGroupState => {
     return store
 }
 
+/*********************************************************
+ * generateId
+ *
+ * @description
+ * Returns the next unique item id of a snackbar group.
+ *
+ * @param state Snackbar group state.
+ * @returns The new id.
+ ********************************************************/
 export const generateId = (state: ISnackbarGroupState): string => {
     state.counter.current += 1
 
     return `origam-snackbar-group-item-${state.counter.current}`
 }
 
+/*********************************************************
+ * armTimer
+ *
+ * @description
+ * Starts the dismiss timer of a snackbar, or stores it while the
+ * group is paused.
+ *
+ * @param state Snackbar group state.
+ * @param itemId Snackbar id.
+ * @param remaining Time left in milliseconds.
+ * @param expire Called when the time is up.
+ * @returns Nothing.
+ ********************************************************/
 export const armTimer = (state: ISnackbarGroupState, itemId: string, remaining: number, expire: () => void): void => {
     const handle = state.isPaused ? undefined : window.setTimeout(expire, remaining)
 
     state.timers.set(itemId, { handle, remaining, startedAt: Date.now(), expire })
 }
 
+/*********************************************************
+ * pauseTimers
+ *
+ * @description
+ * Pauses all dismiss timers of a snackbar group, keeping the
+ * remaining time.
+ *
+ * @param state Snackbar group state.
+ * @returns Nothing.
+ ********************************************************/
 export const pauseTimers = (state: ISnackbarGroupState): void => {
     state.isPaused = true
     state.timers.forEach((timer) => {
@@ -64,6 +106,15 @@ export const pauseTimers = (state: ISnackbarGroupState): void => {
     })
 }
 
+/*********************************************************
+ * resumeTimers
+ *
+ * @description
+ * Restarts the dismiss timers of a paused snackbar group.
+ *
+ * @param state Snackbar group state.
+ * @returns Nothing.
+ ********************************************************/
 export const resumeTimers = (state: ISnackbarGroupState): void => {
     if (!state.isPaused) return
 
@@ -71,6 +122,16 @@ export const resumeTimers = (state: ISnackbarGroupState): void => {
     state.timers.forEach((timer, itemId) => armTimer(state, itemId, timer.remaining, timer.expire))
 }
 
+/*********************************************************
+ * clearTimer
+ *
+ * @description
+ * Cancels the dismiss timer of one snackbar.
+ *
+ * @param state Snackbar group state.
+ * @param itemId Snackbar id.
+ * @returns Nothing.
+ ********************************************************/
 export const clearTimer = (state: ISnackbarGroupState, itemId: string): void => {
     const timer = state.timers.get(itemId)
     if (!timer) return
@@ -80,12 +141,16 @@ export const clearTimer = (state: ISnackbarGroupState, itemId: string): void => 
 }
 
 /*********************************************************
- * Test helper
+ * resetSnackbarGroupForTesting
  *
  * @description
- * Vitest needs to wipe the singleton between specs so that
- * counters / timers do not leak across tests. Not part of
- * the public surface — do not import in product code.
+ * Clears all snackbar group state and timers; meant for tests.
+ *
+ * @remarks
+ * The state is a module singleton: specs wipe it so counters and
+ * timers do not leak between them. Not for product code.
+ *
+ * @returns Nothing.
  ********************************************************/
 export function resetSnackbarGroupForTesting (): void {
     STORES.forEach((state) => {

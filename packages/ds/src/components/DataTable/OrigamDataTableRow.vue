@@ -45,7 +45,7 @@
 								<origam-btn
 										:aria-expanded="isExpanded(item)"
 										:aria-label="isExpanded(item) ? t('origam.data_table_row.collapse_row') : t('origam.data_table_row.expand_row')"
-										:icon="isExpanded(item) ? 'mdi:mdi-chevron-up' : 'mdi:mdi-chevron-down'"
+										:icon="isExpanded(item) ? DATA_TABLE_CHEVRON_UP_ICON : DATA_TABLE_CHEVRON_DOWN_ICON"
 										:size="SIZES.SMALL"
 										@click="handleBtnClick"
 								/>
@@ -109,7 +109,11 @@
 	import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
 	import { getObjectValueByPath } from '../../utils/Commons/commons.util'
 
-	import { ORIGAM_DATA_TABLE_SHOW_SELECT_KEY } from '../../consts/DataTable/data-table.const'
+	import {
+		DATA_TABLE_CHEVRON_DOWN_ICON,
+		DATA_TABLE_CHEVRON_UP_ICON,
+		ORIGAM_DATA_TABLE_SHOW_SELECT_KEY
+	} from '../../consts/DataTable/data-table.const'
 
 	import { computed, inject, ref, Ref, StyleValue, toDisplayString } from 'vue'
 

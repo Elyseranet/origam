@@ -53,7 +53,7 @@ describe('parseJsDocBlock', () => {
     it('keeps an example title and returns nothing for an empty block', () => {
         const block = parseJsDocBlock('/**\n * @example Basic\n * ```ts\n * go()\n * ```\n */')
         expect(block.examples[0].title).toBe('Basic')
-        expect(parseJsDocBlock('/** */')).toEqual({ description: '', examples: [] })
+        expect(parseJsDocBlock('/** */')).toEqual({ description: '', examples: [], params: {}, returns: '' })
     })
 })
 

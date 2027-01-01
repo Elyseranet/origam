@@ -101,14 +101,18 @@ export function clampTarget (
     return Math.max(Math.min(value, max), min)
 }
 
-/**
- * Scroll to.
+/*********************************************************
+ * Animates the scroll of a container to a target.
  *
- * @param _target    …
- * @param _options   …
- * @param horizontal …
- * @param goTo       …
- */
+ * @param _target Component, element, selector or position to scroll
+ * to.
+ * @param _options Scroll options such as `duration`, `easing` and
+ * `offset`.
+ * @param horizontal Scroll horizontally instead of vertically.
+ * @param goTo Injected scroll defaults and RTL state.
+ * @param signal Aborts the scroll.
+ * @returns Resolves with the final scroll position.
+ ********************************************************/
 export async function scrollTo (
     _target: ComponentPublicInstance | HTMLElement | number | string,
     _options: Partial<IGoToOptions>,

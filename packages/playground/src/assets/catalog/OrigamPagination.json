@@ -43,6 +43,7 @@
       "defaultValue": 1,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "start",
       "source": "types"
     },
     {
@@ -53,6 +54,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -63,6 +65,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -77,6 +80,7 @@
       "defaultValue": 1,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "length",
       "source": "types"
     },
     {
@@ -90,6 +94,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "totalVisible",
       "source": "types"
     },
     {
@@ -103,9 +108,10 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-chevron-double-left",
+      "defaultValue": "M18.41,7.41L17,6L11,12L17,18L18.41,16.59L13.83,12L18.41,7.41M12.41,7.41L11,6L5,12L11,18L12.41,16.59L7.83,12L12.41,7.41Z",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "firstIcon",
       "source": "types"
     },
     {
@@ -119,9 +125,10 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-chevron-left",
+      "defaultValue": "M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prevIcon",
       "source": "types"
     },
     {
@@ -135,9 +142,10 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-chevron-right",
+      "defaultValue": "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "nextIcon",
       "source": "types"
     },
     {
@@ -151,9 +159,10 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-chevron-double-right",
+      "defaultValue": "M5.59,7.41L7,6L13,12L7,18L5.59,16.59L10.17,12L5.59,7.41M11.59,7.41L13,6L19,12L13,18L11.59,16.59L16.17,12L11.59,7.41Z",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "lastIcon",
       "source": "types"
     },
     {
@@ -165,6 +174,7 @@
       "defaultValue": "origam.pagination.aria_label.root",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "ariaLabel",
       "source": "types"
     },
     {
@@ -176,6 +186,7 @@
       "defaultValue": "origam.pagination.aria_label.page",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "pageAriaLabel",
       "source": "types"
     },
     {
@@ -187,6 +198,7 @@
       "defaultValue": "origam.pagination.aria_label.current_page",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "currentPageAriaLabel",
       "source": "types"
     },
     {
@@ -198,6 +210,7 @@
       "defaultValue": "origam.pagination.aria_label.first",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "firstAriaLabel",
       "source": "types"
     },
     {
@@ -209,6 +222,7 @@
       "defaultValue": "origam.pagination.aria_label.previous",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "previousAriaLabel",
       "source": "types"
     },
     {
@@ -220,6 +234,7 @@
       "defaultValue": "origam.pagination.aria_label.next",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "nextAriaLabel",
       "source": "types"
     },
     {
@@ -231,6 +246,7 @@
       "defaultValue": "origam.pagination.aria_label.last",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "lastAriaLabel",
       "source": "types"
     },
     {
@@ -242,6 +258,7 @@
       "defaultValue": "...",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "ellipsis",
       "source": "types"
     },
     {
@@ -252,6 +269,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "showFirstLastPage",
       "source": "types"
     },
     {
@@ -263,6 +281,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "showPrevNext",
       "source": "types"
     },
     {
@@ -274,6 +293,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "compact",
       "source": "types"
     },
     {
@@ -285,6 +305,7 @@
       "defaultValue": "origam.pagination.page",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "pageText",
       "source": "types"
     },
     {
@@ -296,6 +317,7 @@
       "defaultValue": "origam.pagination.of",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "ofText",
       "source": "types"
     },
     {
@@ -307,7 +329,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "Toggle the \"with info\" mode — pagination then renders a left-side\nrange label `Showing {start}-{end} of {total}` next to the standard\nlist of page buttons. Requires `total` (and optionally `perPage`)\nto compute meaningful start/end indices.",
+      "description": "withInfo",
       "source": "types"
     },
     {
@@ -321,7 +343,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Total number of *items* (NOT pages). Drives the `withInfo` label —\n\"Showing 21-40 of {total}\". When omitted while `withInfo` is true,\nfalls back to `length * perPage`.",
+      "description": "total",
       "source": "types"
     },
     {
@@ -336,7 +358,7 @@
       "defaultValue": 10,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Number of items rendered on a single page. Used together with\n`total` to compute the Showing N-M range. Defaults to 10 when\n`withInfo` is enabled.",
+      "description": "perPage",
       "source": "types"
     },
     {
@@ -393,6 +415,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -433,6 +456,7 @@
       "defaultValue": "nav",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -447,6 +471,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -461,6 +486,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it.\nTo paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent\n(`'primary'`, …) keeps its darker active shade.",
       "source": "types"
     },
     {
@@ -476,6 +502,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "border",
       "source": "types"
     },
     {
@@ -490,6 +517,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderTop",
       "source": "types"
     },
     {
@@ -504,6 +532,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeft",
       "source": "types"
     },
     {
@@ -518,6 +547,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottom",
       "source": "types"
     },
     {
@@ -532,6 +562,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRight",
       "source": "types"
     },
     {
@@ -546,7 +577,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the block-start + block-end edges (top +\nbottom in the default horizontal-tb writing mode). Resolves to the\nnative CSS `border-block-{width,style,color}` properties — same\nvalue grammar as `borderTop` / `borderRight` / `borderBottom` /\n`borderLeft` (boolean opt-in, bare width number, or a free-form\n`\"width style color\"` string). Precedence: beats the global `border`\nshorthand for the edges it targets, but a physical `borderTop` /\n`borderBottom` still wins over it for that specific edge — see\n`useBorder` JSDoc for the full precedence table.",
+      "description": "borderBlock",
       "source": "types"
     },
     {
@@ -561,7 +592,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the inline-start + inline-end edges (left\n+ right in LTR). Same grammar and precedence rules as `borderBlock`,\nmapped onto `border-inline-{width,style,color}`.",
+      "description": "borderInline",
       "source": "types"
     },
     {
@@ -632,6 +663,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderColor",
       "source": "types"
     },
     {
@@ -642,6 +674,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderStyle",
       "source": "types"
     },
     {
@@ -656,7 +689,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Per-side color override (issue #215). Additive: absent by default,\nno behaviour change for existing consumers.\n\nPrecedence (specific > global): `borderTopColor` wins over any\ncolor implied by `borderTop` (e.g. `borderTop=\"2px dashed red\"`),\nwhich itself wins over the global `borderColor` / `border` shorthand\nfor the top side. See `useBorder` JSDoc for the full precedence\ntable.\n\nAccepts a {@link TColor} (semantic intent, raw CSS color, or falsy\nto opt out) — same input family as `color` / `bgColor`. Gradients\nare NOT supported on border colors (CSS `border-color` has no\ngradient form) and are silently ignored.",
+      "description": "borderTopColor",
       "source": "types"
     },
     {
@@ -671,6 +704,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRightColor",
       "source": "types"
     },
     {
@@ -685,6 +719,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottomColor",
       "source": "types"
     },
     {
@@ -699,6 +734,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeftColor",
       "source": "types"
     },
     {
@@ -848,7 +884,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-corner radius — rung 2 (issue #1013)",
+      "description": "roundedStartStart",
       "source": "types"
     },
     {
@@ -863,6 +899,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedStartEnd",
       "source": "types"
     },
     {
@@ -877,6 +914,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndStart",
       "source": "types"
     },
     {
@@ -891,6 +929,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndEnd",
       "source": "types"
     },
     {
@@ -1025,6 +1064,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -1039,6 +1079,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -1053,6 +1094,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     },
     {
@@ -1187,6 +1229,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginInlineEnd",
       "source": "types"
     },
     {
@@ -1201,6 +1244,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockStart",
       "source": "types"
     },
     {
@@ -1215,6 +1259,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockEnd",
       "source": "types"
     },
     {
@@ -1228,6 +1273,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "elevation",
       "source": "types"
     },
     {
@@ -1238,6 +1284,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "size",
       "source": "types"
     },
     {
@@ -1253,6 +1300,7 @@
         "comfortable"
       ],
       "control": "select",
+      "description": "density",
       "source": "types"
     },
     {
@@ -1263,7 +1311,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Font size token. Maps to `--origam-font__size---{fontSize}`\n(xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a\nfree CSS length (`0.9375rem`) emitted verbatim — also settable from a\ntheme's `components` block (#1104).\nWhen unset, the component keeps its theme / density font-size.",
+      "description": "fontSize",
       "source": "types"
     },
     {
@@ -1282,7 +1330,7 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {
@@ -1315,36 +1363,42 @@
       "name": "info",
       "label": "info",
       "slotPropsType": "{ start: number; end: number; total: number; }",
+      "description": "info",
       "source": "types"
     },
     {
       "name": "first",
       "label": "first",
       "slotPropsType": "Record<string, unknown>",
+      "description": "first",
       "source": "types"
     },
     {
       "name": "prev",
       "label": "prev",
       "slotPropsType": "Record<string, unknown>",
+      "description": "prev",
       "source": "types"
     },
     {
       "name": "next",
       "label": "next",
       "slotPropsType": "Record<string, unknown>",
+      "description": "next",
       "source": "types"
     },
     {
       "name": "last",
       "label": "last",
       "slotPropsType": "Record<string, unknown>",
+      "description": "last",
       "source": "types"
     },
     {
       "name": "item",
       "label": "item",
       "slotPropsType": "any",
+      "description": "item",
       "source": "types"
     }
   ],

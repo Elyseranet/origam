@@ -474,6 +474,10 @@ jobs:
           [ "$vue" -eq "$dvue" ] \
             || { echo "::error::dist ships $vue .vue but $dvue .d.vue.ts"; exit 1; }
 
+      # #2088 — a consumer with `skipLibCheck: false` checks the shipped declarations too.
+      - name: Type-check the published declarations
+        run: npm run type-check:dist -w origam
+
       - name: Upload library dist
         uses: actions/upload-artifact@v7
         with:

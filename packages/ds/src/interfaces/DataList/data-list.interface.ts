@@ -46,37 +46,103 @@ export interface IDataItem extends IAdjacentProps {
     text?: Array<IDataTextProps> | { [key: string]: IDataTextProps }
 }
 
-/**
- * Slot signatures for `<OrigamDataList>`.
- *
- * Both layout modes (`avatar` / `kv`) share the same `default` slot name
- * but a different scope shape, so `default` widens to the union of both.
- * Per-row overrides are only known at runtime (`item-{index}` / `item-
- * {index}.key` / …), so they're expressed as template-literal index
- * signatures alongside the un-indexed fallback names (`item`, `key`,
- * `value`, `item.title`, …) the template also checks.
- */
 /*********************************************************
  * IDataListEmits
  *
  * @description
- * `<OrigamDataList>` emits nothing of its own — both layout modes
- * (avatar / kv) are purely presentational, driven entirely by the
- * `items` prop. Kept empty (not extending `ICommonsComponentEmits`)
- * to avoid declaring a phantom `update:modelValue`.
+ * `<OrigamDataList>` emits nothing: both layouts are purely presentational
+ * and driven by the `items` prop.
+ *
+ * @remarks
+ * The emits interface is left empty and does not extend
+ * `ICommonsComponentEmits`, which would declare a phantom
+ * `update:modelValue`.
  ********************************************************/
 export interface IDataListEmits {}
 
+/*********************************************************
+ * IDataListSlots
+ *
+ * @description
+ * Slots of `<OrigamDataList>`. Per-row variants prefixed with `item-{index}`
+ * take precedence over the unindexed ones.
+ *
+ * @remarks
+ * Per-row names are only known at runtime, hence the
+ * template-literal signatures next to the unindexed fallbacks. Both
+ * layouts share `default` with a different scope, so it is typed as
+ * the union.
+ ********************************************************/
 export interface IDataListSlots {
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the whole list content; receives `items`.
+     ****************************************************/
     default?: (data: { items: Array<IDataItem> } | { items: Array<IDataListKVItem> }) => any
+    /*****************************************************
+     * key
+     *
+     * @description
+     * Content of the key cell in `kv` mode.
+     ****************************************************/
     key?: (data: { key: string, item: IDataListKVItem, index: number }) => any
+    /*****************************************************
+     * value
+     *
+     * @description
+     * Content of the value cell in `kv` mode.
+     ****************************************************/
     value?: (data: { key: string, value: IDataListKVItem['value'], item: IDataListKVItem, index: number }) => any
+    /*****************************************************
+     * item
+     *
+     * @description
+     * Replaces one row in `avatar` mode.
+     ****************************************************/
     item?: (data: { item: IDataItem, index: number }) => any
+    /*********************************************************
+     * item.title
+     *
+     * @description
+     * Title of an item.
+     ********************************************************/
     'item.title'?: (data: Record<string, unknown>) => any
+    /*********************************************************
+     * item.title.append
+     *
+     * @description
+     * Content after the title of an item.
+     ********************************************************/
     'item.title.append'?: () => any
+    /*********************************************************
+     * item.title.prepend
+     *
+     * @description
+     * Content before the title of an item.
+     ********************************************************/
     'item.title.prepend'?: () => any
+    /*********************************************************
+     * item.text
+     *
+     * @description
+     * Text of an item.
+     ********************************************************/
     'item.text'?: () => any
+    /*****************************************************
+     * item.text.append
+     *
+     * @description
+     * Appended content of each text line in `avatar` mode.
+     ****************************************************/
     'item.text.append'?: () => any
+    /*****************************************************
+     * item.text.prepend
+     *
+     * @description
+     * Prepended content of each text line in `avatar` mode.
+     ****************************************************/
     'item.text.prepend'?: () => any
     [key: `item-${number}.key`]: ((data: { key: string, item: IDataListKVItem, index: number }) => any) | undefined
     [key: `item-${number}.value`]: ((data: { key: string, value: IDataListKVItem['value'], item: IDataListKVItem, index: number }) => any) | undefined

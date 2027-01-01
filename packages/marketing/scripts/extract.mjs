@@ -21,7 +21,7 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import url from 'node:url'
 import { jsDocLede, parseJsDocBlock } from '../src/utils/jsdoc-block.util.ts'
-import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, COMPOSABLE_TEST_HOOK, DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE } from '../src/consts/doc-extract.const.ts'
+import { COMPOSABLE_FILES_WITHOUT_USE_EXPORT, COMPOSABLE_TEST_HOOK, DOMAINS, TS_DOMAINS, FN_KINDS, SLUG_STYLE, EMBEDDED_SVG_NAMES, EMBEDDED_SVG_SUFFIX } from '../src/consts/doc-extract.const.ts'
 
 const require = createRequire(import.meta.url)
 /** @type {import('typescript')} */
@@ -135,11 +135,20 @@ function getJsDocBlock (node) {
     for (const j of ts.getJSDocCommentsAndTags(node)) {
         if (ts.isJSDoc(j)) return parseJsDocBlock(j.getText())
     }
-    return { description: '', examples: [] }
+    return { description: '', examples: [], params: {}, returns: '' }
 }
 
 function getJsDoc (node) {
     return getJsDocBlock(node).description
+}
+
+/** `@param` / `@returns` of the function banner, carried to the parameter rows and the (single) return row of a util. */
+function withTagDocs (entry, block) {
+    return {
+        ...entry,
+        params: entry.params.map(p => ({ ...p, jsdoc: block.params[p.name] ?? '' })),
+        returnsJsdoc: block.returns,
+    }
 }
 
 function printNode (printer, sourceFile, node) {
@@ -170,16 +179,80 @@ export function createProgram () {
 const printer = ts.createPrinter({ removeComments: true })
 
 /**
- * VERBATIM declaration text — a byte-exact mirror of the DS source, INCLUDING
- * member-level JSDoc (`@deprecated`, …), original alignment and semicolons.
+ * Declaration text as written in the DS source (alignment, semicolons), without
+ * its comments except `@deprecated`.
  *
  * `node.getText(sf)` starts after the node's own leading trivia, so the
  * declaration's *own* preceding JSDoc (which already feeds `descriptionFallback`)
- * is excluded, while internal member comments and the original formatting are
- * preserved. DS declarations are top-level (flush-left), so no dedent is needed.
+ * is excluded and the original formatting is preserved. DS declarations are top-level (flush-left), so no dedent is needed.
  */
 function verbatimDefinition (sf, node) {
-    return node.getText(sf)
+    return withoutComments(sf, node)
+}
+
+/**
+ * The declaration text without its comments, `@deprecated` aside (#1687: `@remarks` is not for the page). Comments are
+ * read from the trivia of each token, so a `//` inside a string or a template literal stays.
+ */
+export function withoutComments (sf, node) {
+    const start = node.getStart(sf)
+    const chars = [...sf.text.slice(start, node.end).split('')]
+    const mark = (range) => {
+        for (let i = range.pos; i < range.end; i++) {
+            // A line break inside a comment stays, marked, so that its blank lines go too.
+            if (i >= start && i < node.end) chars[i - start] = sf.text[i] === '\n' ? '\0\n' : '\0'
+        }
+        // A deprecation is for the reader: it stays, on one line, without the rest of its comment.
+        const text = sf.text.slice(range.pos, range.end).replace(/^\/\*+|\*+\/$/g, '').split('\n').map(line => line.replace(/^\s*\*+/, '').trim()).join('\n')
+        const deprecated = text.match(/@deprecated.*(?:\n[^@\n].*)*/)?.[0].replaceAll('\n', ' ')
+        if (deprecated && range.pos >= start) chars[range.pos - start] = `/** ${deprecated} */`
+    }
+    const visit = (child) => {
+        if (ts.isJSDoc(child)) return
+        const children = child.getChildren(sf)
+        if (children.length) return children.forEach(visit)
+        ts.getLeadingCommentRanges(sf.text, child.pos)?.forEach(mark)
+        ts.getTrailingCommentRanges(sf.text, child.pos)?.forEach(mark)
+    }
+    visit(node)
+
+    const lines = chars.join('').split('\n')
+    const kept = []
+    for (const [index, line] of lines.entries()) {
+        if (!line.includes('\0')) { kept.push(line); continue }
+        const code = line.replace(/[ \t]*\0+[\0 \t]*$/, '').replace(/\0+ ?/g, '')
+        if (code.trim()) kept.push(code)
+        // Never leave two blank lines where a comment stood between them.
+        else if (kept.at(-1) === '' && lines[index + 1] === '') kept.pop()
+    }
+    return kept.join('\n')
+}
+
+const SVG_PATH = /^M[-0-9.,\sMmLlHhVvCcSsQqTtAaZz]+$/
+
+/** A value row names the icon instead of printing its path. */
+function readableSvg (constName, key, value) {
+    const name = EMBEDDED_SVG_NAMES[constName]?.[key]
+    return value.replace(/'M[-0-9][-0-9., A-Za-z]{20,}'/, `${name ? `'${name}'` : ''}${EMBEDDED_SVG_SUFFIX}`.trim())
+}
+
+export function isIconPath (name, init) {
+    return name.endsWith('_ICON') && !!init && ts.isStringLiteralLike(init) && SVG_PATH.test(init.text)
+}
+
+/**
+ * One row of an interface table: a property, a method, or an event of an emits call signature
+ * (`(e: 'name', value: T): void`). Their comments are no longer in the definition (#1687).
+ */
+function interfaceMember (sf, m) {
+    const event = ts.isCallSignatureDeclaration(m) ? m.parameters[0]?.type?.literal?.text : undefined
+    if (!event && !ts.isPropertySignature(m) && !ts.isMethodSignature(m)) return
+    return {
+        name: event ?? m.name.getText(sf),
+        type: ts.isPropertySignature(m) ? (m.type ? m.type.getText(sf) : 'unknown') : withoutComments(sf, m),
+        optional: !!m.questionToken,
+        jsdoc: getJsDoc(m),
+    }
 }
 
 /**
@@ -269,12 +342,7 @@ export function extractFile (domainKey, file, program, checker) {
                     }
                 }
             }
-            const props = node.members.filter(ts.isPropertySignature).map(m => ({
-                name: m.name.getText(sf),
-                type: m.type ? m.type.getText(sf) : 'unknown',
-                optional: !!m.questionToken,
-                jsdoc: getJsDoc(m),
-            }))
+            const props = node.members.map(m => interfaceMember(sf, m)).filter(Boolean)
             results.push({ kind, name, slug: toSlug(name, slugStyle), category, sourceFile, definition: def, extends: ext, props, jsdoc: getJsDoc(node) })
         }
 
@@ -285,6 +353,8 @@ export function extractFile (domainKey, file, program, checker) {
                 const name = decl.name.text
                 // Only document SCREAMING_SNAKE constants (the catalog convention).
                 if (!/^[A-Z0-9_]+$/.test(name)) continue
+                // The traced paths behind the default icons are not API (#2098).
+                if (isIconPath(name, decl.initializer)) continue
                 // Verbatim: prefer the single-declaration text, but keep the
                 // `export const` keywords from the statement so the snippet is
                 // self-contained. DS consts are one declaration per statement.
@@ -297,7 +367,7 @@ export function extractFile (domainKey, file, program, checker) {
                 if (unwrapped && ts.isObjectLiteralExpression(unwrapped)) {
                     // Object literal → one copiable `key: value` member per property.
                     entry.values = unwrapped.properties.filter(ts.isPropertyAssignment).map(p => ({
-                        value: `${p.name.getText(sf)}: ${p.initializer.getText(sf).replace(/\s+/g, ' ')}`,
+                        value: readableSvg(name, p.name.getText(sf), `${p.name.getText(sf)}: ${p.initializer.getText(sf).replace(/\s+/g, ' ')}`),
                     }))
                 } else if (unwrapped && ts.isArrayLiteralExpression(unwrapped)) {
                     // Array literal → one copiable member per element (matches the
@@ -377,7 +447,9 @@ export function extractFile (domainKey, file, program, checker) {
                 if (!ts.isIdentifier(decl.name)) continue
                 const init = decl.initializer
                 if (init && (ts.isArrowFunction(init) || ts.isFunctionExpression(init))) {
-                    results.push({ ...buildUtilEntry(sf, checker, decl.name.text, init, category, sourceFile, getJsDoc(node), 'const', slugStyle, kind), jsdocExamples: getJsDocBlock(node).examples })
+                    const block = getJsDocBlock(node)
+                    const built = buildUtilEntry(sf, checker, decl.name.text, init, category, sourceFile, block.description, 'const', slugStyle, kind)
+                    results.push(withTagDocs({ ...built, jsdocExamples: block.examples }, block))
                 }
             }
         }
@@ -406,7 +478,7 @@ export function extractFile (domainKey, file, program, checker) {
             entry.returnType = merged.returnType
             entry.returns = merged.returns
         }
-        results.push(entry)
+        results.push(withTagDocs(entry, getJsDocBlock(decls[0])))
     }
 
     if (kind === 'composable') return [composableOfFile(file, results)].filter(Boolean)

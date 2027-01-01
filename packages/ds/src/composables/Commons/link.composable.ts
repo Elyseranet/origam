@@ -36,6 +36,9 @@ import { useRoute } from './route.composable'
  * Card / Chip / ListItem / BreadcrumbItem n'est jamais vu, puisque la
  * decision « composant routeur ou pas » est prise une fois pour toutes
  * avant `beforeCreate`.
+ *
+ * @param props Link and tag props: `href`, `to`, `exact` and `tag`.
+ * @param attrs Component attributes, searched for a click listener.
  ********************************************************/
 export function useLink (props: ILinkProps & ITagProps, attrs: SetupContext['attrs']): ILink {
     const RouterLink = resolveDynamicComponent('RouterLink') as typeof _RouterLink | string

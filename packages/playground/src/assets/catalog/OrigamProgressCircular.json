@@ -122,6 +122,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -132,6 +133,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -175,6 +177,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -189,6 +192,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it.\nTo paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent\n(`'primary'`, …) keeps its darker active shade.",
       "source": "types"
     },
     {
@@ -323,6 +327,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -337,6 +342,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -351,6 +357,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     },
     {
@@ -485,6 +492,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginInlineEnd",
       "source": "types"
     },
     {
@@ -499,6 +507,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockStart",
       "source": "types"
     },
     {
@@ -513,6 +522,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockEnd",
       "source": "types"
     },
     {
@@ -524,6 +534,7 @@
       "defaultValue": "default",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "size",
       "source": "types"
     }
   ],
@@ -533,6 +544,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "{ value: number; }",
+      "description": "default",
       "source": "types"
     }
   ],

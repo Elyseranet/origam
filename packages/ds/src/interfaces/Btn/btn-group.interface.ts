@@ -24,6 +24,12 @@ export interface IBtnGroupProps extends ITagProps, ICommonsComponentProps, IRoun
     items?: Array<IBtnProps>
 }
 
+/*********************************************************
+ * IBtnGroupEmits
+ *
+ * @description
+ * Events of `<OrigamBtnGroup>`.
+ ********************************************************/
 export interface IBtnGroupEmits {}
 
 /** Slot signatures for `<OrigamBtnGroup>`. */

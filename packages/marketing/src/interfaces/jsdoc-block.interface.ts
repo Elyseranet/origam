@@ -9,4 +9,7 @@ export interface IJsDocExample {
 export interface IJsDocBlock {
     description: string
     examples: IJsDocExample[]
+    /** `@param name text`, by parameter name. */
+    params: Record<string, string>
+    returns: string
 }

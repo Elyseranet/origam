@@ -42,6 +42,7 @@
       "hasFactoryDefault": false,
       "options": [
         "div",
+        "h1",
         "h2",
         "h3",
         "h4",
@@ -49,6 +50,7 @@
         "h6"
       ],
       "control": "select",
+      "description": "titleTag",
       "source": "alias"
     },
     {
@@ -59,6 +61,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -99,6 +102,7 @@
       "defaultValue": "section",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -112,6 +116,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "height",
       "source": "types"
     },
     {
@@ -125,6 +130,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxHeight",
       "source": "types"
     },
     {
@@ -138,6 +144,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxWidth",
       "source": "types"
     },
     {
@@ -151,6 +158,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minHeight",
       "source": "types"
     },
     {
@@ -164,6 +172,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minWidth",
       "source": "types"
     },
     {
@@ -177,6 +186,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "width",
       "source": "types"
     },
     {
@@ -311,6 +321,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginInlineEnd",
       "source": "types"
     },
     {
@@ -325,6 +336,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockStart",
       "source": "types"
     },
     {
@@ -339,6 +351,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockEnd",
       "source": "types"
     },
     {
@@ -473,6 +486,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -487,6 +501,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -501,6 +516,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     },
     {
@@ -515,6 +531,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -529,6 +546,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it.\nTo paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent\n(`'primary'`, …) keeps its darker active shade.",
       "source": "types"
     }
   ],
@@ -538,18 +556,21 @@
       "name": "title",
       "label": "title",
       "slotPropsType": "any",
+      "description": "title",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
+      "description": "default",
       "source": "types"
     },
     {
       "name": "media",
       "label": "media",
       "slotPropsType": "any",
+      "description": "media",
       "source": "types"
     }
   ],

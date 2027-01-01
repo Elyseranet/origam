@@ -26,6 +26,8 @@ import type { IHeaderCellProps } from '../../interfaces/DataTable/header-cell-ba
  * // props.sortAscIcon when the column is unsorted or ascending, props.sortDescIcon when descending.
  * const iconOf = (column: IInternalDataTableHeader) => getSortIcon(column)
  * ```
+ *
+ * @param props Header cell props providing the sort icons.
  ********************************************************/
 export function useHeadersCell (props: IHeaderCellProps) {
     const {sortBy} = useSort()

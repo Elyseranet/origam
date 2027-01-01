@@ -71,12 +71,17 @@ export enum NUMBER_FORMAT_SIGN_DISPLAY {
     NEVER = 'never'
 }
 
-/**
- * Grouping (thousands separator) strategy. `TNumberFormatUseGrouping`
- * widens this with `boolean` for backwards compat with the original
- * `Intl.NumberFormat` API; the string variants match the modern
- * proposal landed in Chrome 106+ / Safari 16.4+.
- */
+/*********************************************************
+ * NUMBER_FORMAT_USE_GROUPING
+ *
+ * @description
+ * Thousands-separator strategy of `Intl.NumberFormat`: always, auto or only
+ * from two leading digits (`min2`).
+ *
+ * @remarks
+ * `TNumberFormatUseGrouping` also accepts a `boolean`, for the
+ * original `Intl.NumberFormat` API.
+ ********************************************************/
 export enum NUMBER_FORMAT_USE_GROUPING {
     ALWAYS = 'always',
     AUTO = 'auto',

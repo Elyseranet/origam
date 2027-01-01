@@ -4,12 +4,16 @@ import { computed, useAttrs, watchEffect } from 'vue'
  * useIconAccessibility
  *
  * @description
+ * Accessibility contract shared by the icon components: an icon is hidden from assistive technologies
+ * unless a click listener is attached; in development, a clickable icon without an accessible name
+ * triggers a warning.
+ *
+ * @remarks
  * ⛔ issue #427 / #653 — shared accessibility contract for every icon leaf
  * (`OrigamIcon`, `OrigamClassIcon`, `OrigamComponentIcon`,
  * `OrigamLigatureIcon`). A glyph is decorative by default
  * (`aria-hidden="true"`).
  *
- * @description
  * ⛔ issue #653 — this hook used to also set `role="button"` the moment a
  * `@click` listener was attached, and briefly grew a typed `clickable`
  * prop + a `vue-tsc`-enforced discriminated union
@@ -34,7 +38,6 @@ import { computed, useAttrs, watchEffect } from 'vue'
  *   Card's tabindex+keydown machinery here would just duplicate `OrigamBtn`
  *   instead of removing the anti-pattern.
  *
- * @description
  * The DS's own rule already covered this: an interactive control is a
  * `<button>` or `<a href>` — "ARIA is a complement, never a replacement".
  * `<origam-icon @click="…">` remains POSSIBLE (nothing stops a consumer
@@ -49,7 +52,6 @@ import { computed, useAttrs, watchEffect } from 'vue'
  * `OrigamSvgIcon`'s separate, still-open gap (never calls this hook at
  * all).
  *
- * @description
  * Reads `$attrs` only (`onClick`, `aria-label`, `aria-labelledby`) —
  * never a themable prop — so this carries no ADR-005 lazy-read
  * obligation. `useAttrs()` is safe to call from within a composable:

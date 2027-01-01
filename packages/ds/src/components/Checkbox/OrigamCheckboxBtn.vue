@@ -44,6 +44,11 @@
 		lang="ts"
 		setup
 >
+	import {
+		CHECKBOX_BTN_CHECKBOX_BLANK_OUTLINE_ICON,
+		CHECKBOX_BTN_CHECKBOX_MARKED_OUTLINE_ICON,
+		CHECKBOX_BTN_MINUS_BOX_ICON
+	} from '../../consts/Checkbox/checkbox-btn.const'
 	import OrigamSelectionControl from '../SelectionControl/OrigamSelectionControl.vue'
 
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
@@ -69,9 +74,9 @@
 
 	const props = withDefaults(defineProps<ICheckboxBtnProps>(), {
 		density: DENSITY.DEFAULT,
-		trueIcon: 'mdi:mdi-checkbox-marked-outline',
-		falseIcon: 'mdi:mdi-checkbox-blank-outline',
-		indeterminateIcon: 'mdi:mdi-minus-box'
+		trueIcon: CHECKBOX_BTN_CHECKBOX_MARKED_OUTLINE_ICON,
+		falseIcon: CHECKBOX_BTN_CHECKBOX_BLANK_OUTLINE_ICON,
+		indeterminateIcon: CHECKBOX_BTN_MINUS_BOX_ICON
 	})
 
 	const emits = defineEmits<ICheckboxBtnEmits>()

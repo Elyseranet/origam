@@ -187,6 +187,7 @@
 	import { useVariantPreset } from '../../composables/Commons/variantPreset.composable'
 
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
+	import { CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Commons/icon-path.const'
 
 	import vContrast from '../../directives/Contrast/contrast.directive'
 
@@ -214,7 +215,7 @@
 		variant: VARIANT_INPUT.OUTLINED,
 		density: DENSITY.DEFAULT,
 		centerAffix: true,
-		clearIcon: 'mdi:mdi-close-circle-outline'
+		clearIcon: CLOSE_CIRCLE_OUTLINE_ICON
 	})
 	defineEmits<IFieldEmits>()
 
@@ -1120,6 +1121,8 @@
 			padding-inline: var(--origam-field---padding-start) var(--origam-field---padding-end);
 
 			> .origam-icon {
+				// An SVG icon is 1em tall: keep the line box a font icon has (#2098).
+				min-height: 1lh;
 				opacity: 0.7;
 			}
 		}

@@ -22,25 +22,63 @@ export interface IStepperItemProps extends ICommonsComponentProps {
 
 /** Emits fired by `<OrigamStepperItem>` — click on a clickable step. */
 export interface IStepperItemEmits {
+    /*********************************************************
+     * click
+     *
+     * @description
+     * The element was clicked.
+     ********************************************************/
     (e: 'click', index: number): void
+}
+
+/*********************************************************
+ * IStepperItemSlotProps
+ *
+ * @description
+ * Scope of the `prepend` and `append` slots of `<OrigamStepperItem>`.
+ ********************************************************/
+export interface IStepperItemSlotProps {
+    /*********************************************************
+     * index
+     *
+     * @description
+     * Position of the step, starting at 0.
+     ********************************************************/
+    index: number
+    /*********************************************************
+     * status
+     *
+     * @description
+     * State of the step.
+     ********************************************************/
+    status: TStepperItemStatus
 }
 
 /*********************************************************
  * IStepperItemSlots
  *
  * @description
- * Slot signatures for `<OrigamStepperItem>`. Indicator icon, title and
- * subtitle stay derived from props; `prepend` / `append` add rich content
- * around them (a status pill, a counter, an action): `prepend` renders
- * before the indicator, `append` after the label. `<OrigamStepper>` forwards
- * them in `items` mode as `item-prepend` / `item-append` (connectors kept).
+ * Slots of `<OrigamStepperItem>`, adding content around the indicator and
+ * label. `<OrigamStepper>` forwards them as `item-prepend` and
+ * `item-append`.
+ *
+ * @remarks
+ * Indicator icon, title and subtitle stay derived from props. The forwarding
+ * in `items` mode keeps the connectors.
  ********************************************************/
-export interface IStepperItemSlotProps {
-    index: number
-    status: TStepperItemStatus
-}
-
 export interface IStepperItemSlots {
+    /*********************************************************
+     * prepend
+     *
+     * @description
+     * Content before the step indicator.
+     ********************************************************/
     prepend?: (props: IStepperItemSlotProps) => any
+    /*********************************************************
+     * append
+     *
+     * @description
+     * Content after the step label.
+     ********************************************************/
     append?: (props: IStepperItemSlotProps) => any
 }

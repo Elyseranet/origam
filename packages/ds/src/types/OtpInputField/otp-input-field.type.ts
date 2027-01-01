@@ -3,14 +3,26 @@ import OrigamOtpInputField from '../../components/OtpInputField/OrigamOtpInputFi
 
 import { OTP_INPUT_FIELD_TYPE } from '../../enums/OtpInputField/otp-input-field.enum'
 
+/*********************************************************
+ * TOtpInputFieldType
+ *
+ * @description
+ * Input type of the OTP field: text, number or password.
+ ********************************************************/
 export type TOtpInputFieldType = `${OTP_INPUT_FIELD_TYPE}`
 
+/*********************************************************
+ * TOrigamOtpInputField
+ *
+ * @description
+ * Instance type of `<OrigamOtpInputField>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamOtpInputField = InstanceType<typeof OrigamOtpInputField>
 
 /*********************************************************
- * Omitted props (#752)
+ * TOtpInputFieldInputProps
  *
  * @description
- * `direction` and `hideSpinButtons` never had any effect on this component.
+ * Input props accepted by the OTP field.
  ********************************************************/
 export type TOtpInputFieldInputProps = Omit<IInputProps, 'fontFamily' | 'fontWeight' | 'lineHeight' | 'letterSpacing' | 'prependIcon' | 'appendIcon' | 'prependAvatar' | 'appendAvatar' | 'prependAriaLabel' | 'appendAriaLabel' | 'direction' | 'hideSpinButtons'>

@@ -2,9 +2,11 @@
  * trimBlankLines
  *
  * @description
- * Drops the leading and trailing line feeds of a code block given in a slot.
- * Index scan rather than `/\n+$/`, whose backtracking is quadratic on a text
- * holding many line feeds that are not at the end (Sonar S5852, #1388).
+ * Drops the leading and trailing line breaks of a code block given
+ * in a slot.
+ *
+ * @param text Code text.
+ * @returns The text without leading and trailing line breaks.
  ********************************************************/
 export function trimBlankLines (text: string): string {
     let start = 0

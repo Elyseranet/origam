@@ -4,7 +4,6 @@ import { TEXT_TRANSFORM } from '../../enums/Commons/text-transform.enum'
  * TTextTransform
  *
  * @description
- * Mots-cles `text-transform` (none · uppercase · lowercase · capitalize),
- * emis verbatim, sans groupe de tokens.
+ * CSS `text-transform` keyword, emitted as is.
  ********************************************************/
 export type TTextTransform = `${TEXT_TRANSFORM}`

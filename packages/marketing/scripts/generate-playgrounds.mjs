@@ -27,6 +27,7 @@ import path from 'node:path'
 import { execSync } from 'node:child_process'
 
 import { repoRoot } from './extract.mjs'
+import { EMBEDDED_SVG_SUFFIX } from '../src/consts/doc-extract.const.ts'
 import { getDb, closeDb } from './db.ts'
 import { regenerateDbSeedSql } from './dump-sql.mjs'
 import { EXCLUDED_PROPS, SKIP_TYPE_SLUGS, CURATED_TYPE_OPTIONS, PROP_PRIORITY, PROP_LABELS, TEXT_PROPS } from '../src/consts/playground-generator.const.ts'
@@ -199,7 +200,7 @@ function inferControl (rawProp, typeOptionsMap) {
     // The extractor serialises missing defaults as the string 'undefined' — normalise to null.
     const default_value = (prop.default_value == null || prop.default_value === 'undefined')
         ? null
-        : prop.default_value
+        : String(prop.default_value).replace(EMBEDDED_SVG_SUFFIX, '')
 
     if (EXCLUDED_PROPS.has(name)) return null
     if (!type_label || isComplexType(type_label)) return null

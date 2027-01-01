@@ -70,27 +70,19 @@ export interface IDrawerProps extends ITagProps, ICommonsComponentProps, IBorder
      *               Drawer before AppBar → drawer full-height.
      */
     clipped?: boolean | null
-    /**
-     * `attach` — inherited from `IAttachProps`, re-documented here because
-     * `OrigamDrawer`'s DEFAULT target is not `document.body` like the rest
-     * of the Overlay family: it teleports into its `<OrigamLayout>`
-     * ancestor's `.origam-layout__wrapper` (by `id`, via `useLayoutItem`),
-     * or renders inline when no `<OrigamLayout>` ancestor exists (the
-     * "orphan" case).
+    /*****************************************************
+     * attach
      *
-     *   • `null` (default) → keep the layout-wrapper / orphan-inline
-     *               behaviour described above. Declared as the explicit
-     *               `withDefaults` value so Vue's boolean-prop casting —
-     *               which would otherwise force an UNSET `attach` to
-     *               `false` — never overrides it. Same device as `push` /
-     *               `clipped` above.
-     *   • `true`  → render in place, bypassing BOTH the layout teleport
-     *               AND the orphan fallback.
-     *   • `false` → `document.body`, same as the rest of the Overlay
-     *               family — escapes the layout wrapper entirely.
-     *   • a CSS selector `string` / an `Element` → teleport there instead
-     *               of the layout wrapper.
-     */
+     * @description
+     * Where the drawer renders: by default inside the surrounding
+     * `<OrigamLayout>` (or inline without one); `true` renders in place, `false`
+     * in `body`, a selector or element teleports there.
+     *
+     * @remarks
+     * `null` is the explicit `withDefaults` value so Vue's boolean
+     * casting cannot turn an unset `attach` into `false`. `true` also
+     * bypasses the orphan fallback.
+     ****************************************************/
     attach?: boolean | string | Element | null
 }
 
@@ -106,6 +98,13 @@ export interface IDrawerProps extends ITagProps, ICommonsComponentProps, IBorder
  * second time onto the root <nav>.
  */
 export interface IDrawerEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * update:rail
+     *
+     * @description
+     * Fired by expand-on-hover: true when hovered (expand), false when the cursor leaves (collapse back to
+     * rail).
+     ********************************************************/
     (e: 'update:rail', value: boolean): void
 }
 
@@ -113,5 +112,11 @@ export interface IDrawerEmits extends ICommonsComponentEmits {
 export interface IDrawerSlots extends IAdjacentSlots {
     /** Overrides the whole prepend/content/append layout. */
     wrapper?: () => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Main content of the drawer.
+     ****************************************************/
     default?: () => any
 }

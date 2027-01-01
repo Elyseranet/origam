@@ -24,11 +24,48 @@ import type { ITypographyProps } from '../Commons/typography.interface'
 import type { IValidationProps } from '../Commons/validation.interface'
 
 export interface IInputProps extends ICommonsComponentProps, IDensityProps, IPaddingProps, IMarginProps, IRoundedProps, IColorProps, IBgColorProps, IBorderProps, IElevationProps, IDimensionProps, IDirectionProps, IValidationProps, IAdjacentProps, ISizeProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight'> {
+    /*****************************************************
+     * centerAffix
+     *
+     * @description
+     * Vertically centers the prepend and append content (default `true`).
+     ****************************************************/
     centerAffix?: boolean
+    /*****************************************************
+     * hideDetails
+     *
+     * @description
+     * Hides the messages area; `auto` shows it only when there is something to
+     * display.
+     ****************************************************/
     hideDetails?: boolean | string
+    /*****************************************************
+     * hideSpinButtons
+     *
+     * @description
+     * Hides the native spin buttons of number inputs.
+     ****************************************************/
     hideSpinButtons?: boolean
+    /*****************************************************
+     * hint
+     *
+     * @description
+     * Help text shown while the field is focused.
+     ****************************************************/
     hint?: string
+    /*****************************************************
+     * persistentHint
+     *
+     * @description
+     * Shows the hint even without focus.
+     ****************************************************/
     persistentHint?: boolean
+    /*****************************************************
+     * messages
+     *
+     * @description
+     * Messages shown below the field when there is no error or hint.
+     ****************************************************/
     messages?: Array<string> | string
 }
 
@@ -69,7 +106,25 @@ export interface IInputSlots extends IAdjacentSlots {
         isValid: boolean | undefined
         isReadonly: boolean
     }) => any
+    /*****************************************************
+     * messages
+     *
+     * @description
+     * Replaces the messages block; receives `hasMessages` and `messages`.
+     ****************************************************/
     messages?: (data: { hasMessages: boolean, messages: Array<string> | Record<string, string> }) => any
+    /*****************************************************
+     * message
+     *
+     * @description
+     * Renders each message.
+     ****************************************************/
     message?: (message: any) => any
+    /*****************************************************
+     * details
+     *
+     * @description
+     * Extra content in the details area below the field.
+     ****************************************************/
     details?: (props: any) => any
 }

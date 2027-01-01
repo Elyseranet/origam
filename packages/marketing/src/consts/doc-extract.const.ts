@@ -64,3 +64,23 @@ export const COMPOSABLE_FILES_WITHOUT_USE_EXPORT: ReadonlyArray<string> = ['Pass
  * a leading underscore or a `ForTesting` suffix. They get no section on a composable page (#602 #603 #604).
  */
 export const COMPOSABLE_TEST_HOOK = /^_|ForTesting$/
+
+/** Marks an icon default drawn as an embedded SVG path (#2098); the page translates it. */
+export const EMBEDDED_SVG_SUFFIX = ' (embedded SVG)'
+
+/** Icon behind an SVG path written inline in a constant (#2098), by constant and key. */
+export const EMBEDDED_SVG_NAMES: Record<string, Record<string, string>> = {
+    MDI_CORE_ALIASES: {
+        'success': 'mdi-check-circle',
+        'info': 'mdi-information',
+        'warning': 'mdi-alert-circle',
+        'error': 'mdi-close-circle'
+    },
+    EMPTY_STATE_PRESET_CONFIG: {
+        '[EMPTY_STATE_PRESET.NO_DATA]': 'mdi-database-off-outline',
+        '[EMPTY_STATE_PRESET.NO_RESULTS]': 'mdi-magnify-close',
+        '[EMPTY_STATE_PRESET.ERROR]': 'mdi-alert-circle-outline',
+        '[EMPTY_STATE_PRESET.OFFLINE]': 'mdi-wifi-off',
+        '[EMPTY_STATE_PRESET.LOCKED]': 'mdi-lock-outline'
+    }
+}

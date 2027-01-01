@@ -42,6 +42,9 @@ import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
  * comparaison stricte a `true`/`false`. `useAdjacent`, lui, normalise
  * (`!!slots.prepend || …`) et rend de vrais booleens — les deux jumeaux
  * ne se comportent pas pareil sur ce point.
+ *
+ * @param props Inner adjacent props: prepend and append inner icons
+ * or avatars, and `clearable`.
  ********************************************************/
 export function useAdjacentInner (props: IAdjacentInnerProps) {
     const vm = getCurrentInstance('OrigamAdjacentInner')

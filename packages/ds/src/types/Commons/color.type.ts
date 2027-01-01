@@ -20,25 +20,61 @@ import type { IGradient } from '../../interfaces/Commons/gradient.interface'
  */
 export type TColor = string | IGradient | false | null | undefined
 
+/*********************************************************
+ * TXYZ
+ *
+ * @description
+ * Colour in the CIE XYZ space, as `[X, Y, Z]`.
+ ********************************************************/
 export type TXYZ = [number, number, number]
+/*********************************************************
+ * TLAB
+ *
+ * @description
+ * Colour in the CIE Lab space, as `[L, a, b]`.
+ ********************************************************/
 export type TLAB = [number, number, number]
 export type THSVA = { h: number, s: number, v: number, a?: number }
+/*********************************************************
+ * TRGBA
+ *
+ * @description
+ * Colour as red, green, blue and optional alpha.
+ ********************************************************/
 export type TRGBA = { r: number, g: number, b: number, a?: number }
+/*********************************************************
+ * THSLA
+ *
+ * @description
+ * Colour as hue, saturation, lightness and optional alpha.
+ ********************************************************/
 export type THSLA = { h: number, s: number, l: number, a?: number }
+/*********************************************************
+ * THex
+ *
+ * @description
+ * Hexadecimal colour string, typed apart from a plain string.
+ ********************************************************/
 export type THex = string & { __hexBrand: never }
 
+/*********************************************************
+ * TColorType
+ *
+ * @description
+ * Any colour input accepted by the colour utilities: a string, a number or an
+ * HSVA, RGBA or HSLA object.
+ ********************************************************/
 export type TColorType = string | number | THSVA | TRGBA | THSLA
 
-/**
- * Interaction role for state-aware color resolution.
+/*********************************************************
+ * TBgFgRole
  *
- * Used by `useColorEffect` / `useStateEffect` (and their helpers) to pick
- * the right token rung / math-derivation for a given visual state:
+ * @description
+ * Visual state used to resolve a colour: `default`, `hover` or `active`.
  *
- *   • `default`  → resting bgColor (no transformation)
- *   • `hover`    → cascading `var(bgHover, color-mix(bg, black 20%))`
- *   • `active`   → cascading `var(bgActive, color-mix(bg, black 30%))`
- *
- * No `disabled` rung — see `BG_FG_ROLE` (#823).
- */
+ * @remarks
+ * `hover` and `active` use `bgHover` / `bgActive`, falling back to
+ * `color-mix` with black. There is no `disabled` rung, see
+ * `BG_FG_ROLE`.
+ ********************************************************/
 export type TBgFgRole = `${BG_FG_ROLE}`

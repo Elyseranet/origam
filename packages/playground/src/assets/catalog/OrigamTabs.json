@@ -13,6 +13,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -61,6 +62,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -105,6 +107,7 @@
         "vertical"
       ],
       "control": "select",
+      "description": "direction",
       "source": "types"
     },
     {
@@ -121,6 +124,7 @@
         "comfortable"
       ],
       "control": "select",
+      "description": "density",
       "source": "types"
     },
     {
@@ -210,7 +214,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-corner radius — rung 2 (issue #1013)",
+      "description": "roundedStartStart",
       "source": "types"
     },
     {
@@ -225,6 +229,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedStartEnd",
       "source": "types"
     },
     {
@@ -239,6 +244,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndStart",
       "source": "types"
     },
     {
@@ -253,6 +259,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndEnd",
       "source": "types"
     },
     {
@@ -267,6 +274,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -281,6 +289,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "Background colour. In the active state (e.g. the selected button of a toggle), OrigamBtn darkens it.\nTo paint the exact colour, pass a CSS colour to both: `:active=\"{ bgColor, color }\"`. An intent\n(`'primary'`, …) keeps its darker active shade.",
       "source": "types"
     },
     {
@@ -291,6 +300,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -301,6 +311,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -311,6 +322,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "multiple",
       "source": "types"
     },
     {
@@ -322,6 +334,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "mandatory",
       "source": "types"
     },
     {
@@ -332,6 +345,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "max",
       "source": "types"
     },
     {
@@ -343,6 +357,7 @@
       "defaultValue": "origam-tab--active",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "selectedClass",
       "source": "types"
     }
   ],
@@ -350,7 +365,7 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     }
   ],
@@ -359,6 +374,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "ITabsSlotProps",
+      "description": "default",
       "source": "types"
     }
   ],

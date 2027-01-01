@@ -89,8 +89,27 @@ export interface IDataTableGroupHeaderRowProps<T = IDataTableGroup> extends ICom
  *  (`props`) is pre-wired so a custom render can spread it onto any
  *  trigger element and still collapse/expand correctly. */
 export interface IDataTableGroupHeaderRowGroupSlot<T = IDataTableGroup> {
+    /*****************************************************
+     * item
+     *
+     * @description
+     * Group being rendered.
+     ****************************************************/
     item: T
+    /*****************************************************
+     * count
+     *
+     * @description
+     * Number of rows in the group.
+     ****************************************************/
     count: number
+    /*****************************************************
+     * props
+     *
+     * @description
+     * Icon and click handler of the default toggle button, to bind on a custom
+     * trigger.
+     ****************************************************/
     props: {
         icon: TIcon
         onClick: () => void
@@ -100,6 +119,13 @@ export interface IDataTableGroupHeaderRowGroupSlot<T = IDataTableGroup> {
 /** Scope for the `data-table-select` slot — mirrors the group's row-select
  *  checkbox binding (`v-bind="props"` reproduces the default checkbox). */
 export interface IDataTableGroupHeaderRowSelectSlot {
+    /*****************************************************
+     * props
+     *
+     * @description
+     * State and update handler of the default group checkbox, to bind on a
+     * custom one.
+     ****************************************************/
     props: {
         modelValue: boolean
         indeterminate: boolean
@@ -107,8 +133,27 @@ export interface IDataTableGroupHeaderRowSelectSlot {
     }
 }
 
+/*********************************************************
+ * IDataTableGroupHeaderRowSlots
+ *
+ * @description
+ * Slots of `<OrigamDataTableGroupHeaderRow>`: the group toggle and the
+ * select-all checkbox.
+ ********************************************************/
 export interface IDataTableGroupHeaderRowSlots<T = IDataTableGroup> {
+    /*********************************************************
+     * data-table-group
+     *
+     * @description
+     * Replaces the group cell of the group header row.
+     ********************************************************/
     'data-table-group'?: (props: IDataTableGroupHeaderRowGroupSlot<T>) => any
+    /*********************************************************
+     * data-table-select
+     *
+     * @description
+     * Replaces the selection cell of the group header row.
+     ********************************************************/
     'data-table-select'?: (props: IDataTableGroupHeaderRowSelectSlot) => any
 }
 

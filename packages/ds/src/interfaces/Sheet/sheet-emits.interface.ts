@@ -30,12 +30,32 @@ import type { TSheetSnapId } from '../../types/Sheet/sheet.type'
  *   `packages/tests/TU/origam/relay-emits-declaration.spec.ts`.
  */
 export interface ISheetEmits extends IActiveEmits, IHoverEmits {
+    /*********************************************************
+     * update:snap
+     *
+     * @description
+     * Emitted whenever the gesture or snapTo() settles on a new snap-point id ('closed', 'peek', 'half',
+     * 'full' or custom).
+     ********************************************************/
     (e: 'update:snap', id: TSheetSnapId): void
 
+    /*********************************************************
+     * update:open
+     *
+     * @description
+     * Emitted on the closed/non-closed boundary to keep v-model:open consistent when the user dismisses
+     * via swipe.
+     ********************************************************/
     (e: 'update:open', value: boolean): void
 }
 
 /** Slot signatures for `<OrigamSheet>`. */
 export interface ISheetSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content of the sheet.
+     ********************************************************/
     default?: () => any
 }
