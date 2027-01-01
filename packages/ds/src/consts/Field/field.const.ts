@@ -7,25 +7,17 @@ import type { TVariantPresets } from '../../types/Commons/variant-preset.type'
  * FIELD_VARIANT_PRESETS
  *
  * @description
- * #1011, ADR-005 famille C — la part d'un variant de Field qu'une prop de
- * RACINE exprime : fond, ombre, rayon asymetrique. Rang le plus faible de la
- * chaine (site d'appel > theme > PRESET > `withDefaults`). Chaque valeur porte
- * la chaine `var()` de la regle CSS qu'elle remplace.
+ * Background, shadow and radius applied by each `variant` of Field.
+ * A prop passed by you or by a theme wins over the preset.
  *
- * @description
- * ⛔ CONVERSION PARTIELLE PAR CONSTRUCTION. Restent dans `OrigamField.vue`,
- * sous `--variant-*` :
- * - les pattes de l'encoche (`__outline--*`), le label flottant, le
- *   `display: none` de `plain` : des enfants BEM, aucune prop ne les vise ;
- * - `--origam-field---border-width` et `--border-opacity` : ce sont les
- *   planchers que lisent ces pattes. Une prop `border` directionnelle
- *   (`border="top"`) n'ecrit pas de largeur et compte sur eux ; en preset, la
- *   prop explicite les effacerait. L'opacite du trait n'a pas de prop ;
- * - le padding vertical de `solo` / `filled` : il vise `__input`.
- *
- * @description
- * `underlined` et `plain` ne peignent rien sur la racine : la regle de base
- * n'y met ni fond ni ombre, donc rien a annuler.
+ * @remarks
+ * Lowest rank: call site > theme > preset > `withDefaults`. Partial by
+ * construction; `OrigamField.vue` keeps under `--variant-*`: the outline
+ * legs, floating label and `plain`'s `display: none` (BEM children no prop
+ * targets), the border width and opacity (floors those legs read, which a
+ * directional `border` relies on and a preset prop would erase; opacity has
+ * no prop) and the vertical padding of `solo` / `filled` on `__input`.
+ * `underlined` and `plain` paint nothing on the root.
  ********************************************************/
 export const FIELD_VARIANT_PRESETS: TVariantPresets<TVariantInput, IFieldProps> = {
     outlined: {

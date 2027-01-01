@@ -5,6 +5,10 @@ import { ORIGAM_LAYOUT_KEY } from '../../consts/Commons/layout.const'
  * useLayoutMain
  *
  * @description
+ * Returns the main-area rectangle and styles of the nearest layout. Throws when no layout provider
+ * is found.
+ *
+ * @remarks
  * ⛔ RENOMME depuis `useLayout`, qui ECRASAIT le composable natif de Nuxt.
  * Nuxt expose `useLayout` en auto-import (`#app/composables/layout`) ; le nôtre
  * portant le même nom, c'est LE NOTRE QUI GAGNAIT et celui du framework qui
@@ -18,7 +22,6 @@ import { ORIGAM_LAYOUT_KEY } from '../../consts/Commons/layout.const'
  * le composable du framework. Le nom `useLayoutMain` dit ce qu'il fait — il
  * expose la zone MAIN — et s'aligne sur `useLayoutItem`.
  *
- * @description
  * Reads the nearest `ORIGAM_LAYOUT_KEY` injection provided by
  * `useCreateLayout` and exposes its main-area rect/styles.
  * Throws when no layout provider is found in the tree — unlike

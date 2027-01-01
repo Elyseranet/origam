@@ -23,6 +23,12 @@ export interface IToolbarProps extends ITagProps, ICommonsComponentProps, IBorde
     collapse?: boolean
     flat?: boolean
     floating?: boolean
+    /*********************************************************
+     * title
+     *
+     * @description
+     * Title shown in the bar.
+     ********************************************************/
     title?: string
     modelValue?: boolean
 }
@@ -42,6 +48,12 @@ export interface IToolbarProps extends ITagProps, ICommonsComponentProps, IBorde
  ********************************************************/
 export interface IToolbarEmits {}
 
+/*********************************************************
+ * IToolbarSlots
+ *
+ * @description
+ * Slots of `<OrigamToolbar>`; none receives a scope.
+ ********************************************************/
 export interface IToolbarSlots {
     /** Replaces the entire wrapper (prepend + title + content + append). */
     default?: () => any

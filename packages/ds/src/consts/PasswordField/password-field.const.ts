@@ -7,29 +7,56 @@ import type {
 } from '../../types/PasswordField/password-field.type'
 
 /*********************************************************
- * PASSWORD_MIN_LENGTH / PASSWORD_STRONG_LENGTH
+ * PASSWORD_MIN_LENGTH
  *
  * @description
- * Length thresholds of the `computeStrength()` heuristic. `MIN` is also
- * the length the default `min-length` requirement below checks, so the
- * checklist and the strength bar can never drift apart.
+ * Minimum password length counted by the strength score and the
+ * default requirements.
+ *
+ * @remarks
+ * Also the length of the default `min-length` requirement, so the
+ * checklist and the strength bar cannot drift apart.
  ********************************************************/
 export const PASSWORD_MIN_LENGTH = 8
+/*********************************************************
+ * PASSWORD_STRONG_LENGTH
+ *
+ * @description
+ * Password length that counts as strong in the strength score.
+ ********************************************************/
 export const PASSWORD_STRONG_LENGTH = 12
 
 /*********************************************************
- * PASSWORD_PATTERN_DIGIT / PASSWORD_PATTERN_LOWERCASE /
- * PASSWORD_PATTERN_UPPERCASE / PASSWORD_PATTERN_SPECIAL
+ * PASSWORD_PATTERN_DIGIT
  *
  * @description
- * Character-class probes shared by `computeStrength()` and the default
- * requirement checklist. None carries the `g` flag, so the same object
- * is safe to `.test()` repeatedly (a sticky/global regex would carry
- * `lastIndex` between calls).
+ * Tests for a digit in a password.
+ *
+ * @remarks
+ * No `g` flag on any of these patterns: a global or sticky regex
+ * would carry `lastIndex` between `.test()` calls.
  ********************************************************/
 export const PASSWORD_PATTERN_DIGIT = /\d/
+/*********************************************************
+ * PASSWORD_PATTERN_LOWERCASE
+ *
+ * @description
+ * Tests for a lowercase letter in a password.
+ ********************************************************/
 export const PASSWORD_PATTERN_LOWERCASE = /[a-z]/
+/*********************************************************
+ * PASSWORD_PATTERN_UPPERCASE
+ *
+ * @description
+ * Tests for an uppercase letter in a password.
+ ********************************************************/
 export const PASSWORD_PATTERN_UPPERCASE = /[A-Z]/
+/*********************************************************
+ * PASSWORD_PATTERN_SPECIAL
+ *
+ * @description
+ * Tests for a character that is neither a letter nor a digit.
+ ********************************************************/
 export const PASSWORD_PATTERN_SPECIAL = /[^A-Za-z0-9]/
 
 /*********************************************************
@@ -46,10 +73,11 @@ export const PASSWORD_STRENGTH_MAX_SCORE = 4
  * PASSWORD_STRENGTH_LEVEL_BY_SCORE
  *
  * @description
- * Score → colour-tier mapping. Replaces the chain of bare numeric
- * comparisons the heuristic used to carry: the whole 0..4 domain is
- * enumerated here, so an added score rung cannot silently fall through
- * to the wrong tier.
+ * Strength level shown for each password score from 0 to 4.
+ *
+ * @remarks
+ * The whole 0..4 domain is enumerated so a new score cannot silently
+ * fall through to the wrong level.
  ********************************************************/
 export const PASSWORD_STRENGTH_LEVEL_BY_SCORE: Record<TPasswordStrengthScore, TPasswordStrengthLevel> = {
     0: PASSWORD_STRENGTH_LEVEL.WEAK,
@@ -133,7 +161,11 @@ export const DEFAULT_PASSWORD_REQUIREMENTS: IPasswordRequirement[] = [
  ********************************************************/
 
 /*********************************************************
- * Length shown / enforced when `requirements` is on and no `minLength` is given.
+ * DEFAULT_MIN_LENGTH
+ *
+ * @description
+ * Minimum length required when `requirements` is on and no
+ * `minLength` is given.
  ********************************************************/
 export const DEFAULT_MIN_LENGTH = 8
 

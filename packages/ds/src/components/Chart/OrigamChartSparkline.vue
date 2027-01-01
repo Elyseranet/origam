@@ -165,6 +165,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartSparkline
+	 *
+	 * @description
+	 * Compact chart without axes, made to sit inside text, a table cell
+	 * or a card.
+	 ********************************************************/
+
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

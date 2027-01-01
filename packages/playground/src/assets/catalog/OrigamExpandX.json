@@ -18,6 +18,7 @@
         "default"
       ],
       "control": "select",
+      "description": "mode",
       "source": "types"
     },
     {
@@ -28,6 +29,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -39,6 +41,7 @@
       "defaultValue": "origam-transition--expand-x",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "name",
       "source": "types"
     },
     {
@@ -49,6 +52,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "group",
       "source": "types"
     },
     {
@@ -59,6 +63,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "hideOnLeave",
       "source": "types"
     },
     {
@@ -69,6 +74,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "leaveAbsolute",
       "source": "types"
     }
   ],
@@ -78,6 +84,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
+      "description": "default",
       "source": "types"
     }
   ],

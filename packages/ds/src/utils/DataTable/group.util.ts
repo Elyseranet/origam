@@ -55,11 +55,15 @@ export function groupItems<T extends IDataTableGroupableItem> (items: Array<T>, 
     return groups
 }
 
-/**
- * Type guard: is this entry a group (`type: 'group'`) rather than a plain item?
+/*********************************************************
+ * isDataTableGroup
  *
- * @param item entry of a grouped list
- */
+ * @description
+ * Whether an entry of a grouped list is a group rather than an item.
+ *
+ * @param item Entry of a grouped list.
+ * @returns `true` for a group.
+ ********************************************************/
 export function isDataTableGroup<T = any> (item: unknown): item is IDataTableGroup<T> {
     return typeof item === 'object' && item !== null && (item as { type?: unknown }).type === 'group'
 }

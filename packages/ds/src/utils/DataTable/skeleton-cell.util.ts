@@ -6,10 +6,15 @@ import type { IInternalDataTableHeader } from '../../interfaces/DataTable/data-t
  * getSkeletonCellShape
  *
  * @description
- * Which silhouette a placeholder cell draws for `column`. The descriptor
- * has no "type", so the shape is read from what it does carry: the
- * reserved `data-table-select` / `data-table-expand` keys are controls,
- * an `align: 'end'` column holds figures, anything else is text.
+ * Placeholder shape of a table cell: control for select and expand
+ * columns, end-aligned value or text.
+ *
+ * @remarks
+ * The column descriptor has no type, so the shape is read from its
+ * reserved keys and its alignment.
+ *
+ * @param column Column key and alignment.
+ * @returns The cell shape.
  ********************************************************/
 export function getSkeletonCellShape (column: Pick<IInternalDataTableHeader, 'key' | 'align'>): DATATABLE_SKELETON_CELL {
     if (column.key === 'data-table-select' || column.key === 'data-table-expand') return DATATABLE_SKELETON_CELL.CONTROL

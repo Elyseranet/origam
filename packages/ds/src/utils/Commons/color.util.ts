@@ -60,11 +60,11 @@ export function isCssColor (color?: string | null | false): boolean {
  * isChartRawColor
  *
  * @description
- * #1766 — a chart colour that is already a usable CSS value (hex, `rgb()`,
- * `color-mix()`, `oklch()`, `light-dark()`, `var()`, `currentColor`,
- * `transparent`, a gradient) and must NOT be treated as a DS intent name.
- * Shared by the chart families that used to each carry a copy of the same
- * regex, which refused `color-mix()` and fell back to `currentColor`.
+ * Whether a chart color is a ready-to-use CSS value rather than an
+ * intent name.
+ *
+ * @param raw Color or intent name.
+ * @returns `true` for a CSS value.
  ********************************************************/
 export function isChartRawColor (raw: string): boolean {
     return /^(#|rgb|hsl|var|currentColor|transparent|linear-gradient|radial-gradient|conic-gradient)/i.test(raw) || isCssColor(raw)
@@ -100,24 +100,16 @@ export function isParsableColor (color: string): boolean {
  * isCompleteCssColor
  *
  * @description
- * Is complete css color — a strictER sibling of `isCssColor`, meant to
- * gate a COMMIT (a user's typed keystroke reaching the model), not a
- * style-consumption path.
+ * Like `isCssColor`, but a hex value must have 3, 4, 6 or 8 digits.
+ * Use it before committing a typed color.
  *
- * @description
- * `isCssColor`'s hex branch deliberately only checks the `#` prefix
- * (`/^#/`) — a value that fails to paint at the CSS-consumption layer is
- * harmless, so `#f`, `#ff`, `#fffff` (5 digits) all pass it today. That
- * tolerance is wrong for a commit gate: a user mid-typing `#ff00aa`
- * passes through `#f`, `#ff`, `#ff0`… and only a SYNTACTICALLY COMPLETE
- * hex (3, 4, 6 or 8 digits) should actually reach `modelValue` — #859
- * (`OrigamColorPickerField` / `OrigamDatePickerField` direct-typing
- * wiring). Every other category (functional notation, named colors,
- * `var()`) reuses `isCssColor` unchanged — its check is already exact
- * there.
+ * @param color Typed color.
+ * @returns `true` when the color is syntactically complete.
  *
- * @param color …
- * @returns …
+ * @remarks
+ * `isCssColor` only checks the `#` prefix for hex, which is harmless for
+ * styling but wrong for a commit gate: typing `#ff00aa` goes through `#f`,
+ * `#ff`…
  ********************************************************/
 export function isCompleteCssColor (color: string): boolean {
     if (!color) return false
@@ -338,11 +330,10 @@ export function HSLtoHSV (hsl: THSLA): THSVA {
  * RGBtoCSS
  *
  * @description
- * Rg bto css.
+ * Converts an RGB(A) object to a CSS `rgb()` or `rgba()` string.
  *
- * @description
- * @param options …
- * @returns …
+ * @param {r, g, b, a} Red, green and blue channels (0 to 255) and
+ * optional alpha.
  ********************************************************/
 export function RGBtoCSS ({r, g, b, a}: TRGBA): string {
     return a === undefined ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${a})`
@@ -380,11 +371,10 @@ export function toHex (v: number) {
  * RGBtoHex
  *
  * @description
- * Rg bto hex.
+ * Converts an RGB(A) object to a hex color.
  *
- * @description
- * @param options …
- * @returns …
+ * @param {r, g, b, a} Red, green and blue channels (0 to 255) and
+ * optional alpha.
  ********************************************************/
 export function RGBtoHex ({r, g, b, a}: TRGBA): THex {
     return `#${[
@@ -651,11 +641,9 @@ export function XyzToRgb (xyz: TXYZ): TRGBA {
  * RgbtoXyz
  *
  * @description
- * Rgbto xyz.
+ * Converts an sRGB color to the CIE XYZ color space.
  *
- * @description
- * @param options …
- * @returns …
+ * @param {r, g, b} sRGB channels from 0 to 255.
  ********************************************************/
 export function RgbtoXyz ({r, g, b}: TRGBA): TXYZ {
     const xyz: TXYZ = [0, 0, 0]
@@ -872,6 +860,8 @@ export function intentBgExpr (intent: TIntent, role: TBgFgRole): string {
  * the surface around the text, the text itself keeps the WCAG-paired
  * contrast token. `role` is therefore accepted for signature symmetry with
  * `intentBgExpr` and does not branch (there is no `disabled` rung — #823).
+ *
+ * @param _role State role; all roles give the same color.
  ********************************************************/
 export function intentFgExpr (intent: TIntent, _role: TBgFgRole): string {
     const base = intentTokenBase(intent)
@@ -879,21 +869,47 @@ export function intentFgExpr (intent: TIntent, _role: TBgFgRole): string {
 }
 
 /*********************************************************
- * Accent indicator (#1522)
+ * intentIndicatorExpr
  *
  * @description
- * Thin marks take `bg` for every intent but `accent`, which
- * has its own `indicator` role; labels drawn on such a mark
- * take `indicatorFg`, other marks keep their CSS.
+ * Color of a thin data mark for an intent; `accent` uses its darker
+ * indicator color.
+ *
+ * @param intent Intent of the mark.
+ * @returns A CSS color expression.
+ *
+ * @remarks
+ * Every intent but `accent` uses its `bg` token. Labels drawn on an accent
+ * mark take `indicatorFg`.
  ********************************************************/
 export function intentIndicatorExpr (intent: TIntent): string {
     return intent === INTENT.ACCENT ? ACCENT_INDICATOR : intentBgExpr(intent, 'default')
 }
 
+/*********************************************************
+ * indicatorColor
+ *
+ * @description
+ * Replaces `accent` with its indicator color and returns other
+ * values unchanged.
+ *
+ * @param value Color or intent.
+ * @returns The indicator color for `accent`, else the value.
+ ********************************************************/
 export function indicatorColor<T> (value: T): T | string {
     return value === INTENT.ACCENT ? ACCENT_INDICATOR : value
 }
 
+/*********************************************************
+ * indicatorLabelStyle
+ *
+ * @description
+ * Text color style for a label drawn on an accent data mark,
+ * otherwise `undefined`.
+ *
+ * @param markColor Color of the mark carrying the label.
+ * @returns A `fill` style, or `undefined`.
+ ********************************************************/
 export function indicatorLabelStyle (markColor: string | undefined): { fill: string } | undefined {
     return markColor?.includes(ACCENT_INDICATOR) ? { fill: ACCENT_INDICATOR_FG } : undefined
 }
@@ -933,6 +949,9 @@ export function rawBgExprWithState (raw: string, role: TBgFgRole): string {
  * @description
  * Resolve the background a colour prop paints on a surface: the intent's
  * default background token, the raw CSS colour, or `undefined`.
+ *
+ * @param value Intent or CSS color.
+ * @returns The background value, or `undefined`.
  ********************************************************/
 export function surfaceBackgroundFor (value?: string | null): string | undefined {
     if (!value) return undefined
@@ -979,8 +998,14 @@ export function tokenForegroundForIntent (intent: TIntent): string {
  * tonalTokensForIntent
  *
  * @description
- * #1744 — the tonal tokens of an intent (`TONAL_TOKENS`), or `null` for an
- * intent with no `bgSubtle` rung (`secondary`, `neutral`, `ghost`).
+ * Tonal color tokens of an intent, or `null` for `secondary`,
+ * `neutral` and `ghost`.
+ *
+ * @param intent Intent to look up.
+ * @returns Its tonal tokens, or `null`.
+ *
+ * @remarks
+ * Those intents have no `bgSubtle` token.
  ********************************************************/
 export function tonalTokensForIntent (intent: TIntent): ITonalTokens | null {
     return TONAL_TOKENS[intent] ?? null
@@ -1042,6 +1067,12 @@ const _warnedDeprecatedPropKeys = new Set<string>()
  * deprecated prop name where the design system now expects the renamed
  * one. The deprecated prop keeps working (alias) until the removal
  * version.
+ *
+ * @param component Component name shown in the warning.
+ * @param oldProp Deprecated prop name.
+ * @param newProp Replacement prop name.
+ * @param removalVersion Version that removes the old prop.
+ * @returns Nothing; logs the warning once.
  ********************************************************/
 export function warnDeprecatedProp (
     component: string,
@@ -1084,6 +1115,11 @@ const _warnedUnsupportedPropKeys = new Set<string>()
  * but has no effect on this particular component. `reason` should name the
  * mechanism that makes the prop inapplicable (e.g. "binary colour model via
  * bullishColor/bearishColor").
+ *
+ * @param component Component name shown in the warning.
+ * @param prop Prop with no effect.
+ * @param reason Why it has no effect.
+ * @returns Nothing; logs the warning once.
  ********************************************************/
 export function warnUnsupportedProp (
     component: string,

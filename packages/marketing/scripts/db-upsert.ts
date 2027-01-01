@@ -20,6 +20,7 @@ import type { EntityManager } from 'typeorm'
 import { In, IsNull } from 'typeorm'
 
 import { DocEntry, DocExample, DocRelation } from '../src/server/db/entities/index.ts'
+import { borrowDescription } from '../src/utils/jsdoc-borrow.util.ts'
 import { NULL_KEY, ENTRY_SRC, ENTRY_EDIT, CHILD_SPECS, SEED_COLLECTIONS, SRC_COLLECTIONS } from '../src/consts/doc-upsert.const.ts'
 
 const blankCounts = () => ({ created: 0, updated: 0, unchanged: 0, orphaned: 0 })
@@ -90,13 +91,14 @@ function insertPayload (row, cols, entryId) {
  * "I can derive the name and the source file, but the signature in this table
  * is hand-written prose I must not touch".
  */
-async function upsertEntry (manager, entry, mask, srcCols = ENTRY_SRC) {
+async function upsertEntry (manager, entry, mask, srcCols = ENTRY_SRC, borrowed?: Set<string>) {
     const counts = blankCounts()
     const existing = await manager.findOne(DocEntry, { where: { kind: entry.kind, slug: entry.slug } })
 
     if (!existing) {
         const payload = { kind: entry.kind, slug: entry.slug }
         for (const col of [...ENTRY_SRC, ...ENTRY_EDIT]) payload[col] = entry[col] === undefined ? null : entry[col]
+        Object.assign(payload, borrowDescription(payload, entry.jsdoc, borrowed))
         const res = await manager.insert(DocEntry, payload)
         counts.created++
         return { id: res.identifiers[0].id, counts }
@@ -105,6 +107,7 @@ async function upsertEntry (manager, entry, mask, srcCols = ENTRY_SRC) {
     const locked = mask === 'all' && existing.edited_by_user
     const cols = (mask === 'src' || locked) ? srcCols : [...ENTRY_SRC, ...ENTRY_EDIT]
     const patch = diffPatch(entry, existing, cols)
+    Object.assign(patch, borrowDescription(existing, entry.jsdoc, borrowed))
     if (existing.orphaned_at !== null) patch.orphaned_at = null
 
     if (Object.keys(patch).length) {
@@ -121,7 +124,7 @@ async function upsertEntry (manager, entry, mask, srcCols = ENTRY_SRC) {
  * `relTypeScope` (relations only) restricts existing rows to one rel_type so a
  * re-sync that owns only `extends` edges never orphans curated used_by/related.
  */
-async function reconcile (manager, specName, entryId, rows, mask, relTypeScope) {
+async function reconcile (manager, specName, entryId, rows, mask, relTypeScope, borrowed?: Set<string>) {
     const spec = CHILD_SPECS[specName]
     const counts = blankCounts()
     const cols = [...spec.key, ...spec.src, ...spec.edit]
@@ -149,13 +152,15 @@ async function reconcile (manager, specName, entryId, rows, mask, relTypeScope) 
         seen.add(k)
         const ex = existingByKey.get(k)
         if (!ex) {
-            await manager.insert(spec.entity, insertPayload(row, cols, entryId))
+            const payload = insertPayload(row, cols, entryId)
+            await manager.insert(spec.entity, { ...payload, ...borrowDescription(payload, row.jsdoc, borrowed) })
             counts.created++
             continue
         }
         const locked = mask === 'all' && ex.edited_by_user
         const writable = (mask === 'src' || locked) ? spec.src : [...spec.src, ...spec.edit]
         const patch = diffPatch(row, ex, writable)
+        Object.assign(patch, borrowDescription(ex, row.jsdoc, borrowed))
         if (spec.orphan && ex.orphaned_at !== null) patch.orphaned_at = null
         if (Object.keys(patch).length) {
             await manager.update(spec.entity, { id: ex.id }, patch)
@@ -263,13 +268,15 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
     examples?: boolean
     consumers?: boolean
     symbols?: boolean
+    /** Fingerprints of the texts borrowed from the JSDoc; without it, no description is filled (#1687). */
+    borrowed?: Set<string>
 } = {}) {
     const total = blankCounts()
-    const { id, counts } = await upsertEntry(manager, record.entry, 'src', opts.entryCols ?? ENTRY_SRC)
+    const { id, counts } = await upsertEntry(manager, record.entry, 'src', opts.entryCols ?? ENTRY_SRC, opts.borrowed)
     bump(total, counts)
     if (opts.examples) bump(total, await replaceExamples(manager, id, record.examples ?? []))
     for (const name of opts.collections ?? SRC_COLLECTIONS) {
-        bump(total, await reconcile(manager, name, id, record[name] ?? [], 'src'))
+        bump(total, await reconcile(manager, name, id, record[name] ?? [], 'src', undefined, opts.borrowed))
     }
     if (opts.relations ?? true) {
         const extendsRels = (record.relations ?? []).filter(r => r.rel_type === 'extends')

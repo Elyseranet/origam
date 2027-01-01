@@ -24,24 +24,22 @@ import type {
 } from '../../types/Sheet/sheet.type'
 
 export interface ISheetProps extends ITagProps, ICommonsComponentProps, IPaddingProps, IMarginProps, IColorProps, IBgColorProps, IBorderProps, IRoundedProps, IElevationProps, IDimensionProps, ILocationProps, IPositionProps, IActiveProps, IHoverProps {
-    /**
-     * Edge the sheet is anchored to. Drives the bottom-swipe gesture
-     * (only `'bottom'` activates the touch-drag handle today; the other
-     * sides reserve the prop for future "side-sheet" patterns).
+    /*********************************************************
+     * side
      *
-     * Defaults to `undefined` so existing consumers (Picker, Dialog,
-     * ColorPickerField, PasswordField) keep their pre-Phase-3 layout.
-     */
+     * @description
+     * Edge the sheet is anchored to. The swipe gesture and drag handle only
+     * exist with `'bottom'`.
+     ********************************************************/
     side?: TDirectionBoth
 
-    /**
-     * Enable the mobile-style swipe-to-expand / swipe-to-dismiss
-     * gesture. When true (and `side === 'bottom'`), the component
-     * renders a drag handle and binds `useSheetSwipe`.
+    /*********************************************************
+     * swipeable
      *
-     * False by default — every existing consumer of `OrigamSheet`
-     * (notably `OrigamDialog`) inherits a no-op gesture layer.
-     */
+     * @description
+     * Enables swipe to expand or dismiss, with a drag handle, when `side` is
+     * `'bottom'`.
+     ********************************************************/
     swipeable?: boolean
 
     /**

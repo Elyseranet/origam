@@ -5,7 +5,7 @@ import type { ITypographyProps } from '../../interfaces/Commons/typography.inter
 
 import { useTypography } from '../Commons/typography.composable'
 
-/**
+/*********************************************************
  * Applies the shared `ITypographyProps` surface to a chart's header (title and subtitle) in
  * one go, through CSS variables bound on the chart root.
  *
@@ -26,7 +26,10 @@ import { useTypography } from '../Commons/typography.composable'
  * // in a chart component:
  * const { headerTypographyStyles } = useChartHeaderTypography(props)
  * // template root: :style="[rootStyles, …, headerTypographyStyles]"
- */
+ *
+ * @param props Typography props applied to the chart title and
+ * subtitle.
+ ********************************************************/
 export function useChartHeaderTypography (props: ITypographyProps) {
     const { typographyStyles: titleTypographyStyles } = useTypography(props, 'chart__title')
     const { typographyStyles: subtitleTypographyStyles } = useTypography(props, 'chart__subtitle')

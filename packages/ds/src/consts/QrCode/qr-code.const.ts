@@ -41,15 +41,26 @@ export const QR_CODE_DEFAULT_LOGO_SIZE = 0.2
 export const QR_CODE_DEFAULT_LOGO_PADDING = 6
 
 /*********************************************************
- * QR_CODE_DEFAULT_FOREGROUND / QR_CODE_DEFAULT_BACKGROUND
+ * QR_CODE_DEFAULT_FOREGROUND
  *
  * @description
- * Default module / quiet-zone paint. `currentColor` lets the matrix
- * inherit the surrounding text colour (so it follows the theme without
- * a token lookup), and a transparent quiet zone lets the host surface
- * show through instead of punching a white rectangle into a dark theme.
+ * Default module color of a QR code: `currentColor`, the surrounding
+ * text color.
+ *
+ * @remarks
+ * Follows the theme without a token lookup.
  ********************************************************/
 export const QR_CODE_DEFAULT_FOREGROUND = 'currentColor'
+/*********************************************************
+ * QR_CODE_DEFAULT_BACKGROUND
+ *
+ * @description
+ * Default background of a QR code: transparent, so the surface
+ * behind shows through.
+ *
+ * @remarks
+ * Avoids a white rectangle on a dark theme.
+ ********************************************************/
 export const QR_CODE_DEFAULT_BACKGROUND = 'transparent'
 
 /*********************************************************
@@ -65,13 +76,13 @@ export const QR_CODE_DEFAULT_CORNER_RADIUS = 0
  * QR_CODE_DEFAULT_LOGO_BACKGROUND
  *
  * @description
- * Backdrop painted behind a logo overlay when neither `logo.background`
- * nor a solid `background` is supplied. Scanners need an opaque plate
- * under the overlay to keep the surrounding modules readable, so this
- * one cannot be a theme token: the value is embedded verbatim in the
- * generated SVG string, where `var(--origam-…)` would resolve against
- * whatever host the markup lands in — including none at all when the
- * SVG is exported or downloaded.
+ * Plate painted behind a QR code logo when neither `logo.background`
+ * nor a solid `background` is given.
+ *
+ * @remarks
+ * Scanners need an opaque plate under the logo. It cannot be a theme token:
+ * it is embedded verbatim in the SVG string, where a `var()` would resolve
+ * against the host, or nothing once exported.
  ********************************************************/
 export const QR_CODE_DEFAULT_LOGO_BACKGROUND = '#ffffff'
 

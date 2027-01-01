@@ -6,6 +6,10 @@ import { NUMBER_FIELD_DEFAULT_HOLD_DELAY, NUMBER_FIELD_DEFAULT_HOLD_REPEAT } fro
  * useHold
  *
  * @description
+ * Press-and-hold repetition: one step at once, then repeated steps. `holdRepeat` and `holdDelay` accept
+ * a number, a ref or a getter, and are read when a hold starts.
+ *
+ * @remarks
  * `holdRepeat` / `holdDelay` accept `MaybeRefOrGetter<number>` (a plain
  * number still works) and are read via `toValue()` inside `holdStart` —
  * at the moment a NEW hold sequence begins — rather than once when

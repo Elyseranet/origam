@@ -16,6 +16,10 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  * useStateFlag
  *
  * @description
+ * Drives the `hover`, `active` or `focus` state of a component. Its prop can be absent (the state is
+ * toggled by the component), `true` (forced on) or an object of overrides applied while it is on.
+ *
+ * @remarks
  * `useHover` and `useActive` were the same algorithm written twice: 33 of
  * their 49 lines were byte-identical once the domain word was normalised,
  * and their config types (`IHoverState` / `IActiveState`) were already both
@@ -24,7 +28,6 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  * the third copy of the same pattern and is folded in too (#542): `focus`
  * is called with `source: 'focused'` (the legacy prop) and emits `{name}--focused`.
  *
- * @description
  * `props.{state}` (or `props[source]` when `source` is set) accepts three
  * shapes. `undefined` / `false` → `isOn` is driven by `set()` / `unset()` /
  * `toggle()` (pointer events or click, depending on what the component
@@ -35,7 +38,6 @@ import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.u
  * bare `true` case), `config` is the object itself — consumed by
  * `useStateEffect` to swap effective values per axis.
  *
- * @description
  * ⛔ BUG FIX carried over from this merge (was hover-only): `set()` /
  * `unset()` / `toggle()` now all gate on whether the current value is a
  * config object, and if so flip a local `internalToggle` ref INSTEAD of

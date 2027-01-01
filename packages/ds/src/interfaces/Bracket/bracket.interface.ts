@@ -116,8 +116,26 @@ export interface IBracketProps extends ICommonsComponentProps, ITagProps, IDensi
  *  competitor across every round (single-elim tree, both double-elim
  *  trees, or the round-robin matrix). */
 export interface IBracketEmits {
+    /*********************************************************
+     * match-click
+     *
+     * @description
+     * A match was clicked.
+     ********************************************************/
     (e: 'match-click', match: IBracketMatch, round: IBracketRound, domEvent: MouseEvent): void
+    /*********************************************************
+     * winner-click
+     *
+     * @description
+     * The winner of a match was clicked.
+     ********************************************************/
     (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
+    /*********************************************************
+     * competitor-click
+     *
+     * @description
+     * A competitor was clicked.
+     ********************************************************/
     (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
 }
 
@@ -125,7 +143,19 @@ export interface IBracketEmits {
  *  match cards (single/double-elimination only; round-robin has no
  *  connectors). Overriding it replaces the default `<path>` render. */
 export interface IBracketConnectorSlot {
+    /*********************************************************
+     * from
+     *
+     * @description
+     * Start point of the connector path.
+     ********************************************************/
     from: TBracketConnectorPath['from']
+    /*********************************************************
+     * to
+     *
+     * @description
+     * End point of the connector path.
+     ********************************************************/
     to: TBracketConnectorPath['to']
 }
 
@@ -135,8 +165,32 @@ export interface IBracketConnectorSlot {
  *  exist here so a consumer can override deeply-nested match/competitor
  *  rendering without dropping down to the round component directly. */
 export interface IBracketSlots {
+    /*********************************************************
+     * connector
+     *
+     * @description
+     * Replaces a connector between two matches.
+     ********************************************************/
     connector?: (props: IBracketConnectorSlot) => any
+    /*********************************************************
+     * round-title
+     *
+     * @description
+     * Replaces a round title.
+     ********************************************************/
     'round-title'?: (props: IBracketRoundTitleSlot) => any
+    /*********************************************************
+     * match
+     *
+     * @description
+     * Replaces one match.
+     ********************************************************/
     match?: (props: IBracketRoundMatchSlot) => any
+    /*********************************************************
+     * competitor
+     *
+     * @description
+     * Replaces one competitor row.
+     ********************************************************/
     competitor?: (props: IBracketMatchCompetitorSlot) => any
 }

@@ -24,7 +24,20 @@ import type {
 export interface IChipGroupProps extends ICommonsComponentProps, ITagProps, IGroupProps, IColorProps, IBgColorProps, IMarginProps, IPaddingProps, IBorderProps, IRoundedProps, ISlideGroupProps {
     filter?: boolean
     valueComparator?: (a: any, b: any) => boolean
+    /*********************************************************
+     * active
+     *
+     * @description
+     * Colours and other surface overrides applied to a chip while it is selected or
+     * pressed.
+     ********************************************************/
     active?: IActiveState
+    /*********************************************************
+     * hover
+     *
+     * @description
+     * Colours and other surface overrides applied to a chip on hover.
+     ********************************************************/
     hover?: IHoverState
 }
 
@@ -34,5 +47,12 @@ export interface IChipGroupEmits extends ICommonsComponentEmits {}
 /** Slot signatures for `<OrigamChipGroup>`. `selected` is bound
  *  unwrapped (template auto-unref of `IGroupProvide.selected`). */
 export interface IChipGroupSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * The chips of the group. Receives the selected ids and the `isSelected`,
+     * `select`, `next` and `prev` functions.
+     ********************************************************/
     default?: (data: { selected: Readonly<Array<number>> } & Pick<IGroupProvide, 'isSelected' | 'select' | 'next' | 'prev'>) => any
 }

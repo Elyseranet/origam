@@ -136,6 +136,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartWordCloud
+	 *
+	 * @description
+	 * Word cloud where each word is sized by its value and placed along
+	 * a spiral.
+	 ********************************************************/
+
 	import { INTENT } from '../../enums/Commons/intent.enum'
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {

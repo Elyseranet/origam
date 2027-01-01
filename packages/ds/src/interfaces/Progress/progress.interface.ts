@@ -17,10 +17,22 @@ export interface IProgressProps extends IProgressLinearProps, IProgressCircularP
     type?: TProgressType
 }
 
+/*********************************************************
+ * IProgressEmits
+ *
+ * @description
+ * Events of `<OrigamProgress>`.
+ ********************************************************/
 export interface IProgressEmits {}
 
 /** Slot signatures for `<OrigamProgress>`. */
 export interface IProgressSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Custom content of the progress indicator.
+     ********************************************************/
     default?: () => any
 }
 

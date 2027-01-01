@@ -82,5 +82,11 @@ export interface IDefaultProviderEmits {}
  * transparent (no rendered chrome), so `default` carries the subtree.
  */
 export interface IDefaultProviderSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content that receives the provided defaults.
+     ********************************************************/
     default(): unknown
 }

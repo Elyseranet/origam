@@ -238,6 +238,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartVariwide
+	 *
+	 * @description
+	 * Column chart where the width of each column carries a second
+	 * value.
+	 ********************************************************/
+
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

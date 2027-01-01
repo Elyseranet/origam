@@ -16,5 +16,11 @@ export interface IWindowItemEmits extends IGroupEmits {}
 
 /** Slot signatures for `<OrigamWindowItem>`. */
 export interface IWindowItemSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content of the slide.
+     ********************************************************/
     default?: () => any
 }

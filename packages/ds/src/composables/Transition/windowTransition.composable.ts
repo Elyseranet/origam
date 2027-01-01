@@ -26,6 +26,8 @@ import { useTransition } from './transition.composable'
  * // parent window is injected it also pins the container height during the swap.
  * const { name, tag, transitionProps } = useWindowTransition(props)
  * ```
+ *
+ * @param props Transition props.
  ********************************************************/
 export function useWindowTransition (props: ITransitionProps) {
 

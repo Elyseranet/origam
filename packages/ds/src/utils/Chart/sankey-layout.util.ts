@@ -33,6 +33,16 @@ function pushToGroup<K, V> (map: Map<K, Array<V>>, key: K, item: V): void {
     else map.set(key, [ item ])
 }
 
+/*********************************************************
+ * sumSankeyFlows
+ *
+ * @description
+ * Total incoming and outgoing flow of each node of a Sankey chart.
+ *
+ * @param data Links of the chart.
+ * @param names Node names to initialise.
+ * @returns Incoming and outgoing totals by node.
+ ********************************************************/
 export function sumSankeyFlows (
     data: ReadonlyArray<Pick<IChartSankeyDatum, 'from' | 'to' | 'value'>>,
     names: Iterable<string>
@@ -53,6 +63,15 @@ export function sumSankeyFlows (
     return { incomingSum, outgoingSum }
 }
 
+/*********************************************************
+ * groupSankeyColumns
+ *
+ * @description
+ * Groups the Sankey node names by column index.
+ *
+ * @param columns Column index of each node.
+ * @returns Node names by column index.
+ ********************************************************/
 export function groupSankeyColumns (columns: Map<string, number>): Map<number, Array<string>> {
     const byColumn = new Map<number, Array<string>>()
 
@@ -63,6 +82,18 @@ export function groupSankeyColumns (columns: Map<string, number>): Map<number, A
     return byColumn
 }
 
+/*********************************************************
+ * orderSankeyColumns
+ *
+ * @description
+ * Reorders the nodes of each Sankey column, in place, according to
+ * the position of their neighbours.
+ *
+ * @param byColumn Node names by column, reordered in place.
+ * @param edges Links between the nodes.
+ * @param nodeNames All node names.
+ * @returns Nothing; `byColumn` is modified.
+ ********************************************************/
 export function orderSankeyColumns (
     byColumn: Map<number, Array<string>>,
     edges: ReadonlyArray<{ from: string, to: string }>,
@@ -126,6 +157,19 @@ export function orderSankeyColumns (
     }
 }
 
+/*********************************************************
+ * sankeyNodeHeight
+ *
+ * @description
+ * Height of a Sankey node, proportional to its share of the column
+ * total; equal shares when the total is zero.
+ *
+ * @param value Value of the node.
+ * @param columnTotal Total value of its column.
+ * @param availableHeight Height shared by the column.
+ * @param nodeCount Number of nodes in the column.
+ * @returns The node height.
+ ********************************************************/
 export function sankeyNodeHeight (value: number, columnTotal: number, availableHeight: number, nodeCount: number): number {
     return columnTotal > 0 ? (value / columnTotal) * availableHeight : availableHeight / nodeCount
 }
@@ -134,6 +178,19 @@ function bandHeight (value: number, total: number, nodeHeight: number): number {
     return total > 0 ? (value / total) * nodeHeight : 0
 }
 
+/*********************************************************
+ * buildSankeyLinkSpecs
+ *
+ * @description
+ * Builds the drawing data of each Sankey link: band heights at both
+ * ends and color, defaulting to the source node color.
+ *
+ * @param data Links with their source, target and value.
+ * @param nodeMap Laid-out nodes by name.
+ * @param sums Incoming and outgoing totals of each node.
+ * @param resolveColor Turns a link color into CSS.
+ * @returns One spec per link whose two nodes exist.
+ ********************************************************/
 export function buildSankeyLinkSpecs (
     data: ReadonlyArray<IChartSankeyDatum>,
     nodeMap: Map<string, IChartSankeyNode>,
@@ -168,6 +225,18 @@ export function buildSankeyLinkSpecs (
     return specs
 }
 
+/*********************************************************
+ * stackSankeyBands
+ *
+ * @description
+ * Stacks the link bands along their source or target node and
+ * returns the top and height of each.
+ *
+ * @param specs Link specs to stack.
+ * @param nodeMap Laid-out nodes by name.
+ * @param side Whether to stack on the source or the target nodes.
+ * @returns Top and band height of each link, by index.
+ ********************************************************/
 export function stackSankeyBands (
     specs: ReadonlyArray<TChartSankeyLinkSpec>,
     nodeMap: Map<string, IChartSankeyNode>,
@@ -198,6 +267,19 @@ export function stackSankeyBands (
     return offsets
 }
 
+/*********************************************************
+ * sankeyRibbonPath
+ *
+ * @description
+ * SVG path of the curved ribbon joining a source band to a target
+ * band.
+ *
+ * @param x0 Horizontal position of the source end.
+ * @param x1 Horizontal position of the target end.
+ * @param source Top and height of the band at the source.
+ * @param target Top and height of the band at the target.
+ * @returns The SVG path data.
+ ********************************************************/
 export function sankeyRibbonPath (
     x0: number,
     x1: number,

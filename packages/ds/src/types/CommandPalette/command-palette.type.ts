@@ -1,6 +1,12 @@
 import type { ICommand } from '../../interfaces/CommandPalette/command.interface'
 import OrigamCommandPalette from '../../components/CommandPalette/OrigamCommandPalette.vue'
 
+/*********************************************************
+ * TOrigamCommandPalette
+ *
+ * @description
+ * Instance type of `<OrigamCommandPalette>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamCommandPalette = InstanceType<typeof OrigamCommandPalette>
 
 /**
@@ -10,13 +16,19 @@ export type TOrigamCommandPalette = InstanceType<typeof OrigamCommandPalette>
 export type TCommandPaletteHotkeyCombination = ReadonlyArray<string>
 
 /*********************************************************
- * Filter de OrigamCommandPalette (#1184)
+ * TCommandPaletteFilterFn
  *
  * @description
- * `TCommandPaletteFilterFn` : reçoit les commandes et la requête brute (non trimée), renvoie les commandes à afficher, dans l'ordre d'affichage.
- * @description
- * `TCommandPaletteFilter` (prop `filter`) : `true` = fuzzy match intégré (filtre par sous-séquence + tri par score), `false` = `commands` affichées telles quelles et dans l'ordre fourni, fonction = son résultat est affiché dans son ordre.
+ * Custom filter of the command palette: receives the commands and the raw
+ * query, returns the commands to show, in display order.
  ********************************************************/
 export type TCommandPaletteFilterFn = (commands: ReadonlyArray<ICommand>, query: string) => ReadonlyArray<ICommand>
 
+/*********************************************************
+ * TCommandPaletteFilter
+ *
+ * @description
+ * Value of the `filter` prop: `true` for the built-in fuzzy match, `false` to
+ * show `commands` as provided, or your own filter function.
+ ********************************************************/
 export type TCommandPaletteFilter = boolean | TCommandPaletteFilterFn

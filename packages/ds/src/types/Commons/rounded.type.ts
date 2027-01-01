@@ -14,15 +14,15 @@ import { ROUNDED, ROUNDED_TOKEN } from '../../enums/Commons/rounded.enum'
  */
 export type TRounded = `${ROUNDED}` | `${ROUNDED_TOKEN}`
 
-/**
- * Standalone name for the token-rung half of `TRounded` — the
- * abbreviated `none | xs | sm | md | lg | xl | full` vocabulary.
+/*********************************************************
+ * TRoundedToken
  *
- * Beyond radius, this abbreviated vocabulary is also the DS's generic
- * "how big is this thing" naming convention (mirrors `TDirection`'s
- * role for axis words): other component-scoped size scales that use
- * the same abbreviations — not the same CSS property, just the same
- * string vocabulary — derive their subset from this type instead of
- * redeclaring the strings (e.g. `TGridGapSize`, `TEmptyStateSize`).
- */
+ * @description
+ * Radius token step, from `none` to `full`. Other size scales of the DS reuse
+ * part of these names.
+ *
+ * @remarks
+ * Size scales using these abbreviations (`TGridGapSize`, `TEmptyStateSize`)
+ * derive from this type instead of redeclaring the strings.
+ ********************************************************/
 export type TRoundedToken = `${ROUNDED_TOKEN}`

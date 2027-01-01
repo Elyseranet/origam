@@ -8,6 +8,13 @@
  * speedometer instead of a closed ring.
  ********************************************************/
 export const CHART_GAUGE_DEFAULT_START_ANGLE = -Math.PI * 3 / 4
+/*********************************************************
+ * CHART_GAUGE_DEFAULT_END_ANGLE
+ *
+ * @description
+ * Default end angle of the gauge arc, in radians. With the default
+ * start angle it gives a 270 degree sweep, open at the bottom.
+ ********************************************************/
 export const CHART_GAUGE_DEFAULT_END_ANGLE = Math.PI * 3 / 4
 
 /*********************************************************

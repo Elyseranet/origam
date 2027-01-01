@@ -75,6 +75,8 @@ function resolveBackdropBlur (value: TBackdropBlur | null | undefined): TResolve
  * today thicken the BACKGROUND COLOUR when blur is unavailable, which is
  * a `bgColor` decision belonging to whoever writes the preset, not to
  * this composable.
+ *
+ * @param props Backdrop props, or a ref of the blur value.
  ********************************************************/
 export function useBackdrop (props: IBackdropProps | Ref<TBackdropBlur | undefined>) {
     const resolved = computed<TResolvedBackdrop | null>(() => {

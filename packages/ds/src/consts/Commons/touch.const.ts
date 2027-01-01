@@ -20,22 +20,24 @@ export const TOUCH_EDGE_ZONE_PX = 25
 export const TOUCH_DRAG_THRESHOLD_PX = 3
 
 /*********************************************************
- * TOUCH_FLING_VELOCITY_X / TOUCH_FLING_VELOCITY_Y
+ * TOUCH_FLING_VELOCITY_X
  *
  * @description
- * Fling velocity above which `touchend` settles the element by gesture
- * DIRECTION rather than by how far it was dragged.
+ * Horizontal swipe speed above which releasing opens or closes
+ * according to the swipe direction.
  *
- * @description
- * The two axes do not share a value: this is the behaviour as
- * implemented, extracted verbatim, not a re-tuning.
- *
- * @description
- * `TOUCH_FLING_VELOCITY_Y` is the vertical twin of
- * `TOUCH_FLING_VELOCITY_X`.
+ * @remarks
+ * The two axes deliberately do not share a value.
  ********************************************************/
 export const TOUCH_FLING_VELOCITY_X = 400
 
+/*********************************************************
+ * TOUCH_FLING_VELOCITY_Y
+ *
+ * @description
+ * Vertical swipe speed above which releasing opens or closes
+ * according to the swipe direction.
+ ********************************************************/
 export const TOUCH_FLING_VELOCITY_Y = 3
 
 /*********************************************************

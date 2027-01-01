@@ -36,5 +36,11 @@ export interface IAppEmits {}
 
 /** Slot signatures for `<OrigamApp>`. */
 export interface IAppSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content of the application.
+     ********************************************************/
     default?: () => any
 }

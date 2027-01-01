@@ -12,6 +12,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamTranslateBottom
+	 *
+	 * @description
+	 * Transition that slides content in from and out to the bottom of
+	 * the screen.
+	 ********************************************************/
+
 	import { useCssTransition } from '../../composables/Transition/cssTransition.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 

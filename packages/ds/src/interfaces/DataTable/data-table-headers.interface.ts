@@ -40,20 +40,36 @@ export interface IDataTableHeadersSlotProps {
  * IDataTableHeadersSlots
  *
  * @description
- * Signatures de slots pour `<OrigamDataTableHeaders>`. `mobile` rend a la
- * place de `default` des que `useDisplay` bascule en disposition mobile ;
- * `loader` — la ligne d'indicateur de tri en cours — ne porte aucune portee.
+ * Slots of `<OrigamDataTableHeaders>`. `header.{key}` customises one
+ * column's header cell.
  *
- * @description
- * ⛔ La famille indexee `header.{cle}` porte le contenu d'un `<th>` pilote
- * par une colonne, et n'est rendue NULLE PART dans ce composant : elle est
- * relayee telle quelle a `<OrigamDataTableHeadersCell>`, qui la relaie a son
- * tour a `<OrigamDataTableHeaderCell>` — le seul maillon qui possede un
- * `<slot name="header.{cle}">`.
+ * @remarks
+ * `header.{key}` is rendered nowhere in this component: it is relayed to
+ * `OrigamDataTableHeadersCell`, then to `OrigamDataTableHeaderCell`, which
+ * owns the `<slot>`. `loader` has no scope.
  ********************************************************/
 export interface IDataTableHeadersSlots {
+    /*****************************************************
+     * mobile
+     *
+     * @description
+     * Replaces `default` when the headers switch to the mobile layout.
+     ****************************************************/
     mobile?: (props: IDataTableHeadersSlotProps) => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the header rows; receives the columns and the sort and selection
+     * helpers.
+     ****************************************************/
     default?: (props: IDataTableHeadersSlotProps) => any
+    /*****************************************************
+     * loader
+     *
+     * @description
+     * Replaces the loading indicator row of the header.
+     ****************************************************/
     loader?: () => any
     [key: `header.${string}`]: ((props: IDataTableHeaderCellColumnSlot) => any) | undefined
 }

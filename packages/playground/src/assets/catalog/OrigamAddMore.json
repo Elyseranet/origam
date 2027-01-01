@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -23,6 +24,7 @@
       "defaultValue": 0,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "min",
       "source": "types"
     },
     {
@@ -33,6 +35,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "max",
       "source": "types"
     },
     {
@@ -43,6 +46,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "addLabel",
       "source": "types"
     },
     {
@@ -53,6 +57,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "removeLabel",
       "source": "types"
     },
     {
@@ -63,6 +68,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "itemLabel",
       "source": "types"
     },
     {
@@ -73,6 +79,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "itemFactory",
       "source": "types"
     },
     {
@@ -83,6 +90,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -122,6 +130,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -132,6 +141,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "readonly",
       "source": "types"
     }
   ],
@@ -148,18 +158,21 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "{ index: number; item: unknown; remove: () => void; update: (value: unknown) => void; disabled: boolean; readonly: boolean; }",
+      "description": "default",
       "source": "types"
     },
     {
       "name": "actions",
       "label": "actions",
       "slotPropsType": "{ add: () => void; canAdd: boolean; }",
+      "description": "actions",
       "source": "types"
     },
     {
       "name": "item-actions",
       "label": "item-actions",
       "slotPropsType": "{ index: number; remove: () => void; canRemove: boolean; }",
+      "description": "item-actions",
       "source": "types"
     }
   ],

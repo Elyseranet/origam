@@ -310,6 +310,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -335,6 +336,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -375,6 +377,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -509,6 +512,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingInlineEnd",
       "source": "types"
     },
     {
@@ -523,6 +527,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockStart",
       "source": "types"
     },
     {
@@ -537,6 +542,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "paddingBlockEnd",
       "source": "types"
     },
     {
@@ -671,6 +677,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginInlineEnd",
       "source": "types"
     },
     {
@@ -685,6 +692,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockStart",
       "source": "types"
     },
     {
@@ -699,6 +707,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "marginBlockEnd",
       "source": "types"
     },
     {
@@ -714,6 +723,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "border",
       "source": "types"
     },
     {
@@ -728,6 +738,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderTop",
       "source": "types"
     },
     {
@@ -742,6 +753,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeft",
       "source": "types"
     },
     {
@@ -756,6 +768,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottom",
       "source": "types"
     },
     {
@@ -770,6 +783,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRight",
       "source": "types"
     },
     {
@@ -784,7 +798,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the block-start + block-end edges (top +\nbottom in the default horizontal-tb writing mode). Resolves to the\nnative CSS `border-block-{width,style,color}` properties — same\nvalue grammar as `borderTop` / `borderRight` / `borderBottom` /\n`borderLeft` (boolean opt-in, bare width number, or a free-form\n`\"width style color\"` string). Precedence: beats the global `border`\nshorthand for the edges it targets, but a physical `borderTop` /\n`borderBottom` still wins over it for that specific edge — see\n`useBorder` JSDoc for the full precedence table.",
+      "description": "borderBlock",
       "source": "types"
     },
     {
@@ -799,7 +813,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical-axis shorthand for the inline-start + inline-end edges (left\n+ right in LTR). Same grammar and precedence rules as `borderBlock`,\nmapped onto `border-inline-{width,style,color}`.",
+      "description": "borderInline",
       "source": "types"
     },
     {
@@ -870,6 +884,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderColor",
       "source": "types"
     },
     {
@@ -880,6 +895,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderStyle",
       "source": "types"
     },
     {
@@ -894,7 +910,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Per-side color override (issue #215). Additive: absent by default,\nno behaviour change for existing consumers.\n\nPrecedence (specific > global): `borderTopColor` wins over any\ncolor implied by `borderTop` (e.g. `borderTop=\"2px dashed red\"`),\nwhich itself wins over the global `borderColor` / `border` shorthand\nfor the top side. See `useBorder` JSDoc for the full precedence\ntable.\n\nAccepts a {@link TColor} (semantic intent, raw CSS color, or falsy\nto opt out) — same input family as `color` / `bgColor`. Gradients\nare NOT supported on border colors (CSS `border-color` has no\ngradient form) and are silently ignored.",
+      "description": "borderTopColor",
       "source": "types"
     },
     {
@@ -909,6 +925,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderRightColor",
       "source": "types"
     },
     {
@@ -923,6 +940,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderBottomColor",
       "source": "types"
     },
     {
@@ -937,6 +955,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "borderLeftColor",
       "source": "types"
     },
     {
@@ -1014,6 +1033,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "align",
       "source": "types"
     },
     {
@@ -1031,6 +1051,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignSm",
       "source": "types"
     },
     {
@@ -1048,6 +1069,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignMd",
       "source": "types"
     },
     {
@@ -1065,6 +1087,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignLg",
       "source": "types"
     },
     {
@@ -1082,6 +1105,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignXl",
       "source": "types"
     },
     {
@@ -1099,6 +1123,7 @@
         "stretch"
       ],
       "control": "select",
+      "description": "alignXxl",
       "source": "types"
     }
   ],

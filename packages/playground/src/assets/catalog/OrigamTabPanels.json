@@ -13,6 +13,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -48,6 +49,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -92,6 +94,7 @@
         "vertical"
       ],
       "control": "select",
+      "description": "direction",
       "source": "types"
     },
     {
@@ -102,6 +105,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -112,6 +116,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -122,6 +127,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "multiple",
       "source": "types"
     },
     {
@@ -133,6 +139,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "mandatory",
       "source": "types"
     },
     {
@@ -143,6 +150,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
+      "description": "max",
       "source": "types"
     },
     {
@@ -154,6 +162,7 @@
       "defaultValue": "origam-tab-panel--active",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "selectedClass",
       "source": "types"
     }
   ],
@@ -170,6 +179,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "ITabPanelsSlotProps",
+      "description": "default",
       "source": "types"
     }
   ],

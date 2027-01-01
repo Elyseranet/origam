@@ -50,9 +50,15 @@ export const PREDEFINED_ROUNDED: Array<TRounded> = [
     ROUNDED.SHAPED_INVERT
 ]
 
-/**
+/*********************************************************
+ * PREDIFINED_ROUNDED
+ *
+ * @description
+ * Deprecated misspelling of `PREDEFINED_ROUNDED`, kept as an alias
+ * until a future major version.
+ *
  * @deprecated Misspelling of `PREDEFINED_ROUNDED`. Kept as an alias for
  * backward compatibility and slated for removal in a future major. Use
  * `PREDEFINED_ROUNDED`.
- */
+ ********************************************************/
 export const PREDIFINED_ROUNDED = PREDEFINED_ROUNDED

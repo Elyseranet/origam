@@ -33,6 +33,11 @@ import { useResizeObserver } from '../Commons/resizeObserver.composable'
  * // (height / width) the height follows the width.
  * const { resizeRef, width, height } = useChartSize({ width: 300, height: 180 }, { aspectRatio: 0.6 })
  * ```
+ *
+ * @param fallback Width and height used until the drawing surface is
+ * measured.
+ * @param options `aspectRatio` (height / width) keeps the drawing
+ * area at that ratio.
  ********************************************************/
 export function useChartSize (fallback: { width: number, height: number }, options: { aspectRatio?: number } = {}) {
     const { resizeRef, contentRect } = useResizeObserver<SVGSVGElement>()

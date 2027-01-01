@@ -66,13 +66,12 @@ function findDescriptorInForwardedRefs (refs: Ref[], key: string) {
     return undefined
 }
 
-/**
- * Forward refs.
+/*********************************************************
+ * Exposes the members of child component refs on the given object.
  *
- * @param target …
- * @param refs   …
- * @returns …
- */
+ * @param refs Component refs whose members are exposed on the
+ * target.
+ ********************************************************/
 export function forwardRefs<T extends Record<string, unknown>, U extends Ref<HTMLElement | Omit<ComponentPublicInstance, '$emit' | '$slots'> | undefined>[]> (
     target: T,
     ...refs: U

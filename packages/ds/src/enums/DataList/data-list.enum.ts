@@ -1,14 +1,15 @@
-/**
- * Layout mode of `<OrigamDataList>`.
+/*********************************************************
+ * DATA_LIST_MODE
  *
- * - `AVATAR` (default, back-compat) — the historical `<dl>` layout where
- *   each item stacks a `<dt>` (title) above one or more `<dd>` rows
- *   (text). The naming reflects the most common usage: a `prependAvatar`
- *   per title, with a stack of labels below.
+ * @description
+ * Layout of `<OrigamDataList>`: `avatar` (default) stacks a title above its
+ * text rows, `kv` is a table with the key on the left and the value on the
+ * right.
  *
- * - `KV` — the PDF-aligned key/value table where each row renders a key
- *   on the left (muted) and a value on the right.
- */
+ * @remarks
+ * `avatar` is the `<dl>` layout (`<dt>` title, `<dd>` rows), default for
+ * backwards compatibility.
+ ********************************************************/
 export enum DATA_LIST_MODE {
     AVATAR = 'avatar',
     KV = 'kv'

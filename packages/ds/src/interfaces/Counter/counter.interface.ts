@@ -25,6 +25,12 @@ export interface ICounterProps extends ICommonsComponentProps, ITagProps, IPaddi
  *  (`withDefaults`) so it's always defined at runtime; `max` has no
  *  default and stays optional. */
 export interface ICounterSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Replaces the counter text. Receives the formatted `counter`, `value` and `max`.
+     ********************************************************/
     default?: (data: { counter: string, max?: string | number, value: string | number }) => any
 }
 

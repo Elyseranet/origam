@@ -8,17 +8,21 @@ import type {
  * IActionVariantProps
  *
  * @description
- * Mixin props for ACTION-style surfaces (Btn, BtnGroup, BtnToggle…) — the
- * `VARIANT` enum taxonomy (`text/flat/elevated/tonal/outlined/plain/ghost`).
+ * Variant prop of action surfaces such as buttons: `text`, `flat`, `elevated`,
+ * `tonal`, `outlined`, `plain` or `ghost`.
  *
- * @description
- * Split from the former single `IVariantProps` (#1050 / ADR-005 follow-up):
- * that mixin's union accepted BOTH this family's 7 values AND the input
- * family's 5, so every one of the 14 consumers silently accepted 3-5 values
- * it never implements (`underlined`/`filled`/`solo` here). Each family now
- * only names the vocabulary it actually renders.
+ * @remarks
+ * Kept apart from the input family on purpose: a single union let
+ * every consumer accept values it never renders.
  ********************************************************/
 export interface IActionVariantProps {
+    /*********************************************************
+     * variant
+     *
+     * @description
+     * Visual style: `text`, `flat`, `elevated`, `tonal`, `outlined`, `plain` or
+     * `ghost`.
+     ********************************************************/
     variant?: TVariant | TAnyString
 }
 
@@ -26,13 +30,14 @@ export interface IActionVariantProps {
  * IInputVariantProps
  *
  * @description
- * Mixin props for INPUT-style surfaces (Field and its descendants,
- * ConfirmWrapper) — the `VARIANT_INPUT` enum taxonomy
- * (`underlined/filled/solo/outlined/plain`).
- *
- * @description
- * See `IActionVariantProps` above for why this was split out.
+ * Variant prop of fields: `underlined`, `filled`, `solo`, `outlined` or `plain`.
  ********************************************************/
 export interface IInputVariantProps {
+    /*********************************************************
+     * variant
+     *
+     * @description
+     * Field style: `underlined`, `filled`, `solo`, `outlined` or `plain`.
+     ********************************************************/
     variant?: TVariantInput
 }

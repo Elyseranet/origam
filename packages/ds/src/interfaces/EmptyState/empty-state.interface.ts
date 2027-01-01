@@ -23,7 +23,19 @@ import type { TIntent } from '../../types/Commons/intent.type'
  * in the future without touching the type.
  */
 export interface IEmptyStatePresetConfig {
+    /*********************************************************
+     * icon
+     *
+     * @description
+     * Icon of the preset.
+     ********************************************************/
     icon: TIcon
+    /*********************************************************
+     * intent
+     *
+     * @description
+     * Intent color of the preset.
+     ********************************************************/
     intent: TIntent
 }
 

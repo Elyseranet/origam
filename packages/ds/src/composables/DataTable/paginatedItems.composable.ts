@@ -31,6 +31,9 @@ import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
  * // current instance each time the visible slice changes.
  * const { paginatedItems } = usePaginatedItems({ items: flatItems, startIndex, stopIndex, itemsPerPage })
  * ```
+ *
+ * @param options Refs of the items, start and stop indexes and items
+ * per page.
  ********************************************************/
 export function usePaginatedItems<T> (options: {
     items: Ref<readonly (T | IDataTableGroup<T>)[]>

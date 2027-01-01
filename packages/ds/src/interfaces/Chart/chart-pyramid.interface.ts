@@ -23,10 +23,12 @@ export interface IChartPyramidProps extends IChartBaseProps {
      * widest at bottom. Default `'funnel'`.
      */
     type?: TChartPyramidKind
-    /**
-     * Gap between consecutive trapezoid slices, in SVG pixels.
-     * Default `4`.
-     */
+    /*********************************************************
+     * sliceGap
+     *
+     * @description
+     * Gap between consecutive slices, in SVG pixels. Default `0`.
+     ********************************************************/
     sliceGap?: number
     /**
      * Whether to render the category name + value inside each slice
@@ -54,11 +56,13 @@ export type IChartPyramidEmits = IChartBaseEmits
 
 /** Slot signatures exposed by `<OrigamChartPyramid>`. */
 export interface IChartPyramidSlots extends IChartBaseSlots {
-    /**
-     * Replace the label rendered on / beside each slice.
-     * Receives the category name, raw value, formatted value, and
-     * the resolved slice colour.
-     */
+    /*********************************************************
+     * slice-label
+     *
+     * @description
+     * Replaces the label of each slice. Receives its category, value, formatted value,
+     * colour, index and visibility.
+     ********************************************************/
     'slice-label'?: (bindings: {
         category: string
         value: number

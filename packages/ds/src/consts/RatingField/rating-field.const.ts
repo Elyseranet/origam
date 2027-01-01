@@ -4,23 +4,15 @@ import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
  * RATING_FIELD_MUTATING_KEYS
  *
  * @description
- * Keys whose NATIVE default action changes the selection of a radio group.
- * Measured in Chromium on a bare `<input type="radio">` group, no JS at all:
- * `ArrowRight` / `ArrowDown` move focus AND check the next radio (wrapping),
- * `ArrowLeft` / `ArrowUp` do the same backwards, `Space` checks the focused
- * radio when it is not already checked, and `Home` / `End` / `Enter` are
- * no-ops.
+ * Keys that would change the value of a rating field, blocked when
+ * it is `readonly` so it stays focusable.
  *
- * @description
- * All of the above are cancelable from a `keydown` listener — verified: with
- * `preventDefault()` on every `Arrow*`, focus and `:checked` both stayed put.
- * That is what lets `readonly` keep the group REACHABLE (focus visible,
- * announced) while staying inert, instead of dropping it out of the tab order.
- *
- * @description
- * ⚠️ `Space` is `' '` in `KeyboardEvent.key`, NOT `'Space'` — that spelling is
- * `KeyboardEvent.code`. `KEYBOARD_VALUES.SPACE` carries the `code` form and
- * would never match here; `KEYBOARD_VALUES.EMPTY` is the `key` one.
+ * @remarks
+ * Natively, arrows move and check the next radio and Space checks the
+ * focused one (Home, End and Enter do nothing); `preventDefault()` on
+ * `keydown` cancels it while keeping the group in the tab order. Use
+ * `KEYBOARD_VALUES.EMPTY` (`' '`, the `key` value), not `SPACE` (`'Space'`,
+ * the `code` value), which would never match.
  ********************************************************/
 export const RATING_FIELD_MUTATING_KEYS: string[] = [
     KEYBOARD_VALUES.UP,
@@ -33,18 +25,24 @@ export const RATING_FIELD_MUTATING_KEYS: string[] = [
 ]
 
 /*********************************************************
- * RATING_FIELD_ENABLED_RADIO_SELECTOR / RATING_FIELD_ROOT_SELECTOR
+ * RATING_FIELD_ENABLED_RADIO_SELECTOR
  *
  * @description
- * The radios a keyboard user can actually reach inside the group. `:disabled`
- * radios are excluded by the browser from both the tab order and the arrow
- * cycle, so `Home` / `End` must skip them too.
+ * Selects the enabled radios of a rating field, the ones keyboard
+ * navigation can reach.
  *
- * @description
- * The root BEM block, used to walk up from a focused radio to its group.
+ * @remarks
+ * The browser excludes disabled radios from tab order and arrow cycle, so
+ * `Home` / `End` must skip them too.
  ********************************************************/
 export const RATING_FIELD_ENABLED_RADIO_SELECTOR = 'input[type="radio"]:not(:disabled)'
 
+/*********************************************************
+ * RATING_FIELD_ROOT_SELECTOR
+ *
+ * @description
+ * Selects the root element of a rating field.
+ ********************************************************/
 export const RATING_FIELD_ROOT_SELECTOR = '.origam-rating-field'
 
 /*********************************************************

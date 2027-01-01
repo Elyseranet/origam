@@ -23,10 +23,22 @@ export interface IKbdProps extends ICommonsComponentProps, IColorProps, IBgColor
     variant?: TKbdVariant | TAnyString
 }
 
+/*********************************************************
+ * IKbdEmits
+ *
+ * @description
+ * `<OrigamKbd>` emits no events.
+ ********************************************************/
 export interface IKbdEmits {}
 
 /** Slot signatures for `<OrigamKbd>`. The default slot wins over both
  *  the `combination` and `text` props. */
 export interface IKbdSlots {
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Key label; replaces `combination` and `text`.
+     ****************************************************/
     default?: () => any
 }

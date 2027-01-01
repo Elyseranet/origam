@@ -22,6 +22,9 @@ import { focusableChildren } from '../../utils/Commons/commons.util'
  * Call BEFORE `scope` leaves the DOM. A keyboard user's focus goes to the
  * first control of `next`, else back where it was before entering; a
  * pointer user's is only blurred, so the countdown is not held for ever.
+ *
+ * @param pause Pauses the dismiss countdown.
+ * @param resume Resumes the dismiss countdown.
  ********************************************************/
 export function useSnackbarHold (pause: () => void, resume: () => void) {
     const isHeld = shallowRef(false)

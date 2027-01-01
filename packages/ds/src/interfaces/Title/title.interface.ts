@@ -19,6 +19,12 @@ export interface ITitleProps extends ITagProps, ICommonsComponentProps, IColorPr
 /** Slot signatures for `<OrigamTitle>`. The `default` slot wins over
  *  the `text` prop. */
 export interface ITitleSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Replaces the `text` prop.
+     ********************************************************/
     default?: () => any
 }
 

@@ -29,6 +29,9 @@ import { transformDataTableItems } from '../../utils/DataTable/items.util'
  * // props.items turned into IDataTableItem rows (key, index, columns, raw).
  * const { items } = useDataTableItems(props, columns)
  * ```
+ *
+ * @param props Table props providing `items` and how to read them.
+ * @param columns Columns, used to extract one value per column.
  ********************************************************/
 export function useDataTableItems (props: IDataTableItemsProps, columns: Ref<Array<IInternalDataTableHeader>>) {
     const items = computed(() => transformDataTableItems(props, props.items, columns.value))

@@ -16,9 +16,7 @@ type TEventListenerOptions = MaybeRefOrGetter<AddEventListenerOptions | undefine
  * useEventListener (surcharge sans cible — `window` implicite)
  *
  * @description
- * Forme courte : sans premier argument cible, attache sur `window` (ou
- * ne fait rien en SSR, ou `window` n'existe pas). Voir la banniere de
- * l'implementation ci-dessous pour le comportement complet.
+ * Short form: without a target as first argument, listens on `window`, and does nothing during SSR.
  ********************************************************/
 export function useEventListener (
     events: TEventListenerEvents,

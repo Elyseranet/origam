@@ -10,6 +10,8 @@ import { convertToUnit } from '../../utils/Commons/commons.util'
  * @description
  * Inline style of a `__content` wrapper from `contentDisplay` / `contentGap`.
  * `undefined` when neither is set, so the token defaults stay in charge.
+ *
+ * @param props Props carrying `contentDisplay` and `contentGap`.
  ********************************************************/
 export function useContent (props: IContentProps) {
     const contentStyles = computed(() => {

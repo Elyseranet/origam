@@ -63,12 +63,20 @@ export function parseJsDocBlock (raw: string): IJsDocBlock {
     const untagged: string[] = []
     const descriptions: string[][] = []
     const examples: IJsDocExample[] = []
+    const params: Record<string, string> = {}
+    let returns = ''
     let current: { tag: string, lines: string[] } | null = null
     let inFence = false
 
     const close = () => {
         if (!current) return
         if (current.tag === 'description') descriptions.push(current.lines)
+        else if (current.tag === 'returns') returns = toProse(current.lines)
+        else if (current.tag === 'param') {
+            // `@param {Type} [name=x] - text`: only the name and the text are kept.
+            const param = /^(?:\{[^}]*\}\s*)?\[?([\w$.]+)[^\s\]]*\]?\s*(?:[-–—]\s+)?([\s\S]*)$/.exec(toProse(current.lines))
+            if (param?.[2]) params[param[1]!] = param[2]
+        }
         else if (current.tag === 'example') { const ex = toExample(current.lines); if (ex) examples.push(ex) }
         current = null
     }
@@ -94,7 +102,7 @@ export function parseJsDocBlock (raw: string): IJsDocBlock {
         if (prose.length && /^[A-Za-z_$][\w$]*$/.test(prose[0].trim())) prose.shift()
         description = toProse(prose)
     }
-    return { description, examples }
+    return { description, examples, params, returns }
 }
 
 /** The hero blurb of a catalogue entry: the first paragraph of the description (a list or a code fence never opens it). */

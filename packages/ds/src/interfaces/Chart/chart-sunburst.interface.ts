@@ -94,10 +94,13 @@ export type IChartSunburstEmits = IChartBaseEmits
 
 /** Slot signatures exposed by `<OrigamChartSunburst>`. */
 export interface IChartSunburstSlots extends IChartBaseSlots {
-    /**
-     * Replace the default tooltip body. Receives the hovered node plus
-     * derived helpers.
-     */
+    /*********************************************************
+     * tooltip
+     *
+     * @description
+     * Replaces the tooltip body. Receives the hovered point, series, category, node
+     * and its path.
+     ********************************************************/
     tooltip?: (bindings: {
         point: IChartPoint | null
         series: IChartSeries | null

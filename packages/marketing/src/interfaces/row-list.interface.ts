@@ -30,6 +30,8 @@ export interface IRowListProps extends ICommonsComponentProps {
    * d'un enum ou d'une constante n'ont que leur libellé, les cacher viderait la page.
    */
   foldUndocumented?: boolean
+  /** Une ligne sans description reste vide : la liste porte des données, pas une API (`REFERENCE_DATA_SYMBOLS`). */
+  silentUndocumented?: boolean
 }
 
 export interface IRowListEmits extends ICommonsComponentEmits {

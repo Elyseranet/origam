@@ -21,11 +21,15 @@ import type {
 export interface ITimelineItemProps extends ICommonsComponentProps, IColorProps, IDensityProps, ISizeProps {
     title?: string
     subtitle?: string
-    /**
-     * Body text rendered under the title. Falls back to the `#body` slot
-     * when one is provided; when neither is set the body element is not
-     * rendered at all.
-     */
+    /*********************************************************
+     * description
+     *
+     * @description
+     * Body text under the title, replaced by the `#body` slot when provided.
+     *
+     * @remarks
+     * With neither, the body element is not rendered.
+     ********************************************************/
     description?: string
     icon?: TIcon
     intent?: TIntent
@@ -43,9 +47,21 @@ export interface ITimelineItemProps extends ICommonsComponentProps, IColorProps,
 
 /** Slot signatures for `<OrigamTimelineItem>`. */
 export interface ITimelineItemSlots {
+    /*********************************************************
+     * dot
+     *
+     * @description
+     * Replaces the content of the dot.
+     ********************************************************/
     dot?: () => any
     /** Overrides the whole title/subtitle header + body block. */
     default?: () => any
+    /*********************************************************
+     * body
+     *
+     * @description
+     * Replaces the `description` text.
+     ********************************************************/
     body?: () => any
 }
 

@@ -19,6 +19,9 @@ import type { IScrollStrategyData, IScrollStrategyProps } from '../../interfaces
  * root was rendered (open on mount) runs once it is. Each run keeps its own
  * scope handle across the `await` and runs the strategy inside it, or its
  * `onScopeDispose` never fires and nothing is released.
+ *
+ * @param props Scroll strategy props of the floating component.
+ * @param data Active state and elements the strategy works on.
  ********************************************************/
 export function useScrollStrategies (
     props: IScrollStrategyProps,

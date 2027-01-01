@@ -136,6 +136,7 @@
           <row-list
             :items="displayDoc?.values ?? []"
             row-prefix="const-value"
+            :silent-undocumented="REFERENCE_DATA_SYMBOLS.includes(constName)"
             data-cy="const-values-list"
           />
         </catalog-band>
@@ -215,6 +216,7 @@
 </template>
 
 <script setup lang="ts">
+import { REFERENCE_DATA_SYMBOLS } from '~/consts/reference-row.const'
 import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { useT } from '~/composables/useT'

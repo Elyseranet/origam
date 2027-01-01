@@ -50,6 +50,11 @@ import type { TAnyString } from '../../types/Commons/commons.type'
  *   // template:
  *   //   <div v-if="supportsContainer">…CSS path…</div>
  *   //   <div v-else>…JS fallback path…</div>
+ *
+ * @param feature Feature name known to `useCssSupport`, or a raw
+ * `CSS.supports` query.
+ * @param options `defaultValue` is returned before mount; `false` by
+ * default.
  ********************************************************/
 export function useCssSupportClient (
     feature: TCssFeatureName | TAnyString,

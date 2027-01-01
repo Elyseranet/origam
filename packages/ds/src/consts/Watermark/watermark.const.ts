@@ -24,23 +24,28 @@ export const WATERMARK_DEFAULT_Z_INDEX = 1
 export const WATERMARK_DEFAULT_POINTER_EVENTS: 'none' | 'auto' = 'none'
 
 /*********************************************************
- * WATERMARK_MIN_FONT_SIZE_PX / WATERMARK_MIN_IMAGE_SIZE_PX
+ * WATERMARK_MIN_FONT_SIZE_PX
  *
  * @description
- * Floors applied when building the repeating pattern tile.
+ * Smallest font size used to build the watermark pattern, so the
+ * tile never has zero size.
  *
- * @description
- * `MIN_FONT_SIZE_PX` guards the tile geometry: `gap + fontSize` must
- * stay strictly positive, otherwise a `fontSize: 0` collapses the tile
- * to `gap × gap` and, with `gap: 0` too, to a zero-sized SVG the
- * browser refuses to paint.
- *
- * @description
- * `MIN_IMAGE_SIZE_PX` is the smallest an image glyph is drawn at — a
- * logo scaled down to a text-sized box is unreadable, so an image
- * watermark never renders below this even when `fontSize` is lower.
+ * @remarks
+ * `gap + fontSize` must stay strictly positive: `fontSize: 0`
+ * collapses the tile to `gap × gap`, and with `gap: 0` to a
+ * zero-sized SVG the browser refuses to paint.
  ********************************************************/
 export const WATERMARK_MIN_FONT_SIZE_PX = 1
+/*********************************************************
+ * WATERMARK_MIN_IMAGE_SIZE_PX
+ *
+ * @description
+ * Smallest size an image watermark is drawn at.
+ *
+ * @remarks
+ * A logo scaled down to a text-sized box is unreadable, hence the
+ * floor even when `fontSize` is lower.
+ ********************************************************/
 export const WATERMARK_MIN_IMAGE_SIZE_PX = 16
 
 /*********************************************************

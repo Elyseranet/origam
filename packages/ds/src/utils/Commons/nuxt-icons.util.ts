@@ -5,9 +5,11 @@ import type { IOrigamNuxtRuntimeConfig } from '../../interfaces/Commons/nuxt-mod
  * nuxtIconsOptions
  *
  * @description
- * The `createOrigam()` options derived from the module's `icons` setting (#1228). Shared by both Nuxt plugins so SSR and hydration use the SAME aliases.
- * @description
- * Returns `{}` when no icons are configured, so `createIcons()` keeps its defaults.
+ * `createOrigam()` options built from the Nuxt module `icons`
+ * setting.
+ *
+ * @param config Module runtime config.
+ * @returns Options with `icons`, or an empty object.
  ********************************************************/
 export function nuxtIconsOptions (config: Pick<IOrigamNuxtRuntimeConfig, 'icons'>): Pick<IOrigamOptions, 'icons'> {
     return config.icons ? { icons: config.icons } : {}

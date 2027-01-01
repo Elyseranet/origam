@@ -70,6 +70,9 @@ const LEGACY_SIZE_TO_UTILITY: Readonly<Record<string, string>> = {
  * @description
  * `typography = false` (#1538) : un conteneur (Dialog) dont `size` ne pilote
  * que la largeur n'emet pas `origam--text-*` — la typo reste celle du theme.
+ *
+ * @param typography Also add the matching text size utility class;
+ * `true` by default.
  ********************************************************/
 export function useSize (props: ISizeProps, name = getCurrentInstanceName(), typography = true) {
     const sizeClasses = computed(() => {

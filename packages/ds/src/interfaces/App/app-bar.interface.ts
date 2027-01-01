@@ -36,23 +36,50 @@ export interface IAppBarEmits extends ICommonsComponentEmits {}
  * IAppBarSlots
  *
  * @description
- * Signatures des slots de `<OrigamAppBar>`. Tous sont RELAYES a
- * `<origam-toolbar>`, sauf `img` qui est rendu par l'AppBar elle-meme dans
- * la zone `prepend`.
- *
- * @description
- * ⛔ `title` etait documente et expose par la story (« Slots - Title »)
- * sans etre declare ici, et le template ne transmettait aucun
- * `<template #title>` : le contenu du slot etait perdu, jamais rendu. Le
- * Toolbar declare pourtant bien ce slot (`IToolbarSlots.title`) — il ne
- * manquait que le relais. Comme sur le Toolbar, le slot l'emporte sur la
- * prop `title`.
+ * Slots of `<OrigamAppBar>`. All are passed to `<origam-toolbar>`, except `img`, which
+ * the app bar renders in the `prepend` area.
  ********************************************************/
 export interface IAppBarSlots {
+    /*********************************************************
+     * append
+     *
+     * @description
+     * Content at the end of the bar.
+     ********************************************************/
     append?: () => any
+    /*********************************************************
+     * prepend
+     *
+     * @description
+     * Content at the start of the bar.
+     ********************************************************/
     prepend?: () => any
+    /*********************************************************
+     * img
+     *
+     * @description
+     * Replaces the image built from the `image` prop.
+     ********************************************************/
     img?: () => any
+    /*********************************************************
+     * title
+     *
+     * @description
+     * Replaces the `title` prop.
+     ********************************************************/
     title?: () => any
+    /*********************************************************
+     * content
+     *
+     * @description
+     * Replaces the content area of the toolbar.
+     ********************************************************/
     content?: () => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Free content of the bar.
+     ********************************************************/
     default?: () => any
 }

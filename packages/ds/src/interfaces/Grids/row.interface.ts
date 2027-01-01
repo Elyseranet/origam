@@ -41,6 +41,18 @@ export interface IRowProps extends ICommonsComponentProps, ITagProps, IPaddingPr
     direction?: TFlexDirection
 }
 
+/*********************************************************
+ * IRowEmits
+ *
+ * @description
+ * `<OrigamRow>` emits no events.
+ ********************************************************/
 export interface IRowEmits {}
 
+/*********************************************************
+ * IRowSlots
+ *
+ * @description
+ * Slots of `<OrigamRow>`: the default slot holds the columns.
+ ********************************************************/
 export interface IRowSlots extends ICommonsComponentSlots {}

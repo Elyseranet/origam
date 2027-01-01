@@ -4,34 +4,27 @@ import type { ICommonsComponentProps } from '../Commons/commons.interface'
  * IAudioWaveformProps
  *
  * @description
- * Props for `<OrigamAudioWaveform>` — the peak bars painted behind an
- * audio scrubber.
+ * Props of `<OrigamAudioWaveform>`, the decorative peak bars painted behind the audio
+ * scrubber.
  *
- * @description
- * Extracted from `OrigamSliderField` on 2026-09-02 (remarque utilisateur,
- * ligne L169 du classeur d'inspection). It was the ONLY markup the
- * component's second HTML branch owned that the first did not, and it is
- * audio-specific by nature: a form slider has no waveform. Keeping it
- * inside `OrigamSliderField` was what forced that component to carry two
- * whole template branches instead of one.
- *
- * @description
- * The component is deliberately dumb: it owns no audio state, reads no
- * media element, and does not know what a "current time" is. It draws
- * bars and colours them against a percentage its parent computes.
- *
- * @description
- * `peaks` — peak amplitudes, each expected in `[0..1]`. Values outside
- * that range are clamped and non-finite values become `0`: a waveform is
- * decorative and must never throw on malformed input. An empty array
- * renders nothing at all, leaving no empty `<svg>` in the DOM.
- *
- * @description
- * `progress` — playback position as a percentage in `[0..100]`, default
- * `0`. Bars at or before it are painted `--active`, the rest
- * `--inactive`.
+ * @remarks
+ * It owns no audio state and reads no media element: the parent computes
+ * `progress`. Decorative, so it must never throw on malformed input.
  ********************************************************/
 export interface IAudioWaveformProps extends ICommonsComponentProps {
+    /*********************************************************
+     * peaks
+     *
+     * @description
+     * Peak amplitudes between 0 and 1. Values outside the range are clamped, invalid
+     * ones count as 0, and an empty array renders nothing.
+     ********************************************************/
     peaks?: readonly number[]
+    /*********************************************************
+     * progress
+     *
+     * @description
+     * Playback position in percent: bars up to it are drawn as active. Default `0`.
+     ********************************************************/
     progress?: number
 }

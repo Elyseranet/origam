@@ -8,6 +8,12 @@ export interface IVirtualScrollItemProps extends ICommonsComponentProps {
  *  is forwarded to the parent virtual scroller so it can update its
  *  intrinsic-size cache. */
 export interface IVirtualScrollItemEmits {
+    /*********************************************************
+     * update:height
+     *
+     * @description
+     * Emitted when the textarea height changes in autoGrow mode.
+     ********************************************************/
     (e: 'update:height', value: number): void
 }
 

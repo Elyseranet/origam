@@ -1,20 +1,12 @@
-/**
- * `elevation` prop accepted by every component that consumes
- * `useElevation` (`src/composables/Commons/elevation.composable.ts`).
+/*********************************************************
+ * TElevation
  *
- * Three shapes are supported:
- *   - An origam-native shadow rung name — `'none' | 'xs' | 'sm' | 'md' |
- *     'lg' | 'xl' | '2xl' | '3xl'` — resolves to `var(--origam-shadow---{rung})`.
- *   - A Material-style numeric elevation (`0..24`, as a `number` or a
- *     numeric `string`) — bucketised onto the origam shadow ladder.
- *   - A free-form custom `box-shadow` value (`var(...)`, `calc(...)`,
- *     a literal shadow list like `'0 4px 12px rgba(0,0,0,.24)'`, multiple
- *     comma-separated layers, `inset`, …) — emitted verbatim as
- *     `box-shadow: <value>`. Mirrors the `TRounded` custom-string escape
- *     hatch (`isCustomBorderRadius` in `rounded.util.ts`).
+ * @description
+ * Value of the `elevation` prop: a shadow step (`none`, `xs` to `3xl`), a
+ * number from 0 to 24 mapped onto those steps, or any CSS `box-shadow` value.
  *
- * The type stays a loose `number | string` union on purpose — the three
- * shapes above are disambiguated at runtime by `useElevation`, not by the
- * type system (same approach as `TRounded` for free-form radii).
- */
+ * @remarks
+ * A loose `number | string` on purpose: `useElevation` tells the three
+ * shapes apart at runtime.
+ ********************************************************/
 export type TElevation = number | string

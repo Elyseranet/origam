@@ -12,6 +12,13 @@ export interface IColorPickerEditProps extends ICommonsComponentProps {
     disabled?: boolean
     mode?: TColorModes
     modes?: Array<TColorModes>
+    /*********************************************************
+     * ariaLabel
+     *
+     * @description
+     * Accessible name of the button that switches the colour format. Defaults to a
+     * localised label.
+     ********************************************************/
     ariaLabel?: string
 }
 
@@ -19,4 +26,10 @@ export interface IColorPickerEditProps extends ICommonsComponentProps {
  *  flips between the active mode. */
 export interface IColorPickerEditEmits extends IColorHsvEmits, IColorModeEmits {}
 
+/*********************************************************
+ * IColorPickerEditSlots
+ *
+ * @description
+ * `<OrigamColorPickerEdit>` has no slot.
+ ********************************************************/
 export interface IColorPickerEditSlots {}

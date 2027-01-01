@@ -16,6 +16,14 @@
   lang="ts"
   setup
 >
+  /*********************************************************
+   * OrigamItemGroupItem
+   *
+   * @description
+   * Selectable item of an ItemGroup, exposing its selection state to
+   * its slot.
+   ********************************************************/
+
   import { computed, StyleValue } from 'vue'
 
   import { useGroupItem } from '../../composables/Commons/groupItem.composable'

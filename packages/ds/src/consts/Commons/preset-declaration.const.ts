@@ -2,13 +2,16 @@
  * PRESET_DECLARATION_PROPS
  *
  * @description
- * Pour chaque propriete CSS qu'un preset peut peindre, la prop qui la porte.
- * Lu par `useVariantPreset`.
+ * Maps each CSS property a variant preset can paint to the prop that
+ * carries it.
  *
- * @description
- * ⛔ Hors de `variant-preset.const` : en mode lite, les jetons CSS suivent les
- * imports d'un composant. Dans le meme fichier, un simple `OrigamBtn` chargeait
- * les jetons de Blockquote, Chip, Field et Kbd (#2081).
+ * @remarks
+ * Read by `useVariantPreset`.
+ *
+ * @remarks
+ * ⛔ Not in `variant-preset.const`: in lite mode the CSS tokens follow a component's
+ * imports, so a lone `OrigamBtn` used to load the Blockquote, Chip, Field and Kbd
+ * tokens (#2081).
  ********************************************************/
 export const PRESET_DECLARATION_PROPS: Readonly<Record<string, string>> = {
     'background-color': 'bgColor',

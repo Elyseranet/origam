@@ -20,17 +20,79 @@ import type { TCalendarStrategy } from '../../types/Commons/calendar.type'
  * unrelated Calendar family.
  ********************************************************/
 export interface ICalendarProps {
+    /*****************************************************
+     * allowedDates
+     *
+     * @description
+     * Selectable dates, as a list or a predicate; other dates are disabled.
+     ****************************************************/
     allowedDates?: Array<unknown> | ((date: unknown) => boolean)
+    /*****************************************************
+     * disabled
+     *
+     * @description
+     * Disables every date.
+     ****************************************************/
     disabled?: boolean
+    /*****************************************************
+     * displayValue
+     *
+     * @description
+     * Date that decides which month and year are first shown; falls back to the
+     * selected date, `min`, the first allowed date, then today.
+     ****************************************************/
     displayValue?: unknown
+    /*****************************************************
+     * date
+     *
+     * @description
+     * Selected date or dates (`v-model:date`).
+     ****************************************************/
     date?: ReadonlyArray<unknown> | Array<unknown>
+    /*****************************************************
+     * month
+     *
+     * @description
+     * Month being shown (`v-model:month`).
+     ****************************************************/
     month?: number
     max?: unknown
     min?: unknown
+    /*****************************************************
+     * showAdjacentMonths
+     *
+     * @description
+     * Shows the days of the previous and next months that complete the weeks.
+     ****************************************************/
     showAdjacentMonths?: boolean
+    /*****************************************************
+     * year
+     *
+     * @description
+     * Year being shown (`v-model:year`).
+     ****************************************************/
     year?: number
+    /*****************************************************
+     * weekdays
+     *
+     * @description
+     * Days of the week to display, as numbers from 0 to 6.
+     ****************************************************/
     weekdays?: Array<number>
+    /*****************************************************
+     * weeksInMonth
+     *
+     * @description
+     * `dynamic` shows only the weeks of the month; `static` always fills six
+     * weeks.
+     ****************************************************/
     weeksInMonth?: TCalendarStrategy
+    /*****************************************************
+     * firstDayOfWeek
+     *
+     * @description
+     * First day of the week, as a number from 0 (Sunday) to 6.
+     ****************************************************/
     firstDayOfWeek?: number
 }
 

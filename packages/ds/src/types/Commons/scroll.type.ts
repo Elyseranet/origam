@@ -3,6 +3,12 @@ import type { IScrollStrategyData, IScrollStrategyProps } from '../../interfaces
 
 import { EffectScope } from 'vue'
 
+/*********************************************************
+ * TScrollStrategyFn
+ *
+ * @description
+ * Custom behaviour of an overlay when the page scrolls.
+ ********************************************************/
 export type TScrollStrategyFn = (data: IScrollStrategyData, props: IScrollStrategyProps, scope: EffectScope) => void
 
 export type TScrollStrategy = `${SCROLL_STRATEGIES}`

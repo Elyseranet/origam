@@ -14,4 +14,10 @@ import { BRACKET_ROUND_SIDE } from '../../enums/Bracket/bracket-round.enum'
  */
 export type TBracketRoundSide = `${BRACKET_ROUND_SIDE}`
 
+/*********************************************************
+ * TOrigamBracketRound
+ *
+ * @description
+ * Instance type of `<OrigamBracketRound>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamBracketRound = InstanceType<typeof OrigamBracketRound>

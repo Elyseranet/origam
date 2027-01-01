@@ -109,27 +109,21 @@ export interface IMediaScrubberProps extends ICommonsComponentProps, IColorProps
      * Mapped to `aria-valuetext`.
      */
     ariaValueText?: string
-    /**
-     * `data-cy` test selector for the host element.
+    /*********************************************************
+     * dataCy
      *
-     * Declaring it as a prop REMOVES it from `$attrs`, so it is rendered
-     * explicitly by the template — it does not fall through. When a parent
-     * forwards one it WINS over the component's own literal; the literal
-     * `'origam-media-scrubber'` is only the fallback for a standalone
-     * instance nobody named.
+     * @description
+     * `data-cy` selector of the host element. Defaults to
+     * `'origam-media-scrubber'`; `<OrigamMediaController>` passes its own value.
      *
-     * Both in-house parents forward one, so inside `<OrigamVideo>` /
-     * `<OrigamAudio>` the fallback is never what renders:
-     *   - `OrigamMediaController` → `origam-media-controller-scrubber`
-     *     (the timeline, on the `#waveform` fallback)
-     *   - `OrigamMediaVolumeControl` → its own `dataCy` verbatim, i.e.
-     *     `origam-media-controller-volume` in the default toolbar
-     *
-     * Target the composed name in tests. Asserting on the bare literal is
-     * what made `video.spec.ts` red on all three engines.
+     * @remarks
+     * Declaring it as a prop removes it from `$attrs`, so the template
+     * renders it explicitly. `<OrigamVideo>` and `<OrigamAudio>` always
+     * receive a composed name, so target that in tests, not the fallback
+     * literal.
      *
      * @default 'origam-media-scrubber'
-     */
+     ********************************************************/
     dataCy?: string
 }
 

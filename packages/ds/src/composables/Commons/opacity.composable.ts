@@ -93,6 +93,8 @@ function resolveOpacity (value: TOpacity | null | undefined): TResolvedOpacity |
  * this composable declares no token of its own. See
  * {@link IOpacityProps} for why ADR-005's "add a token group" was already
  * half-done.
+ *
+ * @param props Opacity props, or a ref of the opacity value.
  ********************************************************/
 export function useOpacity (props: IOpacityProps | Ref<TOpacity | undefined>) {
     const resolved = computed<TResolvedOpacity | null>(() => {

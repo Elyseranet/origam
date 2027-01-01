@@ -29,6 +29,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartRangeSelector
+	 *
+	 * @description
+	 * Toolbar of preset range buttons that sets the zoom window of a
+	 * chart.
+	 ********************************************************/
+
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import type { IChartRangeSelectorEmits, IChartRangeSelectorProps, IChartRangeSelectorSlots } from '../../interfaces/Chart/chart-range-selector.interface'
 

@@ -9,4 +9,10 @@ import OrigamChartMap from '../../components/Chart/OrigamChartMap.vue'
  */
 export type TChartMapMode = `${CHART_MAP_MODE}`
 
+/*********************************************************
+ * TOrigamChartMap
+ *
+ * @description
+ * Instance type of `<OrigamChartMap>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamChartMap = InstanceType<typeof OrigamChartMap>

@@ -21,13 +21,8 @@ export interface ICardHeaderProps extends ITagProps, ICommonsComponentProps, IBo
      * titleId
      *
      * @description
-     * DOM id posed on the rendered `.origam-card-header__title` element
-     * — distinct from `id` (already claimed by `ICommonsComponentProps`
-     * for the header's OWN root/style id). A consumer that needs an
-     * `aria-labelledby` target pointing at the title (e.g. `<OrigamDialog>`
-     * for its `role="dialog"`) passes this instead of reusing `id`, the
-     * same separation `OrigamRatingField` already applies for its own
-     * `useStyle` id vs. the consumer's `id` prop (#381/#412).
+     * DOM id of the title element, distinct from `id`, so another element such as a
+     * dialog can point `aria-labelledby` at it.
      ********************************************************/
     titleId?: string
 }
@@ -39,7 +34,25 @@ export interface ICardHeaderEmits extends IAdjacentEmits {}
 export interface ICardHeaderSlots extends IAdjacentSlots {
     /** Overrides the whole prepend/content/append layout. */
     wrapper?: () => any
+    /*********************************************************
+     * title
+     *
+     * @description
+     * Replaces the title text. Receives `title`.
+     ********************************************************/
     title?: (data: { title: string | number | undefined }) => any
+    /*********************************************************
+     * subtitle
+     *
+     * @description
+     * Replaces the subtitle text. Receives `subtitle`.
+     ********************************************************/
     subtitle?: (data: { subtitle: string | number | undefined }) => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Content placed after the title and subtitle.
+     ********************************************************/
     default?: () => any
 }

@@ -28,6 +28,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartTooltip
+	 *
+	 * @description
+	 * Floating card showing the hovered data point of a chart; its
+	 * content can be replaced with the default slot.
+	 ********************************************************/
+
 	import {
 		computed,
 		type StyleValue
