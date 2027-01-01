@@ -108916,8 +108916,8 @@
     "sourceHash": "6426fd958a27"
   },
   "types.catalog.token_name.description": {
-    "value": "Ce fichier était auparavant généré par Style Dictionary v4 (packages/ds/scripts/build-tokens.mjs) à partir des sources DTCG Tokens Studio de packages/ds/tokens/.",
-    "sourceHash": "56a429054400"
+    "value": "Nom d’une variable CSS des design tokens.",
+    "sourceHash": "30f955259706"
   },
   "types.catalog.tooltip_overlay_props.description": {
     "value": "Props d'overlay acceptées par le tooltip.",
