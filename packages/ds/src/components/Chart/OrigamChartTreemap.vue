@@ -342,14 +342,13 @@
 	 * map those areas back to {x, y, width, height} rects.
 	 ********************************************************/
 
-	/**
-	 * Squarified treemap algorithm (Bruls, Huijse & van Wijk, 1999).
+	/*********************************************************
+	 * squarify
 	 *
-	 * Items in `values` must be pre-sorted descending and already scaled
-	 * to fill `bounds` (i.e. sum(values) === bounds.w * bounds.h).
-	 *
-	 * Returns one {x, y, w, h} rect per input value, preserving order.
-	 */
+	 * @description
+	 * Squarified treemap (Bruls, Huizing and van Wijk). `values` must be
+	 * sorted in descending order and add up to the area of `bounds`.
+	 ********************************************************/
 	const squarify = (values: Array<number>, bounds: IChartTreemapRect): Array<IChartTreemapRect> => {
 		if (values.length === 0) return []
 		if (values.length === 1) {
@@ -422,10 +421,12 @@
 		return worst
 	}
 
-	/**
-	 * Slice-dice algorithm. Alternates between horizontal and vertical
-	 * splitting at each call. `depth` starts at 0 (horizontal slice).
-	 */
+	/*********************************************************
+	 * sliceDice
+	 *
+	 * @description
+	 * Splits horizontally, then vertically, alternating with `depth`.
+	 ********************************************************/
 	const sliceDice = (values: Array<number>, bounds: IChartTreemapRect, depth: number): Array<IChartTreemapRect> => {
 		if (values.length === 0) return []
 		if (values.length === 1) {

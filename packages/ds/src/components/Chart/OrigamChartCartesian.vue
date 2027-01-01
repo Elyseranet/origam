@@ -902,7 +902,6 @@
 		categories: () => visibleCategories.value,
 		stacked: () => props.stacked,
 		stacking: () => props.stacking,
-		// donutHoleSize is a no-op for cartesian; fixed to 0.
 		donutHoleSize: () => 0,
 		colorScheme: () => props.colorScheme,
 		smoothing: () => props.smoothing,
@@ -1062,14 +1061,14 @@ return [ out, props.style as StyleValue ]
 		return String(value)
 	}
 
-	/**
-	 * Y-axis formatter active for the currently hovered series.
+	/*********************************************************
+	 * activeYAxisFormat
 	 *
-	 * - Secondary axis: uses `secondaryYAxis.format` when present.
-	 * - Percent stacking: overrides with `rawValue (XX.X%)` so the
-	 *   tooltip shows both the raw data value and the stack share.
-	 * - Default: falls back to `props.yAxisFormat` or identity.
-	 */
+	 * @description
+	 * Formatter of the hovered series: the one of the secondary axis when the
+	 * series uses it, and the raw value followed by its share in percent
+	 * stacking.
+	 ********************************************************/
 	const activeYAxisFormat = computed<((v: number) => string) | undefined>(() => {
 		const isPercent = effectiveStacking.value === 'percent' && props.stacked
 
@@ -1127,17 +1126,13 @@ return [ out, props.style as StyleValue ]
 		return { '--origam-chart-path---length': String(length) }
 	}
 
-	/*
-	 * Combined inline style for SVG `<path>` — pre-fix the fill /
-	 * stroke were emitted as SVG presentation attributes
-	 * (`fill="..."`, `stroke="..."`), which are treated as INITIAL
-	 * CSS values and lose against the scoped `.origam-chart__path
-	 * { fill: none; }` rule below. The area's translucent fill
-	 * therefore never rendered — the user-reported "area looks
-	 * identical to line" symptom. Inline styles have higher
-	 * precedence than CSS rules, so emitting them here makes the
-	 * fill / stroke survive the cascade.
-	 */
+	/*********************************************************
+	 * pathStyleFor
+	 *
+	 * @description
+	 * ⛔ Inline style and not SVG attributes: the `fill: none` of the
+	 * stylesheet wins over an attribute, and the area would lose its fill.
+	 ********************************************************/
 	const pathStyleFor = (path: IChartPath): StyleValue => {
 		const base = strokeStyleFor(path) as Record<string, string>
 		const isAreaFill = path.variant === 'fill' && effectiveTypeOf(path) === 'area'

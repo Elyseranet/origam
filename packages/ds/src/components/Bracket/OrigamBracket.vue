@@ -836,12 +836,13 @@
 		emit('competitor-click', competitor, match, event)
 	}
 
-	// Legible text for a painted surface. The intent → foreground tokens
-	// always pair white, which only contrasts a *dark* fill; on a light
-	// intent (warning, success, …) white is unreadable. Since the surface
-	// resolves to a theme var we cannot WCAG-test it in JS — so we measure
-	// the painted match card at runtime and pick the better of black /
-	// white. Reactive: re-measured on mount, on bgColor / type change.
+	/*********************************************************
+	 * autoTextColor
+	 *
+	 * @description
+	 * The surface is a theme variable, so its contrast can only be known once
+	 * painted: the match card is measured, and black or white is chosen.
+	 ********************************************************/
 	const autoTextColor = ref<string | null>(null)
 
 	const measureContrast = (): void => {
@@ -865,10 +866,6 @@
 			return
 		}
 
-		// Pick the black / white that maximises the WCAG ratio against the
-		// rendered surface. Crossover is at a gamma-corrected relative
-		// luminance of ~0.179: darker fills (primary) take white, lighter
-		// ones (warning, success, info) take black.
 		const linear = (channel: number): number => {
 			const c = channel / 255
 
@@ -892,15 +889,16 @@
 	const colorVars = computed<Record<string, string>>(() => {
 		const vars: Record<string, string> = bracketSurfaceVars(props as IBracketSurfaceInput)
 
-		// Text foreground: a painted surface (`bgColor`) takes the measured
-		// black / white that actually passes WCAG against it; with no
-		// surface, `color` drives the text on the neutral background.
 		const foreground = autoTextColor.value ?? resolveBracketForeground(props.color as string | null | undefined)
 		if (foreground) vars['--origam-bracket---color'] = foreground
 
-		// Connector links mirror the match border. stroke-width is set
-		// explicitly (not just via the SCSS fallback) because a global
-		// `:root` default for it would otherwise always win.
+		/*********************************************************
+		 * Connector links
+		 *
+		 * @description
+		 * The width is set here because a `:root` default would win over the
+		 * fallback of the stylesheet.
+		 ********************************************************/
 		const borderColor = resolveBracketBorderColor(props.borderColor)
 		if (borderColor) {
 			vars['--origam-bracket-connector---stroke-color'] = borderColor
@@ -917,10 +915,13 @@
 		return vars
 	})
 
-	// Read the SETTLED surface: the match card animates its background
-	// (`transition: background-color 120ms`), so an immediate read sees the
-	// mid-transition colour and locks the wrong black / white. Wait past
-	// the transition before measuring.
+	/*********************************************************
+	 * CONTRAST_SETTLE_MS
+	 *
+	 * @description
+	 * ⛔ The card animates its background: measured too early, the colour is
+	 * the one of the transition.
+	 ********************************************************/
 	const CONTRAST_SETTLE_MS = 200
 	let contrastTimer: ReturnType<typeof setTimeout> | null = null
 

@@ -565,14 +565,6 @@
 		hoveredColumn.value?.category ?? ''
 	)
 
-	/**
-	 * Builds the `IChartVariwideSlots['tooltip']` scope from the
-	 * default `{ point, series, category }` binding + the hovered
-	 * column's own fields. Mirrors the Pareto / Heatmap fix — `col` is
-	 * guaranteed non-null whenever the tooltip actually renders, but
-	 * the `?? ` fallbacks keep the return type honest without a
-	 * non-null assertion.
-	 */
 	const tooltipBindings = (bindings: { point: IChartPoint, series: IChartSeries, category: string | number }) => {
 		const col = hoveredColumn.value
 		return {

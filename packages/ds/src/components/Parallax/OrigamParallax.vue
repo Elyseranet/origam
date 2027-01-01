@@ -130,15 +130,6 @@
 			},
 			orientation: {
 				action: orientationElement,
-				// `handleMovement` looks up `eventActions.value[props.event]` — when
-				// `props.event === 'orientation'` we are ALREADY in this branch, so
-				// gating on `props.event === 'move'` here can never be true. That
-				// left `<origam-parallax event="orientation">` permanently inert:
-				// the `deviceorientation` listener fired (registered via
-				// `eventMap.value.orientation`) but `condition` always evaluated to
-				// `false`, so `movement.value` never updated regardless of a real
-				// sensor being present. Mirrors the `scroll` branch's guard (a
-				// measured target box must exist before applying movement).
 				condition: props.event === 'orientation' && !!shape.value?.height,
 				type: 'deviceorientation'
 			}
@@ -184,16 +175,13 @@
 	}
 
 	const handleMovement = useThrottleFn((event: MouseEvent & DeviceOrientationEvent) => {
-		// WORK-AVOIDANCE ONLY — this is NOT the guard that makes `disabled`
-		// visible. Mutation testing (2026-08-18) confirmed it: delete this line
-		// and both `disabled` e2e tests still pass, because the gate on the
-		// PROVIDED `isMoving` (see the `provide` block below) already pins the
-		// rendered transform to offset 0 on its own. What this line buys is that
-		// a disabled host stops doing per-mousemove work it can't display —
-		// `getTargetBox` (a forced `getBoundingClientRect`) every 100 ms, plus
-		// writes to `movement` / `data` that invalidate every child's computeds
-		// and keep pushing `eventData` at consumers of ORIGAM_PARALLAX_KEY.
-		// Keep it, but don't mistake it for the fix.
+		/*********************************************************
+		 * Less work when disabled
+		 *
+		 * @description
+		 * Skips the measures at each mouse move. The movement itself is
+		 * stopped by the `isMoving` given to the children.
+		 ********************************************************/
 		if (props.disabled) return
 
 		/*********************************************************
@@ -235,16 +223,13 @@
 		}
 	}
 
-	// `active` and `disabled` both stop movement, and the asymmetry between them
-	// is deliberate — see `IParallaxProps`. `disabled` is the HARD switch
-	// ("translate stays at 0 regardless of scroll / events") and is enforced on
-	// the provided `isMoving`, so it kills every legacy mode at once. `active` is
-	// the NARROW legacy kill-switch: it only freezes the MOUSE mode, which is
-	// exactly why it is enforced here — `handleMovementStart` is the mouse
-	// entry point, so an `event="scroll"` host with `active={false}` keeps
-	// scrolling (the provided `isMoving` is forced true for SCROLL). Do not
-	// "harmonise" the two by moving this test next to the `disabled` one: that
-	// would silently widen `active` into a second hard switch.
+	/*********************************************************
+	 * active
+	 *
+	 * @description
+	 * ⛔ Narrower than `disabled`: it only stops the mouse mode, so
+	 * `event="scroll"` keeps moving. Do not test the two in the same place.
+	 ********************************************************/
 	const handleMovementStart = () => {
 		if (!props.active) return
 		isMoving.value = true
@@ -289,23 +274,14 @@
 		},
 		event: toRef(props, 'event'),
 		eventData: data,
-		// ⛔ THIS is the `disabled` kill-switch for the legacy
-		// <OrigamParallaxElement> path — the only gate whose removal reddens a
-		// test (`disabled — flipping it mid-hover…`). Before it, `disabled`
-		// reached only `useParallaxRuntime` (the <OrigamParallaxLayer> path) and
-		// the `origam-parallax--disabled` class, whose SCSS neutralises
-		// `.origam-parallax__layer` and nothing else — so a
-		// `<origam-parallax disabled event="move">` kept translating under the
-		// mouse (measured: matrix(1,0,0,1,-1,-1) → matrix(1,0,0,1,-50.58,-50.62)).
-		//
-		// It has to live HERE rather than only in `handleMovement`: stopping
-		// future updates leaves `movement` at whatever value it held when
-		// `disabled` flipped on, freezing the element mid-travel (measured at
-		// -91,-91) instead of returning to offset 0 as `IParallaxProps.disabled`
-		// documents. `OrigamParallaxElement.transformCalculation` short-circuits
-		// to `{x: 0, y: 0}` as soon as this ref reads false, so gating it here is
-		// what makes "translate stays at 0" literally true, and it covers the
-		// `event="scroll"` branch of this same expression too.
+		/*********************************************************
+		 * isMoving
+		 *
+		 * @description
+		 * ⛔ This is what makes `disabled` work for `OrigamParallaxElement`: at
+		 * `false`, the element goes back to offset 0. Stopping the updates
+		 * alone would freeze it halfway.
+		 ********************************************************/
 		isMoving: computed(() => !props.disabled && (isMoving.value || props.event === PARALLAX_EVENT.SCROLL)) as unknown as Ref<boolean>,
 		movement,
 		duration: resolvedDuration,

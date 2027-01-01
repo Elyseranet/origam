@@ -424,8 +424,6 @@
 	const maskConfig = computed(() => resolveMaskConfig(props.mask ?? null))
 	const hasMask = computed(() => maskConfig.value !== null)
 
-	// Pipe the v-model through the mask engine. The composable
-	// reformats whenever `model` mutates externally.
 	const {
 		masked: maskedValue,
 		unmasked: unmaskedValue,
@@ -439,8 +437,12 @@
 
 	const ariaInvalid = computed<boolean | undefined>(() => {
 		if (!hasMask.value) return undefined
-		// Only flag invalidity once the user has touched the
-		// field — pristine state stays neutral.
+		/*********************************************************
+		 * Error of the mask
+		 *
+		 * @description
+		 * Not shown while the field is empty and not focused.
+		 ********************************************************/
 		if (!isFocused.value && !model.value) return undefined
 		return !maskIsValid.value
 	})
@@ -448,21 +450,15 @@
 	const resolvedInputType = computed(() => {
 		if (!hasMask.value) return props.type
 		const pattern = maskConfig.value?.pattern ?? ''
-		// Heuristic: phone-shaped patterns benefit from
-		// `tel` for mobile keyboard hints, the rest stay
-		// `text` to keep punctuation reachable.
 		if (typeof props.mask === 'string' && props.mask.startsWith('phone')) {
 			return 'tel'
 		}
-		// Pure-digit patterns get `tel` too — same UX win
-		// (numeric keypad on mobile).
 		if (pattern && /^[#\s+()\-./]+$/.test(pattern)) {
 			return 'tel'
 		}
 		return props.type
 	})
 
-	// External @valid / @complete emissions.
 	watch(maskIsValid, (v) => {
 		if (hasMask.value) emits('valid', v)
 	}, {immediate: false})
@@ -471,47 +467,52 @@
 		if (hasMask.value) emits('complete', {complete: c, unmasked: unmaskedValue.value})
 	}, {immediate: false})
 
-	// Monotonic token identifying the latest masked `input` event, so a
-	// deferred DOM write from a superseded event can recognise itself as
-	// stale and bail. Instance-local: two fields must not share a counter.
+	/*********************************************************
+	 * maskInputSeq
+	 *
+	 * @description
+	 * Number of the latest masked input event, see `handleInput`. One per
+	 * field.
+	 ********************************************************/
 	let maskInputSeq = 0
 
 	const handleInput = (e: Event) => {
 		const el = e.target as HTMLInputElement
 
 		if (hasMask.value) {
-			// Run the raw DOM string through the engine; the
-			// composable picks up the new `model` and updates
-			// `masked` / `isValid` reactively.
 			const cfg = maskConfig.value
 			const tokens = cfg?.pattern ?? ''
 			const r = applyMask(el.value, tokens)
 			model.value = r.unmasked
 
-			// The DOM write below is deferred so it lands AFTER Vue has
-			// re-rendered `:value="displayValue"` — writing it synchronously
-			// would be overwritten by that render. Deferring, however, opens a
-			// race: `r` is captured here, so when several `input` events fire
-			// within the same tick the FIRST callback would write its own
-			// stale `masked` over the newest value, and move the caret back
-			// with it. Every following keystroke then lands at the wrong
-			// offset and the value collapses — measured: "(1" instead of
-			// "(12) 345-6789".
-			//
-			// A monotonic token makes superseded callbacks bail out, so only
-			// the last input of a burst touches the DOM. Human typing never
-			// reached this (measured: broken at 0ms between keystrokes, correct
-			// from 30ms up) but browser autofill and programmatic writes do
-			// emit their characters within a single tick.
+			/*********************************************************
+			 * Delayed write
+			 *
+			 * @description
+			 * Runs after Vue has rendered the value, which would otherwise
+			 * write over it.
+			 *
+			 * @description
+			 * ⛔ The sequence number drops the events that are no longer the
+			 * latest: autofill sends several in the same tick, and the first
+			 * would put back an old value.
+			 ********************************************************/
 			const seq = ++maskInputSeq
 			nextTick(() => {
 				if (seq !== maskInputSeq) return
 
-				// Keep DOM in sync with the formatted value
-				// (some chars may have been silently dropped).
 				if (el.value !== r.masked) el.value = r.masked
 				const pos = r.masked.length
-				try { el.setSelectionRange(pos, pos) } catch { /* selection range unsupported on this input type */ }
+				try {
+					el.setSelectionRange(pos, pos)
+				} catch {
+					/*********************************************************
+					 * Unsupported
+					 *
+					 * @description
+					 * Some input types have no text selection.
+					 ********************************************************/
+				}
 			})
 			return
 		}
@@ -535,8 +536,6 @@
 		e.preventDefault()
 		const cfg = maskConfig.value
 		if (!cfg) return
-		// Append clipboard text to current unmasked, then
-		// re-run the engine for "append on paste" UX.
 		const merged = (unmaskedValue.value ?? '') + text
 		const r = applyMask(merged, cfg.pattern)
 		model.value = r.unmasked
@@ -565,10 +564,6 @@
 		}
 
 		if (hasMask.value) {
-			// Mask-driven rule: relies on the live `maskIsValid`
-			// computed so OrigamField/OrigamInput surface the
-			// `error` state without the consumer having to wire
-			// `:error` manually.
 			base.push(() => {
 				if (!model.value) return true
 				return maskIsValid.value || t('origam.validation.invalid_format')
@@ -613,11 +608,13 @@
 	 ********************************************************/
 
 	const inputProps = computed(() => {
-		// `id` is deliberately NOT filtered out: OrigamInput needs it to build
-		// `<id>-messages`, the target of its own `aria-describedby`. Filtering it
-		// forced OrigamInput to invent an id, so a consumer passing `id` got an
-		// `<input>` that could not be found by `getElementById` and a `<label for>`
-		// that pointed nowhere.
+		/*********************************************************
+		 * id
+		 *
+		 * @description
+		 * ⛔ Not filtered out: `OrigamInput` builds `<id>-messages` from it,
+		 * and a `<label for>` needs it on the input.
+		 ********************************************************/
 		/*********************************************************
 		 * Border withheld — #726
 		 *

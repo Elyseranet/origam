@@ -198,8 +198,12 @@
 		return props.match.competitorB.id !== props.match.winnerId
 	})
 
-	// On a forfeited match the LOSER (the side that didn't advance) is the
-	// one that forfeited — flag it so the row can show it.
+	/*********************************************************
+	 * Forfeit
+	 *
+	 * @description
+	 * The side that forfeited is the one that did not advance.
+	 ********************************************************/
 	const isForfeitA = computed<boolean>(() => resolvedStatus.value === BRACKET_MATCH_STATUS.FORFEITED && isLoserA.value)
 	const isForfeitB = computed<boolean>(() => resolvedStatus.value === BRACKET_MATCH_STATUS.FORFEITED && isLoserB.value)
 
@@ -253,22 +257,19 @@
 	 ********************************************************/
 	const matchRef = ref<HTMLElement | null>(null)
 
-	// Interaction state — `hover` / `active` paint the card surface from the
-	// hover / active state objects (same as everywhere). A `live` match IS
-	// the active state, so it picks up the active surface automatically.
 	const {classes: hoverClasses, isOn: isHover, config: hoverState, set: onMouseenter, unset: onMouseleave} = useStateFlag(props, {state: 'hover'})
 	const {classes: activeClasses, isOn: isActive, config: activeState, toggle: onActive} = useStateFlag(props, {state: 'active'})
 
 	const isLive = computed<boolean>(() => resolvedStatus.value === BRACKET_MATCH_STATUS.LIVE)
 	const isActiveOrLive = computed<boolean>(() => isActive.value || isLive.value)
 
-	// Effective surface props: hover / active (incl. live) state objects
-	// override the resting props, then everything flows through the shared
-	// `bracketSurfaceVars` so the card repaints on state — exactly like a
-	// `useStateEffect`-driven component, but through the bracket's vars.
+	/*********************************************************
+	 * surfaceInput
+	 *
+	 * @description
+	 * Hover wins over active, and a live match counts as active.
+	 ********************************************************/
 	const surfaceInput = computed(() => {
-		// Hover wins over active (incl. live) — hovering a live match shows
-		// the hover surface. Mirrors useStateEffect's hover-first precedence.
 		if (isHover.value && hoverState.value) return {...props, ...hoverState.value}
 		if (isActiveOrLive.value && activeState.value) return {...props, ...activeState.value}
 
