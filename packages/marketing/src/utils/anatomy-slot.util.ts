@@ -103,3 +103,8 @@ export function anatomySlotZones (code: string, legend: readonly IComponentAnato
 
     return zones
 }
+
+/** Seules les paires `<code>…</code>` restent des balises : un `<code>` cité dans le texte, jamais refermé, avalait la suite de la page (#2114). */
+export const sanitizeAnatomyHtml = (html: string) => html
+    .replaceAll('<', '&lt;')
+    .replace(/&lt;code>((?:(?!&lt;code>).)*?)&lt;\/code>/gis, '<code>$1</code>')
