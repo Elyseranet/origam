@@ -1,7 +1,7 @@
 {
   "kind": "type",
-  "exportedAt": "2027-01-01T17:39:29.311Z",
-  "sourceCommit": "584e14454",
+  "exportedAt": "2027-01-01T21:52:13.623Z",
+  "sourceCommit": "d993c3f15",
   "entryCount": 557,
   "entries": [
     {
@@ -549,7 +549,7 @@
         "icon": null,
         "description_key": "types.catalog.audio_variant.description",
         "description_fallback": "Layout of OrigamAudio — expanded studio strip or compact transport dock.",
-        "definition": "export type TAudioLayout = `${AUDIO_LAYOUT}`\n\n// Where AUDIO_LAYOUT is:\nexport enum AUDIO_LAYOUT {\n    EXPANDED = 'expanded',\n    COMPACT = 'compact',\n    NORMAL = 'normal',\n    MINIMAL = 'minimal'\n}",
+        "definition": "export type TAudioLayout = `${AUDIO_LAYOUT}`\n\n// Where AUDIO_LAYOUT is:\nexport enum AUDIO_LAYOUT {\n    EXPANDED = 'expanded',\n    COMPACT = 'compact',\n    /** @deprecated Use `EXPANDED` — same runtime value. */\n    NORMAL = 'normal',\n    /** @deprecated Use `COMPACT` — same runtime value. */\n    MINIMAL = 'minimal'\n}",
         "signature": null,
         "tag": null,
         "value": null,

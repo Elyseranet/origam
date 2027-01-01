@@ -88472,8 +88472,8 @@
     "sourceHash": "969cb5485bad"
   },
   "interfaces.catalog.i_textarea_field_rich_toolbar_slots.description": {
-    "value": "`<OrigamTextareaFieldRichToolbar>` affiche sa propre rangée de boutons fixe (ainsi que le popover de lien) — aucun `<slot>` dans son template.",
-    "sourceHash": "1816ebd39329"
+    "value": "`#toolbar-item` remplace chaque bouton de la rangée ; le popover de lien reste.",
+    "sourceHash": "362bcfbf3b47"
   },
   "interfaces.catalog.i_textarea_field_slots.description": {
     "value": "Signatures des slots d'<OrigamTextareaField>. Étend les slots de champ et d'input avec un slot counter, un slot de surcharge du champ et des slots de remplacement de la barre d'outils en mode enrichi.",
@@ -102184,8 +102184,8 @@
     "sourceHash": "3e533bfcb745"
   },
   "interfaces.i_otp_input_field_slots.props.field.description": {
-    "value": "Remplace l'input d'une cellule.",
-    "sourceHash": "412017a8b800"
+    "value": "Remplace toutes les cases.",
+    "sourceHash": "8d9a871e678b"
   },
   "interfaces.i_overlay_props.props.absolute.description": {
     "value": "Positionne la surcouche en absolu à l'intérieur de son parent.",
@@ -120394,5 +120394,21 @@
   "components.menu.props.expand_icon.description": {
     "value": "Icône d'un groupe fermé de la liste.",
     "sourceHash": "0dcba5052924"
+  },
+  "components.menu.slots.append.description": {
+    "value": "Contenu ajouté après les éléments, dans la liste du menu.",
+    "sourceHash": "c43fd20d6a37"
+  },
+  "interfaces.i_menu_slots.props.append.description": {
+    "value": "Contenu ajouté après les éléments, dans la liste du menu.",
+    "sourceHash": "c43fd20d6a37"
+  },
+  "components.textarea_field_rich_toolbar.slots.toolbar_item.description": {
+    "value": "Remplace un bouton de la barre d'outils. `icon` est le tracé SVG du bouton.",
+    "sourceHash": "6689d4a24024"
+  },
+  "interfaces.i_textarea_field_rich_toolbar_slots.props.toolbar_item.description": {
+    "value": "Remplace un bouton de la barre d'outils. `icon` est le tracé SVG du bouton.",
+    "sourceHash": "6689d4a24024"
   }
 }

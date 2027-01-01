@@ -1,7 +1,7 @@
 {
   "kind": "enum",
-  "exportedAt": "2027-01-01T17:39:29.227Z",
-  "sourceCommit": "584e14454",
+  "exportedAt": "2027-01-01T21:52:13.546Z",
+  "sourceCommit": "d993c3f15",
   "entryCount": 144,
   "entries": [
     {
@@ -208,7 +208,7 @@
         "icon": null,
         "description_key": "enums.catalog.audio_variant.description",
         "description_fallback": "TypeScript enum for the layout of OrigamAudio (expanded, compact). Deprecated aliases: normal, minimal.",
-        "definition": "export enum AUDIO_LAYOUT {\n    EXPANDED = 'expanded',\n    COMPACT = 'compact',\n    NORMAL = 'normal',\n    MINIMAL = 'minimal'\n}",
+        "definition": "export enum AUDIO_LAYOUT {\n    EXPANDED = 'expanded',\n    COMPACT = 'compact',\n    /** @deprecated Use `EXPANDED` — same runtime value. */\n    NORMAL = 'normal',\n    /** @deprecated Use `COMPACT` — same runtime value. */\n    MINIMAL = 'minimal'\n}",
         "signature": null,
         "tag": null,
         "value": null,

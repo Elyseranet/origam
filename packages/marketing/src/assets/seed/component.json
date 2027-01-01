@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2027-01-01T17:39:29.097Z",
-  "sourceCommit": "584e14454",
+  "exportedAt": "2027-01-01T21:52:13.422Z",
+  "sourceCommit": "d993c3f15",
   "entryCount": 220,
   "entries": [
     {
@@ -160838,6 +160838,13 @@
           "position": 1,
           "description_key": "components.menu.slots.default.description",
           "description_fallback": "Full replacement of the menu content. When provided, the items array and title are ignored."
+        },
+        {
+          "slot": "append",
+          "slot_props": "—",
+          "position": 2,
+          "description_key": null,
+          "description_fallback": "Content added after the items, inside the menu list."
         }
       ],
       "examples": [
@@ -166828,30 +166835,16 @@
           "description_fallback": "Extra content in the details area below the field."
         },
         {
-          "slot": "prepend",
-          "slot_props": "—",
-          "position": 11,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
-          "slot": "append",
-          "slot_props": "—",
-          "position": 12,
-          "description_key": null,
-          "description_fallback": null
-        },
-        {
           "slot": "messages",
           "slot_props": "{ hasMessages: boolean, messages: Array<string> | Record<string, string> }",
-          "position": 13,
+          "position": 11,
           "description_key": null,
           "description_fallback": "Replaces the messages block; receives `hasMessages` and `messages`."
         },
         {
           "slot": "message",
           "slot_props": "any",
-          "position": 14,
+          "position": 12,
           "description_key": null,
           "description_fallback": "Renders each message."
         }
@@ -214908,13 +214901,6 @@
           "position": 2,
           "description_key": "components.switch_track.slots.overlay.description",
           "description_fallback": "Free-form overlay rendered inside the track after the half-labels. Used by OrigamSwitch to host a linear progress bar when loading, or by consumers for decorative effects."
-        },
-        {
-          "slot": "default",
-          "slot_props": "—",
-          "position": 3,
-          "description_key": null,
-          "description_fallback": null
         }
       ],
       "examples": [
@@ -221620,7 +221606,15 @@
           "description_fallback": "A toolbar formatting command was chosen."
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "slot": "toolbar-item",
+          "slot_props": "{ command: TTextareaToolbarCommand label: string icon: string isActive: boolean onClick: () => void }",
+          "position": 0,
+          "description_key": null,
+          "description_fallback": "Replaces one toolbar button. `icon` is the button's SVG path."
+        }
+      ],
       "examples": [],
       "directiveArgs": [],
       "directiveModifiers": [],

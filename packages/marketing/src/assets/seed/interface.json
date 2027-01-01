@@ -1,7 +1,7 @@
 {
   "kind": "interface",
-  "exportedAt": "2027-01-01T17:39:29.273Z",
-  "sourceCommit": "584e14454",
+  "exportedAt": "2027-01-01T21:52:13.589Z",
+  "sourceCommit": "d993c3f15",
   "entryCount": 1040,
   "entries": [
     {
@@ -3086,7 +3086,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_audio_props.description",
         "description_fallback": "Full props contract for <OrigamAudio> — composes useAudioPlayer with OrigamMediaController to paint an opinionated audio card (cover + title/artist + transport bar). Exposes variant, cover, playlist, loop mode, shuffle, waveform, playback rates and the full design surface.",
-        "definition": "export interface IAudioProps\n    extends ICommonsComponentProps,\n        ITagProps,\n        IRoundedProps,\n        IBorderProps,\n        IDimensionProps,\n        IMarginProps,\n        IPaddingProps,\n        IElevationProps,\n        IPositionProps,\n        IColorProps,\n        IBgColorProps,\n        Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight'> {\n    layout?: TAudioLayout\n    coverPosition?: TCoverPosition\n    src: string | IAudioSource | Array<IAudioSource>\n    tracks?: Array<IVideoTrack>\n    title?: string\n    artist?: string\n    album?: string\n    cover?: string | ISrcObject\n    waveform?: boolean | 'auto'\n    waveformColor?: string\n    autoplay?: boolean\n    muted?: boolean\n    loop?: boolean\n    loopMode?: TAudioLoopMode\n    shuffle?: boolean\n    playlist?: Array<IAudioTrack>\n    currentTrackIndex?: number\n    preload?: 'none' | 'metadata' | 'auto'\n    crossorigin?: string\n    controls?: TAudioControls\n    playbackRates?: ReadonlyArray<number>\n    playbackRate?: number\n    allowRemotePlayback?: boolean\n    downloadable?: boolean\n    downloadFilename?: string\n}",
+        "definition": "export interface IAudioProps\n    extends ICommonsComponentProps,\n        ITagProps,\n        IRoundedProps,\n        IBorderProps,\n        IDimensionProps,\n        IMarginProps,\n        IPaddingProps,\n        IElevationProps,\n        IPositionProps,\n        IColorProps,\n        IBgColorProps,\n        Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight'> {\n    layout?: TAudioLayout\n    coverPosition?: TCoverPosition\n    src: string | IAudioSource | Array<IAudioSource>\n    tracks?: Array<IVideoTrack>\n    title?: string\n    artist?: string\n    album?: string\n    cover?: string | ISrcObject\n    waveform?: boolean | 'auto'\n    waveformColor?: string\n    autoplay?: boolean\n    muted?: boolean\n    /** @deprecated Use `loopMode` instead. */\n    loop?: boolean\n    loopMode?: TAudioLoopMode\n    shuffle?: boolean\n    playlist?: Array<IAudioTrack>\n    currentTrackIndex?: number\n    preload?: 'none' | 'metadata' | 'auto'\n    crossorigin?: string\n    controls?: TAudioControls\n    playbackRates?: ReadonlyArray<number>\n    playbackRate?: number\n    allowRemotePlayback?: boolean\n    downloadable?: boolean\n    downloadFilename?: string\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -79318,7 +79318,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Slot signatures for `<OrigamMenu>`. `activator` only forwards the merged `props` bag (not the inner overlay's `isActive`) — matches the template's `v-bind=\"{props}\"` (destructured from `#activator=\"{props}\"`).",
-        "definition": "export interface IMenuSlots {\n    activator?: (data: { props: Record<string, unknown> }) => any\n    default?: () => any\n}",
+        "definition": "export interface IMenuSlots {\n    activator?: (data: { props: Record<string, unknown> }) => any\n    default?: () => any\n    append?: () => any\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -79358,6 +79358,18 @@
           "default_value": null,
           "description_key": null,
           "description_fallback": "Content of the menu."
+        },
+        {
+          "name": "append",
+          "type_label": "() => any",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 2,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": "Content added after the items, inside the menu list."
         }
       ],
       "values": [],
@@ -82411,7 +82423,7 @@
         "icon": null,
         "description_key": "",
         "description_fallback": "Slots of `<OrigamOtpInputField>`: those of the field and of the input.",
-        "definition": "export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default'> {\n    default?: () => any\n    field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any\n}",
+        "definition": "export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default' | 'prepend' | 'append'> {\n    default?: () => any\n    field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -82450,7 +82462,7 @@
           "position": 1,
           "default_value": null,
           "description_key": null,
-          "description_fallback": "Replaces the input of a cell."
+          "description_fallback": "Replaces all the cells."
         }
       ],
       "values": [],
@@ -85529,7 +85541,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_parallax_props.description",
         "description_fallback": "Full props contract for <OrigamParallax>. Extends common component, color, spacing, border, dimension and audio contracts, plus parallax-specific controls for easing, speed, direction, event type and threshold.",
-        "definition": "export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IDimensionProps, IUseAudioProps {\n    animationDuration?: number\n    easing?: TParallaxEasing | string\n    perspective?: number\n    event?: TParallaxEvent\n    active?: boolean\n    duration?: number\n\n    direction?: TParallaxDirection\n\n    origin?: TParallaxOrigin\n\n    speed?: number\n\n    disabled?: boolean\n\n    threshold?: number\n}",
+        "definition": "export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IDimensionProps, IUseAudioProps {\n    /** @deprecated Use `duration` instead. */\n    animationDuration?: number\n    easing?: TParallaxEasing | string\n    perspective?: number\n    event?: TParallaxEvent\n    active?: boolean\n    duration?: number\n\n    direction?: TParallaxDirection\n\n    origin?: TParallaxOrigin\n\n    speed?: number\n\n    disabled?: boolean\n\n    threshold?: number\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -103150,7 +103162,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_switch_track_slots.description",
         "description_fallback": "Slot signatures for <OrigamSwitchTrack> — exposes track.true and track.false half-label slots plus an overlay slot for absolute-positioned decorations (e.g. a loading bar).",
-        "definition": "export interface ISwitchTrackSlots extends ICommonsComponentSlots {\n    'track.true'?: (props: ISwitchTrackSlotsProps) => any\n    'track.false'?: (props: ISwitchTrackSlotsProps) => any\n    overlay?: (props: ISwitchTrackSlotsProps) => any\n}",
+        "definition": "export interface ISwitchTrackSlots {\n    'track.true'?: (props: ISwitchTrackSlotsProps) => any\n    'track.false'?: (props: ISwitchTrackSlotsProps) => any\n    overlay?: (props: ISwitchTrackSlotsProps) => any\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -103221,16 +103233,6 @@
       "directiveArgs": [],
       "directiveModifiers": [],
       "relations": [
-        {
-          "rel_type": "extends",
-          "to_kind": "interface",
-          "to_slug": "i-commons-component-slots",
-          "to_name": "ICommonsComponentSlots",
-          "prop_name": null,
-          "position": 0,
-          "description_key": null,
-          "description_fallback": null
-        },
         {
           "rel_type": "used_by",
           "to_kind": "component",
@@ -104613,7 +104615,7 @@
         "icon": null,
         "description_key": "interfaces.catalog.i_tab_props.description",
         "description_fallback": "Props for <OrigamTab> — a single registered tab inside an <OrigamTabs> tablist. Supports optional leading icon and trailing appendIcon. ARIA wiring (role=tab, aria-selected, tabindex) is computed automatically.",
-        "definition": "export interface ITabProps extends ICommonsComponentProps, ITagProps, IGroupItemProps, IColorProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'letterSpacing' | 'lineHeight'>, IAdjacentProps {\n    tag?: string\n    text?: string\n    indicator?: boolean\n    icon?: TIcon\n}",
+        "definition": "export interface ITabProps extends ICommonsComponentProps, ITagProps, IGroupItemProps, IColorProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'letterSpacing' | 'lineHeight'>, IAdjacentProps {\n    tag?: string\n    text?: string\n    indicator?: boolean\n    /** @deprecated Use `prependIcon` instead — same leading-icon position, kept for backward compatibility. Ignored when `prependIcon` is set. */\n    icon?: TIcon\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -106050,8 +106052,8 @@
         "domain": null,
         "icon": null,
         "description_key": null,
-        "description_fallback": "`<OrigamTextareaFieldRichToolbar>` renders its own fixed button row (plus the link popover) — no `<slot>` in its template.",
-        "definition": "export interface ITextareaFieldRichToolbarSlots {}",
+        "description_fallback": "`#toolbar-item` replaces each button of the row; the link popover stays.",
+        "definition": "export interface ITextareaFieldRichToolbarSlots {\n    'toolbar-item'?: (data: {\n        command: TTextareaToolbarCommand\n        label: string\n        icon: string\n        isActive: boolean\n        onClick: () => void\n    }) => any\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -106067,7 +106069,20 @@
         "svg_desc_fallback": null,
         "edited_by_user": false
       },
-      "props": [],
+      "props": [
+        {
+          "name": "'toolbar-item'",
+          "type_label": "(data: {\n        command: TTextareaToolbarCommand\n        label: string\n        icon: string\n        isActive: boolean\n        onClick: () => void\n    }) => any",
+          "type_slug": null,
+          "type_kind": null,
+          "optional": true,
+          "required": false,
+          "position": 0,
+          "default_value": null,
+          "description_key": null,
+          "description_fallback": "Replaces one toolbar button. `icon` is the button's SVG path."
+        }
+      ],
       "values": [],
       "params": [],
       "returns": [],

@@ -1,7 +1,7 @@
 {
   "kind": "const",
-  "exportedAt": "2027-01-01T17:39:29.172Z",
-  "sourceCommit": "584e14454",
+  "exportedAt": "2027-01-01T21:52:13.495Z",
+  "sourceCommit": "d993c3f15",
   "entryCount": 492,
   "entries": [
     {
@@ -24169,7 +24169,7 @@
         "signature": null,
         "tag": null,
         "value": null,
-        "source_file": "packages/ds/src/consts/Commons/variant-preset.const.ts",
+        "source_file": "packages/ds/src/consts/Commons/preset-declaration.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
