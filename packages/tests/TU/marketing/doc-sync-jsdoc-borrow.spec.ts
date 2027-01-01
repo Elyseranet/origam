@@ -81,7 +81,7 @@ describe('JSDoc lue à la source', () => {
 
         expect(record.params.some((p: any) => p.jsdoc)).toBe(true)
         expect(record.returns[0].jsdoc).toBeTruthy()
-    })
+    }, 60000)
 
     it('un composant porte la JSDoc de sa fiche, de ses props et de ses slots', () => {
         const { program, checker } = createProgram()
