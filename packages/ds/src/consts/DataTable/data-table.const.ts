@@ -200,3 +200,19 @@ export const ORIGAM_DATA_TABLE_SORT_KEY: InjectionKey<{
     toggleSort: (column: IInternalDataTableHeader) => void
     isSorted: (column: IInternalDataTableHeader) => boolean
 }> = Symbol.for('origam:data-table-sort')
+
+/*********************************************************
+ * Default data table icons
+ *
+ * @description
+ * SVG paths from @mdi/js 7.4.47 (Apache-2.0), see ATTRIBUTION.md. Embedded so the
+ * icons show without the MDI font (#2098).
+ ********************************************************/
+export const DATA_TABLE_ARROW_DOWN_ICON = 'M11,4H13V16L18.5,10.5L19.92,11.92L12,19.84L4.08,11.92L5.5,10.5L11,16V4Z'
+export const DATA_TABLE_ARROW_UP_ICON = 'M13,20H11V8L5.5,13.5L4.08,12.08L12,4.16L19.92,12.08L18.5,13.5L13,8V20Z'
+export const DATA_TABLE_CHECKBOX_BLANK_OUTLINE_ICON = 'M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V19H5V5H19Z'
+export const DATA_TABLE_CHECKBOX_MARKED_OUTLINE_ICON = 'M19,19H5V5H15V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V11H19M7.91,10.08L6.5,11.5L11,16L21,6L19.59,4.58L11,13.17L7.91,10.08Z'
+export const DATA_TABLE_CHEVRON_DOWN_ICON = 'M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z'
+export const DATA_TABLE_CHEVRON_RIGHT_ICON = 'M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z'
+export const DATA_TABLE_CHEVRON_UP_ICON = 'M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z'
+export const DATA_TABLE_MINUS_BOX_ICON = 'M17,13H7V11H17M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z'

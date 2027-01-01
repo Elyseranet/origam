@@ -1,8 +1,3 @@
-export enum CARD_TYPE {
-    GRID = 'grid',
-    LIST = 'list'
-}
-
 /*********************************************************
  * CARD_CONTENT_DISPLAY
  *

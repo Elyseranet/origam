@@ -43439,6 +43439,10 @@
     "value": "Injecte la feuille de style calculée dans le document. Appelé automatiquement au montage.",
     "sourceHash": "59815f45c136"
   },
+  "components.infinite_scroll.exposed.reset": {
+    "value": "Oublie la réponse « vide » ou « erreur » des deux côtés. À appeler quand la liste est vidée ou filtrée.",
+    "sourceHash": "a07cbf474eba"
+  },
   "components.infinite_scroll.exposed.unload": {
     "value": "Supprime la feuille de style injectée. Appelé automatiquement au démontage.",
     "sourceHash": "9f5f7f9d92cd"

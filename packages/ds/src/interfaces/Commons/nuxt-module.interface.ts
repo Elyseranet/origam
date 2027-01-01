@@ -128,8 +128,8 @@ export interface IOrigamNuxtModuleOptions {
      *
      * @description
      * Builds the app with `createOrigamCore` (default `true`): only the components the
-     * templates use are bundled, and each one brings its own tokens. Icons are opt-in,
-     * so add the MDI stylesheet to `css` or pass SVG icons. App CSS that reads the
+     * templates use are bundled, and each one brings its own tokens. Icons that components set
+     * themselves are embedded SVG; to use your own `mdi-*` names, add the MDI stylesheet to `css`. App CSS that reads the
      * token of a component never rendered on the page gets its `var()` fallback,
      * unless the family is listed in `lite.includeTokens`. Set `false` to register
      * every component and directive and load the MDI stylesheet.

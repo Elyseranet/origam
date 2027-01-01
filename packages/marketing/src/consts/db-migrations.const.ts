@@ -351,3 +351,18 @@ export const REFERENCE_TEXT_PROP_FIXES = [
 /** Test data left on the `density` enum page. */
 export const REFERENCE_TEXT_DENSITY_VALUE = ['Camel item description', 'Standard padding.'] as const
 export const REFERENCE_TEXT_DENSITY_EXAMPLE = 'Camel example'
+
+/** #2106 — `OrigamCard.type` is removed with `TCardType` / `CARD_TYPE` (`RemoveCardTypeProp`). */
+export const CARD_TYPE_LABEL = 'TCardType'
+export const CARD_TYPE_ENTRY_SLUG = 'card-type'
+export const CARD_TYPE_ENTRY_KINDS: ReadonlyArray<string> = ['type', 'enum']
+/** The declaration inside `ICardProps.definition`. */
+export const CARD_TYPE_DEFINITION_PATTERN = '\\n[ \\t]*type\\?: TCardType,?'
+
+/** #2104 — `OrigamInfiniteScroll` now exposes `reset`: the `exposed` entry its catalogue row lacks (`AddInfiniteScrollResetExposed`). */
+export const INFINITE_SCROLL_RESET_EXPOSED = {
+    name: 'reset',
+    type: '() => void',
+    descriptionKey: 'components.infinite_scroll.exposed.reset',
+    descriptionFallback: 'Forgets the empty or error answer of both sides. Call it when the list is emptied or filtered.'
+} as const

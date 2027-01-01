@@ -116,6 +116,7 @@
   lang="ts"
   setup
 >
+  import { ALERT_CLOSE_ICON } from '../../consts/Alert/alert.const'
   import type { StyleValue } from 'vue'
   import { computed, useSlots } from 'vue'
   import OrigamAvatar from '../Avatar/OrigamAvatar.vue'
@@ -152,7 +153,7 @@
   const props = withDefaults(defineProps<IAlertProps>(), {
     tag: 'div',
     density: DENSITY.DEFAULT,
-    closeIcon: 'mdi:mdi-close',
+    closeIcon: ALERT_CLOSE_ICON,
     closeLabel: 'origam.close',
     modelValue: true,
     hover: false

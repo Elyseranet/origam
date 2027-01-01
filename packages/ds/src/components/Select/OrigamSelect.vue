@@ -351,6 +351,7 @@
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
 	import { ORIGAM_FORM_KEY } from '../../consts/Form/form.const'
 	import { MENU_WRAPPER_ARIA_RESET } from '../../consts/Menu/menu.const'
+	import { SELECT_CHEVRON_DOWN_ICON } from '../../consts/Select/select.const'
 
 	import { BLOCK } from '../../enums/Commons/anchor.enum'
 	import { DENSITY } from '../../enums/Commons/density.enum'
@@ -400,7 +401,7 @@
 		itemChildren: 'children',
 		itemProps: 'props',
 		valueComparator: deepEqual,
-		menuIcon: 'mdi:mdi-chevron-down',
+		menuIcon: SELECT_CHEVRON_DOWN_ICON,
 		divider: ',',
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps,
 		filterKeys: () => ['title'],

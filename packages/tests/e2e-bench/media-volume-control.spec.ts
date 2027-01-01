@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { instance, openBench } from './_support/bench'
 import { h, n } from './_support/data-layout-scene'
+import { MEDIA_VOLUME_CONTROL_VOLUME_HIGH_ICON, MEDIA_VOLUME_CONTROL_VOLUME_OFF_ICON } from '../../ds/src/consts/Media/media-volume-control.const'
 
 /**
  * SPEC — OrigamMediaVolumeControl (#429)
@@ -361,7 +362,7 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
         await expect(icon).toBeVisible({ timeout: 15000 })
 
         // La story démarre à volume = 0.7 → high.
-        await expect(icon).toHaveClass(/mdi-volume-high/)
+        await expect(icon.locator('path')).toHaveAttribute('d', MEDIA_VOLUME_CONTROL_VOLUME_HIGH_ICON)
     })
 
     test('emit `update:muted` — le clic bascule l\'état ET l\'aria-label', async ({ page }) => {
@@ -377,7 +378,7 @@ test.describe('OrigamMediaVolumeControl — surface de thème (#429)', () => {
 
         await expect(btn).toHaveAttribute('aria-label', 'Unmute')
         await expect(sandbox.locator('.story-status')).toContainText('true')
-        await expect(sandbox.locator('[data-cy="mvc-events-muted-mute"] .origam-icon')).toHaveClass(/mdi-volume-off/)
+        await expect(sandbox.locator('[data-cy="mvc-events-muted-mute"] .origam-icon path')).toHaveAttribute('d', MEDIA_VOLUME_CONTROL_VOLUME_OFF_ICON)
     })
 })
 

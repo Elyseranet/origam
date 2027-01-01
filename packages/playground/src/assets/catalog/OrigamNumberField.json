@@ -148,7 +148,7 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-plus",
+      "defaultValue": "M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z",
       "hasFactoryDefault": false,
       "control": "text",
       "source": "types"
@@ -164,7 +164,7 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-minus",
+      "defaultValue": "M19,13H5V11H19V13Z",
       "hasFactoryDefault": false,
       "control": "text",
       "source": "types"

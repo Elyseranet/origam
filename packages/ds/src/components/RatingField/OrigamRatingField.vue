@@ -46,7 +46,7 @@
 				<origam-btn
 						v-if="clearable && normalizedValue > 0 && !disabled && !readonly"
 						:aria-label="t('origam.rating.clear')"
-						:icon="'mdi:mdi-close-circle-outline'"
+						:icon="RATING_FIELD_CLOSE_CIRCLE_OUTLINE_ICON"
 						rounded="var(--origam-btn---border-radius-icon, 50%)"
 						:variant="VARIANT.TEXT"
 						class="origam-rating-field__clear"
@@ -175,6 +175,7 @@
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import {
+		RATING_FIELD_CLOSE_CIRCLE_OUTLINE_ICON,
 		RATING_FIELD_ENABLED_RADIO_SELECTOR,
 		RATING_FIELD_MUTATING_KEYS,
 		RATING_FIELD_ROOT_SELECTOR

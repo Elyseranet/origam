@@ -10,11 +10,13 @@
 		<div class="origam-infinite-scroll__side" role="status" aria-live="polite" :style="typographyStyles">
 			<template v-if="hasStartIntersect">
 				<slot
+						v-if="isStartError"
 						name="error"
 						v-bind="{side: INFINITE_SCROLL_SIDE.START, props: { onClick: () => intersecting(INFINITE_SCROLL_SIDE.START), color }}"
 				/>
 
 				<slot
+						v-if="isStartEmpty"
 						name="empty"
 						v-bind="{side: INFINITE_SCROLL_SIDE.START, props: { onClick: () => intersecting(INFINITE_SCROLL_SIDE.START), color }}"
 				>
@@ -36,6 +38,7 @@
 					</template>
 
 					<slot
+							v-if="!isStartEmpty"
 							name="loadMore"
 							v-bind="{side: INFINITE_SCROLL_SIDE.START, props: { onClick: () => intersecting(INFINITE_SCROLL_SIDE.START), color }}"
 					>
@@ -76,11 +79,13 @@
 		<div class="origam-infinite-scroll__side" role="status" aria-live="polite" :style="typographyStyles">
 			<template v-if="hasEndIntersect">
 				<slot
+						v-if="isEndError"
 						name="error"
 						v-bind="{side: INFINITE_SCROLL_SIDE.END, props: { onClick: () => intersecting(INFINITE_SCROLL_SIDE.END), color }}"
 				/>
 
 				<slot
+						v-if="isEndEmpty"
 						name="empty"
 						v-bind="{side: INFINITE_SCROLL_SIDE.END, props: { onClick: () => intersecting(INFINITE_SCROLL_SIDE.END), color }}"
 				>
@@ -102,6 +107,7 @@
 					</template>
 
 					<slot
+							v-if="!isEndEmpty"
 							name="loadMore"
 							v-bind="{side: INFINITE_SCROLL_SIDE.END, props: { onClick: () => intersecting(INFINITE_SCROLL_SIDE.END), color }}"
 					>
@@ -450,6 +456,26 @@
 	})
 
 	/*********************************************************
+	 * Each side shows the answer of its own last load (#2104).
+	 ********************************************************/
+	const isStartError = computed(() => startStatus.value === INFINITE_SCROLL_STATUS.ERROR)
+	const isStartEmpty = computed(() => startStatus.value === INFINITE_SCROLL_STATUS.EMPTY)
+	const isEndError = computed(() => endStatus.value === INFINITE_SCROLL_STATUS.ERROR)
+	const isEndEmpty = computed(() => endStatus.value === INFINITE_SCROLL_STATUS.EMPTY)
+
+	/*********************************************************
+	 * reset — the list was emptied or filtered: forget EMPTY / ERROR.
+	 * In intersect mode the sentinel may already be in view, so it is
+	 * re-armed by hand (no new intersection would fire).
+	 ********************************************************/
+	const reset = () => {
+		startStatus.value = INFINITE_SCROLL_STATUS.OK
+		endStatus.value = INFINITE_SCROLL_STATUS.OK
+
+		if (isIntersectMode.value) nextTick(() => scheduleFrames(3, rearmIntersect))
+	}
+
+	/*********************************************************
 	 * Class & Style
 	 *
 	 * @description
@@ -484,6 +510,7 @@
 	 * Forwards filterProps to parent components.
 	 ********************************************************/
 	defineExpose({
+		reset,
 		filterProps,
 		css,
 		id,

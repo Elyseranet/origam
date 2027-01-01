@@ -341,6 +341,8 @@ const MARKETING_GREEN_SPECS = [
 
     // Intégration de la refonte (#1684, #1681) : 110/110 sur `--repeat-each=5` contre le build servi.
     'catalog-slot-zones.spec.ts',
+    // Schéma d'anatomie défilable à 390 px (#1738).
+    'catalog-anatomy-scroll.spec.ts',
     'marketing-component-type-links.spec.ts',
 
     // #1491 / #1705 / #1706 / #1707 / #1610 — specs rendues stables sur le build de production servi

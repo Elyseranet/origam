@@ -107,6 +107,11 @@
 		lang="ts"
 		setup
 >
+	import {
+		CAROUSEL_CIRCLE_ICON,
+		CAROUSEL_PAUSE_ICON,
+		CAROUSEL_PLAY_ICON
+	} from '../../consts/Carousel/carousel.const'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 	import OrigamProgressLinear from '../Progress/OrigamProgressLinear.vue'
 	import OrigamWindow from '../Window/OrigamWindow.vue'
@@ -140,7 +145,7 @@
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<ICarouselProps>(), {
-		delimiterIcon: 'mdi:mdi-circle',
+		delimiterIcon: CAROUSEL_CIRCLE_ICON,
 		height: 500,
 		interval: 6000,
 		continuous: true,
@@ -258,7 +263,7 @@
 	})
 
 	const playPauseIcon = computed(() => {
-		return isPaused.value ? 'mdi:mdi-play' : 'mdi:mdi-pause'
+		return isPaused.value ? CAROUSEL_PLAY_ICON : CAROUSEL_PAUSE_ICON
 	})
 
 	/*********************************************************

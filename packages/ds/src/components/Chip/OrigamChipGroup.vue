@@ -31,6 +31,7 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { ORIGAM_CHIP_GROUP_KEY } from '../../consts/Chip/chip-group.const'
+	import { SLIDE_GROUP_CHEVRON_LEFT_ICON, SLIDE_GROUP_CHEVRON_RIGHT_ICON } from '../../consts/Slide/slide-group.const'
 
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 
@@ -52,8 +53,8 @@
 
 	const props = withDefaults(defineProps<IChipGroupProps>(), {
 		direction: DIRECTION.HORIZONTAL,
-		nextIcon: 'mdi:mdi-chevron-right',
-		prevIcon: 'mdi:mdi-chevron-left',
+		nextIcon: SLIDE_GROUP_CHEVRON_RIGHT_ICON,
+		prevIcon: SLIDE_GROUP_CHEVRON_LEFT_ICON,
 		selectedClass: 'origam-chip--selected'
 	})
 

@@ -98,20 +98,6 @@
       "source": "types"
     },
     {
-      "name": "type",
-      "label": "type",
-      "tsType": "\"grid\" | \"list\" | undefined",
-      "runtimeType": null,
-      "required": false,
-      "hasFactoryDefault": false,
-      "options": [
-        "grid",
-        "list"
-      ],
-      "control": "select",
-      "source": "types"
-    },
-    {
       "name": "titleId",
       "label": "titleId",
       "tsType": "string | undefined",
