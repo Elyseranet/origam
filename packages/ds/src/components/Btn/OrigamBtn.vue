@@ -195,9 +195,13 @@
 		density: DENSITY.DEFAULT
 	})
 
-	// When the consumer explicitly picks a foreground `color`, mark the element
-	// so `v-contrast` doesn't override that intentional colour for legibility.
-	// A colour that comes from the variant preset is not such a choice.
+	/*********************************************************
+	 * Explicit colour
+	 *
+	 * @description
+	 * Marks the element so `v-contrast` leaves the consumer's colour alone. A
+	 * colour that comes from the variant preset is not such a choice.
+	 ********************************************************/
 	const {isPreset, toPresetStyles, wasPropPassed} = useVariantPreset(props)
 	const explicitColor = computed(() => (wasPropPassed('color') ? props.color : undefined))
 	const colorLocked = computed(() => (explicitColor.value ? 'true' : undefined))
@@ -222,9 +226,14 @@
 	const {isOn: active, config: activeState} = useStateFlag(props, {state: 'active'})
 
 	const isActive = computed(() => {
-		// An explicitly FORCED active (`active=true` or `{ enabled: true }`)
-		// wins everywhere — incl. inside a group (e.g. OrigamBottomNav
-		// diffuses a forced active to every button).
+		/*********************************************************
+		 * Active state
+		 *
+		 * @description
+		 * A forced active (`true` or `{ enabled: true }`) wins everywhere.
+		 * Otherwise, inside a group the selection decides: an `active` object
+		 * only styles the selected item.
+		 ********************************************************/
 		const a = props.active
 		const forcedActive = a === true || (!!a && typeof a === 'object' && (a as { enabled?: boolean }).enabled === true)
 
@@ -232,13 +241,6 @@
 			return true
 		}
 
-		// Otherwise, inside a toggle group the SELECTION owns the active
-		// state — only the selected item is active. A styling-only `active`
-		// config still customises that item's surface (via `activeState`),
-		// but it must not activate every button. (Previously this read
-		// `active.value`, which `useActive` always resolves to a boolean —
-		// never `undefined` — so the `group.isSelected` fallback was dead
-		// code and toggle selection never highlighted the chosen item.)
 		if (group) {
 			return group.isSelected.value
 		}
@@ -275,7 +277,6 @@
 	const hrefAttr = computed(() => (isAnchor.value && isDisabled.value ? undefined : link.href.value))
 	const typeAttr = computed(() => (isAnchor.value ? undefined : 'button'))
 
-	// `aria-pressed` in a toggle, `aria-current` in a navigation (#2090, #2093). The caller's own attributes win.
 	const groupAria = computed(() => group?.group.itemAria?.(group.isSelected.value, attrs.role ?? link.tag.value))
 
 	/*********************************************************
@@ -311,13 +312,6 @@
 	 ********************************************************/
 
 	const {icon, prependIcon, appendIcon, statusClasses} = useStatus(props as unknown as IStatusProps & IAdjacentProps)
-	// Phase 3 (Vague A) — strategy (a): we destructure BOTH `colorClasses`
-	// and `colorStyles`. The classes hit the `.origam--bg-{intent}` /
-	// `.origam--color-{intent}` global utilities for the resting state;
-	// the inline styles still own hover/active/disabled (no utility class
-	// for those slots) and any non-tokenisable raw color (legacy). Keeping
-	// both in parallel guarantees zero visual regression while shrinking
-	// the inline declaration count for tokenised intents.
 
 	/*********************************************************
 	 * Color
@@ -379,12 +373,13 @@
 		link.navigate?.(e)
 		group?.toggle()
 
-		// Note: Vue 3.5 automatically merges parent-passed `onClick`
-		// (from `v-bind`) with the template `@click` listener — the
-		// vnode receives a 2-element listener array, both fire. Don't
-		// manually invoke `attrs.onClick` here, otherwise the parent's
-		// handler runs twice and `isActive` toggles back to its
-		// previous state.
+		/*********************************************************
+		 * attrs.onClick
+		 *
+		 * @description
+		 * ⛔ Never call it here: Vue already runs the parent's listener next to
+		 * this one, and a second call would toggle the state back.
+		 ********************************************************/
 	}
 
 	/*********************************************************
@@ -464,15 +459,14 @@
 	 ********************************************************/
 
 	const progressProps = computed<Record<string, unknown>>(() => {
-		// Exclude `size`, `type` and (critically) `tag` from filterProps.
-		// The Btn's own `tag` prop is `'button'` or `'a'` (from useLink),
-		// and without this exclusion `Object.assign` propagates it onto
-		// the spinner — which then renders as a NATIVE <button> with the
-		// user-agent default chrome (light-gray bg, 2px outset border,
-		// rounded corners). That's the "gros carré blanc" Arnaud was
-		// seeing INSIDE the loading button. Verified via Playwright DOM
-		// dump: depth 2 was a <button> with bg rgb(239,239,239) and
-		// border "2px outset rgb(0,0,0)" — straight UA defaults.
+		/*********************************************************
+		 * Spinner props
+		 *
+		 * @description
+		 * ⛔ `tag` must stay excluded: the button's own `'button'` or `'a'`
+		 * would reach the spinner, which would render as a native button
+		 * inside the button.
+		 ********************************************************/
 		const cfg = loaderConfig.value
 		return {
 					size: '23',
@@ -543,13 +537,6 @@
 				'origam-btn--icon': !!props.icon,
 				'origam-btn--no-overlay': !props.overlay,
 				[`origam-btn--spinner-${spinnerHost.value}`]: isLoading.value,
-				// `origam-btn--loading` comes from `loaderClasses` below: one
-				// source, emitted once.
-				// Loader-kind discriminator so SCSS can branch per kind:
-				//   - `--loader-line`     -> linear progress strip overlay,
-				//      keeps the label visible (like OrigamCard's loader).
-				//   - `--loader-circular` -> centred spinner over the label,
-				//      which stays in the DOM (width and name preserved).
 				[`origam-btn--loader-${loaderKind.value}`]: isLoading.value,
 				'origam-btn--slim': props.slim,
 				'origam-btn--stacked': props.stacked,
@@ -586,13 +573,14 @@
 		]
 	})
 
-	// `useStyle` returns the id the root element must carry — it is the
-	// selector of the generated `#<id> { … }` rule, and Btn has no inline
-	// `:style` fallback, so root id and rule selector cannot drift apart.
-	// Passing `() => props.id` makes a CONSUMER-supplied `id` win and the
-	// rule follow it; without it the generated id silently overwrote the
-	// consumer's, breaking every `<label for>` / `aria-labelledby` /
-	// `aria-controls` / `aria-describedby` association targeting a button.
+	/*********************************************************
+	 * Root id
+	 *
+	 * @description
+	 * `useStyle` targets `#<id>`, so the root must carry the id it returns.
+	 * Passing `props.id` keeps a consumer's id, which labels and `aria-*`
+	 * references rely on.
+	 ********************************************************/
 	const {id, css, load, isLoaded, unload} = useStyle(btnStyles, () => props.id)
 
 	/*********************************************************
