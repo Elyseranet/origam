@@ -253,6 +253,7 @@ export function extractComponents (program, checker) {
                 ? emitSignatures(checker, emits).map((e) => ({
                     event: e.event,
                     payload: { label: e.payload },
+                    jsdoc: e.jsdoc,
                 }))
                 : [],
             slots: slots ? slotMembers(checker, slots) : [],
