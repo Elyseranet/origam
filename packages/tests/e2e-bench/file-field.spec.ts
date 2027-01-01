@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { instance, openBench, setProps } from './_support/bench'
+import { FILE_FIELD_PAPERCLIP_ICON } from '../../ds/src/consts/FileField/file-field.const'
 
 /**
  * OrigamFileField — 11 PDF-aligned display modes (Phase 3 ·N).
@@ -61,8 +62,8 @@ test.describe('OrigamFileField — PDF P3 11 modes', () => {
 
         await expect(root).toBeVisible({ timeout: 5000 })
         await expect(root.locator('input[type="file"]')).toBeAttached()
-        // Paperclip icon is rendered via mdi-paperclip (default prependInner).
-        await expect(root.locator('.mdi-paperclip').first()).toBeVisible({ timeout: 3000 })
+        // Paperclip icon is an embedded SVG path (default prependInner).
+        await expect(root.locator(`.origam-icon path[d="${FILE_FIELD_PAPERCLIP_ICON}"]`).first()).toBeVisible({ timeout: 3000 })
     })
 
     test('Mode 2 — Empty: placeholder text visible, no files', async ({ page }) => {

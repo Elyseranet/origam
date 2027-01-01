@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openFixture } from './_support/fixture'
+import { COMMAND_PALETTE_MAGNIFY_ICON } from '../../ds/src/consts/CommandPalette/command-palette.const'
 
 const VARIANTS: Record<string, string> = {
     'Default': 'CommandPaletteDefault',
@@ -304,7 +305,7 @@ test.describe('OrigamCommandPalette — groups & kbd display', () => {
 })
 
 test.describe('OrigamCommandPalette — search / loading icons (#1183)', () => {
-    test('SVG passed as prop replaces the mdi glyph (no .mdi-magnify / .mdi-loading rendered)', async ({ page }) => {
+    test('SVG passed as prop replaces the default icons', async ({ page }) => {
         await openVariant(page, 'Prop - icons (SVG)')
         const sandbox = sandboxOf(page)
         await sandbox.getByRole('button', { name: 'Open with SVG icons', exact: true }).click()
@@ -315,17 +316,15 @@ test.describe('OrigamCommandPalette — search / loading icons (#1183)', () => {
         await expect(search.locator('svg path')).toHaveAttribute('d', /^M12 2L15 9/)
         const loading = dialog.locator('.origam-command-palette__loading-icon')
         await expect(loading.locator('svg path')).toHaveAttribute('d', /^M12 2A10 10/)
-        await expect(dialog.locator('.mdi-magnify')).toHaveCount(0)
-        await expect(dialog.locator('.mdi-loading')).toHaveCount(0)
     })
 
-    test('default keeps the mdi glyphs', async ({ page }) => {
+    test('default shows the embedded search icon', async ({ page }) => {
         await openVariant(page, 'Default')
         const sandbox = sandboxOf(page)
         await sandbox.getByRole('button', { name: 'Open palette', exact: true }).click()
         const dialog = sandbox.locator('[role="dialog"]')
         await expect(dialog).toBeVisible({ timeout: 4000 })
-        await expect(dialog.locator('.mdi-magnify')).toHaveCount(1)
+        await expect(dialog.locator(`path[d="${COMMAND_PALETTE_MAGNIFY_ICON}"]`)).toHaveCount(1)
     })
 
     test('search-icon slot replaces the default icon', async ({ page }) => {
@@ -336,7 +335,6 @@ test.describe('OrigamCommandPalette — search / loading icons (#1183)', () => {
         await expect(dialog).toBeVisible({ timeout: 4000 })
         await expect(dialog.locator('[data-cy="slot-search-icon"]')).toBeVisible()
         await expect(dialog.locator('.origam-command-palette__search-icon')).toHaveCount(0)
-        await expect(dialog.locator('.mdi-magnify')).toHaveCount(0)
     })
 
     test('loading slot replaces the default loader', async ({ page }) => {
@@ -347,7 +345,6 @@ test.describe('OrigamCommandPalette — search / loading icons (#1183)', () => {
         await expect(dialog).toBeVisible({ timeout: 4000 })
         await expect(dialog.locator('[data-cy="slot-loading"]')).toBeVisible()
         await expect(dialog.locator('.origam-command-palette__loading-icon')).toHaveCount(0)
-        await expect(dialog.locator('.mdi-loading')).toHaveCount(0)
     })
 })
 
