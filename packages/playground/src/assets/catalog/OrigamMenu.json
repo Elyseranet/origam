@@ -1612,7 +1612,6 @@
       "name": "append",
       "label": "append",
       "slotPropsType": "any",
-      "description": "Content rendered after the items, inside the menu surface.",
       "source": "types"
     }
   ],
