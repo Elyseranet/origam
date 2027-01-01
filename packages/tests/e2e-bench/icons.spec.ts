@@ -455,3 +455,11 @@ test.describe('OrigamSvgIcon — inline SVG leaf', () => {
         })
     })
 })
+
+test('#2098 — a reset with `svg { max-width: 100% }` does not collapse an embedded icon', async ({ page }) => {
+    await openBench(page, instance('OrigamPasswordField', { label: 'Password', modelValue: 'secret' }))
+    await page.addStyleTag({ content: 'img, svg { max-width: 100%; display: block }' })
+    const icon = page.locator('.origam-password-field__toggle-icon svg')
+    await expect(icon).toBeVisible()
+    expect((await icon.boundingBox())!.width).toBeGreaterThanOrEqual(12)
+})
