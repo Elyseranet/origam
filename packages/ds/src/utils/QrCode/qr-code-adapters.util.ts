@@ -3,13 +3,13 @@ import { intentBgExpr, isIntent, tokenForegroundForIntent } from '../Commons/col
 import type { TColor } from '../../types/Commons/color.type'
 import type { TRounded } from '../../types/Commons/rounded.type'
 
-/**
- * Mapping table from the canonical `IRoundedProps` taxonomy
- * (`x-small` … `x-large`, plus `shaped[-invert]`) to a per-module
- * corner radius expressed in **module units** ([0, 0.5]). 0 paints
- * strict squares, 0.5 paints circles — anything in between softens
- * the modules without breaking scanner tolerance.
- */
+/*********************************************************
+ * ROUNDED_TO_CORNER
+ *
+ * @description
+ * Corner radius in module units: 0 gives squares and 0.5 circles, which
+ * scanners still read.
+ ********************************************************/
 const ROUNDED_TO_CORNER: Readonly<Record<string, number>> = {
     'x-small': 0.10,
     'small': 0.18,

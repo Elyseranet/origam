@@ -1,6 +1,5 @@
 import 'vue/jsx'
 
-// Types
 import type { Events } from 'vue'
 import type { IContrastScheduled } from './interfaces/Commons/commons.interface'
 import type { ITouchStoredEntry } from './interfaces/Commons/touch.interface'

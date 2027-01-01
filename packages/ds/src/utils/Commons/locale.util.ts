@@ -4,16 +4,14 @@ import { useVModel } from '../../composables/Commons/vModel.composable'
 
 import type { ILocaleI18n, ILocaleInstance, ILocaleMessages, ILocaleProps, TUseI18nLike } from '../../interfaces/Commons/locale.interface'
 
-// vue-i18n's translate-args parser is strict — it throws
-// `SyntaxError: Invalid arguments` when:
-//   • the key is not a string, OR
-//   • a value in the list is `undefined`/null, OR
-//   • the list itself is the wrong shape for the resolved overload.
-// The simplest path that works across all overloads:
-//   • drop the second arg entirely when there are no extra params
-//   • coerce nullish values inside the list to empty string
-// so a half-bound template renders as `Rating 3 of ` instead of
-// taking down the whole tree.
+/*********************************************************
+ * callI18nT
+ *
+ * @description
+ * ⛔ vue-i18n throws on a nullish value in the list, which would take the whole
+ * tree down. Nullish values become empty strings, and an empty list is not
+ * passed at all.
+ ********************************************************/
 function callI18nT (
     fn: (key: string, list?: unknown[]) => string,
     key: string,
@@ -166,29 +164,26 @@ function resolveKey (messages: Record<string, unknown>, key: string): string | u
     return typeof value === 'string' ? value : undefined
 }
 
-/**
- * Un parametre d'interpolation est une primitive. Tout le reste — objet,
- * tableau, fonction — rendrait `[object Object]` a l'utilisateur : on rend
- * une chaine vide, comme pour un parametre absent. Une valeur non primitive
- * est une erreur d'appel, elle ne doit pas fuir dans l'interface.
- */
+/*********************************************************
+ * stringifyParam
+ *
+ * @description
+ * Un objet, un tableau ou une fonction est une erreur d'appel : il rend une
+ * chaîne vide, jamais `[object Object]` à l'écran.
+ *
+ * @description
+ * ⛔ Le `typeof` doit rester dans la condition : stocké dans une constante,
+ * TypeScript ne réduit plus le type de `raw`.
+ ********************************************************/
 function stringifyParam (raw: unknown): string {
-    // Le `typeof` doit rester DANS la condition : le stocker dans une const
-    // (`const type = typeof raw`) n'apporte aucun narrowing a TypeScript,
-    // `raw` reste `unknown` et `String(raw)` redevient un appel non sur.
-    // C'est exactement ce que Sonar signalait.
     if (typeof raw === 'string') return raw
     if (typeof raw === 'number' || typeof raw === 'boolean' || typeof raw === 'bigint') {
         return raw.toString()
     }
 
-    // null, undefined, objet, tableau, fonction, symbole : une valeur non
-    // primitive est une erreur d'appel. Elle rend une chaine vide, comme un
-    // parametre absent — jamais `[object Object]` a l'ecran.
     return ''
 }
 
-/** `t('cle', {value: 1})` — un objet unique = parametres nommes. */
 function asNamedParams (params: unknown[]): Record<string, unknown> | undefined {
     if (params.length !== 1) return undefined
 
@@ -201,9 +196,6 @@ function asNamedParams (params: unknown[]): Record<string, unknown> | undefined 
 function interpolate (template: string, params: unknown[]): string {
     const named = asNamedParams(params)
 
-    // Clauses de garde plutot qu'un ternaire imbrique : les trois cas
-    // (nomme / positionnel / inconnu) sont mutuellement exclusifs et se
-    // lisent en sequence.
     const lookup = (token: string): unknown => {
         if (named) return named[token]
         if (/^\d+$/.test(token)) return params[Number(token)]
@@ -327,8 +319,13 @@ export function createBuiltinAdapter (data: {
         const plural = resolvePlural(lookup, key, data.current.value, params)
         if (plural !== undefined) return plural
 
-        // Cle absente : on rend la cle, jamais une chaine vide — c'est ce qui
-        // rend un trou de traduction visible plutot que silencieux.
+        /*********************************************************
+         * Clé absente
+         *
+         * @description
+         * La clé est rendue telle quelle, pour qu'un trou de traduction se
+         * voie.
+         ********************************************************/
         return key
     }
 

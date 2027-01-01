@@ -84,7 +84,6 @@ export function forwardRefs<T extends Record<string, unknown>, U extends Ref<HTM
                 return Reflect.get(target, key)
             }
 
-            // Skip internal properties
             if (isInternalKey(key)) return
 
             const owner = findRefValueWith(refs, key)
@@ -100,7 +99,6 @@ export function forwardRefs<T extends Record<string, unknown>, U extends Ref<HTM
                 return true
             }
 
-            // Skip internal properties
             if (isInternalKey(key)) return false
 
             return findRefValueWith(refs, key) !== undefined
@@ -110,7 +108,6 @@ export function forwardRefs<T extends Record<string, unknown>, U extends Ref<HTM
                 return Reflect.set(target, key, value)
             }
 
-            // Skip internal properties
             if (isInternalKey(key)) return false
 
             const owner = findRefValueWith(refs, key)
@@ -121,7 +118,6 @@ export function forwardRefs<T extends Record<string, unknown>, U extends Ref<HTM
             const descriptor = Reflect.getOwnPropertyDescriptor(target, key)
             if (descriptor) return descriptor
 
-            // Skip internal properties
             if (isInternalKey(key)) return
 
             return findDescriptorInRefs(refs, key) ?? findDescriptorInForwardedRefs(refs, key)

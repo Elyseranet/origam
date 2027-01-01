@@ -84,13 +84,11 @@ export const Intersect = {
         ) => {
             const entries = initialEntries ?? []
             const _observe = el._observe?.[binding.instance!.$.uid]
-            if (!_observe) return // Just in case, should never fire
+            if (!_observe) return
 
             const isIntersecting = entries.some(entry => entry.isIntersecting)
             const {handler, modifiers} = read()
 
-            // If is not quiet or has already been
-            // initted, invoke the user callback
             if (
                 handler && (
                     !modifiers.quiet ||

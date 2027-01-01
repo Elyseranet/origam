@@ -11,20 +11,22 @@ function hasInvalidCombinationStructure (combination: string): boolean {
     const startsWithPlusOrUnderscore = combination.startsWith('+') || combination.startsWith('_')
 
     const hasInvalidLeadingSeparator = (
-        // Starts with a single '+' or '_' followed by a non-separator character (e.g. '+a', '_a')
         startsWithPlusOrUnderscore &&
         !(combination.startsWith('++') || combination.startsWith('__'))
     )
 
     return (
-        // Invalid leading separator patterns
         (combination.length > 1 && hasInvalidLeadingSeparator) ||
-        // Disallow literal + or _ keys (they require shift)
+        /*********************************************************
+         * Forbidden structures
+         *
+         * @description
+         * A literal `+` or `_` is refused because it needs Shift, and so is a
+         * dangling separator.
+         ********************************************************/
         combination.includes('++') || combination.includes('__') ||
         combination === '+' || combination === '_' ||
-        // Ends with a separator that is not part of a doubled literal
         (combination.length > 1 && (combination.endsWith('+') || combination.endsWith('_')) && combination.at(-2) !== combination.at(-1)) ||
-        // Stand-alone doubled separators (dangling)
         combination === '++' || combination === '--' || combination === '__'
     )
 }
@@ -87,8 +89,13 @@ export function splitKeyCombination (combination: string, isInternal = false): s
 
     const keys = parseCombinationKeys(combination)
 
-    // Within a combination, `-` is only valid as a literal key (e.g., `ctrl+-`).
-    // `-` cannot be part of a longer key name within a combination.
+    /*********************************************************
+     * Minus
+     *
+     * @description
+     * Within a combination, `-` is only valid as a key of its own, as in
+     * `ctrl+-`.
+     ********************************************************/
     const hasInvalidMinus = keys.some(key => key.length > 1 && key.includes('-') && key !== '--')
     if (hasInvalidMinus) return warnInvalidStructure()
 
@@ -139,19 +146,15 @@ function tokenizeSequence (str: string): string[] {
         const char = str[i]
 
         if (char !== '-' || isHyphenInCombination(str, i)) {
-            // Part of the current combination (e.g., 'ctrl+-')
             buffer += char
         } else if (buffer) {
-            // Sequence separator
             result.push(buffer)
             buffer = ''
         } else {
-            // Empty buffer means we have a literal '-' key
             result.push('-')
         }
     }
 
-    // Add final buffer if it exists
     if (buffer) {
         result.push(buffer)
     }
@@ -201,7 +204,6 @@ export function splitKeySequence (str: string): string[] {
 
     const collapsed = collapseMinusRuns(tokenizeSequence(str))
 
-    // Validate that each part of the sequence is a valid combination
     const areAllValid = collapsed.every(s => splitKeyCombination(s, true).length > 0)
 
     if (!areAllValid) {

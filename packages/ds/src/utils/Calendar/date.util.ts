@@ -1,18 +1,3 @@
-/**
- * Calendar-specific date helpers.
- *
- * We re-export a subset of the rich `src/utils/Commons/date.util.ts`
- * surface (the parts the `OrigamCalendar` component depends on), and
- * add a handful of helpers that only the full-calendar component
- * cares about (`isToday`, `isPast`, `isWeekend`, `diffMinutes`,
- * `formatTime`, `buildMonthMatrix`). Keeping the calendar-side
- * surface narrow makes the public API obvious and lets us evolve
- * the underlying helpers without auditing every component.
- *
- * **SSR-safe** — every function takes a `Date` argument (the caller
- * provides "now" via `new Date()`), so no module-scope `Date()` call
- * runs at import time.
- */
 
 import {
     addDays,
@@ -209,9 +194,6 @@ export function eachDayOfInterval (from: Date, to: Date): Array<Date> {
  */
 export function getWeekdayNames (locale: string, firstDayOfWeek: number, length: 'narrow' | 'short' | 'long' = 'short'): Array<string> {
     const formatter = new Intl.DateTimeFormat(locale, { weekday: length })
-    // A known Sunday — 2000-01-02 — used as a stable anchor for the
-    // weekday rotation. The actual day doesn't matter, only that we
-    // know its weekday index.
     const anchor = new Date(2000, 0, 2)
     const out: Array<string> = []
     for (let i = 0; i < 7; i++) {

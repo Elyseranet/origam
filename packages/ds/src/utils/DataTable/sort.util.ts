@@ -29,7 +29,6 @@ function compareWithCustom<T extends IInternalItem> (
 }
 
 function compareValues (valueA: any, valueB: any, locale?: string): number | undefined {
-    // Dates should be compared numerically
     if (valueA instanceof Date && valueB instanceof Date) {
         return valueA.getTime() - valueB.getTime()
     }
