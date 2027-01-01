@@ -101,7 +101,7 @@
               >
                 <template v-if="view.description">{{ view.description }}</template>
                 <span
-                  v-else
+                  v-else-if="!silentUndocumented"
                   class="prop-list__undocumented"
                 >{{ t('reference.row_list.undocumented', 'Not documented yet') }}</span>
               </slot>
@@ -148,6 +148,7 @@
     items: () => [],
     rowPrefix: 'prop-row',
     foldUndocumented: false,
+    silentUndocumented: false,
   })
 
   defineEmits<IRowListEmits>()
