@@ -15,16 +15,13 @@
  * Usage : node packages/ds/scripts/analysis/list-comment-offenders.mjs <fichier>
  ********************************************************/
 import { readFileSync } from 'node:fs'
-import { scanComments, scriptOf, isToolDirective } from '../guards/lib/comment-scan.mjs'
+import { findOffenders, scriptOf } from '../guards/lib/comment-scan.mjs'
 
 const file = process.argv[2]
 const source = readFileSync(file, 'utf8')
 const scoped = scriptOf(file, source)
 
-// Le meme predicat que `comment-format.mjs` — un jsdoc compte aussi.
-const offenders = scanComments(scoped).filter((c) => (
-    c.kind === 'jsdoc' || c.kind === 'block' || (c.kind === 'line' && !isToolDirective(c.text))
-))
+const offenders = findOffenders(scoped)
 
 for (const c of offenders) {
     console.log(`--- [${c.kind}] ${JSON.stringify(String(c.text ?? '').slice(0, 120))}`)

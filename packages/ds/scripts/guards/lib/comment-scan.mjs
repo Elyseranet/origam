@@ -24,6 +24,8 @@
  * est une division ; partout ailleurs c'est une expression régulière.
  ********************************************************/
 
+import ts from 'typescript'
+
 const REGEX_ALLOWED_BEFORE = /[([{;,:=!&|?+\-*%~^<>]$/
 
 /*********************************************************
@@ -31,7 +33,8 @@ const REGEX_ALLOWED_BEFORE = /[([{;,:=!&|?+\-*%~^<>]$/
  *
  * @description
  * Retourne la liste des commentaires trouvés, chacun décrit par son `kind`
- * (`canonical` | `jsdoc` | `line`), sa `line` 1-indexée et son `text`.
+ * (`canonical` | `jsdoc` | `line` | `block`), sa `line` 1-indexée, son
+ * `start` (position dans le source) et son `text`.
  ********************************************************/
 export function scanComments (source) {
     const found = []
@@ -110,7 +113,7 @@ export function scanComments (source) {
             const end = source.indexOf('\n', i)
             const stop = end === -1 ? length : end
 
-            found.push({ kind: 'line', line, text: source.slice(i, stop).trim() })
+            found.push({ kind: 'line', line, start: i, text: source.slice(i, stop).trim() })
             i = stop
             continue
         }
@@ -125,7 +128,7 @@ export function scanComments (source) {
             const stop = end === -1 ? length : end + 2
             const body = source.slice(i, stop)
 
-            found.push({ kind, line, text: body.split('\n')[0].trim() })
+            found.push({ kind, line, start: i, text: body.split('\n')[0].trim() })
             line += body.split('\n').length - 1
             i = stop
             continue
@@ -225,4 +228,46 @@ export function scriptOf (file, source) {
  ********************************************************/
 export function isToolDirective (text) {
     return /^\/\/\/?\s*(?:eslint-|@ts-|prettier-|stylelint-|c8\s|v8\s|webpackChunkName|#__PURE__|<reference)/.test(text)
+}
+
+/*********************************************************
+ * documentationStarts
+ *
+ * @description
+ * Positions des JSDoc qui documentent un membre (interface, type littéral,
+ * enum) ou une déclaration exportée. Seul le JSDoc collé au symbole compte :
+ * un second empilé au-dessus n'est lu ni par l'éditeur ni par le site.
+ ********************************************************/
+function documentationStarts (source) {
+    const starts = new Set()
+    const file = ts.createSourceFile('source.ts', source, ts.ScriptTarget.Latest, true)
+    const isDocumented = (node) => ts.isTypeElement(node) || ts.isEnumMember(node)
+        || (ts.canHaveModifiers(node) && ts.getModifiers(node)?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword))
+
+    const visit = (node) => {
+        if (node.jsDoc && isDocumented(node)) starts.add(node.jsDoc.at(-1).getStart(file))
+        ts.forEachChild(node, visit)
+    }
+
+    visit(file)
+
+    return starts
+}
+
+/*********************************************************
+ * findOffenders
+ *
+ * @description
+ * Les commentaires hors format d'un script. Le bloc encadré est la règle.
+ * `/** … *​/` est permis sur un membre et sur un symbole exporté (#367) :
+ * l'éditeur et l'extracteur du site lisent ce commentaire, et l'éditeur
+ * affiche les astérisques d'un bloc encadré dans l'infobulle.
+ ********************************************************/
+export function findOffenders (source) {
+    const comments = scanComments(source)
+    const allowed = comments.some((c) => c.kind === 'jsdoc') ? documentationStarts(source) : new Set()
+
+    return comments.filter((c) => c.kind === 'block'
+        || (c.kind === 'jsdoc' && !allowed.has(c.start))
+        || (c.kind === 'line' && !isToolDirective(c.text)))
 }

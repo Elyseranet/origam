@@ -16,7 +16,7 @@
  * désactive — ce qui est pire que pas de garde du tout.
  ********************************************************/
 
-import { isToolDirective, scanComments, scriptOf } from './lib/comment-scan.mjs'
+import { findOffenders, isToolDirective, scanComments, scriptOf } from './lib/comment-scan.mjs'
 
 let failed = 0
 
@@ -106,10 +106,38 @@ for (const [text, expected] of [
     if (!ok) failed++
 }
 
-const total = 8 + 12 + 6 + 2 + 6
+console.log('\nEXCEPTION — /** */ sur un membre ou un symbole exporté (#367) :')
+
+const exception = [
+    ['membre d\'interface', 'interface IA {\n/** doc */\na: string\n}', 0],
+    ['méthode d\'interface', 'interface IA {\n/** doc */\na (): void\n}', 0],
+    ['membre d\'un type littéral', 'type TA = {\n/** doc */\na: string\n}', 0],
+    ['valeur d\'enum', 'enum A {\n/** doc */\nX = 1\n}', 0],
+    ['const exportée', '/** doc */\nexport const a = 1', 0],
+    ['fonction exportée', '/** doc */\nexport function a () {}', 0],
+    ['const non exportée', '/** doc */\nconst a = 1', 1],
+    ['variable locale d\'une fonction exportée', 'export function a () {\n/** doc */\nconst b = 1\n}', 1],
+    ['deux JSDoc empilés : un seul documente', '/** titre */\n/** doc */\nexport const a = 1', 1],
+    ['JSDoc orphelin en fin de fichier', 'export const a = 1\n/** reste */', 1],
+    ['// sur un membre', 'interface IA {\n// doc\na: string\n}', 1],
+    ['/* */ sur un symbole exporté', '/* doc */\nexport const a = 1', 1]
+]
+
+for (const [label, source, expected] of exception) {
+    const got = findOffenders(source).length
+
+    console.log(`  ${got === expected ? 'ok  ' : 'FAIL'}  ${label}`)
+
+    if (got !== expected) {
+        failed++
+        console.log(`          attendu ${expected}  obtenu ${got}`)
+    }
+}
+
+const total = 8 + 12 + 6 + 2 + 6 + exception.length
 
 console.log(failed === 0
-    ? `\nPASS — ${total} cas (8 rappel, 12 précision, 6 rappel-après-piège, 2 blocs .vue, 6 directives).\n`
+    ? `\nPASS — ${total} cas (8 rappel, 12 précision, 6 rappel-après-piège, 2 blocs .vue, 6 directives, ${exception.length} exceptions).\n`
     : `\nFAIL — ${failed} cas en échec sur ${total}.\n`)
 
 process.exit(failed === 0 ? 0 : 1)
