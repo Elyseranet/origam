@@ -454,7 +454,10 @@
 	const isLoading = computed(() => {
 		return status.value === INFINITE_SCROLL_STATUS.LOADING
 	})
-	// Each side shows the answer of its own last load (#2104).
+
+	/*********************************************************
+	 * Each side shows the answer of its own last load (#2104).
+	 ********************************************************/
 	const isStartError = computed(() => startStatus.value === INFINITE_SCROLL_STATUS.ERROR)
 	const isStartEmpty = computed(() => startStatus.value === INFINITE_SCROLL_STATUS.EMPTY)
 	const isEndError = computed(() => endStatus.value === INFINITE_SCROLL_STATUS.ERROR)

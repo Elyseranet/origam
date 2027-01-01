@@ -207,7 +207,10 @@
 		// (`mdi-arrow-up`) that flips to `mdi-arrow-down` for DESC.
 		sortAscIcon: 'mdi:mdi-arrow-up',
 		sortDescIcon: 'mdi:mdi-arrow-down',
-		// An unset boolean would be `false` and hide the footer's page number (#2103).
+		/*********************************************************
+		 * An unset boolean would be `false` and hide the footer's
+		 * page number (#2103).
+		 ********************************************************/
 		showCurrentPage: true
 	})
 
