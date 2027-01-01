@@ -1,7 +1,7 @@
 import { usePassedProps } from './passedProps.composable'
 import { toDeclarations } from './style.composable'
 
-import { PRESET_DECLARATION_PROPS } from '../../consts/Commons/variant-preset.const'
+import { PRESET_DECLARATION_PROPS } from '../../consts/Commons/preset-declaration.const'
 
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 
