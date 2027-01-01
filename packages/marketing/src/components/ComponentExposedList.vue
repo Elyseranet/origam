@@ -42,7 +42,7 @@
         />
       </dd>
       <dd class="exposed-list__dd">
-        <template v-if="view.description">{{ view.description }}</template>
+        <template v-if="view.description"><inline-code-text :text="view.description" /></template>
         <span
           v-else
           class="exposed-list__undocumented"

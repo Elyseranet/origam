@@ -68,7 +68,7 @@
           v-if="directiveDescKey || directiveDescFallback"
           #intro
         >
-          {{ t(directiveDescKey, directiveDescFallback) }}
+          <inline-code-text :text="t(directiveDescKey, directiveDescFallback)" />
         </template>
 
         <template #default>
@@ -257,7 +257,7 @@
                       </origam-title>
 
                       <p class="directive-related__card-desc">
-                        {{ t(item.descriptionKey, item.descriptionFallback) }}
+                        <inline-code-text :text="t(item.descriptionKey, item.descriptionFallback)" />
                       </p>
                     </div>
                   </template>

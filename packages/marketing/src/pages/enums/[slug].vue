@@ -68,7 +68,7 @@
           v-if="enumDescKey || enumDescFallback"
           #intro
         >
-          {{ t(enumDescKey, enumDescFallback) }}
+          <inline-code-text :text="t(enumDescKey, enumDescFallback)" />
         </template>
 
         <template #default>
