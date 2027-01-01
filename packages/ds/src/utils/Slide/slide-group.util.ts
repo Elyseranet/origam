@@ -1,9 +1,10 @@
-/**
- * Calculate updated target.
+/*********************************************************
+ * Scroll position that brings the selected item into view.
  *
- * @param options …
- * @returns …
- */
+ * @param {selectedElement, containerElement, isRtl, isHorizontal}
+ * Selected item, its scroll container, text direction and scroll
+ * axis.
+ ********************************************************/
 export function calculateUpdatedTarget ({selectedElement, containerElement, isRtl, isHorizontal}: {
     selectedElement: HTMLElement
     containerElement: HTMLElement
@@ -27,12 +28,12 @@ export function calculateUpdatedTarget ({selectedElement, containerElement, isRt
     return scrollPosition
 }
 
-/**
- * Calculate centered target.
+/*********************************************************
+ * Scroll position that centers the selected item.
  *
- * @param options …
- * @returns …
- */
+ * @param {selectedElement, containerElement, isHorizontal} Selected
+ * item, its scroll container and the scroll axis.
+ ********************************************************/
 export function calculateCenteredTarget ({selectedElement, containerElement, isHorizontal}: {
     selectedElement: HTMLElement
     containerElement: HTMLElement

@@ -84,6 +84,8 @@ export function resolveChartRovingTarget(series: string[], current: number, acti
  * const svgRef = ref<SVGSVGElement | null>(null)
  * const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
  * ```
+ *
+ * @param svgRef Template ref of the chart `<svg>`.
  ********************************************************/
 export function useChartRoving(svgRef: Ref<SVGSVGElement | null | undefined>): IChartRoving {
     let activeIndex = 0

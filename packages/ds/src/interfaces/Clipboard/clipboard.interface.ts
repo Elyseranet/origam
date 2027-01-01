@@ -59,24 +59,23 @@ export interface IClipboardProps extends ICommonsComponentProps, ITagProps, ICol
      * codebase.
      */
     successText?: string
-    /**
-     * Icon rendered by the built-in trigger at rest.
+    /*********************************************************
+     * icon
      *
-     * Was a module-level constant (`MDI_ICONS.CONTENT_COPY`) with no way
-     * for a consumer to change it — the classeur flagged it, and an icon
-     * a consumer cannot pick is a dead surface. Now a real prop, so the
-     * theme's `components['origam-clipboard']` block can set it too.
+     * @description
+     * Icon of the built-in trigger button. Default `mdi-content-copy`.
      *
      * @default 'mdi:mdi-content-copy'
-     */
+     ********************************************************/
     icon?: TIcon
-    /**
-     * Icon swapped in while `copied` is true. Lets the trigger acknowledge
-     * the copy on its own, without the label change that used to widen the
-     * button mid-interaction.
+    /*********************************************************
+     * copiedIcon
+     *
+     * @description
+     * Icon shown while the copy is being acknowledged. Default `mdi-check`.
      *
      * @default 'mdi:mdi-check'
-     */
+     ********************************************************/
     copiedIcon?: TIcon
     /**
      * Disables the copy action. The default trigger becomes

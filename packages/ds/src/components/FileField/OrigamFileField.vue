@@ -390,6 +390,13 @@
   import OrigamFileFieldDragNDropItem from './OrigamFileFieldDragNDropItem.vue'
   import OrigamFileFieldListItem from './OrigamFileFieldListItem.vue'
   import { BORDER_PROP_KEYS } from '../../consts/Commons/border.const'
+  import {
+      FILE_FIELD_CLOSE_ICON,
+      FILE_FIELD_CLOUD_UPLOAD_OUTLINE_ICON,
+      FILE_FIELD_DOWNLOAD_ICON,
+      FILE_FIELD_FILE_ICON,
+      FILE_FIELD_PAPERCLIP_ICON
+  } from '../../consts/FileField/file-field.const'
   import { useAdjacent } from '../../composables/Commons/adjacent.composable'
   import { useAdjacentInner } from '../../composables/Commons/adjacentInner.composable'
   import { useBothColor } from '../../composables/Commons/bothColor.composable'
@@ -421,11 +428,11 @@
    * Slots for the component.
    ********************************************************/
   const props = withDefaults(defineProps<IFileFieldProps>(), {
-    prependInnerIcon: 'mdi:mdi-paperclip',
-    dragndropIcon: 'mdi:mdi-cloud-upload-outline',
-    fileIcon: 'mdi:mdi-file',
-    removeIcon: 'mdi:mdi-close',
-    downloadIcon: 'mdi:mdi-download',
+    prependInnerIcon: FILE_FIELD_PAPERCLIP_ICON,
+    dragndropIcon: FILE_FIELD_CLOUD_UPLOAD_OUTLINE_ICON,
+    fileIcon: FILE_FIELD_FILE_ICON,
+    removeIcon: FILE_FIELD_CLOSE_ICON,
+    downloadIcon: FILE_FIELD_DOWNLOAD_ICON,
     showSize: false,
     clearable: true,
     centerAffix: true,
@@ -1082,6 +1089,11 @@
         .origam-file-field__dropzone-title {
           color: var(--origam-file-field__dropzone--error---fg, var(--origam-color__feedback--danger---fgSubtle));
         }
+      }
+
+      // An SVG icon is 1em tall: keep the line box a font icon has (#2098).
+      > .origam-file-field__dropzone-icon {
+        min-height: 1lh;
       }
 
       &-error {

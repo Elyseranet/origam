@@ -399,7 +399,8 @@
                 "desc": "Visual breakdown of the component's internal structure with BEM class call-outs.",
                 "dom_structure_label": "DOM structure",
                 "col_class": "Class",
-                "col_description": "Description"
+                "col_description": "Description",
+                "scroll_label": "Anatomy diagram, scrolls horizontally"
             },
             "exposed": {
                 "title": "Exposed members",
@@ -1406,6 +1407,7 @@
     },
     "reference": {
         "row_list": {
+            "embedded_svg": "(embedded SVG)",
             "required": "required",
             "copy_label": "Copy",
             "copied_label": "Copied",

@@ -14,100 +14,105 @@
 				@click="handleControlClick"
 				@mousedown="handleControlMousedown"
 		>
-			<template
-					v-for="(_, i) in fields"
-					:key="i"
+			<slot
+					name="field"
+					v-bind="{id, isDisabled: disabled, isDirty: !!otpStringValue, isValid, isReadonly: readonly}"
 			>
-				<template v-if="divider && i !== 0">
-					<span class="origam-otp-input-field__divider">
-						{{ divider }}
-					</span>
-				</template>
-
-				<origam-field
-						ref="origamFieldRef"
-						:focused="(isFocused && focusAll) || focusIndex === i"
-						v-bind="{...fieldProps(i)}"
-						@click:clear="handleClear"
-						@click:append-inner="appendInnerRelay"
-						@click:prepend-inner="prependInnerRelay"
+				<template
+						v-for="(_, i) in fields"
+						:key="i"
 				>
-					<template
-							v-if="slots.prependInner"
-							#prependInner
-					>
-						<slot name="prependInner"/>
+					<template v-if="divider && i !== 0">
+						<span class="origam-otp-input-field__divider">
+							{{ divider }}
+						</span>
 					</template>
 
-					<template
-							v-if="slots.floatingLabel"
-							#floatingLabel
+					<origam-field
+							ref="origamFieldRef"
+							:focused="(isFocused && focusAll) || focusIndex === i"
+							v-bind="{...fieldProps(i)}"
+							@click:clear="handleClear"
+							@click:append-inner="appendInnerRelay"
+							@click:prepend-inner="prependInnerRelay"
 					>
-						<slot name="floatingLabel"/>
-					</template>
+						<template
+								v-if="slots.prependInner"
+								#prependInner
+						>
+							<slot name="prependInner"/>
+						</template>
 
-					<template
-							v-if="slots.label"
-							#label
-					>
-						<slot name="label"/>
-					</template>
+						<template
+								v-if="slots.floatingLabel"
+								#floatingLabel
+						>
+							<slot name="floatingLabel"/>
+						</template>
 
-					<template
-							v-if="slots.prefix"
-							#prefix
-					>
-						<slot name="prefix"/>
-					</template>
+						<template
+								v-if="slots.label"
+								#label
+						>
+							<slot name="label"/>
+						</template>
 
-					<template #default>
-						<input
-								ref="inputRef"
-								:aria-label="t('origam.input.otp', i + 1)"
-								:aria-describedby="cellDescribedby"
-								:aria-invalid="cellInvalid"
-								:autofocus="i === 0 && autofocus"
-								:disabled="disabled"
-								:readonly="readonly"
-								:inputmode="type === 'number' ? 'numeric' : 'text'"
-								:maxlength="i === 0 ? length : '1'"
-								:min="type === 'number' ? 0 : undefined"
-								:placeholder="placeholder"
-								:type="type === 'number' ? 'text' : type"
-								:value="model[i]"
-								autocomplete="one-time-code"
-								class="origam-otp-input-field__field"
-								:style="typographyStyles"
-								@blur="handleBlur"
-								@focus="handleFocus($event, i)"
-								@input="handleInput"
-								@keydown="handleKeydown"
-								@paste="handlePaste(i, $event)"
-						/>
-					</template>
+						<template
+								v-if="slots.prefix"
+								#prefix
+						>
+							<slot name="prefix"/>
+						</template>
 
-					<template
-							v-if="slots.suffix"
-							#suffix
-					>
-						<slot name="suffix"/>
-					</template>
+						<template #default>
+							<input
+									ref="inputRef"
+									:aria-label="t('origam.input.otp', i + 1)"
+									:aria-describedby="cellDescribedby"
+									:aria-invalid="cellInvalid"
+									:autofocus="i === 0 && autofocus"
+									:disabled="disabled"
+									:readonly="readonly"
+									:inputmode="type === 'number' ? 'numeric' : 'text'"
+									:maxlength="i === 0 ? length : '1'"
+									:min="type === 'number' ? 0 : undefined"
+									:placeholder="placeholder"
+									:type="type === 'number' ? 'text' : type"
+									:value="model[i]"
+									autocomplete="one-time-code"
+									class="origam-otp-input-field__field"
+									:style="typographyStyles"
+									@blur="handleBlur"
+									@focus="handleFocus($event, i)"
+									@input="handleInput"
+									@keydown="handleKeydown"
+									@paste="handlePaste(i, $event)"
+							/>
+						</template>
 
-					<template
-							v-if="slots.appendInner"
-							#appendInner
-					>
-						<slot name="appendInner"/>
-					</template>
+						<template
+								v-if="slots.suffix"
+								#suffix
+						>
+							<slot name="suffix"/>
+						</template>
 
-					<template
-							v-if="slots.clear"
-							#clear
-					>
-						<slot name="clear"/>
-					</template>
-				</origam-field>
-			</template>
+						<template
+								v-if="slots.appendInner"
+								#appendInner
+						>
+							<slot name="appendInner"/>
+						</template>
+
+						<template
+								v-if="slots.clear"
+								#clear
+						>
+							<slot name="clear"/>
+						</template>
+					</origam-field>
+				</template>
+			</slot>
 
 			<input
 					:value="model.join('')"
@@ -142,9 +147,29 @@
 				v-if="hasDetails"
 				class="origam-otp-input-field__details"
 		>
-			<origam-messages
-					:id="messagesId"
-					:messages="validationMessages"
+			<slot
+					name="messages"
+					v-bind="{hasMessages, messages: validationMessages}"
+			>
+				<origam-messages
+						:id="messagesId"
+						:messages="validationMessages"
+				>
+					<template
+							v-if="slots.message"
+							#default="{message}"
+					>
+						<slot
+								name="message"
+								v-bind="{message}"
+						/>
+					</template>
+				</origam-messages>
+			</slot>
+
+			<slot
+					name="details"
+					v-bind="{id, isDisabled: disabled, isDirty: !!otpStringValue, isValid, isReadonly: readonly}"
 			/>
 		</div>
 	</div>

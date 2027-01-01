@@ -5,8 +5,8 @@ import type { ISkeletonGroupProvide } from '../../interfaces/Skeleton/skeleton-g
  * ORIGAM_SKELETON_GROUP_KEY
  *
  * @description
- * Provided by `<OrigamSkeletonGroup>`; read by every `<OrigamSkeleton>` below
- * it, which then follows the group's animation and stays out of the
- * accessibility tree (the group announces the loading ONCE).
+ * Injection key provided by `<OrigamSkeletonGroup>`: skeletons
+ * inside follow its animation and let the group announce the loading
+ * once.
  ********************************************************/
 export const ORIGAM_SKELETON_GROUP_KEY: InjectionKey<ISkeletonGroupProvide> = Symbol.for('origam:skeleton-group')

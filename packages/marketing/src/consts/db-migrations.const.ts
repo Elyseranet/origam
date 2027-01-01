@@ -322,3 +322,93 @@ export const STRUCTURAL_TEXTS: ReadonlyArray<readonly [string, string]> = [
     ['Rendered only in field variant.', 'Rendered only with the field type.'],
     ['Visual variant inherited from the parent OrigamTabs. Controls indicator and pill rendering.', 'Mounts the underline bar of the active tab. Set by the parent OrigamTabs when its variant is underline.']
 ]
+
+/** #1687 — false reference texts, replaced only where the row still holds them. `[kind, slug, old, new]`. */
+export const REFERENCE_TEXT_ENTRY_FIXES = [
+    ['enum', 'density', 'Camelcase editorial update', 'Vertical spacing of a component: default, compact or comfortable.'],
+    ['util', 'scroll-to', 'Scroll to.', 'Animates the scroll of a container to a target.']
+] as const
+
+/** Same, for text held inside `kind_extra` (theming tables, CSS variables, accessibility notes). */
+export const REFERENCE_TEXT_EXTRA_FIXES = [
+    ['component', 'bottom-nav', 'Compact density offset (+8 px reduction).', 'Compact density offset token. In compact density the component takes 8px off its height and padding, and does not read this token.'],
+    ['component', 'fade', '--origam-transition---default-duration', '--origam-transition--fade-enter-active---transition-duration'],
+    ['component', 'fade', '{motion.duration.medium}', '{motion.duration.slow}'],
+    ['component', 'fade', 'Fade enter/leave duration (300 ms). Hardcoded in the SCSS block as 0.3s; override via the token rebuild.', 'Duration of the fade-in (280 ms). The fade-out has its own variable, `--origam-transition--fade-leave-active---transition-duration`.'],
+    ['component', 'fade', '--origam-transition---default-easing', '--origam-transition--fade-enter-active---transition-timing-function'],
+    ['component', 'fade', 'Easing function for both enter and leave phases: cubic-bezier(0.4, 0, 0.2, 1).', 'Easing of the fade-in: cubic-bezier(0.4, 0, 0.2, 1). The fade-out has its own variable, `--origam-transition--fade-leave-active---transition-timing-function`.'],
+    ['component', 'tab-panel', 'Inactive panels use v-show (not v-if) after first mount, so content remains in the DOM. Assistive technologies may still reach it via search — the v-show="false" (display: none) does hide it from AT per ARIA spec.', 'After their first mount, inactive panels are hidden with v-show (display: none): their content stays in the DOM, but assistive technologies do not read it.']
+] as const
+
+/** #2096 — what `bgColor` and `active` do on a button. `[slug, prop, old, new]`; a null `old` is an empty description. */
+export const REFERENCE_TEXT_PROP_FIXES = [
+    ['btn', 'bgColor', 'Background color override, independent of the intent color.', 'Background colour, independent of the intent color. In the active state it is darkened. To paint the exact colour, pass a CSS colour to both: `:active="{ bgColor, color }"`. An intent (`\'primary\'`, …) keeps its darker active shade.'],
+    ['btn', 'active', 'Forces the button into its active/pressed visual state.', 'Active state: `true` forces it, an object overrides props while it is engaged. `bgColor` is darkened in this state; `{ bgColor, color }` with a CSS colour paints the exact one, while an intent keeps its darker shade.'],
+    ['btn-toggle', 'bgColor', 'Background color propagated to all child buttons.', 'Background colour propagated to all child buttons. The selected one darkens it. To paint the exact colour, pass a CSS colour to both: `:active="{ bgColor, color }"`. An intent (`\'primary\'`, …) keeps its darker active shade.'],
+    ['btn-toggle', 'active', null, 'Active state: `true` forces it, an object overrides props while it is engaged. `bgColor` is darkened in this state; `{ bgColor, color }` with a CSS colour paints the exact one, while an intent keeps its darker shade.']
+] as const
+
+/** Test data left on the `density` enum page. */
+export const REFERENCE_TEXT_DENSITY_VALUE = ['Camel item description', 'Standard padding.'] as const
+export const REFERENCE_TEXT_DENSITY_EXAMPLE = 'Camel example'
+
+/** #2106 — `OrigamCard.type` is removed with `TCardType` / `CARD_TYPE` (`RemoveCardTypeProp`). */
+export const CARD_TYPE_LABEL = 'TCardType'
+export const CARD_TYPE_ENTRY_SLUG = 'card-type'
+export const CARD_TYPE_ENTRY_KINDS: ReadonlyArray<string> = ['type', 'enum']
+/** The declaration inside `ICardProps.definition`. */
+export const CARD_TYPE_DEFINITION_PATTERN = '\\n[ \\t]*type\\?: TCardType,?'
+
+/** #2104 — `OrigamInfiniteScroll` now exposes `reset`: the `exposed` entry its catalogue row lacks (`AddInfiniteScrollResetExposed`). */
+export const INFINITE_SCROLL_RESET_EXPOSED = {
+    name: 'reset',
+    type: '() => void',
+    descriptionKey: 'components.infinite_scroll.exposed.reset',
+    descriptionFallback: 'Forgets the empty or error answer of both sides. Call it when the list is emptied or filtered.'
+} as const
+
+/** #2098 — icon defaults shown on the site, replaced only where the row still holds the old one. `[slug, prop, old, new]`. */
+export const REFERENCE_ICON_DEFAULT_FIXES = [
+    ['alert', 'closeIcon', '\'mdi-close\'', '\'mdi-close\' (embedded SVG)'],
+    ['carousel', 'delimiterIcon', '\'mdi-circle\'', '\'mdi-circle\' (embedded SVG)'],
+    ['checkbox-btn', 'indeterminateIcon', 'MDI_ICONS.MINUS_BOX', '\'mdi-minus-box\' (embedded SVG)'],
+    ['chip', 'closeIcon', '\'mdi-close-circle-outline\'', '\'mdi-close-circle-outline\' (embedded SVG)'],
+    ['chip', 'filterIcon', '\'mdi-check\'', '\'mdi-check\' (embedded SVG)'],
+    ['chip-group', 'nextIcon', 'MDI_ICONS.CHEVRON_RIGHT', '\'mdi-chevron-right\' (embedded SVG)'],
+    ['chip-group', 'prevIcon', 'MDI_ICONS.CHEVRON_LEFT', '\'mdi-chevron-left\' (embedded SVG)'],
+    ['date-picker-controls', 'nextIcon', '\'mdi-chevron-right\'', '\'mdi-chevron-right\' (embedded SVG)'],
+    ['date-picker-controls', 'prevIcon', '\'mdi-chevron-left\'', '\'mdi-chevron-left\' (embedded SVG)'],
+    ['date-picker-controls', 'modeIcon', '\'mdi-menu-down-outline\'', '\'mdi-menu-down-outline\' (embedded SVG)'],
+    ['date-picker-field', 'appendInnerIcon', '\'mdi-calendar\'', '\'mdi-calendar-outline\' (embedded SVG)'],
+    ['expansion-panel-header', 'expandIcon', '\'mdi-chevron-down\'', '\'mdi-chevron-down\' (embedded SVG)'],
+    ['expansion-panel-header', 'collapseIcon', '\'mdi-chevron-up\'', '\'mdi-chevron-up\' (embedded SVG)'],
+    ['field', 'clearIcon', '\'mdi-close-circle-outline\'', '\'mdi-close-circle-outline\' (embedded SVG)'],
+    ['file-field', 'dragndropIcon', '\'mdi-cloud-upload-outline\'', '\'mdi-cloud-upload-outline\' (embedded SVG)'],
+    ['file-field', 'fileIcon', '\'mdi-file-outline\'', '\'mdi-file\' (embedded SVG)'],
+    ['file-field', 'removeIcon', '\'mdi-close\'', '\'mdi-close\' (embedded SVG)'],
+    ['file-field', 'downloadIcon', '\'mdi-download\'', '\'mdi-download\' (embedded SVG)'],
+    ['file-field-drag-n-drop-item', 'fileIcon', 'MDI_ICONS.FILE', '\'mdi-file\' (embedded SVG)'],
+    ['file-field-drag-n-drop-item', 'removeIcon', 'MDI_ICONS.CLOSE', '\'mdi-close\' (embedded SVG)'],
+    ['file-field-list-item', 'fileIcon', 'MDI_ICONS.FILE', '\'mdi-file\' (embedded SVG)'],
+    ['file-field-list-item', 'removeIcon', 'MDI_ICONS.CLOSE', '\'mdi-close\' (embedded SVG)'],
+    ['list-group', 'expandIcon', '\'mdi-chevron-down\'', '\'mdi-chevron-down\' (embedded SVG)'],
+    ['list-group', 'collapseIcon', '\'mdi-chevron-up\'', '\'mdi-chevron-up\' (embedded SVG)'],
+    ['number-field', 'incrementIcon', 'mdi-plus', '\'mdi-plus\' (embedded SVG)'],
+    ['number-field', 'decrementIcon', 'mdi-minus', '\'mdi-minus\' (embedded SVG)'],
+    ['pagination', 'prevIcon', '\'mdi-chevron-left\'', '\'mdi-chevron-left\' (embedded SVG)'],
+    ['pagination', 'nextIcon', '\'mdi-chevron-right\'', '\'mdi-chevron-right\' (embedded SVG)'],
+    ['pagination', 'firstIcon', '\'mdi-page-first\'', '\'mdi-chevron-double-left\' (embedded SVG)'],
+    ['pagination', 'lastIcon', '\'mdi-page-last\'', '\'mdi-chevron-double-right\' (embedded SVG)'],
+    ['password-field', 'offIcon', 'mdi-eye', '\'mdi-eye-off\' (embedded SVG)'],
+    ['password-field', 'onIcon', 'mdi-eye-off', '\'mdi-eye-outline\' (embedded SVG)'],
+    ['radio-btn', 'trueIcon', '\'mdi-radiobox-marked\'', '\'mdi-radiobox-marked\' (embedded SVG)'],
+    ['radio-btn', 'falseIcon', '\'mdi-radiobox-blank\'', '\'mdi-radiobox-blank\' (embedded SVG)'],
+    ['rating-field-item', 'emptyIcon', '\'mdi-star-outline\'', '\'mdi-star-outline\' (embedded SVG)'],
+    ['rating-field-item', 'fullIcon', '\'mdi-star\'', '\'mdi-star\' (embedded SVG)'],
+    ['window', 'prevIcon', '\'mdi-chevron-left\'', '\'mdi-chevron-left\' (embedded SVG)'],
+    ['window', 'nextIcon', '\'mdi-chevron-right\'', '\'mdi-chevron-right\' (embedded SVG)'],
+    ['expansion-panel', 'expandIcon', '\'mdi-chevron-down\'', null],
+    ['expansion-panel', 'collapseIcon', '\'mdi-chevron-up\'', null],
+    ['expansion-panels', 'expandIcon', '\'mdi-chevron-down\'', null],
+    ['expansion-panels', 'collapseIcon', '\'mdi-chevron-up\'', null]
+] as const

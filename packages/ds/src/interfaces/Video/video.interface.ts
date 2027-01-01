@@ -276,9 +276,33 @@ export interface IVideoProps extends ICommonsComponentProps, IColorProps, IBgCol
  * a vanilla `<video>` without re-wiring listeners.
  */
 export interface IVideoEmits extends IMediaPlayerEmits {
+    /*********************************************************
+     * enterfullscreen
+     *
+     * @description
+     * Fired when the player enters fullscreen.
+     ********************************************************/
     (e: 'enterfullscreen'): void
+    /*********************************************************
+     * exitfullscreen
+     *
+     * @description
+     * Fired when the player exits fullscreen.
+     ********************************************************/
     (e: 'exitfullscreen'): void
+    /*********************************************************
+     * enterpip
+     *
+     * @description
+     * Fired when picture-in-picture mode is entered.
+     ********************************************************/
     (e: 'enterpip'): void
+    /*********************************************************
+     * exitpip
+     *
+     * @description
+     * Fired when picture-in-picture mode is exited.
+     ********************************************************/
     (e: 'exitpip'): void
     /** Skip event — positive seconds = forward, negative = backward.
      *  Fired by the centered skip buttons and by the double-tap gesture. */

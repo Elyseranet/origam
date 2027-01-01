@@ -198,3 +198,41 @@ test.describe('OrigamParallaxElement', () => {
         expect(transform).not.toBe('none')
     })
 })
+
+// #2102 — a movement limit of 0 was ignored
+// A null movement paints -1px: the transform adds PARALLAX_ELEMENT_MOVEMENT_BASE.
+const REST = -1
+
+test('OrigamParallaxElement — limits at 0 keep the element in place', async ({ page }) => {
+    const translation = () => page.locator('.origam-parallax-element').first().evaluate((el) => {
+        const { m41, m42 } = new DOMMatrixReadOnly(getComputedStyle(el).transform)
+        return [m41, m42]
+    })
+    const hover = async () => {
+        const box = (await page.locator('.origam-parallax').first().boundingBox())!
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+        await page.waitForTimeout(200) // the handler is throttled at 100 ms
+        await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.9)
+        await page.waitForTimeout(1000)
+    }
+    const open = async (limits: Record<string, number>) => {
+        const roots = structuredClone(scene('OrigamParallaxElement::Functional'))
+        Object.assign(roots[0].children!.default[0].props, limits)
+        await openBench(page, roots, true)
+        await expect(page.locator('.origam-parallax-element').first()).toBeVisible()
+        await hover()
+        return translation()
+    }
+
+    const [x, y] = await open({})
+    expect(x).not.toBe(REST)
+    expect(y).not.toBe(REST)
+    // the limit on the side the element travels to
+    // the painted translation is the opposite of the movement
+    const [stoppedX, freeY] = await open(x < REST ? { maxX: 0 } : { minX: 0 })
+    expect(stoppedX).toBe(REST)
+    expect(freeY).toBeCloseTo(y, 0)
+    const [freeX, stoppedY] = await open(y < REST ? { maxY: 0 } : { minY: 0 })
+    expect(freeX).toBeCloseTo(x, 0)
+    expect(stoppedY).toBe(REST)
+})

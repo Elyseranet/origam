@@ -3,13 +3,12 @@ import { useActivator } from '../../composables/Commons/activator.composable'
 import type { IActivatorProps } from '../../interfaces/Commons/activator.interface'
 import { bindProps, unbindProps } from './bindProps.util'
 
-/**
- * Activator.
+/*********************************************************
+ * Binds the activator events and props to the element designated by `activator`.
  *
- * @param props   …
- * @param vm      …
- * @param options …
- */
+ * @param {activatorEl, activatorEvents} Ref receiving the activator
+ * element, and the event listeners to bind to it.
+ ********************************************************/
 export function activator (
     props: IActivatorProps,
     vm: ComponentInternalInstance,

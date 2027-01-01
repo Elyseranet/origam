@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { openBench } from './_support/bench'
 import { loadScenes } from './_support/scenes'
+import { WINDOW_CHEVRON_LEFT_ICON, WINDOW_CHEVRON_RIGHT_ICON } from '../../ds/src/consts/Window/window.const'
 
 // Migrated from `e2e/window.spec.ts` (Histoire, #1727 L7a). Test bodies unchanged apart from the navigation:
 // the Variant is a scene (`_scenes/window.json`), the page is the bench document (no `__sandbox` iframe).
@@ -104,11 +105,8 @@ test.describe('OrigamWindow — arrows render by default', () => {
         await next.click({ force: true })
         await page.waitForTimeout(500)
 
-        const nextIcon = await next.locator('i').first().getAttribute('class') ?? ''
-        const prevIcon = await sandbox.locator('.origam-window__prev i').first().getAttribute('class').catch(() => '')
-
-        expect(nextIcon).toContain('mdi-chevron-right')
-        expect(prevIcon).toContain('mdi-chevron-left')
+        await expect(next.locator('path')).toHaveAttribute('d', WINDOW_CHEVRON_RIGHT_ICON)
+        await expect(sandbox.locator('.origam-window__prev path').first()).toHaveAttribute('d', WINDOW_CHEVRON_LEFT_ICON)
     })
 })
 

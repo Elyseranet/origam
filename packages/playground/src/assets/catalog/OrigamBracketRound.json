@@ -116,6 +116,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -156,6 +157,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "tag",
       "source": "types"
     },
     {
@@ -171,6 +173,7 @@
         "vertical"
       ],
       "control": "select",
+      "description": "direction",
       "source": "types"
     },
     {
@@ -181,7 +184,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Font size token. Maps to `--origam-font__size---{fontSize}`\n(xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl). Any other value is a\nfree CSS length (`0.9375rem`) emitted verbatim — also settable from a\ntheme's `components` block (#1104).\nWhen unset, the component keeps its theme / density font-size.",
+      "description": "fontSize",
       "source": "types"
     },
     {
@@ -211,19 +214,19 @@
     {
       "name": "match-click",
       "label": "match-click",
-      "payloadType": "[match: IBracketMatch, event: MouseEvent]",
+      "payloadType": "[match: IBracketMatch, domEvent: MouseEvent]",
       "source": "types"
     },
     {
       "name": "winner-click",
       "label": "winner-click",
-      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, event: MouseEvent | KeyboardEvent]",
+      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent]",
       "source": "types"
     },
     {
       "name": "competitor-click",
       "label": "competitor-click",
-      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, side: \"B\" | \"A\", event: MouseEvent | KeyboardEvent]",
+      "payloadType": "[competitor: IBracketCompetitor, match: IBracketMatch, side: \"B\" | \"A\", domEvent: MouseEvent | KeyboardEvent]",
       "source": "types"
     }
   ],
@@ -232,18 +235,21 @@
       "name": "round-title",
       "label": "round-title",
       "slotPropsType": "IBracketRoundTitleSlot",
+      "description": "round-title",
       "source": "types"
     },
     {
       "name": "match",
       "label": "match",
       "slotPropsType": "IBracketRoundMatchSlot",
+      "description": "match",
       "source": "types"
     },
     {
       "name": "competitor",
       "label": "competitor",
       "slotPropsType": "IBracketMatchCompetitorSlot",
+      "description": "competitor",
       "source": "types"
     }
   ],

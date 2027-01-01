@@ -8,6 +8,11 @@ import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
  * useGroupSiblingLink
  *
  * @description
+ * Finds the `useGroup` state of a sibling component under the same parent (such as `<OrigamTabs>`
+ * and `<OrigamTabPanels>`), which `inject` cannot reach. The returned ref is `null` until mount:
+ * read it inside a `computed`.
+ *
+ * @remarks
  * Vue's `provide` / `inject` only crosses the ANCESTOR chain — two
  * components declared as SIBLINGS under a common parent (e.g. the
  * documented `<OrigamTabs>` / `<OrigamTabPanels>` usage, #441) can
@@ -33,6 +38,9 @@ import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
  * callers must read it inside a `computed` (or other reactive spot)
  * for the update to reach the template, never destructure `.value`
  * during their own `setup()` body.
+ *
+ * @param ownKey Injection key of the caller's own group.
+ * @param siblingKey Injection key of the sibling group to find.
  ********************************************************/
 export function useGroupSiblingLink (
     ownKey: InjectionKey<IGroupProvide>,

@@ -184,6 +184,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -223,6 +224,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendAvatar",
       "source": "types"
     },
     {
@@ -238,6 +240,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendIcon",
       "source": "types"
     },
     {
@@ -248,6 +251,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependAvatar",
       "source": "types"
     },
     {
@@ -263,6 +267,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependIcon",
       "source": "types"
     },
     {
@@ -273,6 +278,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prependAriaLabel",
       "source": "types"
     },
     {
@@ -283,6 +289,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "appendAriaLabel",
       "source": "types"
     },
     {
@@ -298,6 +305,7 @@
         "vertical"
       ],
       "control": "select",
+      "description": "direction",
       "source": "types"
     },
     {
@@ -312,6 +320,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -328,6 +337,7 @@
         "comfortable"
       ],
       "control": "select",
+      "description": "density",
       "source": "types"
     },
     {
@@ -417,7 +427,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-corner radius — rung 2 (issue #1013)",
+      "description": "roundedStartStart",
       "source": "types"
     },
     {
@@ -432,6 +442,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedStartEnd",
       "source": "types"
     },
     {
@@ -446,6 +457,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndStart",
       "source": "types"
     },
     {
@@ -460,6 +472,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "roundedEndEnd",
       "source": "types"
     },
     {
@@ -473,6 +486,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "elevation",
       "source": "types"
     },
     {
@@ -490,6 +504,7 @@
         "plain"
       ],
       "control": "select",
+      "description": "variant",
       "source": "types"
     },
     {
@@ -500,6 +515,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "focused",
       "source": "types"
     }
   ],
@@ -507,19 +523,19 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {
       "name": "click:append",
       "label": "click:append",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     },
     {
       "name": "click:prepend",
       "label": "click:prepend",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     },
     {

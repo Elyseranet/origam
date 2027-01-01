@@ -25,7 +25,7 @@
 							<template v-if="isSelected(color)">
 								<origam-icon
 										:color="getContrast(color, '#FFFFFF') > 2 ? 'white' : 'black'"
-										:icon="'mdi:mdi-check-circle-outline'"
+										:icon="COLOR_PICKER_CHECK_CIRCLE_OUTLINE_ICON"
 										aria-hidden="true"
 										size="x-small"
 								/>
@@ -42,6 +42,7 @@
 		lang="ts"
 		setup
 >
+	import { COLOR_PICKER_CHECK_CIRCLE_OUTLINE_ICON } from '../../consts/ColorPicker/color-picker.const'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useDimension } from '../../composables/Commons/dimension.composable'

@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -55,6 +56,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "color",
       "source": "types"
     },
     {
@@ -65,6 +67,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "mobileBreakpoint",
       "source": "types"
     },
     {
@@ -79,6 +82,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loading",
       "source": "types"
     },
     {
@@ -89,6 +93,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "loadingText",
       "source": "types"
     },
     {
@@ -99,6 +104,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disableSort",
       "source": "types"
     },
     {
@@ -109,6 +115,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "headerProps",
       "source": "types"
     },
     {
@@ -119,6 +126,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "sticky",
       "source": "types"
     },
     {
@@ -129,6 +137,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "multiSort",
       "source": "types"
     },
     {
@@ -144,6 +153,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "sortAscIcon",
       "source": "types"
     },
     {
@@ -159,6 +169,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "sortDescIcon",
       "source": "types"
     }
   ],
@@ -168,18 +179,21 @@
       "name": "mobile",
       "label": "mobile",
       "slotPropsType": "IDataTableHeadersSlotProps",
+      "description": "mobile",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "IDataTableHeadersSlotProps",
+      "description": "default",
       "source": "types"
     },
     {
       "name": "loader",
       "label": "loader",
       "slotPropsType": "any",
+      "description": "loader",
       "source": "types"
     }
   ],

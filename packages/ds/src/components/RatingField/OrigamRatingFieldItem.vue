@@ -43,6 +43,7 @@
 		lang="ts"
 		setup
 >
+	import { RATING_FIELD_STAR_ICON, RATING_FIELD_STAR_OUTLINE_ICON } from '../../consts/RatingField/rating-field.const'
 	import { computed, StyleValue } from 'vue'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 
@@ -65,8 +66,8 @@
 	 ********************************************************/
 	const props = withDefaults(defineProps<IRatingFieldItemProps>(), {
 		showStar: true,
-		emptyIcon: 'mdi:mdi-star-outline',
-		fullIcon: 'mdi:mdi-star',
+		emptyIcon: RATING_FIELD_STAR_OUTLINE_ICON,
+		fullIcon: RATING_FIELD_STAR_ICON,
 		tag: 'div',
 		itemAriaLabel: 'origam.rating.aria_label.item'
 	})

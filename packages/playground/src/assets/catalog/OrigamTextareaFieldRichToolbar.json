@@ -12,6 +12,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "items",
       "source": "types"
     },
     {
@@ -22,6 +23,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "json",
+      "description": "active",
       "source": "types"
     },
     {
@@ -38,6 +40,7 @@
         "floating"
       ],
       "control": "select",
+      "description": "position",
       "source": "types"
     },
     {
@@ -49,6 +52,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     }
   ],

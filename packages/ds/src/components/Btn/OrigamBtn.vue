@@ -9,7 +9,7 @@
 			:disabled="isDisabled || undefined"
 			:aria-disabled="ariaDisabled"
 			:aria-busy="ariaBusy"
-			:aria-pressed="ariaPressed"
+			v-bind="groupAria"
 			:href="hrefAttr"
 			:type="typeAttr"
 			:value="valueAttr"
@@ -275,13 +275,8 @@
 	const hrefAttr = computed(() => (isAnchor.value && isDisabled.value ? undefined : link.href.value))
 	const typeAttr = computed(() => (isAnchor.value ? undefined : 'button'))
 
-	/*********************************************************
-	 * aria-pressed (#2090)
-	 *
-	 * @description
-	 * Only valid on a button: a link, or a `role` such as `radio`, never gets it.
-	 ********************************************************/
-	const ariaPressed = computed(() => (group?.group.isToggle && (attrs.role ?? link.tag.value) === 'button' ? group.isSelected.value : undefined))
+	// `aria-pressed` in a toggle, `aria-current` in a navigation (#2090, #2093). The caller's own attributes win.
+	const groupAria = computed(() => group?.group.itemAria?.(group.isSelected.value, attrs.role ?? link.tag.value))
 
 	/*********************************************************
 	 * Value

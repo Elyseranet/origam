@@ -1,9 +1,10 @@
 import type { ICheckboxProps } from '../../interfaces/Checkbox/checkbox.interface'
 
 /*********************************************************
- * Omitted props (#752)
+ * TCheckboxGroupInheritedProps
  *
  * @description
- * The omitted keys never had any effect on this component.
+ * Checkbox props that `<OrigamCheckboxGroup>` forwards to its checkboxes, all
+ * optional.
  ********************************************************/
 export type TCheckboxGroupInheritedProps = Partial<Omit<ICheckboxProps, 'trueValue' | 'falseValue' | 'activeClass' | 'hover' | 'hoverClass' | 'indeterminate'>>

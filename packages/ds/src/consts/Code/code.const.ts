@@ -61,6 +61,7 @@ export const CODE_DARK_THEME = 'github-dark-high-contrast'
 /**
  * Default values used by `OrigamCode`. Centralised so the story / docs /
  * tests pull the same constants and any future drift stays visible.
+ * `copyFeedbackDurationMs` is how long the "Copied!" pill stays, in ms.
  */
 export const CODE_DEFAULTS = Object.freeze({
     lang: CODE_LANG.PLAINTEXT,
@@ -79,11 +80,18 @@ export const CODE_DEFAULTS = Object.freeze({
  * ORIGAM_CODE_KEY
  *
  * @description
- * Provide/inject key for the `code` block of `createOrigam()`'s options
- * (`ICodeOptions` — today just `highlighter`). `useCode()` reads it via
- * `inject(ORIGAM_CODE_KEY)` — optional on purpose: an app that never calls
- * `createOrigam({ code })`, or that never installs the plugin at all, gets
- * `undefined` and `loadHighlighter()` falls back to the DS's own
- * `import('shiki')` path unchanged. See `code.composable.ts`.
+ * Injection key of the `code` options of `createOrigam()`, such as a
+ * custom highlighter. Without them, the built-in Shiki import is
+ * used.
  ********************************************************/
 export const ORIGAM_CODE_KEY: InjectionKey<ICodeOptions> = Symbol.for('origam:code')
+
+/*********************************************************
+ * Default code icons
+ *
+ * @description
+ * SVG paths from @mdi/js 7.4.47 (Apache-2.0), see ATTRIBUTION.md. Embedded so the
+ * icons show without the MDI font (#2098).
+ ********************************************************/
+export const CODE_CHECK_ICON = 'M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z'
+export const CODE_CONTENT_COPY_ICON = 'M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z'

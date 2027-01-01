@@ -141,17 +141,13 @@
           <template v-if="displayDoc?.anatomy?.svg">
             <figure class="component-anatomy__figure">
               <div class="component-anatomy__svg-wrap">
-                <svg
-                  :viewBox="displayDoc?.anatomy?.svgViewBox ?? '0 0 700 260'"
-                  xmlns="http://www.w3.org/2000/svg"
-                  role="img"
-                  :aria-labelledby="`anat-title-${slug} anat-desc-${slug}`"
-                  class="component-anatomy__svg"
-                >
-                  <title :id="`anat-title-${slug}`">{{ t(anatomyKey('svg_title'), displayDoc?.anatomy?.svgTitle ?? `Anatomy of Origam${componentName}`) }}</title>
-                  <desc :id="`anat-desc-${slug}`">{{ t(anatomyKey('svg_desc'), displayDoc?.anatomy?.svgDesc ?? '') }}</desc>
-                  <g v-html="displayDoc?.anatomy?.svg"/>
-                </svg>
+                <anatomy-diagram
+                  :svg="displayDoc.anatomy.svg"
+                  :view-box="displayDoc?.anatomy?.svgViewBox"
+                  :legend="displayDoc?.anatomy?.legend"
+                  :title="anatomyTitle"
+                  :desc="anatomyDesc"
+                />
               </div>
               <figcaption
                 v-if="displayDoc?.anatomy?.figcaption"
@@ -253,13 +249,12 @@
                 data-cy="component-slots-schema"
                 @click="handleSchemaClick"
               >
-                <svg
-                  :viewBox="displayDoc?.anatomy?.svgViewBox ?? '0 0 700 260'"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="component-slots__svg"
-                >
-                  <g v-html="displayDoc?.anatomy?.svg" />
-                </svg>
+                <anatomy-diagram
+                  :svg="displayDoc?.anatomy?.svg ?? ''"
+                  :view-box="displayDoc?.anatomy?.svgViewBox"
+                  :legend="displayDoc?.anatomy?.legend"
+                  decorative
+                />
                 <figcaption class="component-slots__schema-caption">
                   {{ t('components.detail.slots.schema_hint', 'Hover or focus a slot to see where its content goes.') }}
                 </figcaption>
@@ -1074,6 +1069,15 @@
     if (slot) pinnedSlot.value = slot
   }
 
+  // Sur petit écran le schéma défile : la pastille allumée est ramenée au centre, sans faire bouger la page.
+  const revealZone = (marker: Element) => {
+    const scroller = marker.closest('.anatomy-diagram')
+    if (!scroller) return
+
+    const offset = marker.getBoundingClientRect().left - scroller.getBoundingClientRect().left
+    scroller.scrollTo({ left: scroller.scrollLeft + offset - scroller.clientWidth / 2 })
+  }
+
   // Le SVG arrive en v-html : ses pastilles (cercle + numéro) sont allumées à la main.
   watch([activeZoneNums, slotSchemaRef], ([nums, root]) => {
     if (!root) return
@@ -1084,6 +1088,7 @@
 
       label.classList.toggle('is-zone-active', isActive)
       marker?.classList.toggle('is-zone-active', isActive)
+      if (isActive && marker) revealZone(marker)
     })
   }, { flush: 'post' })
   const hasExamples = computed(() => (displayDoc.value?.examples?.length ?? 0) > 0)
@@ -1162,6 +1167,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
 
   // Same key family as the legend (`components.<slug>.anatomy.<part>`, slug in snake_case): a locale file may translate it, the DB text stays the fallback.
   const anatomyKey = (part: string) => `components.${slug.value.replaceAll('-', '_')}.anatomy.${part}`
+
+  const anatomyTitle = computed(() => t(anatomyKey('svg_title'), displayDoc.value?.anatomy?.svgTitle ?? `Anatomy of Origam${componentName.value}`))
+  const anatomyDesc = computed(() => t(anatomyKey('svg_desc'), displayDoc.value?.anatomy?.svgDesc ?? ''))
 
   const sanitizeAnatomyHtml = (html: string) =>
     html.replace(/<(?!\/?code>)/gi, '&lt;')
@@ -1636,14 +1644,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
       padding: var(--origam-space---6, 1.5rem);
     }
 
-    &__svg {
-      inline-size: 100%;
-      max-inline-size: 700px;
-      display: block;
-      margin-inline: auto;
-      font-family: var(--origam-font__family---mono, monospace);
-    }
-
     &__figcaption {
       font-size: var(--origam-font__size---sm, 0.75rem);
       color: var(--origam-color__text---secondary);
@@ -1798,11 +1798,6 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
         stroke: var(--origam-color__sun---500, currentColor);
         stroke-width: 4px;
       }
-    }
-
-    &__svg {
-      inline-size: 100%;
-      block-size: auto;
     }
 
     &__schema-caption {

@@ -12,6 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "absolute",
       "source": "types"
     },
     {
@@ -23,6 +24,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "closeOnBack",
       "source": "types"
     },
     {
@@ -36,6 +38,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "contentClass",
       "source": "types"
     },
     {
@@ -46,6 +49,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "contentProps",
       "source": "types"
     },
     {
@@ -56,6 +60,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -66,6 +71,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "noClickAnimation",
       "source": "types"
     },
     {
@@ -76,6 +82,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "modelValue",
       "source": "types"
     },
     {
@@ -90,6 +97,7 @@
       "defaultValue": 2000,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "zIndex",
       "source": "types"
     },
     {
@@ -100,6 +108,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disableGlobalStack",
       "source": "types"
     },
     {
@@ -110,6 +119,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "persistent",
       "source": "types"
     },
     {
@@ -120,6 +130,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -162,6 +173,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "height",
       "source": "types"
     },
     {
@@ -175,6 +187,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxHeight",
       "source": "types"
     },
     {
@@ -188,6 +201,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "maxWidth",
       "source": "types"
     },
     {
@@ -201,6 +215,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minHeight",
       "source": "types"
     },
     {
@@ -214,6 +229,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "minWidth",
       "source": "types"
     },
     {
@@ -227,6 +243,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "width",
       "source": "types"
     },
     {
@@ -237,6 +254,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "target",
       "source": "types"
     },
     {
@@ -247,6 +265,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "activator",
       "source": "types"
     },
     {
@@ -257,6 +276,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "activatorProps",
       "source": "types"
     },
     {
@@ -268,6 +288,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnClick",
       "source": "types"
     },
     {
@@ -278,6 +299,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnContextMenu",
       "source": "types"
     },
     {
@@ -288,6 +310,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnHover",
       "source": "types"
     },
     {
@@ -298,6 +321,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "openOnFocus",
       "source": "types"
     },
     {
@@ -308,6 +332,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "closeOnContentClick",
       "source": "types"
     },
     {
@@ -321,6 +346,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "closeDelay",
       "source": "types"
     },
     {
@@ -334,6 +360,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "openDelay",
       "source": "types"
     },
     {
@@ -345,6 +372,7 @@
       "defaultValue": "static",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "locationStrategy",
       "source": "types"
     },
     {
@@ -376,6 +404,7 @@
         "right center"
       ],
       "control": "select",
+      "description": "location",
       "source": "alias"
     },
     {
@@ -387,6 +416,7 @@
       "defaultValue": "auto",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "origin",
       "source": "types"
     },
     {
@@ -401,6 +431,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "offset",
       "source": "types"
     },
     {
@@ -424,6 +455,7 @@
       "defaultValue": "block",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "scrollStrategy",
       "source": "types"
     },
     {
@@ -434,6 +466,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "contained",
       "source": "types"
     },
     {
@@ -444,6 +477,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "eager",
       "source": "types"
     },
     {
@@ -458,6 +492,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "text",
+      "description": "transition",
       "source": "types"
     },
     {
@@ -472,6 +507,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "scrim",
       "source": "types"
     },
     {
@@ -485,6 +521,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "attach",
       "source": "types"
     }
   ],
@@ -492,7 +529,7 @@
     {
       "name": "update:modelValue",
       "label": "update:modelValue",
-      "payloadType": "[event: any]",
+      "payloadType": "[value: any]",
       "source": "types"
     },
     {
@@ -510,13 +547,13 @@
     {
       "name": "keydown",
       "label": "keydown",
-      "payloadType": "[event: KeyboardEvent]",
+      "payloadType": "[domEvent: KeyboardEvent]",
       "source": "types"
     },
     {
       "name": "click:outside",
       "label": "click:outside",
-      "payloadType": "[event: MouseEvent]",
+      "payloadType": "[domEvent: MouseEvent]",
       "source": "types"
     }
   ],
@@ -532,6 +569,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "{ isActive: boolean; }",
+      "description": "default",
       "source": "types"
     }
   ],

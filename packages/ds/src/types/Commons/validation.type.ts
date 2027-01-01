@@ -6,8 +6,8 @@ export type TValidateOn = `${VALIDATE_ON}`
  * TValidationRuleResult
  *
  * @description
- * Verdict d'une regle : `true` = la valeur passe, `false` = elle echoue
- * sans message, une chaine = elle echoue avec ce message.
+ * Result of a validation rule: `true` passes, `false` fails without a message,
+ * a string fails with that message.
  ********************************************************/
 export type TValidationRuleResult = boolean | string
 
@@ -15,11 +15,12 @@ export type TValidationRuleResult = boolean | string
  * TValidationRule
  *
  * @description
- * Une regle telle que `IValidationProps.rules` l'accepte : une fonction
- * (sync ou async) qui juge la valeur, OU directement un verdict. Le
- * second cas n'est pas une commodite : `useValidation` coerce toute
- * valeur non-fonction en `() => valeur`, ce qui permet d'ecrire
- * `:rules="[serverError || true]"` sans fermeture.
+ * Rule accepted by `rules`: a sync or async function checking the value, or
+ * directly a result.
+ *
+ * @remarks
+ * Any non-function is coerced to `() => value`, which allows
+ * `:rules="[serverError || true]"` without a closure.
  ********************************************************/
 export type TValidationRule =
     | ((value: any) => TValidationRuleResult | Promise<TValidationRuleResult>)

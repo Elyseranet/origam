@@ -23,6 +23,8 @@ import { useTransition } from './transition.composable'
  * // `tag` is TransitionGroup when props.group is set, Transition otherwise.
  * const { name, tag, transitionProps } = useCssTransition(props)
  * ```
+ *
+ * @param props Transition props.
  ********************************************************/
 export function useCssTransition (props: ITransitionProps) {
 

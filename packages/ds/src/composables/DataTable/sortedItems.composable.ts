@@ -34,6 +34,12 @@ import { sortItems } from '../../utils/DataTable/sort.util'
  *     locale: computed(() => 'en')
  * })
  * ```
+ *
+ * @param props Props providing `customKeySort` compare functions.
+ * @param items Items to sort.
+ * @param sortBy Sort keys and their order.
+ * @param options Optional value transform, extra compare functions
+ * and sort locale.
  ********************************************************/
 export function useSortedItems<T extends IInternalItem> (
     props: {

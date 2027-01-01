@@ -3,4 +3,10 @@ import type { IBreadcrumbItemProps } from '../../interfaces/Breadcrumb/breadcrum
 
 export type TBreadcrumbItem = string | Partial<IBreadcrumbItemProps> | never
 
+/*********************************************************
+ * TOrigamBreadcrumb
+ *
+ * @description
+ * Instance type of `<OrigamBreadcrumb>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamBreadcrumb = InstanceType<typeof OrigamBreadcrumb>

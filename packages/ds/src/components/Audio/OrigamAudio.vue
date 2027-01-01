@@ -275,6 +275,7 @@
 	import { shouldSuppressAutoplay } from '../../composables/Media/use-media-player.composable'
 
 	import { UNSEEDED } from '../../consts/Commons/vmodel.const'
+	import { AUDIO_ALERT_CIRCLE_ICON, AUDIO_LOADING_ICON } from '../../consts/Audio/audio.const'
 
 
 	import type {
@@ -352,8 +353,8 @@
 	 * literal references (CLAUDE.md "no logic in templates" rule).
 	 ********************************************************/
 	const ICONS = {
-		LOADING: 'mdi:mdi-loading',
-		ALERT: 'mdi:mdi-alert-circle',
+		LOADING: AUDIO_LOADING_ICON,
+		ALERT: AUDIO_ALERT_CIRCLE_ICON,
 	}
 
 	/*********************************************************

@@ -14,6 +14,12 @@ export const CODE_GROUP_EMBED_PROPS: Pick<ICodeProps, 'hideHeader' | 'flat' | 'c
     copyable: false
 }
 
+/*********************************************************
+ * CODE_GROUP_DEFAULTS
+ *
+ * @description
+ * Default values of the CodeGroup props.
+ ********************************************************/
 export const CODE_GROUP_DEFAULTS = {
     tag: 'figure',
     copyable: true,

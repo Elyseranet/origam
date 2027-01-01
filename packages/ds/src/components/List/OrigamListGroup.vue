@@ -53,6 +53,7 @@
 		lang="ts"
 		setup
 >
+	import { LIST_GROUP_CHEVRON_DOWN_ICON, LIST_GROUP_CHEVRON_UP_ICON } from '../../consts/List/list-group.const'
 	import { computed, ref, StyleValue, toRef } from 'vue'
 	import OrigamDefaultsProvider from '../DefaultsProvider/OrigamDefaultsProvider.vue'
 	import OrigamExpandY from '../Transition/OrigamExpandY.vue'
@@ -86,8 +87,8 @@
 
 	const props = withDefaults(defineProps<IListGroupProps>(), {
 		tag: 'div',
-		expandIcon: 'mdi:mdi-chevron-down',
-		collapseIcon: 'mdi:mdi-chevron-up'
+		expandIcon: LIST_GROUP_CHEVRON_DOWN_ICON,
+		collapseIcon: LIST_GROUP_CHEVRON_UP_ICON
 	})
 
 	const emits = defineEmits<IListGroupEmits>()

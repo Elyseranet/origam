@@ -280,8 +280,11 @@ test.describe('OrigamMediaController — #configExtra (#2109)', () => {
         await page.locator('[data-cy="origam-media-controller-config-btn"]').focus()
         await page.keyboard.press('ArrowDown')
         await expect(page.locator('[role="menu"] [role="menuitem"]').first()).toBeFocused()
-        await page.keyboard.press('End')
-        await expect(row).toBeFocused()
+        // the menu focuses its first item again once its enter transition ends: End may have to be pressed after it
+        await expect(async () => {
+            await page.keyboard.press('End')
+            await expect(row).toBeFocused({ timeout: 500 })
+        }).toPass()
 
         await page.keyboard.press('Enter')
         await expect(row).toBeHidden()

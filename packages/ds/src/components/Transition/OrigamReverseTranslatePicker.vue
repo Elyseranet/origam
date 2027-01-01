@@ -12,6 +12,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamReverseTranslatePicker
+	 *
+	 * @description
+	 * Picker transition sliding content in from the left and out to the
+	 * right.
+	 ********************************************************/
+
 	import { useCssTransition } from '../../composables/Transition/cssTransition.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 

@@ -2,22 +2,12 @@
  * TBackdropBlur
  *
  * @description
- * `backdropBlur` prop accepted by every component that consumes
- * `useBackdrop` (`src/composables/Commons/backdrop.composable.ts`).
+ * Value of the `backdropBlur` prop: a step name (`xs` to `xl`), `true` for
+ * `md`, a number of pixels or a CSS length. `false`, `null` or nothing apply
+ * no filter.
  *
- * @description
- * Three shapes, disambiguated at runtime by `useBackdrop`:
- *   - a rung name (`'xs' | 'sm' | 'md' | 'lg' | 'xl'`) resolving to
- *     `blur(var(--origam-blur---{rung}))`;
- *   - `true`, meaning the default rung (`BACKDROP_BLUR_DEFAULT_RUNG`), so
- *     a consumer can write `backdrop-blur` with no value;
- *   - a number (read as `px`) or any CSS length string, emitted inside
- *     `blur(...)` verbatim.
- *
- * @description
- * `false`, `null` and `undefined` all mean "no backdrop filter" and emit
- * nothing at all — not `backdrop-filter: none`. Emitting `none` would win
- * the cascade over a component's own rule and erase a blur the component
- * painted for itself, the same defect #813 measured on `box-shadow`.
+ * @remarks
+ * No value means no declaration, not `backdrop-filter: none`, which would
+ * erase a blur the component paints itself.
  ********************************************************/
 export type TBackdropBlur = boolean | number | string

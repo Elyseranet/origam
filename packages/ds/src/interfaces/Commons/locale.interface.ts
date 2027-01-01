@@ -20,31 +20,72 @@ export interface ILocaleOptions {
     messages?: Record<string, unknown>
 }
 
-/**
- * Formes STRUCTURELLES de vue-i18n, declarees localement.
+/*********************************************************
+ * IVueI18nGlobalLike
  *
- * `vue-i18n` est un peer OPTIONNEL : le DS ne doit pas en dependre, meme au
- * niveau des types. Un `import type` reste inoffensif a l'execution mais fait
- * echouer le type-check d'un projet qui ne l'installe pas (des lors que
- * `skipLibCheck` est a false) — c'est la meme classe de bug que l'import
- * runtime, un cran plus loin.
+ * @description
+ * Shape of the `vue-i18n` global instance that the DS uses, declared locally because
+ * `vue-i18n` is an optional peer dependency.
  *
- * On decrit donc uniquement ce que le DS consomme reellement. Une vraie
- * instance vue-i18n satisfait ces formes structurellement, sans que le DS ait
- * a connaitre le paquet.
- */
+ * @remarks
+ * Even an `import type` would fail the type check of a project without
+ * `vue-i18n` when `skipLibCheck` is false. A real instance satisfies these
+ * shapes structurally.
+ ********************************************************/
 export interface IVueI18nGlobalLike {
+    /*********************************************************
+     * locale
+     *
+     * @description
+     * Current locale.
+     ********************************************************/
     locale: Ref<string>
     // `fallbackLocale` et `messages` sont des unions larges cote vue-i18n
     // (FallbackLocale, LocaleMessages<…>). On les prend en `unknown` : le DS
     // les re-type par assertion au point d'usage, comme il le faisait deja.
+    /*********************************************************
+     * fallbackLocale
+     *
+     * @description
+     * Locale used when a key is missing.
+     ********************************************************/
     fallbackLocale: unknown
+    /*********************************************************
+     * messages
+     *
+     * @description
+     * Translation messages by locale.
+     ********************************************************/
     messages: unknown
+    /*********************************************************
+     * t
+     *
+     * @description
+     * Translates a key.
+     ********************************************************/
     t: (key: string, ...args: unknown[]) => string
+    /*********************************************************
+     * n
+     *
+     * @description
+     * Formats a number.
+     ********************************************************/
     n: (value: number, ...args: unknown[]) => string
 }
 
+/*********************************************************
+ * IVueI18nLike
+ *
+ * @description
+ * A `vue-i18n` instance, as far as the DS is concerned.
+ ********************************************************/
 export interface IVueI18nLike {
+    /*********************************************************
+     * global
+     *
+     * @description
+     * Global composer of the instance.
+     ********************************************************/
     global: IVueI18nGlobalLike
 }
 

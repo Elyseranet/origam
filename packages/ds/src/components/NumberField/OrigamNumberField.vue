@@ -25,7 +25,7 @@
 					:aria-label="label"
 			>
 				<origam-btn
-						:icon="'mdi:mdi-minus'"
+						:icon="NUMBER_FIELD_MINUS_ICON"
 						:disabled="!canDecrease"
 						size="small"
 						data-cy="numberfield-compact-decrement"
@@ -53,7 +53,7 @@
 						@keydown="handleKeydown"
 				/>
 				<origam-btn
-						:icon="'mdi:mdi-plus'"
+						:icon="NUMBER_FIELD_PLUS_ICON"
 						:disabled="!canIncrease"
 						size="small"
 						data-cy="numberfield-compact-increment"
@@ -312,6 +312,7 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { UNSEEDED } from '../../consts/Commons/vmodel.const'
+	import { NUMBER_FIELD_MINUS_ICON, NUMBER_FIELD_PLUS_ICON } from '../../consts/NumberField/number-field.const'
 
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
@@ -337,8 +338,8 @@
 		max: Number.MAX_SAFE_INTEGER,
 		step: 1,
 		precision: 0,
-		incrementIcon: 'mdi:mdi-plus',
-		decrementIcon: 'mdi:mdi-minus',
+		incrementIcon: NUMBER_FIELD_PLUS_ICON,
+		decrementIcon: NUMBER_FIELD_MINUS_ICON,
 		holdDelay: 500,
 		holdRepeat: 50,
 		border: true,

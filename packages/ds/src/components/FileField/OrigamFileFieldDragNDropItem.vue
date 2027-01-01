@@ -61,6 +61,11 @@
     lang="ts"
     setup
 >
+  import {
+      FILE_FIELD_CLOSE_ICON,
+      FILE_FIELD_DOWNLOAD_ICON,
+      FILE_FIELD_FILE_ICON
+  } from '../../consts/FileField/file-field.const'
   import { computed, StyleValue } from 'vue'
 
   import OrigamBtn from '../Btn/OrigamBtn.vue'
@@ -85,9 +90,9 @@
    * Slots for the component.
    ********************************************************/
   const props = withDefaults(defineProps<IFileFieldDragNDropItemProps>(), {
-    fileIcon: 'mdi:mdi-file',
-    removeIcon: 'mdi:mdi-close',
-    downloadIcon: 'mdi:mdi-download',
+    fileIcon: FILE_FIELD_FILE_ICON,
+    removeIcon: FILE_FIELD_CLOSE_ICON,
+    downloadIcon: FILE_FIELD_DOWNLOAD_ICON,
   })
   const emits = defineEmits<IFileFieldDragNDropItemEmits>()
 

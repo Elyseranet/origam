@@ -9,6 +9,12 @@ import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ITypographyProps } from '../Commons/typography.interface'
 
+/*********************************************************
+ * ICardTextSlots
+ *
+ * @description
+ * Slots of `<OrigamCardText>`.
+ ********************************************************/
 export interface ICardTextSlots {
     /** Overrides the `text` prop. */
     default?: () => any

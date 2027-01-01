@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { instance, openBench, setProps } from './_support/bench'
+import { EMPTY_STATE_PRESET_CONFIG } from '../../ds/src/consts/EmptyState/empty-state.const'
 
 /**
  * OrigamEmptyState — runtime probes for each Variant exposed by the story.
@@ -11,12 +12,10 @@ import { instance, openBench, setProps } from './_support/bench'
  * through BEM classes (the story has no data-cy); so does this one.
  *
  * Locators — root `.origam-empty-state`; children `__icon`, `__icon-glyph`
- * (inner OrigamClassIcon → <i>), `__title`, `__description`, `__actions`.
+ * (inner OrigamSvgIcon → <i><svg>), `__title`, `__description`, `__actions`.
  *
- * Icon pipeline — preset 'no-data' → `mdi-database-off-outline`, 'no-results' →
- * `mdi-magnify-close`, 'error' → `mdi-alert-circle-outline`, 'offline' →
- * `mdi-wifi-off`, 'locked' → `mdi-lock-outline`; the resolver strips the `mdi:`
- * prefix and emits it as a CSS class on <i class="origam-icon mdi mdi-…">.
+ * Icon pipeline — each preset carries an SVG path (#2098), rendered as
+ * <i class="origam-icon origam-icon--svg"><svg><path d="…">.
  *
  * Intent modifier classes — 'error' → intent-danger, 'offline' → intent-warning,
  * 'locked' → intent-secondary, 'no-data' → intent-neutral.
@@ -78,9 +77,9 @@ test.describe('OrigamEmptyState', () => {
             await expect(iconContainer).toHaveAttribute('aria-hidden', 'true')
         })
 
-        test('preset=no-data icon contains the mdi-database-off-outline class', async ({ page }) => {
+        test('preset=no-data icon is its SVG path', async ({ page }) => {
             const r = await openDesign(page)
-            expect(await r.locator('.origam-empty-state__icon').first().innerHTML()).toContain('mdi-database-off-outline')
+            await expect(r.locator('.origam-empty-state__icon path').first()).toHaveAttribute('d', EMPTY_STATE_PRESET_CONFIG['no-data'].icon as string)
         })
 
         test('title prop renders the label in .origam-empty-state__title', async ({ page }) => {
@@ -103,16 +102,12 @@ test.describe('OrigamEmptyState', () => {
             expect(fontSize).toBeLessThanOrEqual(70)
         })
 
-        for (const [preset, intent, icon] of [
-            ['error', 'danger', 'mdi-alert-circle-outline'],
-            ['offline', 'warning', 'mdi-wifi-off'],
-            ['locked', 'secondary', 'mdi-lock-outline']
-        ]) {
-            test(`preset=${preset} applies intent-${intent} and ${icon}`, async ({ page }) => {
+        for (const [preset, intent] of [['error', 'danger'], ['offline', 'warning'], ['locked', 'secondary']] as const) {
+            test(`preset=${preset} applies intent-${intent} and its icon`, async ({ page }) => {
                 const r = await openDesign(page)
                 await setProps(page, 'empty', { preset })
                 await expect(r).toHaveClass(new RegExp(`origam-empty-state--intent-${intent}`))
-                await expect.poll(() => r.locator('.origam-empty-state__icon').first().innerHTML()).toContain(icon)
+                await expect(r.locator('.origam-empty-state__icon path').first()).toHaveAttribute('d', EMPTY_STATE_PRESET_CONFIG[preset].icon as string)
             })
         }
 
@@ -322,7 +317,7 @@ test.describe('OrigamEmptyState', () => {
             await open(page, {})
             const before = await read()
             expect(before.tag).toBe('DIV')
-            for (const tag of ['h2', 'h3', 'h6']) {
+            for (const tag of ['h1', 'h2', 'h3', 'h6']) {
                 await open(page, { titleTag: tag })
                 const after = await read()
                 expect(after.tag).toBe(tag.toUpperCase())

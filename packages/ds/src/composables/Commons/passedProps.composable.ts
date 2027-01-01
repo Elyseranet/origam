@@ -49,6 +49,11 @@ export const THEME_RESOLVED_KEYS = new WeakMap<ComponentInternalInstance, Map<st
  * Kept in its own file since `useDefaults` is its consumer, not the
  * other way round — moving it alongside `useDefaults` would make the
  * dependency direction backwards to read.
+ *
+ * @param _props Props of the current component, used to type the
+ * keys.
+ * @param instanceLabel Name used in the error thrown outside a
+ * component setup.
  ********************************************************/
 export function usePassedProps<T extends object> (
     _props: T,

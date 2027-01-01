@@ -13,7 +13,7 @@
 						:aria-label="eyeDropperAriaLabel"
 						:density="DENSITY.DEFAULT"
 						:disabled="disabled"
-						:icon="'mdi:mdi-eyedropper'"
+						:icon="COLOR_PICKER_EYEDROPPER_ICON"
 						rounded="var(--origam-btn---border-radius-icon, 50%)"
 						size="small"
 						@click="openEyeDropper"
@@ -78,7 +78,10 @@
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import { COLOR_NULL } from '../../consts/ColorPicker/color-picker.const'
+	import {
+		COLOR_NULL,
+		COLOR_PICKER_EYEDROPPER_ICON
+	} from '../../consts/ColorPicker/color-picker.const'
 	import { SUPPORTS_EYE_DROPPER } from '../../consts/Commons/commons.const'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'

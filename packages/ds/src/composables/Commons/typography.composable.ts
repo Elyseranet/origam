@@ -217,6 +217,9 @@ const TYPOGRAPHY_PASSTHROUGH_MAP = [
  * #1104 / #1018 : les cinq props de token acceptent aussi une valeur CSS
  * libre (`0.9375rem`, `var(--x)`) — seule une marche de leur enum est une cle
  * de token ; toute autre valeur sort verbatim.
+ *
+ * @param props Typography props to translate.
+ * @param varPrefix Component prefix of the emitted CSS variables.
  ********************************************************/
 export function useTypography (props: ITypographyProps, varPrefix: string) {
 

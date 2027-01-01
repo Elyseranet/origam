@@ -88,12 +88,54 @@ export interface IMediaPlayerMethods {
  * the same shape on their public emit contract.
  */
 export interface IMediaPlayerEmits {
+    /*********************************************************
+     * play
+     *
+     * @description
+     * Playback started.
+     ********************************************************/
     (e: 'play'): void
+    /*********************************************************
+     * pause
+     *
+     * @description
+     * Fired when playback is paused.
+     ********************************************************/
     (e: 'pause'): void
+    /*********************************************************
+     * ended
+     *
+     * @description
+     * Playback reached the end.
+     ********************************************************/
     (e: 'ended'): void
+    /*********************************************************
+     * timeupdate
+     *
+     * @description
+     * The playback position changed.
+     ********************************************************/
     (e: 'timeupdate', currentTime: number): void
+    /*********************************************************
+     * volumechange
+     *
+     * @description
+     * The volume or the muted state changed.
+     ********************************************************/
     (e: 'volumechange', volume: number): void
+    /*********************************************************
+     * loadedmetadata
+     *
+     * @description
+     * The media metadata was loaded.
+     ********************************************************/
     (e: 'loadedmetadata', payload: { duration: number }): void
+    /*********************************************************
+     * error
+     *
+     * @description
+     * The media failed.
+     ********************************************************/
     (e: 'error', err: MediaError | Error): void
     /** Two-way binding for the playback rate. The component DOES NOT
      *  set this in response to the consumer's prop changes — only when

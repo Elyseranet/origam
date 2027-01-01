@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { instance, openBench } from './_support/bench'
+import { RATING_FIELD_STAR_ICON } from '../../ds/src/consts/RatingField/rating-field.const'
+
+const FILLED_STAR = `.origam-icon path[d="${RATING_FIELD_STAR_ICON}"]`
 
 /**
  * #827 — `OrigamRatingField` under a CONTROLLED parent that REFUSES the
@@ -20,7 +23,7 @@ import { instance, openBench } from './_support/bench'
  * AFTER  click   { domChecked: '1', filledStars: 3 }   -- DOM lied
  * ```
  *
- * `filledStars` (the number of `.origam-icon.mdi-star` actually rendered)
+ * `filledStars` (the number of filled star icons actually rendered)
  * tracks the MODEL — it stayed 3, correctly. `domChecked` (the radio the
  * browser marked `:checked`) moved to 1 regardless of the parent's refusal.
  * Worse than a single wrong radio: because native radios sharing one `name`
@@ -80,13 +83,13 @@ const SCENE_ACCEPTING = instance('OrigamRatingField', { modelValue: 3, length: 5
 test.describe('OrigamRatingField — controlled contract under refusal (#827)', () => {
     test.setTimeout(45000)
 
-    const dump = (root: import('@playwright/test').Locator) => root.evaluate((el) => {
+    const dump = (root: import('@playwright/test').Locator) => root.evaluate((el, filledStar) => {
         const radios = Array.from(el.querySelectorAll('input[type="radio"]')) as HTMLInputElement[]
         return {
             radios: radios.map((r) => ({ value: r.value, checked: r.checked })),
-            filledStars: el.querySelectorAll('.origam-icon.mdi-star').length
+            filledStars: el.querySelectorAll(filledStar).length
         }
-    })
+    }, FILLED_STAR)
 
     test.describe('REFUSING parent (Default playground, v-bind="state")', () => {
         test('a mouse click on a star does not move the DOM — model and every radio stay put', async ({page}) => {

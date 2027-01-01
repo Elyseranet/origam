@@ -197,7 +197,14 @@
 
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import { COMMAND_PALETTE_DEFAULT_HOTKEY, COMMAND_PALETTE_DEFAULT_MAX_HEIGHT, COMMAND_PALETTE_DEFAULT_WIDTH, COMMAND_PALETTE_Z_INDEX } from '../../consts/CommandPalette/command-palette.const'
+	import {
+		COMMAND_PALETTE_DEFAULT_HOTKEY,
+		COMMAND_PALETTE_DEFAULT_MAX_HEIGHT,
+		COMMAND_PALETTE_DEFAULT_WIDTH,
+		COMMAND_PALETTE_LOADING_ICON,
+		COMMAND_PALETTE_MAGNIFY_ICON,
+		COMMAND_PALETTE_Z_INDEX
+	} from '../../consts/CommandPalette/command-palette.const'
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
@@ -261,8 +268,8 @@
 		maxHeight: COMMAND_PALETTE_DEFAULT_MAX_HEIGHT,
 		width: COMMAND_PALETTE_DEFAULT_WIDTH,
 		loading: false,
-		searchIcon: 'mdi:mdi-magnify',
-		loadingIcon: 'mdi:mdi-loading',
+		searchIcon: COMMAND_PALETTE_MAGNIFY_ICON,
+		loadingIcon: COMMAND_PALETTE_LOADING_ICON,
 		filter: true,
 		closeOnSelect: true,
 		closeOnEscape: true,

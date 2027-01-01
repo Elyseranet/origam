@@ -31,6 +31,8 @@ import { generateLayers } from '../../utils/Commons/layout.util'
  * Independent from `useLayout` / `useLayoutItem` at the call level (no
  * direct function dependency) — the three only share the
  * `ORIGAM_LAYOUT_KEY` provide/inject contract.
+ *
+ * @param props `id`, `overlaps` and `fullHeight` of the layout.
  ********************************************************/
 export function useCreateLayout (props: { id?: string, overlaps?: Array<string>, fullHeight?: boolean }) {
     const parentLayout = inject(ORIGAM_LAYOUT_KEY, null)

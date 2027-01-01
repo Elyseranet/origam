@@ -44,6 +44,15 @@ function escapeStyleText (css: string): string {
     return css.replace(/<\/(style)/gi, '<\\/$1')
 }
 
+/*********************************************************
+ * createSsrStyleCollector
+ *
+ * @description
+ * Creates the collector that gathers style rules during a server
+ * render.
+ *
+ * @returns A new collector.
+ ********************************************************/
 export function createSsrStyleCollector (): ISsrStyleCollector {
     const getters = new Map<string, () => string>()
 
@@ -59,6 +68,15 @@ export function createSsrStyleCollector (): ISsrStyleCollector {
     }
 }
 
+/*********************************************************
+ * registerSsrStyleCollector
+ *
+ * @description
+ * Creates a style collector and attaches it to the app.
+ *
+ * @param app Application instance.
+ * @returns The collector.
+ ********************************************************/
 export function registerSsrStyleCollector (app: App): ISsrStyleCollector {
     const collector = createSsrStyleCollector()
 
@@ -67,6 +85,15 @@ export function registerSsrStyleCollector (app: App): ISsrStyleCollector {
     return collector
 }
 
+/*********************************************************
+ * getSsrStyles
+ *
+ * @description
+ * Style rules collected during the server render of an app.
+ *
+ * @param app Application instance.
+ * @returns One entry per style id, or an empty array.
+ ********************************************************/
 export function getSsrStyles (app: App): ISsrStyleEntry[] {
     return collectors.get(app)?.entries() ?? []
 }
@@ -139,18 +166,34 @@ function groupSsrRules (rules: string[]): string[] {
 }
 
 /*********************************************************
- * getSsrSharedCss (#1904)
+ * getSsrSharedCss
  *
  * @description
- * Every rule of the render as ONE stylesheet text, deduplicated by text (the
- * key the client's shared sheet uses): one `<style id="origam-style-shared">`
- * instead of one tag per instance (~4 800 on a large page). Blocks shared by
- * several instances are written once (#2081).
+ * All server-rendered style rules of an app as one deduplicated
+ * stylesheet text.
+ *
+ * @param app Application instance.
+ * @returns The stylesheet text.
+ *
+ * @remarks
+ * One tag instead of one per instance. Deduplicated by rule text, the key
+ * the client's shared sheet uses; blocks shared by several instances are
+ * written once.
  ********************************************************/
 export function getSsrSharedCss (app: App): string {
     return groupSsrRules([...new Set(getSsrStyles(app).map(({ css }) => css))]).join('\n')
 }
 
+/*********************************************************
+ * renderSsrStyles
+ *
+ * @description
+ * The `<style>` tag to put in the server-rendered `<head>`, or an
+ * empty string when there are no rules.
+ *
+ * @param app Application instance.
+ * @returns The `<style>` tag, or an empty string.
+ ********************************************************/
 export function renderSsrStyles (app: App): string {
     const css = getSsrSharedCss(app)
 

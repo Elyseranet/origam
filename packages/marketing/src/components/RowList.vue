@@ -91,7 +91,7 @@
                 name="value"
                 v-bind="{ value: view.item.value }"
               >
-                <span class="prop-list__default"><span class="prop-list__default-label">{{ t('reference.row_list.default_label', 'Default') }}</span> {{ view.item.value }}</span>
+                <span class="prop-list__default"><span class="prop-list__default-label">{{ t('reference.row_list.default_label', 'Default') }}</span> {{ view.defaultText }}</span>
               </slot>
             </dd>
             <dd class="prop-list__dd">
@@ -101,7 +101,7 @@
               >
                 <template v-if="view.description">{{ view.description }}</template>
                 <span
-                  v-else
+                  v-else-if="!silentUndocumented"
                   class="prop-list__undocumented"
                 >{{ t('reference.row_list.undocumented', 'Not documented yet') }}</span>
               </slot>
@@ -141,6 +141,7 @@
 <script setup lang="ts">
   import type { StyleValue } from "vue";
   import type { IRowListEmits, IRowListProps, IRowListSlots } from "~/interfaces/row-list.interface";
+  import { EMBEDDED_SVG_SUFFIX } from "~/consts/doc-extract.const";
   import { ROW_LIST_FOLD_MIN } from "~/consts/reference-row.const";
   import { referenceTypePath } from "~/utils/reference-row.util";
 
@@ -148,6 +149,7 @@
     items: () => [],
     rowPrefix: 'prop-row',
     foldUndocumented: false,
+    silentUndocumented: false,
   })
 
   defineEmits<IRowListEmits>()
@@ -175,6 +177,7 @@
       typeHref: referenceTypePath(typeKind, typeSlug) ? localeHref(referenceTypePath(typeKind, typeSlug)) : '',
       dataCy: `${props.rowPrefix}-${suffix}`,
       hasDefault: !!item.value && item.value !== 'undefined',
+      defaultText: String(item.value ?? '').replace(EMBEDDED_SVG_SUFFIX, ` ${t('reference.row_list.embedded_svg', '(embedded SVG)')}`),
       // Sans texte, la ligne le dit (§5.4) plutôt que de laisser une description vide.
       description: ((item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? '').trim(),
       copyValue: props.copyValue ? props.copyValue(item) : item.label,

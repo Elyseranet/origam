@@ -10,4 +10,10 @@ import OrigamChartPyramid from '../../components/Chart/OrigamChartPyramid.vue'
  */
 export type TChartPyramidKind = `${CHART_PYRAMID_KIND}`
 
+/*********************************************************
+ * TOrigamChartPyramid
+ *
+ * @description
+ * Instance type of `<OrigamChartPyramid>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamChartPyramid = InstanceType<typeof OrigamChartPyramid>

@@ -1,5 +1,11 @@
 import type OrigamWizardForm from '../../components/WizardForm/OrigamWizardForm.vue'
 
+/*********************************************************
+ * TOrigamWizardForm
+ *
+ * @description
+ * Instance type of `<OrigamWizardForm>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamWizardForm = InstanceType<typeof OrigamWizardForm>
 
 /*********************************************************

@@ -26,10 +26,15 @@ export interface ITooltipEmits extends ICommonsComponentEmits {}
 
 /** Slot signatures for `<OrigamTooltip>`. */
 export interface ITooltipSlots {
-    /** Overrides the activator element. Receives the props the overlay
-     *  wants bound onto it (`aria-describedby`, event listeners, …) —
-     *  mirrors `IMenuSlots.activator`, minus the `isActive` flag that
-     *  `<OrigamOverlay>` exposes but `<OrigamTooltip>` doesn't forward. */
+    /*********************************************************
+     * activator
+     *
+     * @description
+     * Element that opens the tooltip; bind the received `props` on it.
+     *
+     * @remarks
+     * Unlike the Menu activator, no `isActive` flag is forwarded.
+     ********************************************************/
     activator?: (data: { props: Record<string, unknown> }) => any
     /** Tooltip body. Falls back to the `text` prop when omitted. */
     default?: () => any

@@ -59,15 +59,37 @@ export interface ILayerItem extends ILayer {
 }
 
 export interface ILayoutItemProps extends ICommonsComponentProps {
+    /*********************************************************
+     * name
+     *
+     * @description
+     * Identifier of the item in the layout.
+     ********************************************************/
     name?: string
-    /**
-     * Stacking order in the parent OrigamLayout. Optional — components
-     * that consume `useLayoutItem` (Drawer, BottomNav, AppBar, …)
-     * fall back to a unique-ID-based order when the consumer omits
-     * the prop. Marking it required here triggered a `[Vue warn]:
-     * Missing required prop: "order"` on every standalone usage.
-     */
+    /*********************************************************
+     * order
+     *
+     * @description
+     * Stacking order of the item in the parent layout. When omitted, one is derived
+     * automatically.
+     *
+     * @remarks
+     * Keep it optional: requiring it raised `[Vue warn]: Missing required
+     * prop` on every standalone Drawer, BottomNav or AppBar.
+     ********************************************************/
     order?: string | number
+    /*********************************************************
+     * absolute
+     *
+     * @description
+     * Positions the item `absolute` instead of `fixed`.
+     ********************************************************/
     absolute?: boolean
+    /*********************************************************
+     * location
+     *
+     * @description
+     * Side of the layout the item is docked to.
+     ********************************************************/
     location?: TDirectionBoth
 }

@@ -38,24 +38,19 @@ export interface IChartRangeSelector {
     selected?: number
 }
 
-/**
- * Props for `<OrigamChartRangeSelector>` — the band-style preset
- * toolbar rendered above `<OrigamChartCartesian>` when
- * `rangeSelector.enabled` is `true`. Distinct from `IChartRangeSelector`
- * above, which is the *configuration object* a consumer passes to
- * `<OrigamChartCartesian rangeSelector="…">`; this is the standalone
+/*********************************************************
+ * IChartRangeSelectorProps
  *
- * ⛔ Deliberately does NOT `extend IChartBaseProps` (#403). Every other
- * `OrigamChart*` plots a `series` against `categories` and inherits the
- * layout/legend/tooltip/animation surface that comes with it. This
- * component plots nothing — it's a self-contained toolbar control (closer
- * to a segmented control than a chart) that only exists to pair with
- * `<OrigamChartCartesian rangeSelector="...">`. Extending the base
- * interface would inherit a dozen props it would silently ignore — the
- * exact "half-implemented surface" bug the rest of the family is being
- * fixed for. See `OrigamChartRangeSelector.md` for the full rationale.
- * sub-component's own prop surface.
- */
+ * @description
+ * Props of `<OrigamChartRangeSelector>`, the toolbar of preset ranges shown above a
+ * cartesian chart. It is a standalone control, distinct from the `rangeSelector`
+ * configuration object given to the chart.
+ *
+ * @remarks
+ * Deliberately does not extend `IChartBaseProps`: it plots nothing,
+ * and would inherit layout, legend, tooltip and animation props it
+ * silently ignores.
+ ********************************************************/
 export interface IChartRangeSelectorProps {
     /** Buttons to render, in order. */
     buttons: Array<IChartRangeSelectorButton>
@@ -67,14 +62,8 @@ export interface IChartRangeSelectorProps {
      * ariaLabel
      *
      * @description
-     * Accessible name for the toolbar `<nav>` landmark (aria-label).
-     * Carries a locale key, not final text — it is resolved through the
-     * DS `t()` mechanism, so it follows the active locale out of the box.
-     * Defaults to `'origam.chart.range_selector.aria_label'` (#477).
-     * @description
-     * A raw string that matches no key is returned unchanged, so
-     * `ariaLabel="Preset ranges"` still works for consumers who prefer
-     * to translate on their side.
+     * Accessible name of the toolbar: a translation key or plain text. Defaults to a
+     * localised label.
      ********************************************************/
     ariaLabel?: string
 }

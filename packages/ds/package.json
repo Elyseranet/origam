@@ -115,12 +115,14 @@
     "dist/src/",
     "LICENSE",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "ATTRIBUTION.md"
   ],
   "scripts": {
     "build": "npm run styles:build && unbuild",
     "lib:build": "npm run build",
     "type-check": "vue-tsc --noEmit -p tsconfig.json",
+    "type-check:dist": "vue-tsc -p ../tests/dist-types/tsconfig.json",
     "type-check:canary": "node scripts/nounusedlocals-canary.mjs",
     "styles:build": "sass src/assets/scss/main.scss src/assets/css/main.css --no-source-map --style=compressed",
     "guards": "node scripts/guards/run-all.mjs",

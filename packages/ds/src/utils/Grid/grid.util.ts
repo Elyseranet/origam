@@ -9,6 +9,16 @@ import { GRID_GAP_SIZE_VAR } from '../../consts/Grid/grid.const'
 import type { TGridTracks } from '../../interfaces/Grid/grid.interface'
 import type { TGridGap, TGridGapSize } from '../../types/Grid/grid.type'
 
+/*********************************************************
+ * serialiseGridTracks
+ *
+ * @description
+ * Converts a tracks value to CSS: a number repeats equal columns, an
+ * array is joined.
+ *
+ * @param value Column count, track list or CSS string.
+ * @returns The CSS template, or `undefined`.
+ ********************************************************/
 export function serialiseGridTracks (value: TGridTracks | undefined): string | undefined {
     if (value == null) return undefined
     if (typeof value === 'number') {
@@ -21,6 +31,16 @@ export function serialiseGridTracks (value: TGridTracks | undefined): string | u
     return String(value)
 }
 
+/*********************************************************
+ * serialiseGridGap
+ *
+ * @description
+ * Converts a gap value to CSS: a number is pixels, a size name is a
+ * token, other strings are kept.
+ *
+ * @param value Number, size name or CSS length.
+ * @returns The CSS gap, or `undefined`.
+ ********************************************************/
 export function serialiseGridGap (value: TGridGap | undefined): string | undefined {
     if (value == null) return undefined
     if (typeof value === 'number') {

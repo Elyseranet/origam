@@ -16,6 +16,13 @@ export enum PARALLAX_EVENT {
     ORIENTATION = 'orientation'
 }
 
+/*********************************************************
+ * PARALLAX_ORIGIN
+ *
+ * @description
+ * Reference point of the parallax progress: the viewport (default) or the top
+ * of the page.
+ ********************************************************/
 export enum PARALLAX_ORIGIN {
     VIEWPORT = 'viewport',
     PAGE_TOP = 'page-top'

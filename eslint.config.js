@@ -137,7 +137,7 @@ export default typescriptEslint.config(
 		// the components/ pages dir so the XSS guard stays on everywhere else.
 		// (Glob targets the dir, not `[slug].vue` literally — the brackets are
 		// a minimatch character class.)
-		files: ['packages/marketing/src/pages/components/*.vue'],
+		files: ['packages/marketing/src/pages/components/*.vue', 'packages/marketing/src/components/AnatomyDiagram.vue'],
 		rules: {
 			"vue/no-v-html": "off"
 		}

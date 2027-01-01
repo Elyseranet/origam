@@ -12,6 +12,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamSnack
+	 *
+	 * @description
+	 * Snackbar transition that fades and scales content in, and fades it
+	 * out.
+	 ********************************************************/
+
 	import { useCssTransition } from '../../composables/Transition/cssTransition.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 

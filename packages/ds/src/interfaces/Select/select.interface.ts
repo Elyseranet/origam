@@ -46,6 +46,12 @@ export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgCo
     hideNoData?: boolean
     hideSelected?: boolean
     listProps?: IListProps
+    /*********************************************************
+     * itemType
+     *
+     * @description
+     * Property of an item that gives its type, such as a divider or a subheader.
+     ********************************************************/
     itemType?: string
     menu?: boolean
     menuIcon?: TIcon
@@ -66,8 +72,26 @@ export interface ISelectProps extends ICommonsComponentProps, IColorProps, IBgCo
  *  click handlers on the control surface and the adjacent slots
  *  (prepend / append / prependInner / appendInner / clear). */
 export interface ISelectEmits extends ICommonsComponentEmits, IFocusEmits, IAdjacentEmits, IAdjacentInnerEmits {
-    (e: 'click:control', event: MouseEvent): void
-    (e: 'mousedown:control', event: MouseEvent): void
+    /*********************************************************
+     * click:control
+     *
+     * @description
+     * The field control was clicked.
+     ********************************************************/
+    (e: 'click:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * mousedown:control
+     *
+     * @description
+     * The mouse button was pressed on the field control.
+     ********************************************************/
+    (e: 'mousedown:control', domEvent: MouseEvent): void
+    /*********************************************************
+     * update:menu
+     *
+     * @description
+     * The menu was opened or closed.
+     ********************************************************/
     (e: 'update:menu', value: boolean): void
 }
 

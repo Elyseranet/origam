@@ -99,7 +99,10 @@
 							dominant-baseline="middle"
 							:data-cy="`origam-chart-pyramid-label-${ slice.index }`"
 					>
-						{{ slice.category }}: {{ slice.formatted }}
+						<slot
+								name="slice-label"
+								v-bind="{category: slice.category, value: slice.value, formatted: slice.formatted, color: slice.color, index: slice.index, visible: slice.visible}"
+						>{{ slice.category }}: {{ slice.formatted }}</slot>
 					</text>
 				</g>
 			</svg>
@@ -159,6 +162,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartPyramid
+	 *
+	 * @description
+	 * Funnel or pyramid chart: one series drawn as stacked trapezoid
+	 * slices sized by value.
+	 ********************************************************/
+
 	import { CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

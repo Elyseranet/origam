@@ -2,6 +2,9 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { benchEvents, instance, openBench } from './_support/bench'
+import { RATING_FIELD_STAR_ICON } from '../../ds/src/consts/RatingField/rating-field.const'
+
+const FILLED_STAR = `.origam-icon path[d="${RATING_FIELD_STAR_ICON}"]`
 
 /**
  * #812 — `OrigamRatingField` is operable from the keyboard, and the focus it
@@ -70,7 +73,7 @@ interface IKeyboardState {
     filled: number
 }
 
-const readState = (page: Page): Promise<IKeyboardState> => page.evaluate(() => {
+const readState = (page: Page): Promise<IKeyboardState> => page.evaluate((filledStar) => {
     const d = document
     const a = d.activeElement as HTMLElement | null
     const checked = d.querySelector('.origam-rating-field input[type="radio"]:checked') as HTMLInputElement | null
@@ -101,9 +104,9 @@ const readState = (page: Page): Promise<IKeyboardState> => page.evaluate(() => {
         outline,
         outlineStyle,
         outlineColor,
-        filled: d.querySelectorAll('.origam-rating-field .origam-icon.mdi-star').length
+        filled: d.querySelectorAll(`.origam-rating-field ${filledStar}`).length
     }
-})
+}, FILLED_STAR)
 
 /** Puts the caret in the page so the next `Tab` starts from its `<body>`. */
 const enterSandbox = async (page: Page) => {

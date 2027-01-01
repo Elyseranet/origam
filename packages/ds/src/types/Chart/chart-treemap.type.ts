@@ -15,4 +15,10 @@ import { CHART_TREEMAP_ALGORITHM } from '../../enums/Chart/chart-treemap.enum'
  */
 export type TChartTreemapAlgorithm = `${CHART_TREEMAP_ALGORITHM}`
 
+/*********************************************************
+ * TOrigamChartTreemap
+ *
+ * @description
+ * Instance type of `<OrigamChartTreemap>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamChartTreemap = InstanceType<typeof OrigamChartTreemap>

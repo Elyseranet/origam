@@ -37,7 +37,7 @@
 					@mousedown.prevent
 					@click="emit('format', item)"
 			>
-				<origam-icon :name="iconFor(item)"/>
+				<origam-icon :icon="iconFor(item)"/>
 			</origam-btn>
 			<div
 					v-else
@@ -71,7 +71,7 @@
 						@mousedown.prevent
 						@click="openLinkPopover"
 				>
-					<origam-icon :name="iconFor(item)"/>
+					<origam-icon :icon="iconFor(item)"/>
 				</origam-btn>
 				<div
 						v-if="linkPopoverOpen"
@@ -111,6 +111,27 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamTextareaFieldRichToolbar
+	 *
+	 * @description
+	 * Formatting toolbar of the rich textarea field: text styles, links,
+	 * lists and headings.
+	 ********************************************************/
+
+	import {
+		TEXTAREA_FIELD_RICH_TOOLBAR_CODE_TAGS_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_BOLD_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_CLEAR_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_HEADER_1_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_HEADER_2_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_HEADER_3_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_ITALIC_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_LIST_BULLETED_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_LIST_NUMBERED_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_UNDERLINE_ICON,
+		TEXTAREA_FIELD_RICH_TOOLBAR_LINK_VARIANT_ICON
+	} from '../../consts/TextareaField/textarea-field-rich-toolbar.const'
 	import { computed, nextTick, ref, useSlots } from 'vue'
 
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
@@ -159,18 +180,18 @@
 	const linkApplyLabel = computed(() => t('origam.textarea.rich.link.apply'))
 
 	const ICON_MAP: Record<TTextareaToolbarCommand, string> = {
-		[TEXTAREA_TOOLBAR_COMMAND.BOLD]: 'mdi:mdi-format-bold',
-		[TEXTAREA_TOOLBAR_COMMAND.ITALIC]: 'mdi:mdi-format-italic',
-		[TEXTAREA_TOOLBAR_COMMAND.UNDERLINE]: 'mdi:mdi-format-underline',
-		[TEXTAREA_TOOLBAR_COMMAND.LINK]: 'mdi:mdi-link-variant',
-		[TEXTAREA_TOOLBAR_COMMAND.LIST_BULLET]: 'mdi:mdi-format-list-bulleted',
-		[TEXTAREA_TOOLBAR_COMMAND.LIST_ORDERED]: 'mdi:mdi-format-list-numbered',
-		[TEXTAREA_TOOLBAR_COMMAND.HEADING]: 'mdi:mdi-format-header-1',
-		[TEXTAREA_TOOLBAR_COMMAND.HEADING_1]: 'mdi:mdi-format-header-1',
-		[TEXTAREA_TOOLBAR_COMMAND.HEADING_2]: 'mdi:mdi-format-header-2',
-		[TEXTAREA_TOOLBAR_COMMAND.HEADING_3]: 'mdi:mdi-format-header-3',
-		[TEXTAREA_TOOLBAR_COMMAND.CODE_INLINE]: 'mdi:mdi-code-tags',
-		[TEXTAREA_TOOLBAR_COMMAND.CLEAR_FORMAT]: 'mdi:mdi-format-clear'
+		[TEXTAREA_TOOLBAR_COMMAND.BOLD]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_BOLD_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.ITALIC]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_ITALIC_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.UNDERLINE]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_UNDERLINE_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.LINK]: TEXTAREA_FIELD_RICH_TOOLBAR_LINK_VARIANT_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.LIST_BULLET]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_LIST_BULLETED_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.LIST_ORDERED]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_LIST_NUMBERED_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.HEADING]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_HEADER_1_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.HEADING_1]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_HEADER_1_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.HEADING_2]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_HEADER_2_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.HEADING_3]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_HEADER_3_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.CODE_INLINE]: TEXTAREA_FIELD_RICH_TOOLBAR_CODE_TAGS_ICON,
+		[TEXTAREA_TOOLBAR_COMMAND.CLEAR_FORMAT]: TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_CLEAR_ICON
 	}
 
 	const LABEL_KEY: Record<TTextareaToolbarCommand, [string, string]> = {
@@ -216,7 +237,7 @@
 		'origam-rich-toolbar__btn--active': isActive(item)
 	})
 
-	const iconFor = (item: TTextareaToolbarCommand) => ICON_MAP[item] ?? 'mdi:mdi-format-bold'
+	const iconFor = (item: TTextareaToolbarCommand) => ICON_MAP[item] ?? TEXTAREA_FIELD_RICH_TOOLBAR_FORMAT_BOLD_ICON
 
 	const labelFor = (item: TTextareaToolbarCommand) => {
 		const entry = LABEL_KEY[item]

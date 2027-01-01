@@ -107,6 +107,10 @@ function nextStyleSlot (): number {
  * useStyle
  *
  * @description
+ * Serialises a reactive style object into a `#id { … }` rule, written into the one sheet shared by the
+ * document. A rule with no declaration is not written.
+ *
+ * @remarks
  * Serialises a reactive style bag into a scoped `#id { … }` rule and writes
  * it into the document's ONE shared sheet (`shared-style-sheet.util.ts`,
  * #1904), never into a `<style>` of its own: the tag count no longer grows

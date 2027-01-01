@@ -104,13 +104,31 @@ export interface IChartSecondaryYAxis {
 }
 
 /*********************************************************
- * IChartAxisLabelSlot (#1325)
+ * IChartAxisLabelSlot
  *
  * @description
- * Une étiquette X avec son index et son état de décimation.
+ * One X axis label with its index and whether it is shown or hidden to avoid overlap.
  ********************************************************/
 export interface IChartAxisLabelSlot {
+    /*********************************************************
+     * tick
+     *
+     * @description
+     * The tick to draw.
+     ********************************************************/
     tick: IChartTick
+    /*********************************************************
+     * i
+     *
+     * @description
+     * Index of the tick.
+     ********************************************************/
     i: number
+    /*********************************************************
+     * shown
+     *
+     * @description
+     * Whether the label is visible.
+     ********************************************************/
     shown: boolean
 }

@@ -25,6 +25,8 @@ import { createIconsCore } from './icon.composable'
  * // Same as createIconsCore() plus the complete MDI alias table.
  * const icons = createIcons({ defaultSet: 'mdi' })
  * ```
+ *
+ * @param options Icon options, merged over the default MDI aliases.
  ********************************************************/
 export function createIcons (options?: TIconOptions) {
     return createIconsCore(mergeDeep({aliases: MDI_ALIASES}, options))

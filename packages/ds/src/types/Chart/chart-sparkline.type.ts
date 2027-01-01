@@ -11,4 +11,10 @@ import OrigamChartSparkline from '../../components/Chart/OrigamChartSparkline.vu
  */
 export type TChartSparklineKind = `${CHART_SPARKLINE_KIND}`
 
+/*********************************************************
+ * TOrigamChartSparkline
+ *
+ * @description
+ * Instance type of `<OrigamChartSparkline>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamChartSparkline = InstanceType<typeof OrigamChartSparkline>

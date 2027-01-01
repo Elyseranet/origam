@@ -37,6 +37,28 @@ const catalogKey = (kind: string, slug: string) =>
 export const sharedTranslationKey = (key: string, english: string): string => `${key}~${translationSourceHash(english)}`
 
 /** Accepts a catalog entry, a full doc or a neighbour card of `kind`. */
+const NOTE_PATTERN = /(<text\b[^>]*\bdata-i18n-key="([^"]+)"[^>]*>)([^<]*)/g
+
+const escapeText = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const unescapeText = (value: string) => value.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
+
+/** Prose drawn inside the anatomy SVG (`<text data-i18n-key>`): each one reads and writes its own text in the string. */
+function anatomyNoteSlots (anatomy: any): IReferenceTranslationSlot[] {
+    return [...String(anatomy.svg ?? '').matchAll(NOTE_PATTERN)].map((match) => {
+        const key = match[2]!
+        const target = {
+            get fallback (): string {
+                const found = [...String(anatomy.svg).matchAll(NOTE_PATTERN)].find(note => note[2] === key)
+                return unescapeText(found?.[3] ?? '')
+            },
+            set fallback (value: string) {
+                anatomy.svg = String(anatomy.svg).replace(NOTE_PATTERN, (note, open: string, found: string) => found === key ? open + escapeText(value) : note)
+            }
+        }
+        return { key, target, field: 'fallback' }
+    })
+}
+
 export function referenceTranslationSlots (kind: string, doc: any): IReferenceTranslationSlot[] {
     const out: IReferenceTranslationSlot[] = []
     const ns = KIND_NAMESPACE[kind as keyof typeof KIND_NAMESPACE]
@@ -69,6 +91,7 @@ export function referenceTranslationSlots (kind: string, doc: any): IReferenceTr
         for (const [field, part] of [['svgTitle', 'svg_title'], ['svgDesc', 'svg_desc'], ['figcaption', 'figcaption']] as const) {
             if (doc.anatomy[field]) out.push({ key: `${ns}.${slug}.anatomy.${part}`, target: doc.anatomy, field })
         }
+        out.push(...anatomyNoteSlots(doc.anatomy))
     }
 
     // Every other `<x>Fallback` of the entry, wherever it sits.

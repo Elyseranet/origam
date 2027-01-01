@@ -972,7 +972,8 @@
                 "desc": "Décomposition visuelle de la structure interne du composant avec les appels de classes BEM.",
                 "dom_structure_label": "Structure DOM",
                 "col_class": "Classe",
-                "col_description": "Description"
+                "col_description": "Description",
+                "scroll_label": "Schéma d’anatomie, défilement horizontal"
             },
             "exposed": {
                 "title": "Membres exposés",
@@ -4442,6 +4443,7 @@
     },
     "reference": {
         "row_list": {
+            "embedded_svg": "(SVG intégré)",
             "required": "requis",
             "copy_label": "Copier",
             "copied_label": "Copié",

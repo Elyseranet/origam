@@ -198,6 +198,7 @@
 
 	import { ORIGAM_FORM_KEY } from '../../consts/Form/form.const'
 	import { MENU_WRAPPER_ARIA_RESET } from '../../consts/Menu/menu.const'
+	import { DATE_PICKER_FIELD_CALENDAR_OUTLINE_ICON } from '../../consts/DatePickerField/date-picker-field.const'
 
 	import { BLOCK } from '../../enums/Commons/anchor.enum'
 	import { DENSITY } from '../../enums/Commons/density.enum'
@@ -229,7 +230,7 @@
 		border: true,
 		rounded: true,
 		modelValue: null,
-		appendInnerIcon: 'mdi:mdi-calendar-outline',
+		appendInnerIcon: DATE_PICKER_FIELD_CALENDAR_OUTLINE_ICON,
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps,
 		range: false,
 		closeOnSelect: true

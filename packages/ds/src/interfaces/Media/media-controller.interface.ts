@@ -122,11 +122,47 @@ export interface IMediaControllerProps extends ICommonsComponentProps {
  *                                            transport toggles.
  */
 export interface IMediaControllerEmits {
+    /*********************************************************
+     * quality-change
+     *
+     * @description
+     * A quality was chosen in the menu; carries its identifier.
+     ********************************************************/
     (e: 'quality-change', quality: string): void
+    /*********************************************************
+     * download
+     *
+     * @description
+     * The download entry was clicked; carries the URL of the file.
+     ********************************************************/
     (e: 'download'): void
+    /*********************************************************
+     * previous
+     *
+     * @description
+     * The previous button was clicked.
+     ********************************************************/
     (e: 'previous'): void
+    /*********************************************************
+     * next
+     *
+     * @description
+     * The next button was clicked.
+     ********************************************************/
     (e: 'next'): void
+    /*********************************************************
+     * update:loopMode
+     *
+     * @description
+     * The loop mode changed.
+     ********************************************************/
     (e: 'update:loopMode', mode: TAudioLoopMode): void
+    /*********************************************************
+     * update:shuffle
+     *
+     * @description
+     * The shuffle flag changed.
+     ********************************************************/
     (e: 'update:shuffle', shuffle: boolean): void
 }
 

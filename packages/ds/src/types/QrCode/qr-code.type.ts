@@ -1,6 +1,12 @@
 import OrigamQrCode from '../../components/QrCode/OrigamQrCode.vue'
 import { QR_CODE_ERROR_CORRECTION_LEVEL } from '../../enums/QrCode/qr-code.enum'
 
+/*********************************************************
+ * TOrigamQrCode
+ *
+ * @description
+ * Instance type of `<OrigamQrCode>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamQrCode = InstanceType<typeof OrigamQrCode>
 
 /**

@@ -121,13 +121,61 @@ export interface IDataTableSlotProps<T> {
  * #373/#376/#416/#430/#446.
  ********************************************************/
 export interface IDataTableEmits extends ICommonsComponentEmits {
+    /*********************************************************
+     * update:page
+     *
+     * @description
+     * Fired when the current page changes.
+     ********************************************************/
     (e: 'update:page', value: number): void
+    /*********************************************************
+     * update:itemsPerPage
+     *
+     * @description
+     * Fired when the items-per-page setting changes.
+     ********************************************************/
     (e: 'update:itemsPerPage', value: number): void
+    /*********************************************************
+     * update:sortBy
+     *
+     * @description
+     * Fired when the sort configuration changes. Use for server-side sorting.
+     ********************************************************/
     (e: 'update:sortBy', value: UnwrapRef<IDataTableProvideSort['sortBy']>): void
+    /*********************************************************
+     * update:options
+     *
+     * @description
+     * Fired after any pagination, sort or group-by change. Bundles all current options in one payload.
+     ********************************************************/
     (e: 'update:options', value: Record<string, unknown>): void
+    /*********************************************************
+     * update:expanded
+     *
+     * @description
+     * The set of expanded rows changed.
+     ********************************************************/
     (e: 'update:expanded', value: ReadonlySet<unknown>): void
+    /*********************************************************
+     * update:currentItems
+     *
+     * @description
+     * Fired after filtering/pagination. Use to count total server-side items.
+     ********************************************************/
     (e: 'update:currentItems', value: Array<IDataTableItem>): void
+    /*********************************************************
+     * expand
+     *
+     * @description
+     * A row was expanded or collapsed.
+     ********************************************************/
     (e: 'expand', payload?: { item: IDataTableItem, value: boolean }): void
+    /*********************************************************
+     * select
+     *
+     * @description
+     * A row was selected or unselected.
+     ********************************************************/
     (e: 'select', payload?: { item: IDataTableItem, value: boolean }): void
 }
 
@@ -135,60 +183,143 @@ export interface IDataTableEmits extends ICommonsComponentEmits {
  * IDataTableSlots
  *
  * @description
- * Signatures de slots pour `<OrigamDataTable>`. `default` / `colgroup` /
- * `thead` / `prepend` / `body` / `append` partagent tous
- * `IDataTableSlotProps` (etat et actions de pagination, tri, selection,
- * expansion). `header` et `header.mobile` relaient 1:1 la portee propre
- * d'`<OrigamDataTableHeaders>`. `top`, `header.loader` et `bottom` rendent
- * sans portee — le slot `loader` de l'en-tete, relaye en `header.loader`,
- * ne lie rien non plus depuis son `<origam-progress>` par defaut.
+ * Slots of `<OrigamDataTable>`, including the per-column `item.{key}` (cell)
+ * and `header.{key}` (header) families.
  *
- * @description
- * Les quatre slots de LIGNE sont relayes a `<OrigamDataTableRows>`, qui les
- * possede : `loading` remplace la ligne « chargement », `no-data` la ligne
- * « aucune donnee », `item` une ligne de donnees entiere (`<tr>` compris,
- * avec la liaison exacte qu'aurait recue le `<OrigamDataTableRow>` par
- * defaut), et `expanded-row` la ligne supplementaire rendue sous une ligne
- * depliee. ⛔ Tous rendent DANS `<tbody>` : leur contenu doit avoir la forme
- * d'un `<tr>`.
- *
- * @description
- * `group-header` remplace une ligne d'en-tete de groupe. Ses deux cellules
- * — `data-table-group` (la bascule) et `data-table-select` (le tout
- * selectionner) — voyagent sur DEUX sauts, via `<OrigamDataTableRows>` puis
- * `<OrigamDataTableGroupHeaderRow>`.
- *
- * @description
- * Deux familles indexees par colonne ferment l'interface. `item.{cle}` porte
- * le contenu d'une cellule, `{cle}` etant la `key` d'une definition de
- * colonne ; `item.data-table-select` et `item.data-table-expand` adressent
- * les deux colonnes systeme integrees. `header.{cle}` porte le contenu d'un
- * en-tete et atteint les DEUX bouts de la table : le `<th>`, et le titre par
- * cellule dans la disposition mobile.
- *
- * @description
- * ⛔ `header.mobile` et `header.loader` ne font PAS partie de cette derniere
- * famille : ce sont les deux slots nommes plus haut, adresses a
- * `<OrigamDataTableHeaders>` lui-meme.
+ * @remarks
+ * `item.data-table-select` and `item.data-table-expand` address the system
+ * columns. `header.{key}` reaches both the `<th>` and the cell title of the
+ * mobile layout; `header.mobile` and `header.loader` are not part of that
+ * family. `data-table-group` and `data-table-select` travel two hops,
+ * through `OrigamDataTableRows` to `OrigamDataTableGroupHeaderRow`.
  ********************************************************/
 export interface IDataTableSlots<T = any> {
+    /*****************************************************
+     * top
+     *
+     * @description
+     * Content above the table.
+     ****************************************************/
     top?: () => any
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the whole table content; receives the table state and actions.
+     ****************************************************/
     default?: (props: IDataTableSlotProps<T>) => any
+    /*****************************************************
+     * colgroup
+     *
+     * @description
+     * Content for the table's `<colgroup>`.
+     ****************************************************/
     colgroup?: (props: IDataTableSlotProps<T>) => any
+    /*****************************************************
+     * header
+     *
+     * @description
+     * Replaces the default header rows.
+     ****************************************************/
     header?: (props: IDataTableHeadersSlotProps) => any
+    /*********************************************************
+     * header.mobile
+     *
+     * @description
+     * Replaces the mobile header.
+     ********************************************************/
     'header.mobile'?: (props: IDataTableHeadersSlotProps) => any
+    /*********************************************************
+     * header.loader
+     *
+     * @description
+     * Replaces the loading bar of the header.
+     ********************************************************/
     'header.loader'?: () => any
+    /*****************************************************
+     * thead
+     *
+     * @description
+     * Extra content placed after the default header.
+     ****************************************************/
     thead?: (props: IDataTableSlotProps<T>) => any
+    /*****************************************************
+     * prepend
+     *
+     * @description
+     * Rows added at the start of the `<tbody>`.
+     ****************************************************/
     prepend?: (props: IDataTableSlotProps<T>) => any
+    /*****************************************************
+     * body
+     *
+     * @description
+     * Replaces the rows of the `<tbody>`.
+     ****************************************************/
     body?: (props: IDataTableSlotProps<T>) => any
+    /*****************************************************
+     * append
+     *
+     * @description
+     * Rows added at the end of the `<tbody>`.
+     ****************************************************/
     append?: (props: IDataTableSlotProps<T>) => any
+    /*****************************************************
+     * bottom
+     *
+     * @description
+     * Replaces the footer area below the table.
+     ****************************************************/
     bottom?: () => any
+    /*****************************************************
+     * loading
+     *
+     * @description
+     * Replaces the loading row; the content must be a `<tr>`.
+     ****************************************************/
     loading?: () => any
+    /*****************************************************
+     * no-data
+     *
+     * @description
+     * Replaces the row shown when there is no data; the content must be a
+     * `<tr>`.
+     ****************************************************/
     'no-data'?: () => any
+    /*****************************************************
+     * item
+     *
+     * @description
+     * Replaces a whole data row; the content must be a `<tr>`.
+     ****************************************************/
     item?: (props: IDataTableItemSlot<T>) => any
+    /*****************************************************
+     * group-header
+     *
+     * @description
+     * Replaces a group header row.
+     ****************************************************/
     'group-header'?: (props: IDataTableGroupHeaderSlot) => any
+    /*****************************************************
+     * expanded-row
+     *
+     * @description
+     * Extra row rendered below an expanded row.
+     ****************************************************/
     'expanded-row'?: (props: IDataTableItemBaseSlot<T>) => any
+    /*****************************************************
+     * data-table-group
+     *
+     * @description
+     * Replaces the expand toggle of a group header row.
+     ****************************************************/
     'data-table-group'?: (props: IDataTableGroupHeaderRowGroupSlot) => any
+    /*****************************************************
+     * data-table-select
+     *
+     * @description
+     * Replaces the select-all checkbox of a group header row.
+     ****************************************************/
     'data-table-select'?: (props: IDataTableGroupHeaderRowSelectSlot) => any
     [key: `item.${string}`]: ((props: IDataTableItemKey) => any) | undefined
     [key: `header.${string}`]: ((props: any) => any) | undefined

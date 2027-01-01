@@ -13,12 +13,15 @@ import type { ISelectionControlGroupProps } from '../SelectionControl/selection-
 
 export interface IRadioGroupProps extends ICommonsComponentProps, TRadioGroupInheritedProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IInputProps, Partial<Omit<ISelectionControlGroupProps, 'multiple'>> {
     /*********************************************************
-     * segmented (#1127)
+     * segmented
      *
      * @description
-     * Segmented look: the radios sit side by side in one bordered track and the checked segment is filled.
-     * A layout discriminant, not a `variant` preset: it hides the radio glyph and lays the group out in a row.
-     * CSS only (`:has(:checked)`), the native `<input type="radio">` stays.
+     * Segmented look: the radios sit side by side in one bordered track, the
+     * radio glyph is hidden and the checked segment is filled.
+     *
+     * @remarks
+     * A layout discriminant, not a `variant` preset. CSS only
+     * (`:has(:checked)`); the native radio input stays.
      ********************************************************/
     segmented?: boolean
 }
@@ -42,7 +45,26 @@ export interface IRadioGroupEmits extends ICommonsComponentEmits {}
  *  `default` (NOT the individual `item` being rendered — the template
  *  forwards the outer `<OrigamInput>` scope unchanged). */
 export interface IRadioGroupSlots {
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Radios of the group; receives the id and state of the input.
+     ********************************************************/
     default?: (data: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
+    /*********************************************************
+     * label
+     *
+     * @description
+     * Replaces the group label; receives `label` and `required`.
+     ********************************************************/
     label?: (data: { label?: string, required?: boolean }) => any
+    /*********************************************************
+     * item
+     *
+     * @description
+     * Replaces the rendering of each item; receives the id and state of the
+     * input, not the item.
+     ********************************************************/
     item?: (data: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
 }

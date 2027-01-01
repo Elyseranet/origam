@@ -29,5 +29,11 @@ export interface IListSubheaderEmits {}
 
 /** Slot signatures for `<OrigamListSubheader>`. */
 export interface IListSubheaderSlots {
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the subheader content; receives `title`.
+     ****************************************************/
     default?: (data: { title?: string }) => any
 }

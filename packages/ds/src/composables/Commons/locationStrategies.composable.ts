@@ -30,6 +30,10 @@ import type { ILocationStrategyData, ILocationStrategyProps } from '../../interf
  * l'entree du scope et retire par son `onScopeDispose` ; un changement de
  * `props.locationStrategy` appelle le `reset` du scope, qui le rejoue en
  * entier. Hors navigateur (`!IN_BROWSER`), aucun scope n'est cree du tout.
+ *
+ * @param props Location strategy props of the floating component.
+ * @param data Active state and elements used to position the
+ * content.
  ********************************************************/
 export function useLocationStrategies (
     props: ILocationStrategyProps,

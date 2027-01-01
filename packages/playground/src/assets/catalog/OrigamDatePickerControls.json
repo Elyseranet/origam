@@ -28,6 +28,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabled",
       "source": "types"
     },
     {
@@ -38,6 +39,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabledMonth",
       "source": "types"
     },
     {
@@ -48,6 +50,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabledYear",
       "source": "types"
     },
     {
@@ -58,6 +61,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabledNext",
       "source": "types"
     },
     {
@@ -68,6 +72,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
+      "description": "disabledPrev",
       "source": "types"
     },
     {
@@ -81,9 +86,10 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-chevron-right",
+      "defaultValue": "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "nextIcon",
       "source": "types"
     },
     {
@@ -97,9 +103,10 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-chevron-left",
+      "defaultValue": "M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "prevIcon",
       "source": "types"
     },
     {
@@ -113,9 +120,10 @@
         "Function"
       ],
       "required": false,
-      "defaultValue": "mdi:mdi-menu-down-outline",
+      "defaultValue": "M18,9V10.5L12,16.5L6,10.5V9H18M12,13.67L14.67,11H9.33L12,13.67Z",
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "modeIcon",
       "source": "types"
     },
     {
@@ -126,6 +134,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "text",
       "source": "types"
     },
     {
@@ -136,6 +145,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "yearText",
       "source": "types"
     },
     {
@@ -152,6 +162,7 @@
         "years"
       ],
       "control": "select",
+      "description": "viewMode",
       "source": "types"
     },
     {
@@ -162,6 +173,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
+      "description": "id",
       "source": "types"
     },
     {
@@ -198,25 +210,25 @@
     {
       "name": "click:year",
       "label": "click:year",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     },
     {
       "name": "click:month",
       "label": "click:month",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     },
     {
       "name": "click:prev",
       "label": "click:prev",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     },
     {
       "name": "click:next",
       "label": "click:next",
-      "payloadType": "[event?: MouseEvent | undefined]",
+      "payloadType": "[domEvent?: MouseEvent | undefined]",
       "source": "types"
     }
   ],

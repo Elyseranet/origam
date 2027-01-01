@@ -13,6 +13,10 @@ import { getUid } from '../../utils/Commons/getCurrentInstance.util'
  * Independent from `useNested` / `useNestedGroupActivator` at the call
  * level (no direct function dependency) — the three only share the
  * `ORIGAM_NESTED_KEY` provide/inject contract.
+ *
+ * @param id Id of the node; a unique one is generated when
+ * `undefined`.
+ * @param isGroup Whether the node can hold children.
  ********************************************************/
 export function useNestedItem (id: Ref<unknown>, isGroup: boolean) {
     const parent = inject(ORIGAM_NESTED_KEY, EMPTY_NESTED)

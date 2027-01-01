@@ -49,6 +49,7 @@ export const MARKETING_SPEC_PATTERNS = [
     '**/marketing-enso-form.spec.ts',
     '**/catalog-fiche-sections.spec.ts',
     '**/catalog-slot-zones.spec.ts',
+    '**/catalog-anatomy-scroll.spec.ts',
     '**/editorial-pages.spec.ts',
     '**/enso-section-rhythm.spec.ts',
     '**/enso-lot-d-layout-navigation.spec.ts',

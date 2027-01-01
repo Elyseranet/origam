@@ -50,37 +50,43 @@ export interface IRoundedProps {
     /** Bottom-right corner only. Same vocabulary as `roundedTopRight`. */
     roundedBottomRight?: TBoxValue
     /*********************************************************
-     * Logical per-corner radius — rung 2 (issue #1013)
+     * roundedStartStart
      *
      * @description
-     * One WRITING-MODE-RELATIVE corner each, emitted as the native logical
-     * longhands (`border-start-start-radius`, …) — the same family the
-     * 4-value `rounded` shorthand already emits, so these four address one
-     * of its corners instead of all four.
+     * Radius of the block-start, inline-start corner: top left in left-to-right text.
+     * The name reads block then inline. Overrides `rounded`; `roundedTopLeft`
+     * overrides it.
      *
-     * @description
-     * ⚠️ THE NAME READS `{block}-{inline}`, per CSS. The first half is the
-     * block end, the second the inline end — it is NOT a clockwise walk,
-     * and the two halves are not interchangeable:
-     *
-     * @description
-     * `roundedStartStart` — block-start inline-start = top-LEFT in LTR.
-     * `roundedStartEnd` — block-start inline-end = top-RIGHT in LTR.
-     * `roundedEndStart` — block-end inline-start = bottom-LEFT in LTR.
-     * `roundedEndEnd` — block-end inline-end = bottom-RIGHT in LTR.
-     *
-     * @description
-     * Swapping the halves silently rounds the opposite corner — nothing
-     * warns, and the result looks deliberate.
-     *
-     * @description
-     * Same vocabulary as `roundedTopRight` (`8`, `'8px'`, `'md'`,
-     * `'large'`, `'var(…)'`), minus `shaped` / `shaped-invert`. Each
-     * overrides `rounded` for its corner and is beaten by the matching
-     * PHYSICAL corner prop.
+     * @remarks
+     * The four logical corners emit the native
+     * `border-start-start-radius` family, like the 4-value `rounded`.
+     * The name is not a clockwise walk: swapping its two halves silently
+     * rounds the opposite corner. `shaped` and `shaped-invert` are not
+     * accepted, being asymmetric by definition.
      ********************************************************/
     roundedStartStart?: TBoxValue
+    /*********************************************************
+     * roundedStartEnd
+     *
+     * @description
+     * Radius of the block-start, inline-end corner: top right in left-to-right text.
+     * Overrides `rounded`; `roundedTopRight` overrides it.
+     ********************************************************/
     roundedStartEnd?: TBoxValue
+    /*********************************************************
+     * roundedEndStart
+     *
+     * @description
+     * Radius of the block-end, inline-start corner: bottom left in left-to-right text.
+     * Overrides `rounded`; `roundedBottomLeft` overrides it.
+     ********************************************************/
     roundedEndStart?: TBoxValue
+    /*********************************************************
+     * roundedEndEnd
+     *
+     * @description
+     * Radius of the block-end, inline-end corner: bottom right in left-to-right text.
+     * Overrides `rounded`; `roundedBottomRight` overrides it.
+     ********************************************************/
     roundedEndEnd?: TBoxValue
 }

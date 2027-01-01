@@ -85,6 +85,9 @@ export function closeScrollStrategy (data: IScrollStrategyData) {
  * Locks the scroll of an element where it is (`overflow: hidden` keeps the
  * position) and returns the unlock. Counted, so stacked modals release in any
  * order. A classic scrollbar keeps its gutter, so nothing jumps sideways.
+ *
+ * @param el Element whose scroll is locked.
+ * @returns Function that releases the lock.
  ********************************************************/
 export function lockScroll (el: HTMLElement) {
     const lock = SCROLL_LOCKS.get(el) ?? {count: 0, overflow: el.style.overflow, scrollbarGutter: el.style.scrollbarGutter}

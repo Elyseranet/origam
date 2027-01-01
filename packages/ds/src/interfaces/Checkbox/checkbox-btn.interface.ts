@@ -12,6 +12,12 @@ import type { TIcon } from '../../types/Icon/icon.type'
 
 export interface ICheckboxBtnProps extends ICommonsComponentProps, ISelectionControlProps {
     indeterminate?: boolean
+    /*********************************************************
+     * indeterminateIcon
+     *
+     * @description
+     * Icon of the indeterminate state.
+     ********************************************************/
     indeterminateIcon?: TIcon
 }
 
@@ -40,7 +46,13 @@ export interface ICheckboxBtnProps extends ICommonsComponentProps, ISelectionCon
  * qui porte legitimement cet evenement, et il le garde.
  ********************************************************/
 export interface ICheckboxBtnEmits extends ICommonsComponentEmits, ISelectionControlEmits {
-    (e: 'update:indeterminate', event: any): void
+    /*********************************************************
+     * update:indeterminate
+     *
+     * @description
+     * The indeterminate state changed.
+     ********************************************************/
+    (e: 'update:indeterminate', value: any): void
 }
 
 export interface ICheckboxBtnSlots extends ICommonsComponentSlots {

@@ -14,6 +14,7 @@
  */
 
 import { toSlug } from './extract.mjs'
+import { jsDocLede } from '../src/utils/jsdoc-block.util.ts'
 import { COMPONENT_EXTRA_KEYS } from '../src/consts/doc-to-rows.const.ts'
 
 const arr = (v) => Array.isArray(v) ? v : []
@@ -344,5 +345,18 @@ const mappers = {
 export function mapDoc (kind, doc) {
     const mapper = mappers[kind]
     if (!mapper) throw new Error(`No mapper for kind: ${kind}`)
-    return mapper(doc)
+    return withJsDoc(mapper(doc), doc)
+}
+
+/**
+ * The JSDoc lede of the DS source travels beside the columns, as `jsdoc`: never written as such, only used by
+ * `ingestSrc` to fill a description (#1687). Curated `_DOC` objects carry none.
+ */
+function withJsDoc (record, doc) {
+    const carry = (row, text) => { const lede = jsDocLede(text ?? ''); if (row && lede) row.jsdoc = lede }
+    carry(record.entry, doc.jsdoc)
+    // Rows are mapped one to one, in the order of the source collection.
+    for (const name of ['props', 'emits', 'slots', 'params'] as const) arr(doc[name]).forEach((src, i) => carry(record[name][i], src.jsdoc))
+    carry(record.returns[0], doc.returnsJsdoc)
+    return record
 }

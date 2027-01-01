@@ -72,12 +72,12 @@
 	const {isSelected, next, prev, select, selected} = group
 
 	/*********************************************************
-	 * isToggle (#2090)
+	 * aria-pressed (#2090)
 	 *
 	 * @description
-	 * OrigamBottomNav shares the key but navigates: only a toggle makes its buttons announce `aria-pressed`.
+	 * Only valid on a button: a link, or a `role` such as `radio`, never gets it.
 	 ********************************************************/
-	provide(ORIGAM_BTN_TOGGLE_KEY, {...group, isToggle: true})
+	provide(ORIGAM_BTN_TOGGLE_KEY, {...group, itemAria: (selected, tag) => tag === 'button' ? {'aria-pressed': selected} : undefined})
 
 	const slots = useSlots()
 

@@ -50,6 +50,12 @@ export interface ISliderFieldTrackEmits {}
  * back to.
  */
 export interface ISliderFieldTrackSlots {
+    /*********************************************************
+     * item
+     *
+     * @description
+     * Replaces the rendering of each tick; receives `tick` and `index`.
+     ********************************************************/
     item?: (data: { tick: TTick, index: number }) => any
     [key: `item.${number}`]: ((data: { tick: TTick, index: number }) => any) | undefined
 }

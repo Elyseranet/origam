@@ -28,8 +28,13 @@ import type { TCodeLangOpen, TShikiHighlighterLoader } from '../../types/Code/co
  */
 export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IDimensionProps, IColorProps, IBgColorProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'lineHeight'> {
     /*********************************************************
-     * Surface of the HEADER band only (#1656). Unset: the component token keeps painting.
-     * Same value space as `bgColor`: intent or CSS colour (see Calendar `bodyBgColor`).
+     * headerBgColor
+     *
+     * @description
+     * Background of the header bar only: an intent name or a CSS colour.
+     *
+     * @remarks
+     * Unset, the component token keeps painting the header.
      ********************************************************/
     headerBgColor?: TColor
     /**
@@ -102,8 +107,29 @@ export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderPr
      * Most useful paired with `compact` for an install-command pill.
      */
     prompt?: string
+    /*********************************************************
+     * hideHeader
+     *
+     * @description
+     * Removes the header bar, whatever `filename`, `copyable` or the `header` slot
+     * say.
+     ********************************************************/
     hideHeader?: boolean
+    /*********************************************************
+     * flat
+     *
+     * @description
+     * Removes the border, radius, elevation and outer margin of the block, so that its
+     * container draws the surface.
+     ********************************************************/
     flat?: boolean
+    /*********************************************************
+     * scrollerAriaLabel
+     *
+     * @description
+     * Accessible name of the scrollable code region. Defaults to one built from
+     * `filename`, then `lang`.
+     ********************************************************/
     scrollerAriaLabel?: string
 }
 
@@ -129,32 +155,25 @@ export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderPr
  * ICodeOptions
  *
  * @description
- * App-level config for `<OrigamCode>`, passed via `createOrigam({ code })`.
- * Today it carries two knobs — `highlighter` and `langs` — and it is its own
- * interface (rather than a bare function on `IOrigamOptions`) so a future
- * `OrigamCode`-wide setting (e.g. a default theme pair) has somewhere to
- * land without another breaking shape change.
+ * App-level options of `<OrigamCode>`, passed through `createOrigam({ code })`: a
+ * custom shiki-compatible `highlighter` and the `langs` to load. Both are read once,
+ * by the first code block that mounts.
  *
- * @description
- * `highlighter` supplies your own shiki-compatible module loader instead of
- * the DS's default `import('shiki')` (see `code.composable.ts`'s
- * `loadHighlighter()`). Absent (default) — `useCode()` keeps loading the
- * full `shiki` package exactly as before, nothing changes for a consumer
- * who does not set this. Supplied — the DS never touches `shiki` itself: no
- * bare-specifier dynamic import, no `@vite-ignore`, no WASM-loader chunk in
- * THIS path. Typical use: an app bundling `shiki/core` + a JS regex engine
- * (no WASM loader, no oniguruma binary) to shrink the syntax-highlighting
- * cost — any module exposing `createHighlighter` works, see `TShikiModule`.
- *
- * @description
- * The loader is read once, synchronously, the first time `useCode()` is
- * invoked inside a mounted `<OrigamCode>` — `useCode()` is a module-scoped
- * singleton (one highlighter promise for the whole page), so the FIRST
- * instance to resolve it wins for the lifetime of the page; later instances
- * reuse that same highlighter regardless of their own `createOrigam()`
- * ancestor.
+ * @remarks
+ * Its own interface rather than a bare function on `IOrigamOptions`,
+ * so another code-wide setting can be added without a breaking
+ * change. With a `highlighter` supplied, the DS never imports
+ * `shiki` itself. `useCode()` is a module-level singleton: the first
+ * code block to mount decides for the whole page.
  ********************************************************/
 export interface ICodeOptions {
+    /*********************************************************
+     * highlighter
+     *
+     * @description
+     * Loader of a shiki-compatible module used instead of the default `shiki` import,
+     * for example `shiki/core` with the JavaScript regex engine to reduce bundle size.
+     ********************************************************/
     highlighter?: TShikiHighlighterLoader
     /*********************************************************
      * langs
@@ -177,6 +196,12 @@ export interface ICodeOptions {
 
 /** Emits fired by `<OrigamCode>` — copy-to-clipboard confirmation. */
 export interface ICodeEmits {
+    /*********************************************************
+     * copy
+     *
+     * @description
+     * The code was copied to the clipboard; carries the copied text.
+     ********************************************************/
     (e: 'copy', code: string): void
 }
 
@@ -185,6 +210,12 @@ export interface ICodeSlots {
     /** Custom header content — receives the copy-button wiring so a
      *  consumer can rebuild the default filename/lang badge + copy button. */
     header?: (data: { filename: string | undefined, langName: TCodeLangOpen | undefined, copy: () => Promise<void>, copied: boolean }) => any
+    /*********************************************************
+     * footer
+     *
+     * @description
+     * Content placed below the code.
+     ********************************************************/
     footer?: () => any
     /** Source for the highlighted code when the `code` prop is omitted. */
     default?: () => any

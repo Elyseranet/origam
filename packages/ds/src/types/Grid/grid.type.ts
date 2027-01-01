@@ -6,6 +6,12 @@ import type { TAnyString } from '../Commons/commons.type'
 import type { TJustify } from '../Commons/justify.type'
 import type { TRoundedToken } from '../Commons/rounded.type'
 
+/*********************************************************
+ * TOrigamGrid
+ *
+ * @description
+ * Instance type of `<OrigamGrid>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamGrid = InstanceType<typeof OrigamGrid>
 
 /**

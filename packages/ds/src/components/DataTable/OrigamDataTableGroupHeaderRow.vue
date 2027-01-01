@@ -54,6 +54,7 @@
 		lang="ts"
 		setup
 >
+	import { DATA_TABLE_CHEVRON_DOWN_ICON, DATA_TABLE_CHEVRON_RIGHT_ICON } from '../../consts/DataTable/data-table.const'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 	import OrigamCheckboxBtn from '../Checkbox/OrigamCheckboxBtn.vue'
 	import OrigamDataTableColumnCell from './OrigamDataTableColumnCell.vue'
@@ -113,7 +114,7 @@
 		return extractRows([props.item])
 	})
 	const groupIcon = computed(() => {
-		return isGroupOpen(props.item) ? 'mdi:mdi-chevron-down' : 'mdi:mdi-chevron-right'
+		return isGroupOpen(props.item) ? DATA_TABLE_CHEVRON_DOWN_ICON : DATA_TABLE_CHEVRON_RIGHT_ICON
 	})
 
 	/*********************************************************

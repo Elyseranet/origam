@@ -47,6 +47,7 @@
 		lang="ts"
 		setup
 >
+	import { CLIPBOARD_CHECK_ICON, CLIPBOARD_CONTENT_COPY_ICON } from '../../consts/Clipboard/clipboard.const'
 	import {
 		computed,
 		toRef,
@@ -90,8 +91,8 @@
 		feedbackText: undefined,
 		successText: undefined,
 		disabled: false,
-		icon: 'mdi:mdi-content-copy',
-		copiedIcon: 'mdi:mdi-check'
+		icon: CLIPBOARD_CONTENT_COPY_ICON,
+		copiedIcon: CLIPBOARD_CHECK_ICON
 	})
 
 	const emit = defineEmits<IClipboardEmits>()

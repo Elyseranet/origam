@@ -168,6 +168,14 @@
 		lang="ts"
 		setup
 >
+	/*********************************************************
+	 * OrigamChartSunburst
+	 *
+	 * @description
+	 * Sunburst chart showing hierarchical data as concentric rings of
+	 * arcs.
+	 ********************************************************/
+
 	import { CHART_ASPECT_RATIO, CHART_SIZE_FALLBACK, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		computed,

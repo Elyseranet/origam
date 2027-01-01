@@ -30,7 +30,6 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 
 import type { IContentProps } from '../Commons/content.interface'
 
-import type { TCardType } from '../../types/Card/card.type'
 
 // `IColorProps` exposes `color` / `bgColor` / hover / active colour
 // hooks. Pre-fix `ICardProps` did NOT extend it, so a consumer
@@ -46,8 +45,28 @@ import type { TCardType } from '../../types/Card/card.type'
 // (#1100) — the runtime already read the object form.
 export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, IDensityProps, IDimensionProps, IElevationProps, ILoaderProps, ILocationProps, IPositionProps, IRoundedProps, IMarginProps, IPaddingProps, ILinkProps, IRippleProps, IAdjacentProps, IActiveProps, IHoverProps, IContentProps {
     disabled?: boolean
+    /*********************************************************
+     * flat
+     *
+     * @description
+     * Removes the shadow and the hover effect. An explicit `elevation` still draws its
+     * shadow.
+     ********************************************************/
     flat?: boolean
+    /*********************************************************
+     * image
+     *
+     * @description
+     * URL of the image shown in the media area of the card.
+     ********************************************************/
     image?: string
+    /*********************************************************
+     * link
+     *
+     * @description
+     * Makes the card interactive (ripple and overlay) even without `href`, `to` or a
+     * click listener.
+     ********************************************************/
     link?: boolean
     /*********************************************************
      * stretchedLink (#1735)
@@ -61,15 +80,16 @@ export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderPr
     subtitle?: string | number
     text?: string | number
     title?: string | number
-    type?: TCardType
     /*********************************************************
      * titleId
      *
      * @description
-     * Forwarded to the nested `<OrigamCardHeader>` as its own `titleId`
-     * (#412) — lets a consumer (e.g. `<OrigamDialog>`) give the rendered
-     * title element a stable DOM id to target with `aria-labelledby`,
-     * without overloading `id` (already the Card's own root/style id).
+     * DOM id of the title element, so another element such as a dialog can point
+     * `aria-labelledby` at it.
+     *
+     * @remarks
+     * Forwarded to `OrigamCardHeader`; kept apart from `id`, already the
+     * card's root and style id.
      ********************************************************/
     titleId?: string
 }
@@ -83,15 +103,81 @@ export interface ICardEmits extends IAdjacentEmits, IActiveEmits, IHoverEmits {}
 export interface ICardSlots {
     /** Overrides the whole loader/header/asset/text/footer layout. */
     wrapper?: () => any
+    /*********************************************************
+     * loader
+     *
+     * @description
+     * Replaces the loading indicator.
+     ********************************************************/
     loader?: () => any
+    /*********************************************************
+     * header
+     *
+     * @description
+     * Replaces the card header.
+     ********************************************************/
     header?: () => any
+    /*********************************************************
+     * header.append
+     *
+     * @description
+     * Content after the header text.
+     ********************************************************/
     'header.append'?: () => any
+    /*********************************************************
+     * header.prepend
+     *
+     * @description
+     * Content before the header text.
+     ********************************************************/
     'header.prepend'?: () => any
+    /*********************************************************
+     * header.title
+     *
+     * @description
+     * Title of the header.
+     ********************************************************/
     'header.title'?: () => any
+    /*********************************************************
+     * header.subtitle
+     *
+     * @description
+     * Subtitle of the header.
+     ********************************************************/
     'header.subtitle'?: () => any
+    /*********************************************************
+     * header.content
+     *
+     * @description
+     * Replaces the text block of the header.
+     ********************************************************/
     'header.content'?: () => any
+    /*********************************************************
+     * asset
+     *
+     * @description
+     * Replaces the media area.
+     ********************************************************/
     asset?: () => any
+    /*********************************************************
+     * text
+     *
+     * @description
+     * Replaces the text block.
+     ********************************************************/
     text?: () => any
+    /*********************************************************
+     * default
+     *
+     * @description
+     * Free content of the card body.
+     ********************************************************/
     default?: () => any
+    /*********************************************************
+     * footer
+     *
+     * @description
+     * Content at the bottom of the card.
+     ********************************************************/
     footer?: () => any
 }

@@ -115,6 +115,12 @@ export interface INumberFormatProps extends ICommonsComponentProps, ITagProps {
     signDisplay?: TNumberFormatSignDisplay
 }
 
+/*********************************************************
+ * INumberFormatEmits
+ *
+ * @description
+ * Events of `<OrigamNumberFormat>`.
+ ********************************************************/
 export interface INumberFormatEmits {}
 
 /**

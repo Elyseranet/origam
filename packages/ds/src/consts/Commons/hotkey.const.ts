@@ -17,9 +17,8 @@ export const HOTKEY_SEQUENCE_TIMEOUT = 1000
  * MACINTOSH_UA_TOKEN
  *
  * @description
- * `navigator.userAgent` marker used to decide whether `cmd` / `meta`
- * should map onto `metaKey` (macOS) or fall back to `ctrlKey`
- * (everything else).
+ * User-agent marker of macOS, where `cmd` maps to the Meta key
+ * instead of Ctrl.
  ********************************************************/
 export const MACINTOSH_UA_TOKEN = 'Macintosh'
 

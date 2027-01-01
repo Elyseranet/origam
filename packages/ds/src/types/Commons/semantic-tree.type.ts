@@ -1,19 +1,12 @@
-/**
- * Plain, hand-authored semantic tree — the NORMAL way to write an origam theme
- * (ADR-004 DX). A node is either a bare value (`string | number`) or a nested
- * group of further nodes. No DTCG `$value` ceremony, no `--origam-*` prefixes:
- * you write intentions (`surface.default`, `text.secondary`, `action.primary.bg`)
- * and the DS resolves each leaf path to its `--origam-*` CSS variable through the
- * shared `tokenPathToCssVar` naming grammar.
+/*********************************************************
+ * TSemanticLeaf
  *
- * A leaf VALUE is free-form CSS for its slot:
- *   - a color slot accepts any CSS color OR a gradient
- *     (`'#171717'`, `'rgb(23,23,23)'`, `'hsl(...)'`, `'linear-gradient(...)'`),
- *   - a dimension slot accepts any CSS length (`'0.5rem'`, `'8px'`, `0`),
- *   - a duration/easing slot accepts the matching CSS value (`'200ms'`,
- *     `'cubic-bezier(.4,0,.2,1)'`).
+ * @description
+ * Value of a semantic theme token: any CSS value, as a string or a number.
  *
- * Everything is plain JSON — fully serialisable, so a Theme Builder export can
- * round-trip it without losing fidelity.
- */
+ * @remarks
+ * A leaf path resolves to its `--origam-*` variable through
+ * `tokenPathToCssVar`. Keep it plain JSON so a theme export
+ * round-trips without loss.
+ ********************************************************/
 export type TSemanticLeaf = string | number

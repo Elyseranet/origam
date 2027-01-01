@@ -7,29 +7,56 @@ import type {
 } from '../../types/PasswordField/password-field.type'
 
 /*********************************************************
- * PASSWORD_MIN_LENGTH / PASSWORD_STRONG_LENGTH
+ * PASSWORD_MIN_LENGTH
  *
  * @description
- * Length thresholds of the `computeStrength()` heuristic. `MIN` is also
- * the length the default `min-length` requirement below checks, so the
- * checklist and the strength bar can never drift apart.
+ * Minimum password length counted by the strength score and the
+ * default requirements.
+ *
+ * @remarks
+ * Also the length of the default `min-length` requirement, so the
+ * checklist and the strength bar cannot drift apart.
  ********************************************************/
 export const PASSWORD_MIN_LENGTH = 8
+/*********************************************************
+ * PASSWORD_STRONG_LENGTH
+ *
+ * @description
+ * Password length that counts as strong in the strength score.
+ ********************************************************/
 export const PASSWORD_STRONG_LENGTH = 12
 
 /*********************************************************
- * PASSWORD_PATTERN_DIGIT / PASSWORD_PATTERN_LOWERCASE /
- * PASSWORD_PATTERN_UPPERCASE / PASSWORD_PATTERN_SPECIAL
+ * PASSWORD_PATTERN_DIGIT
  *
  * @description
- * Character-class probes shared by `computeStrength()` and the default
- * requirement checklist. None carries the `g` flag, so the same object
- * is safe to `.test()` repeatedly (a sticky/global regex would carry
- * `lastIndex` between calls).
+ * Tests for a digit in a password.
+ *
+ * @remarks
+ * No `g` flag on any of these patterns: a global or sticky regex
+ * would carry `lastIndex` between `.test()` calls.
  ********************************************************/
 export const PASSWORD_PATTERN_DIGIT = /\d/
+/*********************************************************
+ * PASSWORD_PATTERN_LOWERCASE
+ *
+ * @description
+ * Tests for a lowercase letter in a password.
+ ********************************************************/
 export const PASSWORD_PATTERN_LOWERCASE = /[a-z]/
+/*********************************************************
+ * PASSWORD_PATTERN_UPPERCASE
+ *
+ * @description
+ * Tests for an uppercase letter in a password.
+ ********************************************************/
 export const PASSWORD_PATTERN_UPPERCASE = /[A-Z]/
+/*********************************************************
+ * PASSWORD_PATTERN_SPECIAL
+ *
+ * @description
+ * Tests for a character that is neither a letter nor a digit.
+ ********************************************************/
 export const PASSWORD_PATTERN_SPECIAL = /[^A-Za-z0-9]/
 
 /*********************************************************
@@ -46,10 +73,11 @@ export const PASSWORD_STRENGTH_MAX_SCORE = 4
  * PASSWORD_STRENGTH_LEVEL_BY_SCORE
  *
  * @description
- * Score → colour-tier mapping. Replaces the chain of bare numeric
- * comparisons the heuristic used to carry: the whole 0..4 domain is
- * enumerated here, so an added score rung cannot silently fall through
- * to the wrong tier.
+ * Strength level shown for each password score from 0 to 4.
+ *
+ * @remarks
+ * The whole 0..4 domain is enumerated so a new score cannot silently
+ * fall through to the wrong level.
  ********************************************************/
 export const PASSWORD_STRENGTH_LEVEL_BY_SCORE: Record<TPasswordStrengthScore, TPasswordStrengthLevel> = {
     0: PASSWORD_STRENGTH_LEVEL.WEAK,
@@ -133,7 +161,11 @@ export const DEFAULT_PASSWORD_REQUIREMENTS: IPasswordRequirement[] = [
  ********************************************************/
 
 /*********************************************************
- * Length shown / enforced when `requirements` is on and no `minLength` is given.
+ * DEFAULT_MIN_LENGTH
+ *
+ * @description
+ * Minimum length required when `requirements` is on and no
+ * `minLength` is given.
  ********************************************************/
 export const DEFAULT_MIN_LENGTH = 8
 
@@ -172,3 +204,15 @@ export const REQUIREMENT_SPECIAL = {
     icon: '@',
     reg: /(?=.*[^a-zA-Z0-9\s])/
 } as const
+
+/*********************************************************
+ * Default password field icons
+ *
+ * @description
+ * SVG paths from @mdi/js 7.4.47 (Apache-2.0), see ATTRIBUTION.md. Embedded so the
+ * icons show without the MDI font (#2098).
+ ********************************************************/
+export const PASSWORD_FIELD_CHECK_CIRCLE_OUTLINE_ICON = 'M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M12 20C7.59 20 4 16.41 4 12S7.59 4 12 4 20 7.59 20 12 16.41 20 12 20M16.59 7.58L10 14.17L7.41 11.59L6 13L10 17L18 9L16.59 7.58Z'
+export const PASSWORD_FIELD_CLOSE_CIRCLE_OUTLINE_ICON = 'M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22C17.53,22 22,17.53 22,12C22,6.47 17.53,2 12,2M14.59,8L12,10.59L9.41,8L8,9.41L10.59,12L8,14.59L9.41,16L12,13.41L14.59,16L16,14.59L13.41,12L16,9.41L14.59,8Z'
+export const PASSWORD_FIELD_EYE_OFF_ICON = 'M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z'
+export const PASSWORD_FIELD_EYE_OUTLINE_ICON = 'M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M12,4.5C17,4.5 21.27,7.61 23,12C21.27,16.39 17,19.5 12,19.5C7,19.5 2.73,16.39 1,12C2.73,7.61 7,4.5 12,4.5M3.18,12C4.83,15.36 8.24,17.5 12,17.5C15.76,17.5 19.17,15.36 20.82,12C19.17,8.64 15.76,6.5 12,6.5C8.24,6.5 4.83,8.64 3.18,12Z'

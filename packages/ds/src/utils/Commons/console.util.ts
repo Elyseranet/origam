@@ -19,14 +19,19 @@ export function consoleError (message: string): void {
 }
 
 /*********************************************************
- * warnAsyncRejection (#1398)
+ * warnAsyncRejection
  *
  * @description
- * Handler for fire-and-forget promises: routes the rejection to a dev-only
- * warning (Vue's `warn` is a no-op in production) instead of an unhandled
- * rejection. `NotAllowedError` (autoplay blocked) and `AbortError` (play
- * interrupted by pause / source change) are EXPECTED outcomes of
- * `HTMLMediaElement.play()` and stay silent.
+ * Logs the rejection of a fire-and-forget promise as a development
+ * warning; autoplay blocks and interrupted playback stay silent.
+ *
+ * @param context Where the promise came from.
+ * @param err Rejection reason.
+ * @returns Nothing; logs the warning.
+ *
+ * @remarks
+ * `NotAllowedError` and `AbortError` are expected outcomes of
+ * `HTMLMediaElement.play()`. Vue's `warn` is a no-op in production.
  ********************************************************/
 export function warnAsyncRejection (context: string, err: unknown): void {
     const name = err instanceof Error ? err.name : ''

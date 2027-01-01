@@ -12,6 +12,10 @@ import { computed, inject, onScopeDispose, provide, reactive, Ref, shallowRef, t
  * useStack
  *
  * @description
+ * Gives an overlay its place in the shared stack: a `z-index` above the previously opened one, and
+ * flags telling whether it is the top one.
+ *
+ * @remarks
  * ⛔ ADR-005 — `disableGlobalStack` used to arrive as a plain `boolean`
  * (`props.disableGlobalStack`, read once by the caller's setup() body). A
  * value set via `theme.components['origam-overlay'].disableGlobalStack`
@@ -19,7 +23,6 @@ import { computed, inject, onScopeDispose, provide, reactive, Ref, shallowRef, t
  * theme-props-resolver installs — a read taken before that hook runs (a
  * plain top-level `const`) can never see it.
  *
- * @description
  * Accepting a `Ref` and re-reading `.value` only inside the reactive
  * scopes below (the toggle-scope callback, the watchEffect) defers every
  * read to render time — same fix shape as `useLink`/`useVModel` under the

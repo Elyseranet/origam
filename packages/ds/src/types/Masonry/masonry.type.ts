@@ -1,6 +1,12 @@
 import OrigamMasonry from '../../components/Masonry/OrigamMasonry.vue'
 import { MASONRY_ALIGN } from '../../enums/Masonry/masonry.enum'
 
+/*********************************************************
+ * TOrigamMasonry
+ *
+ * @description
+ * Instance type of `<OrigamMasonry>`, for typing a template ref.
+ ********************************************************/
 export type TOrigamMasonry = InstanceType<typeof OrigamMasonry>
 
 /**

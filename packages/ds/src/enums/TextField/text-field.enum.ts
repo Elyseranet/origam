@@ -36,12 +36,13 @@ export const PATTERN_VALIDATOR = {
     DATE_US: 'date:us'
 } as const
 
-/**
- * Token emitted by the mask pattern parser (`applyMask` /
- * `useMask`). `'digit'`, `'letter'` and `'any'` consume one input
- * character (`#`, `A`, `*`); `'literal'` is kept verbatim from the
- * pattern template.
- */
+/*********************************************************
+ * MASK_TOKEN_KIND
+ *
+ * @description
+ * Token kinds of an input mask pattern: `digit` (`#`), `letter` (`A`) and
+ * `any` (`*`) consume one typed character; `literal` is written as is.
+ ********************************************************/
 export enum MASK_TOKEN_KIND {
     DIGIT = 'digit',
     LETTER = 'letter',

@@ -44,6 +44,13 @@ export interface IListGroupProps extends ITagProps, ICommonsComponentProps, ICol
 /** Emits fired by `<OrigamListGroup>` — click on the activator chrome
  *  (used by parents to toggle the open state). */
 export interface IListGroupEmits {
+    /*********************************************************
+     * click:activator
+     *
+     * @description
+     * Fired when the user clicks the activator header. Carries the raw MouseEvent. The group toggles its
+     * own open state; this emit is for external listeners.
+     ********************************************************/
     (e: 'click:activator', payload: { open: boolean; event: Event }): void
 }
 
@@ -51,15 +58,57 @@ export interface IListGroupEmits {
  *  forwarded straight through by `<OrigamList>` / `<OrigamListChildren>`'s
  *  own `groupActivator` slot). */
 export interface IListGroupActivatorSlotProps {
+    /*****************************************************
+     * events
+     *
+     * @description
+     * Event listeners that toggle the group.
+     ****************************************************/
     events: Record<string, unknown>
+    /*****************************************************
+     * props
+     *
+     * @description
+     * Attributes to bind on the activator element.
+     ****************************************************/
     props: IListActivatorProps
+    /*****************************************************
+     * isOpen
+     *
+     * @description
+     * Whether the group is open.
+     ****************************************************/
     isOpen: boolean
+    /*****************************************************
+     * toggleIcon
+     *
+     * @description
+     * Icon matching the current open state.
+     ****************************************************/
     toggleIcon?: TIcon
 }
 
 /** Slot signatures for `<OrigamListGroup>`. */
 export interface IListGroupSlots {
+    /*****************************************************
+     * default
+     *
+     * @description
+     * Replaces the whole group (activator and items).
+     ****************************************************/
     default?: () => any
+    /*****************************************************
+     * activator
+     *
+     * @description
+     * Replaces the row that opens and closes the group.
+     ****************************************************/
     activator?: (data: IListGroupActivatorSlotProps) => any
+    /*****************************************************
+     * items
+     *
+     * @description
+     * Rows shown when the group is open.
+     ****************************************************/
     items?: () => any
 }

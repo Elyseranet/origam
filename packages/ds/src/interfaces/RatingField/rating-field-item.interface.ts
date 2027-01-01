@@ -18,6 +18,12 @@ import type { TIcon } from '../../types/Icon/icon.type'
 export interface IRatingFieldItemProps extends ICommonsComponentProps, ITagProps, IColorProps, IDensityProps, IRippleProps, ISizeProps, IBorderProps, IPaddingProps, IMarginProps, IRoundedProps, IElevationProps {
     name?: string
     value: number
+    /*********************************************************
+     * itemAriaLabel
+     *
+     * @description
+     * Locale key of the accessible name of the item.
+     ********************************************************/
     itemAriaLabel?: string
     showStar?: boolean
     isFilled?: boolean
@@ -48,10 +54,34 @@ export interface IRatingFieldItemProps extends ICommonsComponentProps, ITagProps
  *  written. The parent also uses this channel to cancel the native arrow /
  *  `Space` default while `readonly`. */
 export interface IRatingFieldItemEmits extends IClickEmits {
-    (e: 'mouseenter', event: MouseEvent): void
-    (e: 'mouseleave', event: MouseEvent): void
-    (e: 'change', event: Event): void
-    (e: 'keydown', event: KeyboardEvent): void
+    /*********************************************************
+     * mouseenter
+     *
+     * @description
+     * The pointer entered the element.
+     ********************************************************/
+    (e: 'mouseenter', domEvent: MouseEvent): void
+    /*********************************************************
+     * mouseleave
+     *
+     * @description
+     * The pointer left the element.
+     ********************************************************/
+    (e: 'mouseleave', domEvent: MouseEvent): void
+    /*********************************************************
+     * change
+     *
+     * @description
+     * The value of the rating input changed.
+     ********************************************************/
+    (e: 'change', domEvent: Event): void
+    /*********************************************************
+     * keydown
+     *
+     * @description
+     * A key was pressed.
+     ********************************************************/
+    (e: 'keydown', domEvent: KeyboardEvent): void
 }
 
 /** Slot signatures for `<OrigamRatingFieldItem>`. */
