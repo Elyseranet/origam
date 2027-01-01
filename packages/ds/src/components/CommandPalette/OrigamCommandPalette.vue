@@ -849,6 +849,14 @@
 				padding: var(--origam-command-palette__input---padding, 12px 16px);
 				border-bottom: 1px solid var(--origam-command-palette__input---border-color, var(--origam-color__border---subtle, rgba(0, 0, 0, 0.08)));
 			}
+
+			/* The input drops its own outline: the row carries the ring (#2090), inside the dialog, which clips its overflow. */
+			&:has(.origam-command-palette__input:focus-visible) {
+				outline: var(--origam-border__width---2, 2px) solid var(--origam-color__border---focus, currentColor);
+				outline-offset: calc(-1 * var(--origam-border__width---2, 2px));
+				border-start-start-radius: var(--origam-command-palette---border-radius, 12px);
+				border-start-end-radius: var(--origam-command-palette---border-radius, 12px);
+			}
 		}
 
 		&__search-icon {

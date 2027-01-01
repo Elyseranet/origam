@@ -18,6 +18,19 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.54.3',
+        date: '2027-01-01',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2543.summary',
+        summaryFallback: '2 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2543.h1', textFallback: 'OrigamBtnToggle : chaque bouton annonce aux lecteurs d\'écran s\'il est choisi (aria-pressed).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2543.h2', textFallback: 'OrigamCommandPalette : le champ de recherche montre un contour quand il a le focus au clavier (#2090).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.54.2',
         date: '2026-12-31',
         type: 'patch',

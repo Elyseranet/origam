@@ -16,6 +16,13 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.54.3] - 2027-01-01
+
+### Fixed
+
+- `OrigamBtnToggle` : chaque bouton annonce aux lecteurs d'écran s'il est choisi (`aria-pressed`). Les liens et les boutons d'`OrigamBottomNav` ne changent pas (#2090).
+- `OrigamCommandPalette` : le champ de recherche montre un contour quand il a le focus au clavier (#2090).
+
 ## [2.54.2] - 2026-12-31
 
 ### Fixed

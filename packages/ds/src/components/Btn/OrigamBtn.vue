@@ -9,6 +9,7 @@
 			:disabled="isDisabled || undefined"
 			:aria-disabled="ariaDisabled"
 			:aria-busy="ariaBusy"
+			:aria-pressed="ariaPressed"
 			:href="hrefAttr"
 			:type="typeAttr"
 			:value="valueAttr"
@@ -18,11 +19,9 @@
 			@mouseleave="handleMouseleave"
 	>
     <span
-		    key="overlay"
 		    class="origam-btn__overlay"
     />
 		<span
-				key="underlay"
 				class="origam-btn__underlay"
 		/>
 
@@ -46,19 +45,16 @@
 			<span class="origam-btn__loader">
 				<span
 						v-if="hasPrepend"
-						key="prepend"
 						class="origam-btn__prepend"
 				>
 					<slot name="prepend">
 						<origam-avatar
 								v-if="prependAvatar"
-								key="prepend-avatar"
 								:density="density"
 								:image="prependAvatar"
 						/>
 						<origam-icon
 								v-if="prependIcon"
-								key="prepend-icon"
 								:density="density"
 								:icon="prependIcon"
 						/>
@@ -87,7 +83,6 @@
 					<slot name="default">
 						<template v-if="hasIcon">
 							<origam-icon
-									key="content-icon"
 									:icon="icon"
 							/>
 						</template>
@@ -114,19 +109,16 @@
 
 				<span
 						v-if="hasAppend"
-						key="append"
 						class="origam-btn__append"
 				>
 					<slot name="append">
 						<origam-avatar
 								v-if="appendAvatar"
-								key="append-avatar"
 								:density="density"
 								:image="appendAvatar"
 						/>
 						<origam-icon
 								v-if="appendIcon"
-								key="append-icon"
 								:density="density"
 								:icon="appendIcon"
 						/>
@@ -282,6 +274,14 @@
 	const ariaDisabled = computed(() => ((isAnchor.value && isDisabled.value) || isLoading.value ? 'true' : undefined))
 	const hrefAttr = computed(() => (isAnchor.value && isDisabled.value ? undefined : link.href.value))
 	const typeAttr = computed(() => (isAnchor.value ? undefined : 'button'))
+
+	/*********************************************************
+	 * aria-pressed (#2090)
+	 *
+	 * @description
+	 * Only valid on a button: a link, or a `role` such as `radio`, never gets it.
+	 ********************************************************/
+	const ariaPressed = computed(() => (group?.group.isToggle && (attrs.role ?? link.tag.value) === 'button' ? group.isSelected.value : undefined))
 
 	/*********************************************************
 	 * Value

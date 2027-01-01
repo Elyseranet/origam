@@ -27,6 +27,12 @@ import type { ComponentInternalInstance, ComputedRef, Ref } from 'vue'
  * this field, so components that don't set it (Btn, Chip, ExpansionPanel,
  * ItemGroupItem, WindowItem) are unaffected.
  ********************************************************/
+/*********************************************************
+ * isToggle (IGroupProvide)
+ *
+ * @description
+ * The items are toggle buttons: each one announces its selection through `aria-pressed`.
+ ********************************************************/
 export interface IGroupProvide {
     register: (item: IGroupItem, cmp: ComponentInternalInstance) => void
     unregister: (id: number) => void
@@ -45,6 +51,7 @@ export interface IGroupProvide {
     disabled: Ref<boolean | undefined>
     getItemIndex: (value: unknown) => number
     getItemElement: (id: number) => HTMLElement | undefined
+    isToggle?: boolean
 }
 
 export interface IGroupItem {
