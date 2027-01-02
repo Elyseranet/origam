@@ -21,6 +21,15 @@ end-to-end tests and the marketing site.
 npm install origam      # or: pnpm add origam, or: yarn add origam
 ```
 
+### Only need one area? (3.0.0 and later)
+
+From 3.0.0 each area also has its own package: `core`, `nav`, `overlay`, `feedback`, `form`, `data`, `media`
+and `chart`. Use the same version for all of them.
+
+```bash
+npm install @elyseranet/origam-core @elyseranet/origam-chart
+```
+
 Peer dependencies — pulled in by default, but you can dedupe in your app:
 
 | Package      | Required | Used by                       |

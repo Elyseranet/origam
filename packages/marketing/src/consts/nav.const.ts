@@ -16,6 +16,7 @@ export const NAV_SECTIONS: INavSection[] = [
         titleFallback: 'Getting started',
         items: [
             { i18nKey: 'nav.installation', i18nFallback: 'Installation', href: '/installation' },
+            { i18nKey: 'nav.migration', i18nFallback: 'Migration', href: '/migration' },
             { i18nKey: 'nav.wireframe', i18nFallback: 'Wireframe', href: '/wireframe' }
         ]
     },

@@ -146,7 +146,8 @@
                 "enso": "Enso",
                 "legal": "Legal notice",
                 "privacy": "Privacy",
-                "common": "Header and footer"
+                "common": "Header and footer",
+                "migration": "Migration"
             }
         }
     },
@@ -355,7 +356,8 @@
         "search_page_wireframe": "Design wireframe & component previews",
         "search_page_theming": "Visual theme builder — customise design tokens",
         "search_page_why_origam": "Design decisions and philosophy",
-        "search_page_stability": "Version numbers, release cadence and deprecation policy"
+        "search_page_stability": "Version numbers, release cadence and deprecation policy",
+        "search_page_migration": "Upgrade from origam 2 to origam 3"
     },
     "components": {
         "meta": {
@@ -1219,7 +1221,9 @@
                 "description": "Add origam to your project with your preferred package manager.",
                 "pm_label": "Package manager",
                 "copy": "Copy",
-                "copied": "Copied"
+                "copied": "Copied",
+                "tab_module": "One module",
+                "sub_module": "From 3.0.0, one area only. Packages: core, nav, overlay, feedback, form, data, media, chart. Use the same version for all of them."
             },
             "register": {
                 "title": "Register the plugin",
@@ -1362,7 +1366,8 @@
             "sitemap": "Site map",
             "open_menu": "Open the navigation menu",
             "mobile_menu": "Navigation menu"
-        }
+        },
+        "migration": "Migration"
     },
     "privacy": {
         "meta": {
@@ -2845,5 +2850,56 @@
         "search": "Search the site",
         "retry": "Try again",
         "actions_label": "Where to go"
+    },
+    "migration": {
+        "meta": {
+            "title": "Upgrade to origam 3",
+            "description": "What changes between origam 2 and origam 3, step by step, and how to install only one area of the library."
+        },
+        "hero": {
+            "badge": "Upgrade guide",
+            "title": "From origam 2 to origam 3",
+            "lead": "3.0.0 is not published yet. This guide is being written: steps marked to be confirmed can still change."
+        },
+        "steps": {
+            "title": "Step by step",
+            "update": {
+                "title": "Update",
+                "text": "Move to origam 3. Your imports from origam do not change."
+            },
+            "register": {
+                "title": "Components are no longer registered for you",
+                "text": "createOrigam() no longer registers components and directives. Import the ones you use, or keep the previous behaviour by passing them all."
+            },
+            "icons": {
+                "title": "Icons used by name",
+                "text": "If you use icons by name, such as mdi-home, install the MDI font and import its stylesheet."
+            },
+            "nuxt": {
+                "title": "Nuxt",
+                "text": "Remove lite: false from the module options. Components are imported automatically unless you set autoImport: false."
+            },
+            "deep_imports": {
+                "title": "Deep imports",
+                "text": "Deep paths such as origam/utils/Commons/… no longer exist: import from origam/utils. Stop reading files in node_modules/origam/dist."
+            }
+        },
+        "pending": "To be confirmed",
+        "list_pending": "This list is being completed.",
+        "renames": {
+            "title": "Renamed",
+            "component": "Component",
+            "before": "Before",
+            "after": "After"
+        },
+        "removals": {
+            "title": "Removed",
+            "name": "Removed",
+            "replacement": "Use instead"
+        },
+        "modules": {
+            "title": "Install only a part",
+            "text": "Each area has its own package: core, nav, overlay, feedback, form, data, media and chart. Use the same version for all of them. Your pages will not be lighter, only the installation is."
+        }
     }
 }

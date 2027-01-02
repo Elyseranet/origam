@@ -127,7 +127,8 @@ export const INSTALLATION_STEPS: IInstallationStep[] = [
         snippets: [
             { value: 'npm', label: 'npm', code: 'npm install origam', lang: 'bash', dataCy: 'installation-code-install' },
             { value: 'pnpm', label: 'pnpm', code: 'pnpm add origam', lang: 'bash', dataCy: 'installation-code-install' },
-            { value: 'yarn', label: 'yarn', code: 'yarn add origam', lang: 'bash', dataCy: 'installation-code-install' }
+            { value: 'yarn', label: 'yarn', code: 'yarn add origam', lang: 'bash', dataCy: 'installation-code-install' },
+            { value: 'module', labelKey: 'installation.steps.install.tab_module', labelFallback: 'One module', code: 'npm install @elyseranet/origam-core @elyseranet/origam-chart', lang: 'bash', subKey: 'installation.steps.install.sub_module', subFallback: 'From 3.0.0, one area only. Packages: core, nav, overlay, feedback, form, data, media, chart. Use the same version for all of them.', dataCy: 'installation-code-install' }
         ]
     },
     {
