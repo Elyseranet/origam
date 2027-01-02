@@ -305,8 +305,8 @@ export const computeAnnotationGeometry = (
     const ax = scales.x(anno.x, typeof anno.x === 'number' ? anno.x : categories.indexOf(anno.x), categoryCount)
     const ay = scales.y(anno.y)
 
-    const bxRaw = anno.x2 !== undefined ? anno.x2 : anno.x
-    const byRaw = anno.y2 !== undefined ? anno.y2 : anno.y
+    const bxRaw = anno.x2 ?? anno.x
+    const byRaw = anno.y2 ?? anno.y
     const bx = scales.x(bxRaw, typeof bxRaw === 'number' ? bxRaw : categories.indexOf(bxRaw), categoryCount)
     const by = scales.y(byRaw)
 

@@ -152,7 +152,9 @@ export function parseColor (color: TColorType): TRGBA {
         if (rgba) return rgba
     }
 
-    throw new TypeError(`Invalid color: ${color == null ? color : (String(color) || (color as any).constructor.name)}\nExpected #hex, #hexa, rgb(), rgba(), hsl(), hsla(), object or number`)
+    const received = typeof color === 'object' ? JSON.stringify(color) : String(color)
+
+    throw new TypeError(`Invalid color: ${received}\nExpected #hex, #hexa, rgb(), rgba(), hsl(), hsla(), object or number`)
 }
 
 /*********************************************************
