@@ -36,6 +36,50 @@ export function anatomyMarkerOverlaps (svg: string, legend: readonly IComponentA
         .map((b): [number, number] => [a.num, b.num]))
 }
 
+const TEXT_PATTERN = /<text\b([^>]*)>([^<]*)<\/text>/g
+
+// shortcut: largeur estimée par chasse moyenne et `transform` ignoré ; mesurer au navigateur si le contrôle se trompe.
+function anatomyTextBoxes (svg: string) {
+    return [...svg.replace(MARKER_PARTS, '').matchAll(TEXT_PATTERN)].flatMap(([, attrs = '', content = '']) => {
+        const text = content.replace(/&[#\w]+;/g, '_').trim()
+        const size = attr(attrs, 'font-size') || 10
+        const width = text.length * size * (/mono/i.test(attrs) ? 0.6 : 0.52)
+        const anchor = /text-anchor="(middle|end)"/.exec(attrs)?.[1]
+        const x = attr(attrs, 'x') - (anchor === 'middle' ? width / 2 : anchor === 'end' ? width : 0)
+        const y = attr(attrs, 'y') - size * 0.8
+
+        return text && !Number.isNaN(x + y) ? [{ text, x, y, width, height: size }] : []
+    })
+}
+
+/** Pastilles de légende posées sur un texte du schéma. */
+export function anatomyMarkerTextOverlaps (svg: string, legend: readonly IComponentAnatomyLegendItem[]): Array<[number, string]> {
+    const nums = new Set(legend.map(item => item.num))
+    const texts = anatomyTextBoxes(svg)
+
+    return [...svg.matchAll(MARKER_PARTS)].flatMap(match => {
+        const num = Number(match[6])
+        const x = attr(match[1]!, 'cx')
+        const y = attr(match[1]!, 'cy')
+        const r = attr(match[1]!, 'r')
+
+        if (!nums.has(num) || r > MARKER_MAX_RADIUS) return []
+
+        return texts
+            .filter(t => Math.hypot(x - Math.max(t.x, Math.min(x, t.x + t.width)), y - Math.max(t.y, Math.min(y, t.y + t.height))) < r - 2)
+            .map((t): [number, string] => [num, t.text])
+    })
+}
+
+/** Textes qui sortent du `svgViewBox`. */
+export function anatomyTextsOutside (svg: string, viewBox: string): string[] {
+    const [left = 0, top = 0, width = 0, height = 0] = viewBox.split(/\s+/).map(Number)
+
+    return anatomyTextBoxes(svg)
+        .filter(t => t.x < left || t.y < top || t.x + t.width > left + width || t.y + t.height > top + height)
+        .map(t => t.text)
+}
+
 /** `.a__header / origam-a-header` nomme deux classes : chacune doit retrouver la zone. */
 export const anatomyLegendClasses = (cls: string) => cls.split(/[\s/()]+/).map(part => part.replace(/^\./, '')).filter(Boolean)
 
