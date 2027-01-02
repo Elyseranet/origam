@@ -23,4 +23,4 @@ export type TBreadcrumbItem =
      * @description
      * Props of the breadcrumb item.
      ********************************************************/
-    Partial<IBreadcrumbItemProps> | never
+    Partial<IBreadcrumbItemProps>

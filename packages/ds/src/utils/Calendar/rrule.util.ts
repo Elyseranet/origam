@@ -97,8 +97,8 @@ const MAX_OCCURRENCES = 366 * 3
 function isInRange (event: IEvent, start: Date, range: { start: Date, end: Date }): boolean {
     if (start.getTime() > range.end.getTime()) return false
     const eventEnd = event.end ? toDate(event.end) : null
-    if (eventEnd) return !(eventEnd.getTime() < range.start.getTime())
-    return !(start.getTime() < range.start.getTime())
+    if (eventEnd) return eventEnd.getTime() >= range.start.getTime()
+    return start.getTime() >= range.start.getTime()
 }
 
 function canEmitMore (cursor: Date, rule: ICalendarParsedRule, range: { start: Date, end: Date }, emitted: number): boolean {
