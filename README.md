@@ -26,6 +26,7 @@ Peer dependencies — pulled in by default, but you can dedupe in your app:
 | Package      | Required | Used by                       |
 |--------------|----------|-------------------------------|
 | `vue`        | `^3.5`   | Always.                       |
+| `sass`       | `^1.70`  | Build — components ship SCSS. |
 | `vue-i18n`   | `^11.1`  | Optional — locale composable. |
 | `vue-router` | `^4.5 \|\| ^5`   | Optional — link components.   |
 
@@ -244,6 +245,11 @@ export default defineNuxtConfig({
     }
 })
 ```
+
+If your app has a composable with the same name as one of origam's
+(`useTheme`, …), keep the components and drop the composables with
+`origam: { autoImport: 'components' }`. Import the origam composables you
+need from `origam/composables`. `autoImport: false` registers nothing.
 
 ---
 

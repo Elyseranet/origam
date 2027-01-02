@@ -613,6 +613,12 @@
 				border-radius: var(--origam-bottom-nav__indicator---border-radius);
 				padding: var(--origam-bottom-nav__indicator---padding-block) var(--origam-bottom-nav__indicator---padding-inline);
 			}
+
+			// A stacked button spaces its icon by 4px below and by nothing sideways (OrigamBtn): keep both under the pill.
+			> :deep(.origam-btn.origam-btn--active.origam-btn--stacked .origam-btn__loader .origam-btn__prepend) {
+				margin-inline: calc(-1 * var(--origam-bottom-nav__indicator---padding-inline));
+				margin-block-end: calc(4px - var(--origam-bottom-nav__indicator---padding-block));
+			}
 		}
 
 		&--vertical,
@@ -653,14 +659,6 @@
 						--origam-btn__prepend---margin-inline-end: 0px;
 					}
 				}
-			}
-		}
-
-		// A stacked button spaces its icon by 4px below and by nothing sideways (OrigamBtn): keep both under the pill.
-		#{$this}__content {
-			> :deep(.origam-btn.origam-btn--active.origam-btn--stacked .origam-btn__loader .origam-btn__prepend) {
-				margin-inline: calc(-1 * var(--origam-bottom-nav__indicator---padding-inline));
-				margin-block-end: calc(4px - var(--origam-bottom-nav__indicator---padding-block));
 			}
 		}
 

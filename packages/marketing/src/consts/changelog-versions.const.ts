@@ -18,6 +18,20 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.55.2',
+        date: '2027-01-02',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2552.summary',
+        summaryFallback: '1 addition and 2 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'added', textKey: 'changelog.versions.v2552.h1', textFallback: 'Module Nuxt : autoImport: \'components\' importe les composants sans les composables, pour une application qui a déjà son propre useTheme (#2140).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2552.h2', textFallback: 'sass est maintenant déclaré en peer obligatoire : un projet neuf construit sans l\'installer à la main (#2143).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2552.h3', textFallback: 'parseColor : l\'erreur affiche la couleur reçue quand c\'est un objet, au lieu de [object Object] (#781).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.55.1',
         date: '2027-01-02',
         type: 'patch',

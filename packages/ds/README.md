@@ -16,6 +16,7 @@ npm install origam      # or: pnpm add origam, or: yarn add origam
 | Peer dependency | Required | Used by                       |
 |-----------------|----------|-------------------------------|
 | `vue`           | `^3.5`   | Always.                       |
+| `sass`          | `^1.70`  | Build — components ship SCSS. |
 | `vue-i18n`      | optional | Locale composable.            |
 | `vue-router`    | optional | Link components.              |
 | `shiki`         | optional | `OrigamCode` syntax highlight.|
@@ -63,6 +64,10 @@ opt-in. The icons components set themselves are embedded SVG and need no font;
 to use your own `mdi-*` names, add `css: ['@mdi/font/css/materialdesignicons.css']`
 (or pass SVG icons). Set
 `origam: { lite: false }` to get the full build back.
+
+`autoImport` (default `true`) registers components and composables as Nuxt
+auto-imports. Use `'components'` when your app has composables of its own
+under the same names (`useTheme`), or `false` to register nothing.
 
 ## Theming
 

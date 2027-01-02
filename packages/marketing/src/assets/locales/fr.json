@@ -3926,11 +3926,12 @@
         "peer_deps": {
             "eyebrow": "PRÉREQUIS",
             "title": "Dépendances pairs.",
-            "subtitle": "origam a une empreinte minimale. Vue 3 est le seul peer obligatoire — tout le reste est optionnel et tree-shaké quand non utilisé.",
+            "subtitle": "origam a une empreinte minimale. Vue 3 et Sass sont les seuls peers obligatoires (Sass à la compilation seulement) — tout le reste est optionnel et tree-shaké quand non utilisé.",
             "tag_required": "Obligatoire",
             "tag_optional": "Optionnel",
             "table_caption": "Dépendances pairs",
             "vue_used_by": "Toujours — runtime de base",
+            "sass_used_by": "Build — compile le SCSS",
             "vue_i18n_used_by": "Optionnel — composable locale",
             "vue_router_used_by": "Optionnel — composants lien",
             "node_note": "Node >= 22 est requis pour compiler origam depuis les sources. Les consommateurs n'ont besoin que de Vue 3.5+ à l'exécution."

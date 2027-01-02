@@ -247,7 +247,7 @@ const origamNuxtModule: NuxtModule<IOrigamNuxtModuleOptions, IOrigamNuxtModuleOp
         })
 
         if (autoImport) {
-            registerComposableImports(resolver.resolve('../composables'))
+            if (autoImport !== 'components') registerComposableImports(resolver.resolve('../composables'))
             registerComponents(resolver.resolve('../components'), lite, options.include ?? DEFAULTS.include)
         }
 
