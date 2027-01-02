@@ -9,6 +9,7 @@ export const SITE_TEXT_PAGES: Readonly<Record<string, ISiteTextPage>> = {
     theming: { labelKey: 'admin.site_text.page.theming', labelFallback: 'Theming', prefixes: ['theming.'] },
     installation: { labelKey: 'admin.site_text.page.installation', labelFallback: 'Installation', prefixes: ['installation.'] },
     stability: { labelKey: 'admin.site_text.page.stability', labelFallback: 'Stability', prefixes: ['stability.'] },
+    migration: { labelKey: 'admin.site_text.page.migration', labelFallback: 'Migration', prefixes: ['migration.'] },
     roadmap: { labelKey: 'admin.site_text.page.roadmap', labelFallback: 'Roadmap', prefixes: ['roadmap.'] },
     support: { labelKey: 'admin.site_text.page.support', labelFallback: 'Support', prefixes: ['support.', 'a11y.donate_qr'] },
     contact: { labelKey: 'admin.site_text.page.contact', labelFallback: 'Contact', prefixes: ['contact.'] },

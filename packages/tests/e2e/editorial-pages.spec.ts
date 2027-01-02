@@ -20,6 +20,7 @@ import type { Page } from '@playwright/test'
 const PAGES = [
     { path: '/installation', root: 'page-installation', title: 'installation-title' },
     { path: '/stability', root: 'page-stability', title: 'stability-title', closing: 'default' },
+    { path: '/migration', root: 'page-migration', title: 'migration-title', closing: 'overlay' },
     { path: '/roadmap', root: 'page-roadmap', title: 'roadmap-title' },
     { path: '/changelog', root: 'page-changelog', title: 'changelog-title' },
     { path: '/support', root: 'page-support', title: 'support-title' }

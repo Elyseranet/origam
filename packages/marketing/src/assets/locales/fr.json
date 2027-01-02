@@ -146,7 +146,8 @@
                 "enso": "Enso",
                 "legal": "Mentions légales",
                 "privacy": "Confidentialité",
-                "common": "En-tête et pied de page"
+                "common": "En-tête et pied de page",
+                "migration": "Migration"
             }
         }
     },
@@ -355,7 +356,8 @@
         "search_page_wireframe": "Wireframe de design et aperçus de composants",
         "search_page_theming": "Générateur de thèmes visuel — personnaliser les design tokens",
         "search_page_why_origam": "Décisions de conception et philosophie",
-        "search_page_stability": "Numéros de version, cadence des releases et politique de dépréciation"
+        "search_page_stability": "Numéros de version, cadence des releases et politique de dépréciation",
+        "search_page_migration": "Passer d’origam 2 à origam 3"
     },
     "components": {
         "meta": {
@@ -3895,7 +3897,9 @@
                 "description": "Ajoutez origam à votre projet avec votre gestionnaire de paquets préféré.",
                 "pm_label": "Gestionnaire de paquets",
                 "copy": "Copier",
-                "copied": "Copié"
+                "copied": "Copié",
+                "tab_module": "Un seul module",
+                "sub_module": "À partir de la 3.0.0, un seul domaine. Paquets : core, nav, overlay, feedback, form, data, media, chart. Gardez la même version pour tous."
             },
             "register": {
                 "title": "Enregistrer le plugin",
@@ -4038,7 +4042,8 @@
             "sitemap": "Plan du site",
             "open_menu": "Ouvrir le menu de navigation",
             "mobile_menu": "Menu de navigation"
-        }
+        },
+        "migration": "Migration"
     },
     "privacy": {
         "meta": {
@@ -5521,5 +5526,56 @@
         "search": "Chercher sur le site",
         "retry": "Réessayer",
         "actions_label": "Où aller"
+    },
+    "migration": {
+        "meta": {
+            "title": "Passer à origam 3",
+            "description": "Ce qui change entre origam 2 et origam 3, étape par étape, et comment installer un seul domaine de la bibliothèque."
+        },
+        "hero": {
+            "badge": "Guide de migration",
+            "title": "Passer d’origam 2 à origam 3",
+            "lead": "La 3.0.0 n’est pas encore publiée. Ce guide est en cours d’écriture : les étapes marquées à confirmer peuvent encore changer."
+        },
+        "steps": {
+            "title": "Étape par étape",
+            "update": {
+                "title": "Mettre à jour",
+                "text": "Passez à origam 3. Vos imports depuis origam ne changent pas."
+            },
+            "register": {
+                "title": "Les composants ne sont plus enregistrés pour vous",
+                "text": "createOrigam() n’enregistre plus les composants ni les directives. Importez ceux que vous utilisez, ou gardez l’ancien fonctionnement en les passant tous."
+            },
+            "icons": {
+                "title": "Icônes appelées par leur nom",
+                "text": "Si vous utilisez des icônes par leur nom, comme mdi-home, installez la police MDI et importez sa feuille de style."
+            },
+            "nuxt": {
+                "title": "Nuxt",
+                "text": "Retirez lite: false des options du module. Les composants s’importent seuls, sauf si vous avez mis autoImport: false."
+            },
+            "deep_imports": {
+                "title": "Imports profonds",
+                "text": "Les chemins profonds comme origam/utils/Commons/… n’existent plus : importez depuis origam/utils. Ne lisez plus les fichiers de node_modules/origam/dist."
+            }
+        },
+        "pending": "À confirmer",
+        "list_pending": "Cette liste est en cours de rédaction.",
+        "renames": {
+            "title": "Noms changés",
+            "component": "Composant",
+            "before": "Avant",
+            "after": "Après"
+        },
+        "removals": {
+            "title": "Retirés",
+            "name": "Retiré",
+            "replacement": "À utiliser à la place"
+        },
+        "modules": {
+            "title": "N’installer qu’une partie",
+            "text": "Chaque domaine a son paquet : core, nav, overlay, feedback, form, data, media et chart. Gardez la même version pour tous. Vos pages ne seront pas plus légères, seule l’installation l’est."
+        }
     }
 }

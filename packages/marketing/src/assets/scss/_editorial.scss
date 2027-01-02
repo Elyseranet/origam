@@ -129,3 +129,53 @@ $editorial-surfaces: (
     opacity: var(--catalog-tile__sakura---opacity);
     pointer-events: none;
 }
+
+/* Liste de règles : titre à gauche, texte à droite (/stability, /migration). */
+@mixin editorial-rules {
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--origam-color__border---default);
+
+    &__item {
+        display: grid;
+        // OrigamListItem nomme trois zones : sans cela, la grille garde trois colonnes et les règles ci-dessous n'ont pas effet.
+        grid-template-areas: none;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 8px 28px;
+        align-items: start;
+        padding-block: 22px;
+        border-block-end: 1px solid var(--origam-color__border---default);
+    }
+
+    &__title {
+        --origam-title---font-size: 17px;
+        --origam-title---font-weight: 600;
+        --origam-title---letter-spacing: normal;
+        --origam-title---line-height: 1.35;
+
+        margin: 0;
+        color: var(--origam-color__text---primary);
+    }
+
+    &__body {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+        max-inline-size: 70ch;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--origam-color__text---secondary);
+
+        p {
+            margin: 0;
+        }
+    }
+
+    @media (max-width: 860px) {
+        &__item {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}

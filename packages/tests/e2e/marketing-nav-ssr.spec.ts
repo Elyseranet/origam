@@ -79,6 +79,7 @@ const STABLE_SITEMAP_HREFS = [
     '/roadmap',
     '/changelog',
     '/installation',
+    '/migration',
     '/wireframe',
     '/components',
     '/directives',

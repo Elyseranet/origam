@@ -45,6 +45,15 @@ export const GLOBAL_SEARCH_STATIC_PAGES: IGlobalSearchStaticPage[] = [
         keywords: ['stability', 'versioning', 'semver', 'breaking', 'deprecation', 'release']
     },
     {
+        id: 'page-migration',
+        labelKey: 'nav.migration',
+        labelFallback: 'Migration',
+        descriptionKey: 'chrome.search_page_migration',
+        descriptionFallback: 'Upgrade from origam 2 to origam 3',
+        icon: 'mdi-swap-horizontal',
+        keywords: ['migration', 'upgrade', 'breaking', 'modules', 'v3']
+    },
+    {
         id: 'page-wireframe',
         labelKey: 'nav.wireframe',
         labelFallback: 'Wireframe',
@@ -79,6 +88,7 @@ export const GLOBAL_SEARCH_STATIC_PAGE_HREFS: Record<string, string> = {
     'page-changelog': '/changelog',
     'page-roadmap': '/roadmap',
     'page-stability': '/stability',
+    'page-migration': '/migration',
     'page-wireframe': '/wireframe',
     'page-theming': '/theming',
     'page-why-origam': '/why-origam'
