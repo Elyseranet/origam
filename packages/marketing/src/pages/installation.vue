@@ -152,7 +152,7 @@
           </origam-title>
 
           <p class="installation-section__subtitle">
-            {{ t('installation.peer_deps.subtitle', 'origam has a minimal footprint. Vue 3 is the only mandatory peer — everything else is optional and tree-shaken when unused.') }}
+            {{ t('installation.peer_deps.subtitle', 'origam has a minimal footprint. Vue 3 and Sass are the only mandatory peers (Sass at build time only) — everything else is optional and tree-shaken when unused.') }}
           </p>
         </header>
 
