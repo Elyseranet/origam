@@ -1,8 +1,6 @@
 import { ALIGN } from '../../enums/Commons/align.enum'
-import type {
-    TDataTableCompareFunction,
-    TDataTableHeaderCell
-} from '../../types/DataTable/data-table.type'
+import type { TDataTableCompareFunction } from '../../types/DataTable/data-table.type'
+import type { TDataTableHeaderCell } from '../../types/DataTable/data-table-header-cell.type'
 import type { TFilterFunction } from '../../types/Commons/filters.type'
 import type { TAnyString, TSelectItemKey } from '../../types/Commons/commons.type'
 

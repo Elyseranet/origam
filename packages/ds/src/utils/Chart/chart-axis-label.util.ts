@@ -1,4 +1,4 @@
-import { CHART_AXIS_LABEL_CHAR_WIDTH, CHART_AXIS_LABEL_MIN_GAP } from '../../consts/Chart/chart.const'
+import { CHART_AXIS_LABEL_CHAR_WIDTH, CHART_AXIS_LABEL_MIN_GAP } from '../../consts/Chart/chart-axis.const'
 import type { IChartAxisLabelSlot } from '../../interfaces/Chart/chart-axis.interface'
 import type { IChartTick } from '../../interfaces/Chart/chart.interface'
 

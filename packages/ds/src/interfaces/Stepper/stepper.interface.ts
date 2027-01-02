@@ -14,10 +14,8 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ISizeProps } from '../Commons/size.interface'
 import type { IStepperItemSlotProps } from './stepper-item.interface'
 import type { TIcon } from '../../types/Icon/icon.type'
-import type {
-    TStepperItemStatus,
-    TStepperOrientation
-} from '../../types/Stepper/stepper.type'
+import type { TStepperItemStatus } from '../../types/Stepper/stepper-item.type'
+import type { TStepperOrientation } from '../../types/Stepper/stepper.type'
 
 /*********************************************************
  * IStepperItem / IStepperProps / IStepperProvide

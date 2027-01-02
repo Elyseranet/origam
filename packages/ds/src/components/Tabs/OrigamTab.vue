@@ -84,7 +84,8 @@
 	import { intentBgExpr, intentFgExpr, isIntent } from '../../utils/Commons/color.util'
 	import { getUid } from '../../utils/Commons/getCurrentInstance.util'
 
-	import { ORIGAM_TABS_COLOR_KEY, ORIGAM_TABS_KEY, ORIGAM_TAB_PANELS_LINK_KEY } from '../../consts/Tabs/tabs.const'
+	import { ORIGAM_TABS_COLOR_KEY, ORIGAM_TABS_KEY } from '../../consts/Tabs/tabs.const'
+	import { ORIGAM_TAB_PANELS_LINK_KEY } from '../../consts/Tabs/tab-panels.const'
 
 	import type {
 		ITabEmits,

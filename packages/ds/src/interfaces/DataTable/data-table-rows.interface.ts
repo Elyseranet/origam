@@ -14,10 +14,8 @@ import type {
 import type { IDisplayProps } from '../Commons/display.interface'
 import type { ILoaderProps } from '../Commons/loader.interface'
 
-import type {
-    TDataTableCell,
-    TDataTableRow
-} from '../../types/DataTable/data-table.type'
+import type { TDataTableCell } from '../../types/DataTable/data-table.type'
+import type { TDataTableRow } from '../../types/DataTable/data-table-row.type'
 
 /*********************************************************
  * IDataTableRowsProps

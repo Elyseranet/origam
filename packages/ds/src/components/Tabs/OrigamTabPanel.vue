@@ -35,11 +35,8 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import {
-		ORIGAM_TABS_LINK_KEY,
-		ORIGAM_TAB_PANELS_KEY,
-		ORIGAM_TAB_PANELS_CTX_KEY
-	} from '../../consts/Tabs/tabs.const'
+	import { ORIGAM_TABS_LINK_KEY } from '../../consts/Tabs/tabs.const'
+	import { ORIGAM_TAB_PANELS_KEY, ORIGAM_TAB_PANELS_CTX_KEY } from '../../consts/Tabs/tab-panels.const'
 
 	import type {
 		ITabPanelEmits,

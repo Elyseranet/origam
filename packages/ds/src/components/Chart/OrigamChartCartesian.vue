@@ -518,7 +518,8 @@
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
 
-	import { CHART_RANGE_SELECTOR_DEFAULT_BUTTONS, CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
+	import { CHART_RANGE_SELECTOR_DEFAULT_BUTTONS } from '../../consts/Chart/chart-range-selector.const'
+	import { CHART_SVG_ROLE } from '../../consts/Chart/chart.const'
 	import {
 		CHART_ZOOM_RESET_GAP,
 		CHART_ZOOM_RESET_MIN_WIDTH,

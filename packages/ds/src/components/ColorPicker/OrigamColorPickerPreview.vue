@@ -78,10 +78,8 @@
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import {
-		COLOR_NULL,
-		COLOR_PICKER_EYEDROPPER_ICON
-	} from '../../consts/ColorPicker/color-picker.const'
+	import { COLOR_NULL } from '../../consts/ColorPicker/color-picker.const'
+	import { COLOR_PICKER_EYEDROPPER_ICON } from '../../consts/ColorPicker/color-picker-preview.const'
 	import { SUPPORTS_EYE_DROPPER } from '../../consts/Commons/commons.const'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'

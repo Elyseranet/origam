@@ -76,7 +76,7 @@
 	import type { IBreadcrumbEmits, IBreadcrumbProps, IBreadcrumbSlots } from '../../interfaces/Breadcrumb/breadcrumb.interface'
 	import type { IStateEffectConfig } from '../../interfaces/Commons/state-effect.interface'
 
-	import type { TBreadcrumbItem } from '../../types/Breadcrumb/breadcrumb.type'
+	import type { TBreadcrumbItem } from '../../types/Breadcrumb/breadcrumb-item.type'
 
 	import { computed, StyleValue, useSlots } from 'vue'
 

@@ -25,22 +25,6 @@ export const CHART_Y_TICK_COUNT = 5
  ********************************************************/
 export const CHART_ANIMATION_DURATION_DEFAULT = 600
 
-/**
- * Default buttons shown in the range-selector toolbar when the consumer
- * enables `rangeSelector.enabled` without providing a custom `buttons`
- * array. Labels match common time-series conventions; counts are supplied
- * as documentation — the component resolves the actual window size at
- * runtime from `dataLength`.
- */
-export const CHART_RANGE_SELECTOR_DEFAULT_BUTTONS = [
-    { label: '1w', count: 7 },
-    { label: '1m', count: 30 },
-    { label: '3m', count: 90 },
-    { label: '6m', count: 180 },
-    { label: '1y', count: 365 },
-    { label: 'all', fraction: 1 }
-] as const
-
 /*********************************************************
  * CHART_DEFAULT_PALETTE
  *
@@ -399,13 +383,6 @@ export const CHART_BAR_SLOT_FILL_RATIO = 0.7
  * Radius of the point markers on line, area and spline series.
  ********************************************************/
 export const CHART_POINT_MARKER_RADIUS = 4
-/*********************************************************
- * CHART_RADAR_MARKER_RADIUS
- *
- * @description
- * Radius of the point markers on a radar chart.
- ********************************************************/
-export const CHART_RADAR_MARKER_RADIUS = 3.5
 
 /*********************************************************
  * CHART_PIE_MIN_RADIUS
@@ -426,23 +403,6 @@ export const CHART_PIE_MIN_RADIUS = 10
  * Space left between a pie or donut and the edge of the plot.
  ********************************************************/
 export const CHART_PIE_RADIUS_INSET = 4
-/*********************************************************
- * CHART_RADAR_MIN_RADIUS
- *
- * @description
- * Smallest radius of a radar chart.
- ********************************************************/
-export const CHART_RADAR_MIN_RADIUS = 10
-/*********************************************************
- * CHART_RADAR_RADIUS_INSET
- *
- * @description
- * Space left around a radar chart for its axis labels.
- *
- * @remarks
- * Same rule as the pie radius, with a wider inset.
- ********************************************************/
-export const CHART_RADAR_RADIUS_INSET = 8
 
 /*********************************************************
  * CHART_SCATTER_DEFAULT_RADIUS
@@ -590,29 +550,6 @@ export const CHART_ROVING_KEY_ACTIONS: Readonly<Record<string, TChartRovingActio
      ********************************************************/
     End: 'last'
 }
-
-/*********************************************************
- * CHART_AXIS_LABEL_CHAR_WIDTH
- *
- * @description
- * Estimated width of one X-axis label character, used to decide how
- * many labels to skip before the text is measured.
- *
- * @remarks
- * Pixels per character, sized on a wide glyph of the default 0.75rem font;
- * only used before mount (SSR), so a much larger
- * `--origam-chart__axis-label---font-size` can be underestimated on that
- * first render. `CHART_AXIS_LABEL_MIN_GAP` still applies once measured.
- ********************************************************/
-export const CHART_AXIS_LABEL_CHAR_WIDTH = 8
-/*********************************************************
- * CHART_AXIS_LABEL_MIN_GAP
- *
- * @description
- * Minimum space between two X-axis labels; labels are skipped to
- * keep it.
- ********************************************************/
-export const CHART_AXIS_LABEL_MIN_GAP = 8
 
 /*********************************************************
  * CHART_SIZE_FALLBACK

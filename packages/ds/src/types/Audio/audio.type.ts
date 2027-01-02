@@ -1,5 +1,4 @@
 import OrigamAudio from '../../components/Audio/OrigamAudio.vue'
-import OrigamAudioWaveform from '../../components/Audio/OrigamAudioWaveform.vue'
 import { AUDIO_LOOP_MODE, AUDIO_LAYOUT } from '../../enums/Audio/audio.enum'
 import type { TControlsSource } from '../Commons/controls.type'
 import type { TInline } from '../Commons/anchor.type'
@@ -11,14 +10,6 @@ import type { TInline } from '../Commons/anchor.type'
  * Instance type of `<OrigamAudio>`, for typing a template ref.
  ********************************************************/
 export type TOrigamAudio = InstanceType<typeof OrigamAudio>
-
-/*********************************************************
- * TOrigamAudioWaveform
- *
- * @description
- * Instance type of `<OrigamAudioWaveform>`, for typing a template ref.
- ********************************************************/
-export type TOrigamAudioWaveform = InstanceType<typeof OrigamAudioWaveform>
 
 /**
  * Controls rendering strategy for `<OrigamAudio>`.

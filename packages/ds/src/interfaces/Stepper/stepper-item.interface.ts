@@ -1,6 +1,6 @@
 import type { ICommonsComponentProps } from '../Commons/commons.interface'
 import type { TIcon } from '../../types/Icon/icon.type'
-import type { TStepperItemStatus } from '../../types/Stepper/stepper.type'
+import type { TStepperItemStatus } from '../../types/Stepper/stepper-item.type'
 
 /*********************************************************
  * IStepperItemProps / IStepperItemEmits

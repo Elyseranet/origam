@@ -72,7 +72,7 @@
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { MEDIA_SCRUBBER_MIN_RANGE } from '../../consts/Media/media.const'
+	import { MEDIA_SCRUBBER_MIN_RANGE } from '../../consts/Media/media-scrubber.const'
 
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 

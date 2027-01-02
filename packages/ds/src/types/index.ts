@@ -36,6 +36,7 @@ export * from './Carousel/carousel-item.type'
 
 export * from './Checkbox/checkbox.type'
 export * from './Checkbox/checkbox-btn.type'
+export type { TOrigamCheckboxGroup } from './Checkbox/checkbox-group.type'
 
 export * from './Chip/chip.type'
 export * from './Chip/chip-group.type'
@@ -321,14 +322,18 @@ export * from './ThemeProvider/theme-provider.type'
 export * from './Window/window-item.type'
 
 export * from './Skeleton/skeleton.type'
+export * from './Skeleton/skeleton-group.type'
 
 export * from './Kbd/kbd.type'
 
 export * from './Stepper/stepper.type'
+export * from './Stepper/stepper-item.type'
 
 export * from './Timeline/timeline.type'
+export * from './Timeline/timeline-item.type'
 
 export * from './Treeview/treeview.type'
+export * from './Treeview/treeview-node.type'
 
 
 export * from './QrCode/qr-code.type'
@@ -338,6 +343,7 @@ export * from './Watermark/watermark.type'
 export * from './Video/video.type'
 
 export * from './Audio/audio.type'
+export * from './Audio/audio-waveform.type'
 
 
 export * from './Calendar/calendar.type'

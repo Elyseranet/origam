@@ -62716,7 +62716,7 @@
         "signature": null,
         "tag": null,
         "value": null,
-        "source_file": "packages/ds/src/enums/Stepper/stepper.enum.ts",
+        "source_file": "packages/ds/src/enums/Stepper/stepper-item.enum.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,

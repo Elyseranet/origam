@@ -1,5 +1,4 @@
 import type OrigamTimeline from '../../components/Timeline/OrigamTimeline.vue'
-import type OrigamTimelineItem from '../../components/Timeline/OrigamTimelineItem.vue'
 import { TIMELINE_SIDE } from '../../enums/Timeline/timeline.enum'
 import type { TDirection } from '../Commons/direction.type'
 
@@ -10,13 +9,6 @@ import type { TDirection } from '../Commons/direction.type'
  * Instance type of `<OrigamTimeline>`, for typing a template ref.
  ********************************************************/
 export type TOrigamTimeline = InstanceType<typeof OrigamTimeline>
-/*********************************************************
- * TOrigamTimelineItem
- *
- * @description
- * Instance type of `<OrigamTimelineItem>`, for typing a template ref.
- ********************************************************/
-export type TOrigamTimelineItem = InstanceType<typeof OrigamTimelineItem>
 /*********************************************************
  * TTimelineSide
  *
