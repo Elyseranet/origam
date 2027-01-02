@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from 'vitest'
 
-import { anatomyMarkerOverlaps, anatomySlotZones, anatomyTagMarkers } from '~/utils/anatomy-slot.util'
+import { anatomyMarkerOverlaps, anatomyMarkerTextOverlaps, anatomySlotZones, anatomyTagMarkers, anatomyTextsOutside } from '~/utils/anatomy-slot.util'
 import { buildAnatomy } from '~/utils/anatomy-zone.util'
 import { applyReferenceTranslations, referenceTranslationSlots, translationSourceHash } from '~/utils/reference-translation.util'
 
@@ -62,14 +62,25 @@ describe('pastilles', () => {
         expect(anatomyTagMarkers(svg, legend([1, '.x'])).match(/class="anatomy-marker"/g)).toHaveLength(1)
     })
 
-    it('aucune nouvelle fiche aux pastilles superposées (la liste ne peut que raccourcir)', () => {
-        const overlapping = component.entries
+    it('voit une pastille posée sur un mot et un texte coupé par le cadre', () => {
+        const svg = `${marker(1, 20, 20)}<text x="12" y="24" font-size="10">Status</text><text x="90" y="5" font-size="10" text-anchor="end">a title far too long for its frame</text>`
+
+        expect(anatomyMarkerTextOverlaps(svg, legend([1, '.x']))).toEqual([[1, 'Status']])
+        expect(anatomyTextsOutside(svg, '0 0 100 40')).toEqual(['a title far too long for its frame'])
+    })
+
+    it.each([
+        ['pastille contre pastille', 'markers', (a: any) => anatomyMarkerOverlaps(a.svg, a.legend ?? [])],
+        ['pastille contre texte', 'text', (a: any) => anatomyMarkerTextOverlaps(a.svg, a.legend ?? [])],
+        ['texte hors du viewBox', 'outside', (a: any) => anatomyTextsOutside(a.svg, a.svgViewBox)]
+    ] as const)('aucune nouvelle fiche avec %s (la liste ne peut que raccourcir)', (_, key, check) => {
+        const failing = component.entries
             .filter(({ entry }: any) => entry.kind_extra?.anatomy?.svg)
-            .filter(({ entry }: any) => anatomyMarkerOverlaps(entry.kind_extra.anatomy.svg, entry.kind_extra.anatomy.legend ?? []).length)
+            .filter(({ entry }: any) => check(entry.kind_extra.anatomy).length)
             .map(({ entry }: any) => entry.slug)
             .sort()
 
-        expect(overlapping).toEqual(baseline)
+        expect(failing).toEqual(baseline[key])
     })
 })
 
