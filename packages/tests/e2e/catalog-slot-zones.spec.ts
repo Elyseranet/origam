@@ -100,7 +100,7 @@ for (const mode of ['light', 'dark'] as const) {
             const rows = await page.locator('[data-cy="component-slots-table"] [data-slot]').count()
             expect(rows).toBeGreaterThan(0)
             await expect(page.locator('[data-cy^="slot-zone-"]')).toHaveCount(rows)
-            await expect(page.locator('[data-cy="slot-zone-wrapper"]')).toContainText(',')
+            await expect(page.locator('[data-cy="slot-zone-wrapper"]')).toHaveText('Zone 1')
             await expect(page.locator('[data-cy="slot-zone-append"]')).toBeVisible()
         })
     })
