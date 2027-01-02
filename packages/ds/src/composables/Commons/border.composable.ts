@@ -11,13 +11,6 @@ import { formatBorderPositionStylesVar, formatBorderStylesVar, parseBorderPositi
 import { convertToUnit, isEmpty } from '../../utils/Commons/commons.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 
-/*********************************************************
- * UTILITY_BORDER
- *
- * @description
- * Border values that have a global utility class in `origam-utilities.css`:
- * `.origam--border-none`, `.origam--border-thin`, `.origam--border-thick`.
- ********************************************************/
 const UTILITY_BORDER: ReadonlySet<TBorderWidthKeyword> = new Set<TBorderWidthKeyword>([
     'none', 'thin', 'thick'
 ])
@@ -233,22 +226,9 @@ export function useBorder (props: IBorderProps | Ref<boolean | number | string |
                 classes.push(`${name}--border-${border}`)
             }
 
-            /*********************************************************
-             * Width keyword
-             *
-             * @description
-             * Emits the matching utility class. Directions and free-form
-             * strings stay on the inline path.
-             ********************************************************/
             if (isUtilityBorder(border)) {
                 classes.push(`origam--border-${border}`)
             } else if (border === true) {
-                /*********************************************************
-                 * Boolean border
-                 *
-                 * @description
-                 * `true` is the `thin` keyword.
-                 ********************************************************/
                 classes.push('origam--border-thin')
             }
         }

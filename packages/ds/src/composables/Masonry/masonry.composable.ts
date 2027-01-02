@@ -65,22 +65,10 @@ function shortestColumn (columnHeights: ReadonlyArray<number>): number {
     return col
 }
 
-/*********************************************************
- * columnContentHeight
- *
- * @description
- * Height of a column without its trailing gap. An empty column stays at 0.
- ********************************************************/
 function columnContentHeight (columnHeight: number, gap: number): number {
     return columnHeight > 0 ? columnHeight - gap : 0
 }
 
-/*********************************************************
- * centerColumns
- *
- * @description
- * Shifts the items of each column by half of its unused height.
- ********************************************************/
 function centerColumns (items: IMasonryItemRect[], columnHeights: ReadonlyArray<number>, gap: number, maxHeight: number): void {
     const columnUsed = new Array<number>(columnHeights.length).fill(0)
     for (const item of items) {
@@ -138,21 +126,9 @@ export function bucketFill (
             height,
             column: col
         })
-        /*********************************************************
-         * Item and gap
-         *
-         * @description
-         * The trailing gap is removed below.
-         ********************************************************/
         columnHeights[col] = top + height + gap
     }
 
-    /*********************************************************
-     * Container height
-     *
-     * @description
-     * Without the trailing gap, so the container hugs the last item.
-     ********************************************************/
     const maxHeight = columnHeights.reduce((max, h) => {
         const content = columnContentHeight(h, gap)
         return content > max ? content : max
@@ -323,13 +299,6 @@ export function useMasonry (options: IUseMasonryOptions) {
          ********************************************************/
         const sorted = Array.from(items.entries()).sort((a, b) => a[0] - b[0])
         for (const [, el] of sorted) {
-            /*********************************************************
-             * offsetHeight
-             *
-             * @description
-             * Includes border and padding, like the painted height. Read once
-             * per pass.
-             ********************************************************/
             heights.push(el.offsetHeight)
         }
         return heights
@@ -415,12 +384,6 @@ export function useMasonry (options: IUseMasonryOptions) {
         items.clear()
     })
 
-    /*********************************************************
-     * Prop changes
-     *
-     * @description
-     * Applied without waiting for a resize.
-     ********************************************************/
     watch(
         () => [options.columnsRef.value, options.gapRef.value, options.alignRef?.value, options.breakpointsRef?.value],
         () => relayout(),

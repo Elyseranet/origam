@@ -176,13 +176,6 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
         persistent
     } = options
 
-    /*********************************************************
-     * sortedSnaps
-     *
-     * @description
-     * Sorted by height, so the neighbours of an index are its neighbours on
-     * screen.
-     ********************************************************/
     const sortedSnaps = computed<Array<TSheetSnapPoint>>(() => {
         const src = snapPoints?.value ?? DEFAULT_SHEET_SNAP_POINTS
         return [...src].sort((a, b) => resolveHeightPx(a.height) - resolveHeightPx(b.height))
@@ -199,22 +192,10 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
     const dragOffset = shallowRef(0)
     const isDragging = shallowRef(false)
 
-    /*********************************************************
-     * External change
-     *
-     * @description
-     * Follows `defaultSnap` when the host changes it.
-     ********************************************************/
     watch(() => defaultSnap?.value, (next) => {
         if (next && next !== currentSnap.value) currentSnap.value = next
     })
 
-    /*********************************************************
-     * Pointer state
-     *
-     * @description
-     * Internal to one gesture.
-     ********************************************************/
     let startY = 0
     let startTime = 0
     let baselineHeight = 0
@@ -401,13 +382,6 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
         bind()
     })
 
-    /*********************************************************
-     * Handle change
-     *
-     * @description
-     * Listeners are bound again when the handle is rendered later or mounted
-     * again.
-     ********************************************************/
     watch(handle, (next, prev) => {
         if (prev) {
             prev.removeEventListener('pointerdown', onPointerDown)

@@ -98,12 +98,6 @@ function paintStyles (options: IWatermarkResolvedOptions, pattern: string): Reco
         : { maskImage: pattern, backgroundColor: options.color }
 }
 
-/*********************************************************
- * resolveOptions
- *
- * @description
- * Fills every default, so the component never has to do it a second time.
- ********************************************************/
 function resolveOptions (raw: IUseWatermarkOptions | undefined): IWatermarkResolvedOptions {
     const opts = raw ?? {}
     return {
@@ -121,12 +115,6 @@ function resolveOptions (raw: IUseWatermarkOptions | undefined): IWatermarkResol
     }
 }
 
-/*********************************************************
- * applyLayerStyles
- *
- * @description
- * Shared by `install()` and by the anti-tamper path.
- ********************************************************/
 function applyLayerStyles (layer: HTMLElement, options: IWatermarkResolvedOptions, pattern: string): void {
     layer.style.position = 'absolute'
     layer.style.top = '0'
@@ -259,12 +247,6 @@ export function useWatermark (
         Promise.resolve().then(() => {
             reinjectScheduled = false
             if (!host) return
-            /*********************************************************
-             * Tampered layer
-             *
-             * @description
-             * Removed before a clean one is created.
-             ********************************************************/
             if (layer && host.contains(layer)) {
                 host.removeChild(layer)
             }

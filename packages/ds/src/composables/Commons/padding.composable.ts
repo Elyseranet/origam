@@ -69,13 +69,6 @@ export function usePadding (props: IPaddingProps, name = getCurrentInstanceName(
             classes.push(`${name}--padded`)
         }
 
-        /*********************************************************
-         * Scale step
-         *
-         * @description
-         * Only the shorthand has a utility class. The directional props have
-         * none and are inline only, see `paddingStyles`.
-         ********************************************************/
         if (isUtilityPaddingScale(padding)) {
             classes.push(`origam--p-${padding}`)
         }
@@ -142,12 +135,6 @@ export function usePadding (props: IPaddingProps, name = getCurrentInstanceName(
             if (resolved) styles.push(`padding-${side}: ${resolved}`)
         })
 
-        /*********************************************************
-         * Rung 4: physical sides
-         *
-         * @description
-         * Pushed last: the most specific value wins.
-         ********************************************************/
         PADDING_POSITION_MAP.forEach(({side, prop}) => {
             const resolved = resolveSpacingValue(props[prop])
 

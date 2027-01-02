@@ -71,14 +71,6 @@ export function useActivator (props: IActivatorProps, {isActive, isTop}: {
 
     const {runOpenDelay, runCloseDelay} = useDelay(props, delayCallback)
 
-    /*********************************************************
-     * Events
-     *
-     * @description
-     * Handlers bound to the activator, for the open-on-click, hover and focus
-     * modes.
-     ********************************************************/
-
     const cursorTarget = ref<[x: number, y: number]>()
 
     const handleClick = (e: MouseEvent) => {
@@ -252,13 +244,6 @@ export function useActivator (props: IActivatorProps, {isActive, isTop}: {
             cursorResetTimer = undefined
         }
     })
-
-    /*********************************************************
-     * Activator target
-     *
-     * @description
-     * The element the overlay is anchored to.
-     ********************************************************/
 
     const activatorRef = ref<HTMLElement>()
 

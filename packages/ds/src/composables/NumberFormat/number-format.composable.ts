@@ -37,12 +37,6 @@ function resolveLocale (locale: string | string[] | undefined): string | string[
     if (Array.isArray(locale) && locale.length > 0) return locale
     if (typeof locale === 'string' && locale.length > 0 && locale !== 'auto') return locale
 
-    /*********************************************************
-     * Server side
-     *
-     * @description
-     * `document` and `navigator` do not exist there.
-     ********************************************************/
     if (typeof document !== 'undefined') {
         const htmlLang = document.documentElement?.lang
         if (htmlLang) return htmlLang
@@ -55,12 +49,6 @@ function resolveLocale (locale: string | string[] | undefined): string | string[
     return NUMBER_FORMAT_FALLBACK_LOCALE
 }
 
-/*********************************************************
- * resolveUseGrouping
- *
- * @description
- * Accepts the boolean form and the string variants, passed on as they are.
- ********************************************************/
 function resolveUseGrouping (
     value: boolean | 'always' | 'auto' | 'min2' | undefined
 ): boolean | string | undefined {
@@ -69,13 +57,6 @@ function resolveUseGrouping (
     return value
 }
 
-/*********************************************************
- * resolveStyleAndNotation
- *
- * @description
- * Translates `format` into the `style` and `notation` of `Intl`. An explicit
- * `notation` option wins later, at the merge.
- ********************************************************/
 function resolveStyleAndNotation (
     format: IUseNumberFormatOptions['format']
 ): Partial<Intl.NumberFormatOptions> {
@@ -111,12 +92,6 @@ function buildIntlOptions (options: IUseNumberFormatOptions): Intl.NumberFormatO
     const base = resolveStyleAndNotation(options.format)
     Object.assign(intl, base)
 
-    /*********************************************************
-     * Explicit notation
-     *
-     * @description
-     * Wins over the one derived from the format.
-     ********************************************************/
     if (options.notation !== undefined) {
         intl.notation = options.notation
     }
@@ -194,12 +169,6 @@ function applyDigits (intl: Intl.NumberFormatOptions, options: IUseNumberFormatO
     if (options.maximumSignificantDigits !== undefined) intl.maximumSignificantDigits = options.maximumSignificantDigits
 }
 
-/*********************************************************
- * getIntl
- *
- * @description
- * Looks up the instance of a locale and its options, or creates it.
- ********************************************************/
 function getIntl (locale: string | string[], options: Intl.NumberFormatOptions): Intl.NumberFormat {
     const cacheKey = JSON.stringify({ l: locale, o: options })
 
@@ -311,13 +280,6 @@ export function __clearNumberFormatCache (): void {
 export function useNumberFormat (
     options: MaybeRefOrGetter<IUseNumberFormatOptions> = {}
 ) {
-    /*********************************************************
-     * normalisedOptions
-     *
-     * @description
-     * Refs and getters are read again, plain objects pass through. The
-     * instance is only looked up again when something changed.
-     ********************************************************/
     const normalisedOptions: ComputedRef<IUseNumberFormatOptions> = computed(() => {
         if (isRef(options) || typeof options === 'function') {
             return toValue(options) ?? {}

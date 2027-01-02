@@ -40,13 +40,6 @@ import { expandRecurrence } from '../../utils/Calendar/rrule.util'
 
 export type { ICalendarAgendaEntry, ICalendarTimeSlot } from '../../interfaces/Calendar/calendar.interface'
 
-/*********************************************************
- * NAVIGATION_STEP
- *
- * @description
- * Internal navigation step lookup. Reads cleaner than a `switch` inside
- * `navigate(...)`.
- ********************************************************/
 const NAVIGATION_STEP: Record<
     TCalendarView,
     (date: Date, direction: 1 | -1) => Date
@@ -189,13 +182,6 @@ export function useCalendar (
         return out
     })
 
-    /*********************************************************
-     * navigate
-     *
-     * @description
-     * Emits the new date through the optional `setCurrentDate` callback, which
-     * `<origam-calendar>` binds to `v-model:currentDate`.
-     ********************************************************/
     function navigate (direction: TCalendarNavigate): void {
         const view = options.view()
         const current = options.currentDate()
@@ -217,23 +203,10 @@ export function useCalendar (
         setView?.(next)
     }
 
-    /*********************************************************
-     * buildMonthGrid
-     *
-     * @description
-     * The 6 by 7 matrix of the month view. Dates are at local midnight, so
-     * they compare with `isSameDay` without a time of day getting in the way.
-     ********************************************************/
     function buildMonthGrid (date: Date): Array<Array<Date>> {
         return buildMonthMatrix(date, options.firstDayOfWeek())
     }
 
-    /*********************************************************
-     * buildDayGrid
-     *
-     * @description
-     * The slots of one day, that is one column of the week timeline.
-     ********************************************************/
     function buildDayGrid (date: Date): Array<ICalendarTimeSlot> {
         const startHour = options.dayStartHour()
         const endHour = options.dayEndHour()
@@ -254,12 +227,6 @@ export function useCalendar (
         return slots
     }
 
-    /*********************************************************
-     * buildWeekGrid
-     *
-     * @description
-     * The seven columns of the week timeline, each one a day grid.
-     ********************************************************/
     function buildWeekGrid (date: Date): Array<Array<ICalendarTimeSlot>> {
         const firstDayOfWeek = options.firstDayOfWeek()
         const start = startOfWeekFixed(date, firstDayOfWeek)
@@ -270,13 +237,6 @@ export function useCalendar (
         return columns
     }
 
-    /*********************************************************
-     * buildAgenda
-     *
-     * @description
-     * Events grouped by day, in ascending order, over the visible range (one
-     * month).
-     ********************************************************/
     function buildAgenda (range?: { start: Date, end: Date }): Array<ICalendarAgendaEntry> {
         const effectiveRange = range ?? visibleDateRange.value
         const map = new Map<string, ICalendarAgendaEntry>()
@@ -296,13 +256,6 @@ export function useCalendar (
         )
     }
 
-    /*********************************************************
-     * eventsOnDay
-     *
-     * @description
-     * Events that intersect a given day, for the month grid and for the day
-     * and week views.
-     ********************************************************/
     function eventsOnDay (day: Date): Array<IEvent> {
         return expandedEvents.value.filter((event) => {
             const start = toDate(event.start)
@@ -315,13 +268,6 @@ export function useCalendar (
         })
     }
 
-    /*********************************************************
-     * positionEvent
-     *
-     * @description
-     * Vertical position of an event on the timeline, in pixels, at `pxPerMin`
-     * pixels per minute.
-     ********************************************************/
     function positionEvent (event: IEvent, dayStart: Date, pxPerMin: number): { top: number, height: number } | null {
         const start = toDate(event.start)
         if (!start) return null

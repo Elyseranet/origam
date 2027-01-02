@@ -33,13 +33,6 @@ function downsamplePeaks (channel: Float32Array, bins: number): Array<number> {
     return out
 }
 
-/*********************************************************
- * normalisePeaks
- *
- * @description
- * The loudest bucket becomes 1, so a quiet recording and a loud one render at
- * the same height.
- ********************************************************/
 function normalisePeaks (out: Array<number>): Array<number> {
     let maxPeak = 0
     for (const value of out) if (value > maxPeak) maxPeak = value
@@ -195,38 +188,16 @@ export function useWaveform (
         }
     }
 
-    /*********************************************************
-     * Source change
-     *
-     * @description
-     * Immediate, so the first paint already computes. Not debounced: the
-     * source is usually a stable URL, and `force-cache` bounds the cost of a
-     * wasted decode.
-     ********************************************************/
     watch(srcRef, () => { void compute() }, { immediate: true })
 
     return { peaks, isComputing, error, compute }
 }
 
-/*********************************************************
- * decodeWithFallback
- *
- * @description
- * Returns a promise for both signatures of `decodeAudioData`.
- ********************************************************/
 function decodeWithFallback (
     ctx: OfflineAudioContext,
     buffer: ArrayBuffer
 ): Promise<AudioBuffer> {
     return new Promise<AudioBuffer>((resolve, reject) => {
-        /*********************************************************
-         * Either form
-         *
-         * @description
-         * The modern call returns a promise, which is chained. When it returns
-         * nothing, the callbacks have already been used and settle the
-         * promise.
-         ********************************************************/
         const maybePromise = ctx.decodeAudioData(buffer, resolve, reject) as unknown as Promise<AudioBuffer> | undefined
         if (maybePromise && typeof maybePromise.then === 'function') {
             maybePromise.then(resolve, reject)

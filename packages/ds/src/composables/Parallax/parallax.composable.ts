@@ -174,12 +174,6 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         && (options.origin?.value ?? PARALLAX_ORIGIN.VIEWPORT) === PARALLAX_ORIGIN.VIEWPORT
         && !scrollAncestor.value
     )
-    /*********************************************************
-     * cssScrollDriven
-     *
-     * @description
-     * Needs `animation-timeline: scroll()`.
-     ********************************************************/
     const cssScrollDriven = computed(() =>
         cssEligible.value && supports('animation-timeline: scroll()')
     )
@@ -195,12 +189,6 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     let rafId: number | null = null
     let progressRafId: number | null = null
     let observer: IntersectionObserver | null = null
-    /*********************************************************
-     * layerLerp
-     *
-     * @description
-     * Current smoothed position of each layer, for the spring easing.
-     ********************************************************/
     const layerLerp = new WeakMap<HTMLElement, { tx: number, ty: number }>()
 
     /*********************************************************
@@ -278,12 +266,6 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
         if (p < 0) p = 0
         if (p > 1) p = 1
 
-        /*********************************************************
-         * Threshold
-         *
-         * @description
-         * The progress stays at 0 until that share of the host is visible.
-         ********************************************************/
         const t = options.threshold.value
         if (t > 0 && p < t) {
             p = 0
@@ -325,12 +307,6 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
             : progress.value
 
         for (const layer of layers.value) {
-            /*********************************************************
-             * Disabled or reduced motion
-             *
-             * @description
-             * Only the static offset remains.
-             ********************************************************/
             if (options.disabled.value || reducedMotion.value) {
                 layer.target.style.transform = `translate3d(${layer.offsetX}px, ${layer.offsetY}px, 0)`
                 continue
@@ -536,13 +512,6 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
 
         scrollAncestor.value = hasScrollContainerAncestor(host)
 
-        /*********************************************************
-         * Intersection observer
-         *
-         * @description
-         * Emits enter and leave, and runs the frame loop only while the host
-         * is visible.
-         ********************************************************/
         observer = new IntersectionObserver((entries) => {
             for (const entry of entries) {
                 if (entry.isIntersecting && !isInViewport) {
@@ -602,13 +571,6 @@ export function useParallaxRuntime (options: IUseParallaxRuntimeOptions) {
     watch([mouseEnabled, () => layers.value.length], syncMouse)
     watch(reducedMotion, syncScroll)
 
-    /*********************************************************
-     * Switching path
-     *
-     * @description
-     * When the CSS path becomes available or not at runtime, the custom
-     * properties are published again and the frame loop stops.
-     ********************************************************/
     watch(cssScrollDriven, () => {
         if (cssScrollDriven.value) {
             if (rafId != null) {

@@ -166,13 +166,6 @@ export function useElevation (
 
         classes.push(`${name}${ELEVATED_CLASS_SUFFIX}`)
 
-        /*********************************************************
-         * Rung with a utility class
-         *
-         * @description
-         * `2xl`, `3xl` and the Material numbers have none and take the inline
-         * path below.
-         ********************************************************/
         if (isUtilityRung(elevation)) {
             classes.push(`${SHADOW_UTILITY_CLASS_PREFIX}${elevation}`)
         } else if (!isOrigamRung(elevation) && !(typeof elevation === 'string' && isCustomBoxShadow(elevation))) {
@@ -205,13 +198,6 @@ export function useElevation (
 
         if (elevation == null || flat.value) return styles
 
-        /*********************************************************
-         * Origam rung
-         *
-         * @description
-         * `elevation="md"` reads `--origam-shadow---md` directly, without the
-         * Material mapping.
-         ********************************************************/
         if (isOrigamRung(elevation)) {
             styles.push(`box-shadow: ${shadowVar(elevation as string)}`)
             return styles

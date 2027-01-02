@@ -64,12 +64,6 @@ function pickEffective<T> (
 
 const noopRef = computed(() => false)
 
-/*********************************************************
- * resolveBgRole
- *
- * @description
- * Same order as `pickEffective`: hover wins over active.
- ********************************************************/
 function resolveBgRole (isHover: boolean, isActive: boolean, hoverHasOwnBg: boolean, activeHasOwnBg: boolean): TBgFgRole {
     if (isHover && !hoverHasOwnBg) return 'hover'
     if (isActive && !activeHasOwnBg) return 'active'
@@ -143,12 +137,6 @@ export function useStateEffect (
         return status ? (statusToIntent[status] ?? (status as TColor)) : undefined
     })
 
-    /*********************************************************
-     * Effective values
-     *
-     * @description
-     * One computed per axis, swapped on state.
-     ********************************************************/
     const baseColor   = pickEffective<TColor>(() => props.color, isHover, isActive, hoverState, activeState, 'color')
     const baseBgColor = pickEffective<TColor>(() => props.bgColor, isHover, isActive, hoverState, activeState, 'bgColor')
     /*********************************************************
@@ -448,13 +436,6 @@ export function useStateEffect (
         }) as IMarginProps,
     )
 
-    /*********************************************************
-     * gapStyles
-     *
-     * @description
-     * There is no `useGap` composable: the gap is emitted inline, without a
-     * class.
-     ********************************************************/
     const gapStyles = computed<string[]>(() => {
         const v = gap.value
         if (v == null || v === false) return []

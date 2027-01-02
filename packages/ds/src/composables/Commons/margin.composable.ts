@@ -138,12 +138,6 @@ export function useMargin (props: IMarginProps, name = getCurrentInstanceName())
             if (resolved) styles.push(`margin-${side}: ${resolved}`)
         })
 
-        /*********************************************************
-         * Rung 4: physical sides
-         *
-         * @description
-         * Pushed last: the most specific value wins.
-         ********************************************************/
         MARGIN_POSITION_MAP.forEach(({side, prop}) => {
             const resolved = resolveSpacingValue(props[prop])
 
