@@ -16,6 +16,14 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.55.1] - 2027-01-02
+
+### Fixed
+
+- Types : un projet TypeScript sans `vue-router`, en `skipLibCheck: false`, n'a plus d'erreur venant d'Origam (#2121).
+- `OrigamBottomNav` : un thème peut de nouveau régler la largeur des boutons avec texte (#367).
+- Documentation dans l'éditeur : les valeurs des enums, des types et des constantes ont une description (#1687).
+
 ## [2.55.0] - 2027-01-01
 
 ### ⚠️ BREAKING — les icônes par défaut sont des SVG intégrés
