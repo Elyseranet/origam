@@ -13,7 +13,7 @@ import type { IUseInlineEditOptions, TInlineEditValidator } from '../../interfac
 
 import { collectRuleErrors } from '../../utils/Commons/validation.util'
 
-const toDraft = (value: unknown): string => {
+const toDraft = (value: string | number | null | undefined): string => {
     if (value === null || value === undefined) return ''
     return String(value)
 }

@@ -354,9 +354,10 @@ function enforceContrast (el: HTMLElement, enabled: boolean, batch?: IContrastBa
     const ratio = wcagRatio(fg, bg)
     if (ratio >= config.threshold) return
 
+    const blackOrWhite = wcagRatio(WHITE, bg) >= wcagRatio(BLACK, bg) ? '#fff' : '#000'
     const better = el.classList.contains(ACCENT_FILL_CLASS)
         ? 'var(--origam-color__action--accent---fg)'
-        : wcagRatio(WHITE, bg) >= wcagRatio(BLACK, bg) ? '#fff' : '#000'
+        : blackOrWhite
     write(() => {
         el.style.setProperty('color', better, 'important')
         el.dataset.origamContrastFixed = 'true'
