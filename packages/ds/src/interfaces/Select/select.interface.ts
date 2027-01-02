@@ -20,7 +20,7 @@ import type { IElevationProps } from '../Commons/elevation.interface'
 import type {
     IFieldProps,
     IFieldSlots
-} from '../Field/field.interface'
+} from '../Commons/field.interface'
 import type { IFiltersProps } from '../Commons/filters.interface'
 import type { IFocusEmits } from '../Commons/focus.interface'
 import type {
@@ -32,7 +32,7 @@ import type { IItemProps } from '../Commons/item.interface'
 import type { ILazyProps } from '../Commons/lazy.interface'
 import type { IListProps } from '../List/list.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
-import type { IMenuProps } from '../Menu/menu.interface'
+import type { IMenuProps } from '../Commons/menu.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { ITextFieldProps } from '../TextField/text-field.interface'

@@ -9,7 +9,7 @@ import type {
     TEmptyStatePreset,
     TEmptyStateSize,
     TEmptyStateTitleTag
-} from '../../types/EmptyState/empty-state.type'
+} from '../../types/Commons/empty-state.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 import type { TIntent } from '../../types/Commons/intent.type'
 

@@ -1,5 +1,5 @@
 import type { ICommonsComponentEmits, ICommonsComponentProps } from '../Commons/commons.interface'
-import type { IFormProps } from '../Form/form.interface'
+import type { IFormProps } from '../Commons/form.interface'
 
 /*********************************************************
  * IAddMoreProps

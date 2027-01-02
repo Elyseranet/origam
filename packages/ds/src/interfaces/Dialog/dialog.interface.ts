@@ -4,7 +4,7 @@ import type {
     ICommonsComponentEmits,
     ICommonsComponentProps
 } from '../Commons/commons.interface'
-import type { IOverlayProps } from '../Overlay/overlay.interface'
+import type { IOverlayProps } from '../Commons/overlay.interface'
 import type { IStatusProps } from '../Commons/status.interface'
 import type { TSize } from '../../types/Commons/size.type'
 

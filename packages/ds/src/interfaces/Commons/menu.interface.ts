@@ -1,5 +1,5 @@
-import type { TMenuListItemProps, TMenuListProps, TMenuOverlayProps } from '../../types/Menu/menu.type'
-import type { ICommonsComponentEmits } from '../Commons/commons.interface'
+import type { TMenuListItemProps, TMenuListProps, TMenuOverlayProps } from '../../types/Commons/menu.type'
+import type { ICommonsComponentEmits } from './commons.interface'
 import type { IListItemProps } from '../List/list-item.interface'
 
 /*********************************************************

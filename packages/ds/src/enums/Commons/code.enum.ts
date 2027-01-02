@@ -55,4 +55,4 @@ export enum CODE_LANG {
  * apart. `CODE_THEME.AUTO`, `` `${CODE_THEME}` `` and `import { CODE_THEME }
  * from 'origam/enums'` all keep working unchanged.
  ********************************************************/
-export { COLOR_MODE as CODE_THEME } from '../Commons/theme.enum'
+export { COLOR_MODE as CODE_THEME } from './theme.enum'

@@ -6,7 +6,7 @@ import { createLocale } from './composables/Commons/locale.composable'
 import { installThemePropsResolver, resolveVariantPresetRegistry, themedPropKeysUnion } from './composables/Commons/theme-props-resolver.composable'
 import { createIconsCore } from './composables/Icon/icon.composable'
 
-import { ORIGAM_CODE_KEY } from './consts/Code/code.const'
+import { ORIGAM_CODE_KEY } from './consts/Commons/code.const'
 import { IN_BROWSER } from './consts/Commons/commons.const'
 import { ORIGAM_DATE_ADAPTER_KEY, ORIGAM_DATE_OPTIONS_KEY } from './consts/Commons/date.const'
 import { ORIGAM_DEFAULTS_KEY } from './consts/Commons/defaults.const'

@@ -5,9 +5,9 @@ import {
     type Ref
 } from 'vue'
 
-import { CLIPBOARD_DEFAULT_FEEDBACK_DURATION_MS as DEFAULT_FEEDBACK_DURATION_MS } from '../../consts/Clipboard/clipboard.const'
+import { CLIPBOARD_DEFAULT_FEEDBACK_DURATION_MS as DEFAULT_FEEDBACK_DURATION_MS } from '../../consts/Commons/clipboard.const'
 
-import type { IUseClipboardOptions } from '../../interfaces/Clipboard/clipboard.interface'
+import type { IUseClipboardOptions } from '../../interfaces/Commons/clipboard.interface'
 
 /*********************************************************
  * writeToClipboard

@@ -1,5 +1,5 @@
 import type { ICommonsComponentProps } from '../Commons/commons.interface'
-import type { IMenuProps } from '../Menu/menu.interface'
+import type { IMenuProps } from '../Commons/menu.interface'
 
 export interface IContextualMenuProps extends ICommonsComponentProps, IMenuProps {
 

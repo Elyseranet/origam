@@ -2,20 +2,20 @@ import type { TColor } from '../../types/Commons/color.type'
 import type {
     IBgColorProps,
     IColorProps
-} from '../Commons/color.interface'
-import type { IBorderProps } from '../Commons/border.interface'
+} from './color.interface'
+import type { IBorderProps } from './border.interface'
 import type {
     ICommonsComponentProps,
     ITagProps
-} from '../Commons/commons.interface'
-import type { IDimensionProps } from '../Commons/dimension.interface'
-import type { IElevationProps } from '../Commons/elevation.interface'
-import type { IMarginProps } from '../Commons/margin.interface'
-import type { IPaddingProps } from '../Commons/padding.interface'
-import type { IRoundedProps } from '../Commons/rounded.interface'
-import type { ITypographyProps } from '../Commons/typography.interface'
+} from './commons.interface'
+import type { IDimensionProps } from './dimension.interface'
+import type { IElevationProps } from './elevation.interface'
+import type { IMarginProps } from './margin.interface'
+import type { IPaddingProps } from './padding.interface'
+import type { IRoundedProps } from './rounded.interface'
+import type { ITypographyProps } from './typography.interface'
 
-import type { TCodeLangOpen, TShikiHighlighterLoader } from '../../types/Code/code.type'
+import type { TCodeLangOpen, TShikiHighlighterLoader } from '../../types/Commons/code.type'
 
 /**
  * Props for `<OrigamCode>` — a shiki-powered code block with line numbers,

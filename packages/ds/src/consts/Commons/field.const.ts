@@ -1,4 +1,4 @@
-import type { IFieldProps } from '../../interfaces/Field/field.interface'
+import type { IFieldProps } from '../../interfaces/Commons/field.interface'
 
 import type { TVariantInput } from '../../types/Commons/variant.type'
 import type { TVariantPresets } from '../../types/Commons/variant-preset.type'

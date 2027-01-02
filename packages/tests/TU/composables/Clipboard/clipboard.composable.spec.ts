@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { effectScope, nextTick } from 'vue'
 
-import { useClipboard } from '@origam/composables/Clipboard/clipboard.composable'
+import { useClipboard } from '@origam/composables/Commons/clipboard.composable'
 
 const originalClipboard = navigator.clipboard
 const originalExecCommand = document.execCommand

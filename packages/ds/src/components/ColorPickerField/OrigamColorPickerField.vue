@@ -150,13 +150,13 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 
 	import { COLOR_NULL } from '../../consts/ColorPicker/color-picker.const'
-	import { ORIGAM_FORM_KEY } from '../../consts/Form/form.const'
-	import { MENU_WRAPPER_ARIA_RESET } from '../../consts/Menu/menu.const'
+	import { ORIGAM_FORM_KEY } from '../../consts/Commons/form.const'
+	import { MENU_WRAPPER_ARIA_RESET } from '../../consts/Commons/menu.const'
 
 	import { BLOCK } from '../../enums/Commons/anchor.enum'
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
-	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
+	import { TEXT_FIELD_TYPE } from '../../enums/Commons/text-field.enum'
 
 	import type { IColorPickerFieldEmits, IColorPickerFieldProps, IColorPickerFieldSlots } from '../../interfaces/ColorPickerField/color-picker-field.interface'
 

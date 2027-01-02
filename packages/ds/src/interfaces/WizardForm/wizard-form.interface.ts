@@ -1,6 +1,6 @@
 import type { ICommonsComponentProps } from '../Commons/commons.interface'
 import type { ILoaderProps } from '../Commons/loader.interface'
-import type { IFormProps } from '../Form/form.interface'
+import type { IFormProps } from '../Commons/form.interface'
 import type { IStepperProps } from '../Stepper/stepper.interface'
 import type { TWizardFormValues } from '../../types/WizardForm/wizard-form.type'
 

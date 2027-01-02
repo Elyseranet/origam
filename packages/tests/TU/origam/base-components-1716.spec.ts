@@ -30,11 +30,20 @@ const importers = (fam: string) => new Set(vueFiles.filter(f => {
     return re.test(readFileSync(f, 'utf8'))
 }).map(f => family(f, 'components')))
 
+const componentFamilies = new Set(vueFiles.map(f => family(f, 'components')))
+// #1709 — a family's shared declarations live in `Commons/` (`Commons/field.interface.ts`): the file name still says whose they are.
+const declarationFamily = (file: string) => {
+    const folder = family(file, file.includes(`${path.sep}interfaces${path.sep}`) ? 'interfaces' : 'types')
+    if (folder !== 'Commons') return folder
+    const named = path.basename(file).split('.')[0].replace(/(?:^|-)(\w)/g, (_, c: string) => c.toUpperCase())
+    return componentFamilies.has(named) ? named : 'Commons'
+}
+
 const reusers = (fam: string) => new Set(typeFiles.filter(f => {
-    const own = family(f, f.includes(`${path.sep}interfaces${path.sep}`) ? 'interfaces' : 'types')
+    const own = declarationFamily(f)
     if (own === fam || own === 'Commons') return false
     return new RegExp(`\\bI${fam}Props\\b`).test(readFileSync(f, 'utf8'))
-}).map(f => family(f, f.includes(`${path.sep}interfaces${path.sep}`) ? 'interfaces' : 'types')))
+}).map(declarationFamily))
 
 const BRICKS = Object.entries(BASE_COMPONENTS).flatMap(([module, names]) => names.map(name => ({ module, name })))
 

@@ -136,7 +136,7 @@
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import { ORIGAM_MENU_KEY } from '../../consts/Menu/menu.const'
+	import { ORIGAM_MENU_KEY } from '../../consts/Commons/menu.const'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'

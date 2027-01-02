@@ -33,7 +33,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { IValidationProps } from '@origam/interfaces'
 
-import { ORIGAM_FORM_KEY } from '@origam/consts/Form/form.const'
+import { ORIGAM_FORM_KEY } from '@origam/consts/Commons/form.const'
 import { useValidation } from '@origam/composables/Commons/validation.composable'
 
 /*

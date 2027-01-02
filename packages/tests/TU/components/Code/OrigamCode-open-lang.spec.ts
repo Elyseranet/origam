@@ -10,7 +10,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import OrigamCode from '@origam/components/Code/OrigamCode.vue'
 import { createOrigam } from '@origam/origam'
 import { resetCodeHighlighterForTesting } from '@origam/composables/Code/code.composable'
-import { SUPPORTED_LANGS } from '@origam/consts/Code/code.const'
+import { SUPPORTED_LANGS } from '@origam/consts/Commons/code.const'
 
 Object.defineProperty(window, 'matchMedia', {
     writable: true,

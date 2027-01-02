@@ -1,4 +1,4 @@
-import type { IOverlayProps } from '../../interfaces/Overlay/overlay.interface'
+import type { IOverlayProps } from '../../interfaces/Commons/overlay.interface'
 import OrigamTooltip from '../../components/Tooltip/OrigamTooltip.vue'
 
 /*********************************************************

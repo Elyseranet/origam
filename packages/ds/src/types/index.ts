@@ -45,6 +45,7 @@ export * from './ClientOnly/client-only.type'
 
 export * from './Clipboard/clipboard.type'
 
+export * from './Commons/code.type'
 export * from './Code/code.type'
 export * from './Code/code-group.type'
 
@@ -147,6 +148,7 @@ export * from './Drawer/drawer.type'
 
 export * from './DefaultsProvider/defaults-provider.type'
 
+export * from './Commons/empty-state.type'
 export * from './EmptyState/empty-state.type'
 
 export * from './ExpansionPanel/expansion-panel.type'
@@ -210,6 +212,7 @@ export * from './Loader/loader.type'
 
 export * from './Main/main.type'
 
+export * from './Commons/menu.type'
 export * from './Menu/menu.type'
 
 export * from './Messages/messages.type'
@@ -277,6 +280,7 @@ export * from './TextareaField/textarea-field.type'
 
 export * from './TextareaField/textarea-field-rich-toolbar.type'
 
+export * from './Commons/text-field.type'
 export * from './TextField/text-field.type'
 
 export * from './TextMask/text-mask.type'

@@ -3,7 +3,7 @@ import { BLOCKQUOTE_VARIANT_PRESETS } from '../Blockquote/blockquote.const'
 import { BTN_GROUP_VARIANT_PRESETS } from '../Btn/btn-group.const'
 import { BTN_VARIANT_PRESETS } from '../Btn/btn.const'
 import { CHIP_VARIANT_PRESETS } from '../Chip/chip.const'
-import { FIELD_VARIANT_PRESETS } from '../Field/field.const'
+import { FIELD_VARIANT_PRESETS } from './field.const'
 import { KBD_VARIANT_PRESETS } from '../Kbd/kbd.const'
 
 /*********************************************************

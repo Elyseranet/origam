@@ -315,7 +315,7 @@
 	import { NUMBER_FIELD_MINUS_ICON, NUMBER_FIELD_PLUS_ICON } from '../../consts/NumberField/number-field.const'
 
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
-	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
+	import { TEXT_FIELD_TYPE } from '../../enums/Commons/text-field.enum'
 
 	import type { INumberFieldProps, INumberFieldSlots, INumberFieldEmits } from '../../interfaces/NumberField/number-field.interface'
 

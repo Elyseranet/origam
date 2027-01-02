@@ -361,7 +361,7 @@
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
-	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
+	import { TEXT_FIELD_TYPE } from '../../enums/Commons/text-field.enum'
 	import type { IPasswordFieldProps, IPasswordFieldSlots, IPasswordFieldEmits } from '../../interfaces/PasswordField/password-field.interface'
 	import type { IPasswordRequirement } from '../../interfaces/PasswordField/password-requirement.interface'
 

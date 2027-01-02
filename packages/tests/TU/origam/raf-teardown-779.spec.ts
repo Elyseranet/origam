@@ -51,7 +51,7 @@ import Ripple from '@origam/directives/Ripple/ripple.directive'
 import type { IRippleHtmlElement } from '@origam/interfaces/Commons/ripple.interface'
 
 import { useBackButton } from '@origam/composables/Commons/backButton.composable'
-import { useScrolling } from '@origam/composables/Commons/scrolling.composable'
+import { useScrolling } from '@origam/composables/Select/scrolling.composable'
 
 import {
     flushFramesFrom,

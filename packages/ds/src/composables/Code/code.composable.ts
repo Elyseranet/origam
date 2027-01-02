@@ -1,10 +1,10 @@
 import { inject } from 'vue'
 
-import type { IUseCodeReturn } from '../../interfaces/Code/code.interface'
-import type { TCodeLangOpen, TShikiHighlighter, TShikiHighlighterLoader, TShikiModule } from '../../types/Code/code.type'
+import type { IUseCodeReturn } from '../../interfaces/Commons/code.interface'
+import type { TCodeLangOpen, TShikiHighlighter, TShikiHighlighterLoader, TShikiModule } from '../../types/Commons/code.type'
 
-import { CODE_CACHE_MAX_ENTRIES, CODE_DARK_THEME as DARK_THEME, CODE_LIGHT_THEME as LIGHT_THEME, ORIGAM_CODE_KEY, SUPPORTED_LANGS } from '../../consts/Code/code.const'
-import { CODE_LANG } from '../../enums/Code/code.enum'
+import { CODE_CACHE_MAX_ENTRIES, CODE_DARK_THEME as DARK_THEME, CODE_LIGHT_THEME as LIGHT_THEME, ORIGAM_CODE_KEY, SUPPORTED_LANGS } from '../../consts/Commons/code.const'
+import { CODE_LANG } from '../../enums/Commons/code.enum'
 
 /*********************************************************
  * Shared shiki highlighter

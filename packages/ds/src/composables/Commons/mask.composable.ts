@@ -2,7 +2,7 @@ import { computed, isRef, MaybeRef, ref, unref, watch } from 'vue'
 
 import type { IMaskOptions, IResolvedMaskConfig, IUseMaskReturn } from '../../interfaces/Commons/mask.interface'
 
-import type { TMask } from '../../types/TextField/text-field.type'
+import type { TMask } from '../../types/Commons/text-field.type'
 
 import { applyMask } from '../../utils/Commons/apply-mask.util'
 import { resolveMaskConfig } from '../../utils/Commons/resolve-mask-config.util'

@@ -1,6 +1,6 @@
-import { PATTERN_VALIDATOR } from '../../enums/TextField/text-field.enum'
+import { PATTERN_VALIDATOR } from '../../enums/Commons/text-field.enum'
 
-import type { TPatternValidator, TPatternValidatorName } from '../../types/TextField/text-field.type'
+import type { TPatternValidator, TPatternValidatorName } from '../../types/Commons/text-field.type'
 
 /**
  * Standard Luhn checksum used to validate credit-card,

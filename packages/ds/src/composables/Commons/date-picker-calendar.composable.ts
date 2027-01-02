@@ -1,7 +1,7 @@
 import { computed } from "vue"
 import { useDate } from './date.composable'
 import { useVModel } from './vModel.composable'
-import type { ICalendarProps, IDay } from '../../interfaces/DatePicker/date-picker-calendar.interface'
+import type { ICalendarProps, IDay } from '../../interfaces/Commons/date-picker-calendar.interface'
 import { DateAdapter } from '../../classes/Commons/date-adapter.class'
 import { wrapInArray } from '../../utils/Commons/commons.util'
 import { getWeek } from '../../utils/Commons/date.util'

@@ -342,15 +342,15 @@
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { usePassedProps } from '../../composables/Commons/passedProps.composable'
 	import { filterPropsOf, pickPassed, useProps } from '../../composables/Commons/props.composable'
-	import { useScrolling } from '../../composables/Commons/scrolling.composable'
+	import { useScrolling } from '../../composables/Select/scrolling.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 	import { useTeleportTypography } from '../../composables/Commons/teleport-typography.composable'
 	import { useTextColor } from '../../composables/Commons/textColor.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { IN_BROWSER } from '../../consts/Commons/commons.const'
-	import { ORIGAM_FORM_KEY } from '../../consts/Form/form.const'
-	import { MENU_WRAPPER_ARIA_RESET } from '../../consts/Menu/menu.const'
+	import { ORIGAM_FORM_KEY } from '../../consts/Commons/form.const'
+	import { MENU_WRAPPER_ARIA_RESET } from '../../consts/Commons/menu.const'
 	import { SELECT_CHEVRON_DOWN_ICON } from '../../consts/Select/select.const'
 
 	import { BLOCK } from '../../enums/Commons/anchor.enum'
@@ -361,7 +361,7 @@
 	import { LIST_ITEM_TYPE } from '../../enums/List/list-item.enum'
 	import { SELECT_STRATEGY } from '../../enums/Commons/nested.enum'
 	import { SIZES } from '../../enums/Commons/size.enum'
-	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
+	import { TEXT_FIELD_TYPE } from '../../enums/Commons/text-field.enum'
 
 	import type { IInternalListItem, IInternalListItemChildren } from '../../interfaces/List/list-children.interface'
 	import type { IItemProps } from '../../interfaces/Commons/item.interface'

@@ -10,7 +10,7 @@ import type { IElevationProps } from '../Commons/elevation.interface'
 import type { IFocusEmits } from '../Commons/focus.interface'
 import type {
     IFieldSlots
-} from '../Field/field.interface'
+} from '../Commons/field.interface'
 import type {
     IInputEmits,
     IInputSlots

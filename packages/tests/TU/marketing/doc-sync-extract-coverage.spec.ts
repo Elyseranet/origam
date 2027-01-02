@@ -361,7 +361,7 @@ describe('aliased re-exports — the same symbol documented twice', () => {
     it.fails('no declaration is documented under two slugs', () => {
         // `COLOR_MODE` is catalogued as both `color-mode`
         // (packages/ds/src/enums/Commons/theme.enum.ts) and `code-theme`
-        // (packages/ds/src/enums/Code/code.enum.ts); `INLINE` as both `inline`
+        // (packages/ds/src/enums/Commons/code.enum.ts); `INLINE` as both `inline`
         // and `cover-position`. Two rows, one enum, two source_file values.
         const duplicated = aliases.filter(a => {
             const slugs = fixtureSlugs(a.kind)

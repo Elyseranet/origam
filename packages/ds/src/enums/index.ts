@@ -2,7 +2,7 @@ export * from './Commons/mdi.enum'
 
 export * from './Img/img.enum'
 
-export * from './Audio/audio.enum'
+export * from './Commons/audio.enum'
 
 export * from './Chart/chart.enum'
 export * from './Chart/chart-cartesian.enum'
@@ -17,7 +17,7 @@ export * from './Chart/chart-map.enum'
 export * from './Chart/chart-sparkline.enum'
 export * from './Chart/chart-sunburst.enum'
 
-export * from './Code/code.enum'
+export * from './Commons/code.enum'
 
 export * from './ColorPicker/color-picker.enum'
 
@@ -86,7 +86,7 @@ export * from './Card/card.enum'
 
 export * from './InfiniteScroll/infinite-scroll.enum'
 
-export * from './TextField/text-field.enum'
+export * from './Commons/text-field.enum'
 
 export * from './TextareaField/textarea-field.enum'
 export * from './TextareaField/textarea-field-rich-toolbar.enum'
@@ -103,7 +103,7 @@ export * from './SliderField/slider-field.enum'
 export * from './Tabs/tab.enum'
 
 
-export * from './EmptyState/empty-state.enum'
+export * from './Commons/empty-state.enum'
 
 export * from './InlineEdit/inline-edit.enum'
 

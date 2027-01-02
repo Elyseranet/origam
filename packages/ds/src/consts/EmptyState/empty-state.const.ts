@@ -1,6 +1,6 @@
-import { EMPTY_STATE_PRESET } from '../../enums/EmptyState/empty-state.enum'
+import { EMPTY_STATE_PRESET } from '../../enums/Commons/empty-state.enum'
 import type { IEmptyStatePresetConfig } from '../../interfaces/EmptyState/empty-state.interface'
-import type { TEmptyStateAlign, TEmptyStatePreset, TEmptyStateSize } from '../../types/EmptyState/empty-state.type'
+import type { TEmptyStateAlign, TEmptyStatePreset, TEmptyStateSize } from '../../types/Commons/empty-state.type'
 
 /**
  * Closed list of valid `preset` values for `<OrigamEmptyState>`.

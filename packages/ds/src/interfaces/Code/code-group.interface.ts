@@ -11,7 +11,7 @@ import type { IElevationProps } from '../Commons/elevation.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 
-import type { TCodeLangOpen } from '../../types/Code/code.type'
+import type { TCodeLangOpen } from '../../types/Commons/code.type'
 
 /*********************************************************
  * ICodeGroupItem

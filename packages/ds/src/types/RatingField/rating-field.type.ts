@@ -1,4 +1,4 @@
-import type { ILabelProps } from '../../interfaces/Label/label.interface'
+import type { ILabelProps } from '../../interfaces/Commons/label.interface'
 import OrigamRatingField from '../../components/RatingField/OrigamRatingField.vue'
 
 /*********************************************************

@@ -1,16 +1,16 @@
-import type { IActivatorProps } from '../Commons/activator.interface'
-import type { IAttachProps } from '../Commons/attach.interface'
-import type { IClickOutsideEmits } from '../Commons/clickOutside.interface'
+import type { IActivatorProps } from './activator.interface'
+import type { IAttachProps } from './attach.interface'
+import type { IClickOutsideEmits } from './clickOutside.interface'
 import type {
     ICommonsComponentEmits,
     ICommonsComponentProps
-} from '../Commons/commons.interface'
-import type { IDimensionProps } from '../Commons/dimension.interface'
-import type { ILazyProps } from '../Commons/lazy.interface'
-import type { ILocationStrategyProps } from '../Commons/location.interface'
+} from './commons.interface'
+import type { IDimensionProps } from './dimension.interface'
+import type { ILazyProps } from './lazy.interface'
+import type { ILocationStrategyProps } from './location.interface'
 import type { IScrimProps } from './overlay-scrim.interface'
-import type { IScrollStrategyProps } from '../Commons/scroll.interface'
-import type { ITransitionComponentProps } from '../Commons/transition-component.interface'
+import type { IScrollStrategyProps } from './scroll.interface'
+import type { ITransitionComponentProps } from './transition-component.interface'
 
 /*********************************************************
  * IOverlayProps

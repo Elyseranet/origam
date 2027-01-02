@@ -70,7 +70,7 @@
 	import OrigamTabs from '../Tabs/OrigamTabs.vue'
 
 	import { useBorder } from '../../composables/Commons/border.composable'
-	import { useClipboard } from '../../composables/Clipboard/clipboard.composable'
+	import { useClipboard } from '../../composables/Commons/clipboard.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
@@ -78,7 +78,7 @@
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import { CODE_DEFAULTS } from '../../consts/Code/code.const'
+	import { CODE_DEFAULTS } from '../../consts/Commons/code.const'
 	
 	import type {
 		ICodeGroupEmits,

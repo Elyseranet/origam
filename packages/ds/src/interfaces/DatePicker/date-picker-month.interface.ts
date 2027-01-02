@@ -1,7 +1,7 @@
 import type {
     ICalendarProps,
     IDay
-} from './date-picker-calendar.interface'
+} from '../Commons/date-picker-calendar.interface'
 import type { IColorProps } from '../Commons/color.interface'
 import type { ICommonsComponentProps } from '../Commons/commons.interface'
 

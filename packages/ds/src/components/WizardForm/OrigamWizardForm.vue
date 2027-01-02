@@ -83,7 +83,7 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import type { ISubmitEventPromise } from '../../interfaces/Form/form.interface'
+	import type { ISubmitEventPromise } from '../../interfaces/Commons/form.interface'
 	import type { IWizardFormEmits, IWizardFormProps, IWizardFormSlots } from '../../interfaces/WizardForm/wizard-form.interface'
 	import type { TOrigamForm } from '../../types/Form/form.type'
 	import type { TWizardFormValues } from '../../types/WizardForm/wizard-form.type'

@@ -4,12 +4,12 @@ import type {
 import type { IFocusEmits } from '../Commons/focus.interface'
 import type {
     IFieldSlots
-} from '../Field/field.interface'
+} from '../Commons/field.interface'
 import type {
     IInputEmits,
     IInputSlots
 } from '../Input/input.interface'
-import type { IMenuProps } from '../Menu/menu.interface'
+import type { IMenuProps } from '../Commons/menu.interface'
 import type { IPasswordRequirement } from './password-requirement.interface'
 
 import type { TIcon } from '../../types/Icon/icon.type'

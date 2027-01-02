@@ -1,7 +1,7 @@
 import { useToggleScope } from './toggleScope.composable'
 import { useVModel } from './vModel.composable'
 
-import { ORIGAM_FORM_KEY } from '../../consts/Form/form.const'
+import { ORIGAM_FORM_KEY } from '../../consts/Commons/form.const'
 
 import type { IValidationProps } from '../../interfaces/Commons/validation.interface'
 

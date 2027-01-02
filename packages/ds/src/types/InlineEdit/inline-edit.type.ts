@@ -1,6 +1,6 @@
 import OrigamInlineEdit from '../../components/InlineEdit/OrigamInlineEdit.vue'
 
-import type { TTextFieldType } from '../TextField/text-field.type'
+import type { TTextFieldType } from '../Commons/text-field.type'
 
 /*********************************************************
  * TOrigamInlineEdit

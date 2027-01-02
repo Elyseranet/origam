@@ -1,4 +1,4 @@
-import { INLINE } from '../Commons/anchor.enum'
+import { INLINE } from './anchor.enum'
 
 /**
  * Layout of `<OrigamAudio>`.

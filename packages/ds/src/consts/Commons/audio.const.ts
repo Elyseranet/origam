@@ -1,4 +1,4 @@
-import { AUDIO_LAYOUT, COVER_POSITION } from '../../enums/Audio/audio.enum'
+import { AUDIO_LAYOUT, COVER_POSITION } from '../../enums/Commons/audio.enum'
 import { POSITION } from '../../enums/Commons/position.enum'
 
 /*********************************************************
