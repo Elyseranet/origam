@@ -1,0 +1,382 @@
+{
+    "todo": {
+        "app": [
+            "default"
+        ],
+        "app-bar": [
+            "append",
+            "content",
+            "default",
+            "prepend",
+            "title"
+        ],
+        "audio": [
+            "error",
+            "loading"
+        ],
+        "bracket": [
+            "competitor",
+            "match",
+            "round-title"
+        ],
+        "bracket-match": [
+            "competitor"
+        ],
+        "calendar": [
+            "dayHeader",
+            "empty"
+        ],
+        "card": [
+            "footer",
+            "loader",
+            "wrapper"
+        ],
+        "card-header": [
+            "append",
+            "wrapper"
+        ],
+        "carousel": [
+            "arrows",
+            "default",
+            "next",
+            "play-pause",
+            "prev"
+        ],
+        "carousel-item": [
+            "error",
+            "placeholder"
+        ],
+        "chip": [
+            "append"
+        ],
+        "chip-group": [
+            "default"
+        ],
+        "clipboard": [
+            "default"
+        ],
+        "color-picker": [
+            "actions",
+            "header",
+            "title"
+        ],
+        "command-palette": [
+            "item",
+            "loading"
+        ],
+        "data-list": [
+            "item.text",
+            "item.text.append",
+            "item.text.prepend"
+        ],
+        "data-table": [
+            "data-table-group",
+            "data-table-select",
+            "expanded-row",
+            "group-header",
+            "header",
+            "header.loader",
+            "header.mobile",
+            "item",
+            "loading",
+            "no-data"
+        ],
+        "data-table-headers": [
+            "loader"
+        ],
+        "data-table-rows": [
+            "data-table-group"
+        ],
+        "date-picker": [
+            "actions",
+            "default",
+            "header",
+            "title"
+        ],
+        "date-picker-month": [
+            "days"
+        ],
+        "dialog": [
+            "asset",
+            "loader"
+        ],
+        "expansion-panel": [
+            "append",
+            "header",
+            "loader",
+            "wrapper"
+        ],
+        "expansion-panels": [
+            "append",
+            "content",
+            "header",
+            "prepend",
+            "title",
+            "wrapper"
+        ],
+        "form": [
+            "actions"
+        ],
+        "img": [
+            "error"
+        ],
+        "list": [
+            "divider",
+            "subheader"
+        ],
+        "timeline": [
+            "default"
+        ],
+        "toolbar": [
+            "default"
+        ],
+        "video": [
+            "controls",
+            "error",
+            "loading",
+            "poster"
+        ],
+        "virtual-scroll": [
+            "item",
+            "item.renderless"
+        ]
+    },
+    "kept": {
+        "breadcrumb-divider": [
+            "default"
+        ],
+        "breadcrumb-item": [
+            "default"
+        ],
+        "btn-group": [
+            "default",
+            "item"
+        ],
+        "btn-toggle": [
+            "default",
+            "item"
+        ],
+        "card-text": [
+            "default"
+        ],
+        "carousel-item": [
+            "content",
+            "default"
+        ],
+        "chart-box-plot": [
+            "legend-item",
+            "tooltip"
+        ],
+        "chart-bullet": [
+            "legend-item",
+            "tooltip"
+        ],
+        "chart-candlestick": [
+            "legend-item"
+        ],
+        "chart-cartesian": [
+            "legend-item"
+        ],
+        "chart-heatmap": [
+            "tooltip"
+        ],
+        "chart-honeycomb": [
+            "legend-item",
+            "tooltip"
+        ],
+        "chart-map": [
+            "tooltip"
+        ],
+        "chart-pareto": [
+            "tooltip"
+        ],
+        "chart-pictorial": [
+            "tooltip"
+        ],
+        "chart-polar": [
+            "legend-item",
+            "tooltip"
+        ],
+        "chart-polar-bar": [
+            "tooltip"
+        ],
+        "client-only": [
+            "default",
+            "fallback"
+        ],
+        "clipboard": [
+            "feedback"
+        ],
+        "code": [
+            "default"
+        ],
+        "col": [
+            "default"
+        ],
+        "container": [
+            "default"
+        ],
+        "counter": [
+            "default"
+        ],
+        "data-table": [
+            "append",
+            "body",
+            "bottom",
+            "colgroup",
+            "default",
+            "prepend",
+            "thead",
+            "top"
+        ],
+        "data-table-footer": [
+            "append",
+            "prepend"
+        ],
+        "data-table-headers": [
+            "default",
+            "mobile"
+        ],
+        "data-table-row": [
+            "item.data-table-expand",
+            "item.data-table-select"
+        ],
+        "data-table-rows": [
+            "data-table-select",
+            "expanded-row",
+            "group-header",
+            "item",
+            "loading",
+            "no-data"
+        ],
+        "dialog": [
+            "activator"
+        ],
+        "empty-state": [
+            "default"
+        ],
+        "expansion-panels": [
+            "default",
+            "item"
+        ],
+        "grid": [
+            "default"
+        ],
+        "grid-item": [
+            "default"
+        ],
+        "img": [
+            "default"
+        ],
+        "item-group": [
+            "default"
+        ],
+        "kbd": [
+            "default"
+        ],
+        "list": [
+            "default",
+            "show-all"
+        ],
+        "masonry": [
+            "default"
+        ],
+        "media-controller": [
+            "configExtra",
+            "footer",
+            "header"
+        ],
+        "parallax-element": [
+            "default"
+        ],
+        "picker-title": [
+            "default"
+        ],
+        "responsive": [
+            "additional"
+        ],
+        "selection-control": [
+            "default",
+            "input"
+        ],
+        "selection-control-group": [
+            "default",
+            "item"
+        ],
+        "sheet": [
+            "default"
+        ],
+        "skeleton": [
+            "default"
+        ],
+        "spacer": [
+            "default"
+        ],
+        "stepper-item": [
+            "append",
+            "prepend"
+        ],
+        "switch-track": [
+            "overlay"
+        ],
+        "tab-panel": [
+            "default"
+        ],
+        "tab-panels": [
+            "default"
+        ],
+        "text-mask": [
+            "default"
+        ],
+        "theme-provider": [
+            "default"
+        ],
+        "title": [
+            "default"
+        ],
+        "tooltip": [
+            "activator"
+        ],
+        "transition": [
+            "default"
+        ],
+        "treeview": [
+            "node"
+        ],
+        "treeview-node": [
+            "node"
+        ],
+        "watermark": [
+            "default"
+        ],
+        "window": [
+            "additional"
+        ],
+        "window-item": [
+            "default"
+        ]
+    },
+    "multi": {
+        "alert": [
+            "wrapper"
+        ],
+        "carousel": [
+            "additional"
+        ],
+        "chart-legend": [
+            "legend-item"
+        ],
+        "data-list": [
+            "default"
+        ],
+        "drawer": [
+            "wrapper"
+        ],
+        "list-group": [
+            "default"
+        ],
+        "list-item": [
+            "wrapper"
+        ]
+    }
+}

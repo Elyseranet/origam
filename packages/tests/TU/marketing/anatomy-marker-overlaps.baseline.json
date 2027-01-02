@@ -10,10 +10,6 @@
     "card-header",
     "card-text",
     "carousel",
-    "chart-bullet",
-    "chart-heatmap",
-    "chart-honeycomb",
-    "chart-map",
     "color-picker-swatches",
     "data-table-headers",
     "data-table-row",
@@ -26,7 +22,6 @@
     "radio-btn",
     "radio-group",
     "switch-track",
-    "textarea-field",
     "treeview",
     "window"
 ]
