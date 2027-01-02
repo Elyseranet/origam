@@ -37,9 +37,9 @@
 
 	import { clamp } from '../../utils/Commons/commons.util'
 
-	import { WAVEFORM_VIEW_BOX } from '../../consts/Audio/audio-waveform.const'
+	import { WAVEFORM_VIEW_BOX } from '../../consts/SliderField/audio-waveform.const'
 
-	import type { IAudioWaveformProps } from '../../interfaces/Audio/audio-waveform.interface'
+	import type { IAudioWaveformProps } from '../../interfaces/SliderField/audio-waveform.interface'
 
 	/*********************************************************
 	 * Global

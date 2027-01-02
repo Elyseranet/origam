@@ -206,7 +206,6 @@ export * from './Masonry/masonry.interface'
 export * from './Media'
 
 export * from './Audio/audio-player.interface'
-export * from './Audio/audio-waveform.interface'
 
 export * from './Icon/icon.interface'
 export * from './Icon/class-icon.interface'
@@ -294,6 +293,7 @@ export * from './Slide/slide-group.interface'
 
 export * from './SliderField/slider-field.interface'
 export * from './SliderField/slider-field-track.interface'
+export * from './SliderField/audio-waveform.interface'
 
 export * from './Snackbar/snackbar.interface'
 

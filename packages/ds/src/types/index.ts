@@ -258,6 +258,7 @@ export * from './Slide/slide-group.type'
 
 export * from './SliderField/slider-field.type'
 export * from './SliderField/slider-field-track.type'
+export * from './SliderField/audio-waveform.type'
 
 export * from './Snackbar/snackbar.type'
 export * from './Snackbar/snackbar-item.type'
@@ -343,7 +344,6 @@ export * from './Watermark/watermark.type'
 export * from './Video/video.type'
 
 export * from './Audio/audio.type'
-export * from './Audio/audio-waveform.type'
 
 
 export * from './Calendar/calendar.type'

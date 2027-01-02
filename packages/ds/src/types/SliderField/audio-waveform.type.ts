@@ -1,4 +1,4 @@
-import OrigamAudioWaveform from '../../components/Audio/OrigamAudioWaveform.vue'
+import OrigamAudioWaveform from '../../components/SliderField/OrigamAudioWaveform.vue'
 
 /*********************************************************
  * TOrigamAudioWaveform

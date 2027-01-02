@@ -5968,7 +5968,7 @@
         "signature": null,
         "tag": "origam-audio-waveform",
         "value": null,
-        "source_file": "packages/ds/src/components/Audio/OrigamAudioWaveform.vue",
+        "source_file": "packages/ds/src/components/SliderField/OrigamAudioWaveform.vue",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,

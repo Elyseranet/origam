@@ -33916,7 +33916,7 @@
         "signature": null,
         "tag": null,
         "value": null,
-        "source_file": "packages/ds/src/types/Audio/audio-waveform.type.ts",
+        "source_file": "packages/ds/src/types/SliderField/audio-waveform.type.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
