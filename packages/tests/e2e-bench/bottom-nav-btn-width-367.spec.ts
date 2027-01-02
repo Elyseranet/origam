@@ -37,3 +37,11 @@ for (const [content, buttons] of Object.entries(CONTENTS)) {
         }
     }
 }
+
+test('a theme sets the width of the text buttons, icon-only ones keep theirs', async ({ page }) => {
+    await openBench(page, instance('OrigamBottomNav', {}, { id: 'nav', children: { default: CONTENTS.mixed } }))
+    await page.addStyleTag({ content: 'html[data-theme] { --origam-btn---width: 150px }' })
+
+    await expect.poll(() => page.locator('.origam-bottom-nav .origam-btn').evaluateAll(els => els.map(el => Math.round(el.getBoundingClientRect().width))))
+        .toEqual([80, 150, 80])
+})
