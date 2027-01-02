@@ -67,7 +67,7 @@
   "devDependencies": {
     "@vue/compiler-dom": "3.5.48",
     "@vue/compiler-sfc": "3.5.48",
-    "sass": "^1.102.0",
+    "sass": "^2.3.0",
     "tsx": "^4.23.5",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
