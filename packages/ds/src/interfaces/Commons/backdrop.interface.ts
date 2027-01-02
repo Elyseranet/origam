@@ -31,12 +31,9 @@ export interface IBackdropProps {
      ********************************************************/
     backdropBlur?: TBackdropBlur
 
-    /*********************************************************
-     * backdropFilter
-     *
-     * @description
+    /**
      * Any other `backdrop-filter` value, emitted as is, such as `saturate(180%)
      * blur(20px)`. `backdropBlur` wins when both are set.
-     ********************************************************/
+     */
     backdropFilter?: string
 }

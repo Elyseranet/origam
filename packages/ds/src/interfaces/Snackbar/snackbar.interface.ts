@@ -27,13 +27,6 @@ export interface ISnackbarProps extends ICommonsComponentProps, IStatusProps, IC
     vertical?: boolean
 }
 
-/* `<OrigamSnackbar>` ne déclarait AUCUN emit alors que son
- * `useVModel(props, 'modelValue')` est écrit à l'expiration du `timeout`
- * (`isActive.value = false`) et au swipe-to-dismiss (`handleTouchend`).
- * Comme pour `<OrigamRadioGroup>`, Vue n'avertit pas — pas d'option
- * `emits`, pas de contrôle — et le symptôme était `onUpdate:modelValue`
- * bloqué dans `$attrs`. Prouvé au runtime dans
- * `packages/tests/TU/origam/relay-emits-declaration.spec.ts`. */
 /** Emits fired by `<OrigamSnackbar>` — fermeture auto ou par geste. */
 export interface ISnackbarEmits extends ICommonsComponentEmits {}
 
@@ -41,46 +34,16 @@ export interface ISnackbarEmits extends ICommonsComponentEmits {}
  *  `<OrigamSnackbarItem>`'s `prepend` / `title` / `message` chrome,
  *  plus the unscoped `default` and the `action` slot. */
 export interface ISnackbarSlots {
-    /*********************************************************
-     * prepend
-     *
-     * @description
-     * Replaces the leading icon.
-     ********************************************************/
+    /** Replaces the leading icon. */
     prepend?: () => any
-    /*********************************************************
-     * title
-     *
-     * @description
-     * Replaces the title.
-     ********************************************************/
+    /** Replaces the title. */
     title?: () => any
-    /*********************************************************
-     * text
-     *
-     * @description
-     * Custom body text.
-     ********************************************************/
+    /** Custom body text. */
     text?: () => any
-    /*********************************************************
-     * message
-     *
-     * @description
-     * Replaces the body text.
-     ********************************************************/
+    /** Replaces the body text. */
     message?: () => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Custom content of the snackbar.
-     ********************************************************/
+    /** Custom content of the snackbar. */
     default?: () => any
-    /*********************************************************
-     * action
-     *
-     * @description
-     * Action area; receives `isActive`, which can be set to `false` to close.
-     ********************************************************/
+    /** Action area; receives `isActive`, which can be set to `false` to close. */
     action?: (data: { isActive: Ref<boolean> }) => any
 }

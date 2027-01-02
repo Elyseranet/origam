@@ -68,7 +68,7 @@
           v-if="directiveDescKey || directiveDescFallback"
           #intro
         >
-          {{ t(directiveDescKey, directiveDescFallback) }}
+          <inline-code-text :text="t(directiveDescKey, directiveDescFallback)" />
         </template>
 
         <template #default>
@@ -257,7 +257,7 @@
                       </origam-title>
 
                       <p class="directive-related__card-desc">
-                        {{ t(item.descriptionKey, item.descriptionFallback) }}
+                        <inline-code-text :text="t(item.descriptionKey, item.descriptionFallback)" />
                       </p>
                     </div>
                   </template>
@@ -336,6 +336,7 @@ import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface
 import { useCopy } from '~/composables/useCopy'
 import { useReferenceDoc } from '~/composables/useApiReference'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
+import { stripInlineCode } from '~/utils/inline-code.util'
 import { githubSourceUrl } from '~/utils/github-source.util'
 import type { IDirectiveDoc } from '~/interfaces/directive-doc.interface'
 
@@ -388,9 +389,9 @@ const tocSections = computed(() => {
 /* ── SEO ──────────────────────────────────────────────────────────── */
 useSeoMeta({
     title: () => t('directives.detail.meta.title', `${directiveName.value} · directives`, { name: directiveName.value }),
-    description: () => t(directiveDescKey.value, directiveDescFallback.value),
+    description: () => stripInlineCode(t(directiveDescKey.value, directiveDescFallback.value)),
     ogTitle: () => t('directives.detail.meta.title', `${directiveName.value} · directives`, { name: directiveName.value }),
-    ogDescription: () => t(directiveDescKey.value, directiveDescFallback.value)
+    ogDescription: () => stripInlineCode(t(directiveDescKey.value, directiveDescFallback.value))
 })
 </script>
 

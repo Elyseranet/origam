@@ -7,19 +7,9 @@ import type { THSVA } from '../../types/Commons/color.type'
 export interface IColorPickerPreviewProps extends ICommonsComponentProps, IDimensionProps {
     colorHsv?: THSVA | null
     disabled?: boolean
-    /*********************************************************
-     * hideAlpha
-     *
-     * @description
-     * Hides the opacity slider.
-     ********************************************************/
+    /** Hides the opacity slider. */
     hideAlpha?: boolean
-    /*********************************************************
-     * ariaLabel
-     *
-     * @description
-     * Accessible name of the eyedropper button. Defaults to a localised label.
-     ********************************************************/
+    /** Accessible name of the eyedropper button. Defaults to a localised label. */
     ariaLabel?: string
 }
 

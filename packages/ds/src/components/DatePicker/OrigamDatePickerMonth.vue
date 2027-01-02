@@ -230,7 +230,6 @@
 			rangeStop.value = undefined
 		} else {
 			model.value.forEach((date) => {
-				// We get the last date before value
 				if (adapter.isBefore(date, startDay)) {
 					rangeStart.value = date
 				}

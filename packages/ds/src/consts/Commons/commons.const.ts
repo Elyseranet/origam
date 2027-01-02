@@ -80,12 +80,56 @@ export const NAME_ATTR_TAGS: ReadonlySet<string> = new Set([
  * the array literal as text, so keep it a plain array of string literals.
  ********************************************************/
 export const INTERNAL_COMPONENTS = [
+    /*********************************************************
+     * 'OrigamListItemWrapper'
+     *
+     * @description
+     * OrigamListItemWrapper is an internal building block, left out of the public component catalog.
+     ********************************************************/
     'OrigamListItemWrapper',
+    /*********************************************************
+     * 'OrigamListGroupActivator'
+     *
+     * @description
+     * OrigamListGroupActivator is an internal building block, left out of the public component catalog.
+     ********************************************************/
     'OrigamListGroupActivator',
+    /*********************************************************
+     * 'OrigamVirtualScrollItem'
+     *
+     * @description
+     * OrigamVirtualScrollItem is an internal building block, left out of the public component catalog.
+     ********************************************************/
     'OrigamVirtualScrollItem',
+    /*********************************************************
+     * 'OrigamDataTableGroupHeaderRow'
+     *
+     * @description
+     * OrigamDataTableGroupHeaderRow is an internal building block, left out of the public component
+     * catalog.
+     ********************************************************/
     'OrigamDataTableGroupHeaderRow',
+    /*********************************************************
+     * 'OrigamDataTableHeadersCellMobile'
+     *
+     * @description
+     * OrigamDataTableHeadersCellMobile is an internal building block, left out of the public component
+     * catalog.
+     ********************************************************/
     'OrigamDataTableHeadersCellMobile',
+    /*********************************************************
+     * 'OrigamListChildren'
+     *
+     * @description
+     * OrigamListChildren is an internal building block, left out of the public component catalog.
+     ********************************************************/
     'OrigamListChildren',
+    /*********************************************************
+     * 'OrigamRadioGroupSegmented'
+     *
+     * @description
+     * OrigamRadioGroupSegmented is an internal building block, left out of the public component catalog.
+     ********************************************************/
     'OrigamRadioGroupSegmented'
 ] as const
 
@@ -102,12 +146,60 @@ export const INTERNAL_COMPONENTS = [
  * re-derives the list and fails if it drifts.
  ********************************************************/
 export const BASE_COMPONENTS: Record<TComponentModule, readonly string[]> = {
+    /*********************************************************
+     * core
+     *
+     * @description
+     * Foundation components of the core module: none.
+     ********************************************************/
     core: [],
+    /*********************************************************
+     * nav
+     *
+     * @description
+     * Foundation components of the navigation module: none.
+     ********************************************************/
     nav: [],
+    /*********************************************************
+     * overlay
+     *
+     * @description
+     * Foundation component of the overlay module: Overlay.
+     ********************************************************/
     overlay: ['Overlay'],
+    /*********************************************************
+     * feedback
+     *
+     * @description
+     * Foundation components of the feedback module: none.
+     ********************************************************/
     feedback: [],
+    /*********************************************************
+     * form
+     *
+     * @description
+     * Foundation components of the form module, such as Input and Field.
+     ********************************************************/
     form: ['Input', 'Field', 'Picker', 'SelectionControl', 'Label', 'Messages', 'Counter'],
+    /*********************************************************
+     * data
+     *
+     * @description
+     * Foundation components of the data module: none.
+     ********************************************************/
     data: [],
+    /*********************************************************
+     * media
+     *
+     * @description
+     * Foundation components of the media module: none.
+     ********************************************************/
     media: [],
+    /*********************************************************
+     * chart
+     *
+     * @description
+     * Foundation components of the chart module: none.
+     ********************************************************/
     chart: []
 }

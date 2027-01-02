@@ -7,18 +7,8 @@ import type { ICommand, IFuzzyMatchResult } from './command.interface'
  * nothing outside `OrigamCommandPalette.vue` consumes this shape.
  */
 export interface IRenderedGroup {
-    /*********************************************************
-     * label
-     *
-     * @description
-     * Heading of the group, or `null` for ungrouped commands.
-     ********************************************************/
+    /** Heading of the group, or `null` for ungrouped commands. */
     label: string | null
-    /*********************************************************
-     * items
-     *
-     * @description
-     * Matching commands of the group, with their scores.
-     ********************************************************/
+    /** Matching commands of the group, with their scores. */
     items: ReadonlyArray<IFuzzyMatchResult<ICommand>>
 }

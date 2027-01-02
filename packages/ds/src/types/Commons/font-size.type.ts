@@ -26,4 +26,11 @@ export type TFontSize = `${FONT_SIZE}`
  * autocompletion without the empty-type intersection SonarQube
  * reports as a bug.
  ********************************************************/
-export type TFontSizeValue = TFontSize | TAnyString
+export type TFontSizeValue = TFontSize |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Any other CSS font size value.
+     ********************************************************/
+    TAnyString

@@ -6,8 +6,12 @@
  * grid.
  ********************************************************/
 export enum CARD_CONTENT_DISPLAY {
+    /** `display: block`. */
     BLOCK = 'block',
+    /** `display: contents`. */
     CONTENTS = 'contents',
+    /** `display: flex`. */
     FLEX = 'flex',
+    /** `display: grid`. */
     GRID = 'grid'
 }

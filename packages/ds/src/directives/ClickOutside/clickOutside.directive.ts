@@ -2,11 +2,6 @@ import type { IClickOutsideDirectiveBinding } from '../../interfaces/Commons/cli
 import { checkEvent, directive, handleShadow } from '../../utils/Commons/clickOutside.util'
 
 export const ClickOutside = {
-    // [data-app] may not be found
-    // if using bind, inserted makes
-    // sure that the root element is
-    // available, iOS does not support
-    // clicks on body
     /*********************************************************
      * mounted
      *

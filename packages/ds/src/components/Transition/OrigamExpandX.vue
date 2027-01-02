@@ -196,13 +196,20 @@
 		const initialStyle = element._initialStyle!
 
 		element.style.setProperty('transition', 'none', 'important')
-		// Hide overflow to account for collapsed margins in the calculated height
+		/*********************************************************
+		 * overflow
+		 *
+		 * @description
+		 * Keeps collapsed margins in the measured size. The
+		 * `getBoundingClientRect` calls of this file force a reflow, without
+		 * which the transition does not start.
+		 ********************************************************/
 		element.style.overflow = 'hidden'
 		const offset = `${element[offsetProperty]}px`
 
 		element.style[sizeProperty] = '0'
 
-		element.getBoundingClientRect() // force reflow
+		element.getBoundingClientRect()
 
 		element.style.transition = initialStyle.transition
 
@@ -256,7 +263,7 @@
 
 		element.style.overflow = 'hidden'
 		element.style[sizeProperty] = `${element[offsetProperty]}px`
-		element.getBoundingClientRect() // force reflow
+		element.getBoundingClientRect()
 
 		/*********************************************************
 		 * handleLeave — hideOnLeave

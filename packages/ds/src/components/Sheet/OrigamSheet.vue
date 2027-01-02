@@ -71,11 +71,6 @@
 
 	const {filterProps} = useProps<ISheetProps>(props)
 
-	// Phase 3 (Vague C) — class-first companion alongside inline styles.
-	// `colorClasses` ships `.origam--bg-{intent}` / `.origam--color-{intent}`
-	// for tokenised intents; `colorStyles` keeps the legacy raw-color
-	// fallback. Both are wired in parallel (strategy "a") so consumers
-	// transitioning from hex to intents never see a regression.
 	/*********************************************************
 	 * Composables
 	 ********************************************************/
@@ -111,8 +106,6 @@
 	 ********************************************************/
 	const handleAriaLabel = computed(() => t(props.handleLabel))
 
-	// ───────────────────────── swipe gesture ────────────────────────────
-
 	const rootEl = ref<HTMLElement | null>(null)
 
 	/*********************************************************
@@ -121,11 +114,6 @@
 
 	const handleEl = ref<HTMLElement | null>(null)
 
-	/**
-	 * The default snap-point preset is mirrored from the composable so
-	 * consumers can pass a partial array without losing the rest. We
-	 * accept the prop verbatim when present.
-	 */
 	const DEFAULT_SNAP_POINTS: ReadonlyArray<TSheetSnapPoint> = [
 		{ id: 'closed', height: 0 },
 		{ id: 'peek',   height: '120px' },
@@ -141,9 +129,6 @@
 	const disabledRef = computed(() => props.disabled || !swipeEnabled.value)
 	const persistentRef = computed(() => !!props.persistent)
 
-	// `useSheetSwipe` mounts pointer listeners regardless — we gate
-	// activation via `disabled`. This avoids re-instantiating the
-	// composable when the user toggles `swipeable` at runtime.
 	const {
 		currentSnap,
 		dragOffset,
@@ -159,9 +144,13 @@
 		persistent: persistentRef
 	})
 
-	// Sync v-model:open ↔ snap-point semantics:
-	// - external `:open=false` → snapTo('closed')
-	// - external `:open=true`  → snapTo(defaultSnap) when currently closed
+	/*********************************************************
+	 * open and snap points
+	 *
+	 * @description
+	 * Closing goes to `closed`; opening goes to the default point when the
+	 * sheet is closed.
+	 ********************************************************/
 	watch(() => props.open, (next) => {
 		if (next === undefined || !swipeEnabled.value) return
 		if (next === false && currentSnap.value !== 'closed') {
@@ -179,8 +168,6 @@
 			emit('update:open', !isClosed)
 		}
 	})
-
-	// ───────────────────────── classes & styles ─────────────────────────
 
 	/*********************************************************
 	 * swipeStyles
@@ -314,8 +301,6 @@
 	 ********************************************************/
 	defineExpose({
 		filterProps,
-		// Imperative gesture handles for advanced consumers (test hooks,
-		// programmatic open/close from Dialog wrappers, …).
 		snapTo,
 		currentSnap,
 		isDragging,

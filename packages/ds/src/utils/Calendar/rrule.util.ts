@@ -1,21 +1,11 @@
-/**
- * RRULE subset parser + recurrence expander.
+/*********************************************************
+ * RRULE subset
  *
- * Supports — and ONLY supports — the following RFC 5545 directives:
- * - `FREQ=DAILY | WEEKLY | MONTHLY`
- * - `INTERVAL=N` (default 1)
- * - `COUNT=N` (caps occurrences)
- * - `UNTIL=YYYYMMDDTHHMMSSZ` (ISO 8601 basic with optional `Z`)
- * - `BYDAY=MO,TU,...` (only for `FREQ=WEEKLY`)
- *
- * Everything else (`BYMONTHDAY`, `BYSETPOS`, `BYMONTH`, `BYHOUR`,
- * `WKST`, `EXDATE`, …) is silently ignored. This matches what
- * @origam/Calendar promises in its docs: a minimal subset that
- * handles 95% of "every Monday/Wednesday/Friday at 10am"-style
- * patterns without dragging in a full RRULE engine like `rrule.js`.
- *
- * Pure / SSR-safe: no `Date.now()` at module scope, no DOM access.
- */
+ * @description
+ * Supports `FREQ` (`DAILY`, `WEEKLY`, `MONTHLY`), `INTERVAL`, `COUNT`,
+ * `UNTIL`, and `BYDAY` with `WEEKLY` only. ⛔ Any other RFC 5545 directive is
+ * silently ignored.
+ ********************************************************/
 
 import type { IEvent } from '../../interfaces/Calendar/event.interface'
 import type { ICalendarParsedRule } from '../../interfaces/Calendar/rrule.interface'
@@ -26,11 +16,6 @@ const BY_DAY_MAP: Record<string, number> = {
     SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6
 }
 
-/**
- * Parse the `UNTIL=` directive. RFC 5545 accepts both
- * `YYYYMMDD` (date) and `YYYYMMDDTHHMMSSZ` (UTC datetime); we accept
- * the same.
- */
 function parseUntil (value: string): Date | null {
     if (!value) return null
     const m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})Z?)?$/.exec(value)
@@ -74,11 +59,6 @@ export function parseRRule (rrule: string): ICalendarParsedRule | null {
     return { freq, interval, count, until, byDay }
 }
 
-/**
- * Compute the duration of an event in minutes. Used so we can clone
- * the start/end pair when generating an occurrence (preserving the
- * original event's duration even when only `start` was changed).
- */
 function eventDuration (event: IEvent): number {
     const start = toDate(event.start)
     const end = event.end ? toDate(event.end) : null
@@ -86,11 +66,13 @@ function eventDuration (event: IEvent): number {
     return diffMinutes(start, end)
 }
 
-/**
- * Clone an event with new start/end timestamps. The original `rrule`
- * is stripped so the generated occurrences don't infinite-loop if a
- * downstream consumer expands them again.
- */
+/*********************************************************
+ * cloneOccurrence
+ *
+ * @description
+ * ⛔ Drops the `rrule`, otherwise a consumer that expands the occurrences again
+ * would loop forever.
+ ********************************************************/
 function cloneOccurrence (template: IEvent, occurrenceStart: Date, durationMin: number): IEvent {
     const end = durationMin > 0
         ? new Date(occurrenceStart.getTime() + durationMin * 60000)
@@ -103,12 +85,14 @@ function cloneOccurrence (template: IEvent, occurrenceStart: Date, durationMin: 
     }
 }
 
-/**
- * Hard cap on the number of occurrences we'll generate. Protects
- * against `FREQ=DAILY` without `COUNT` / `UNTIL` from running away
- * for years.
- */
-const MAX_OCCURRENCES = 366 * 3 // 3 years worth of daily events
+/*********************************************************
+ * MAX_OCCURRENCES
+ *
+ * @description
+ * Three years of daily events. Stops a rule that has neither `COUNT` nor
+ * `UNTIL`.
+ ********************************************************/
+const MAX_OCCURRENCES = 366 * 3
 
 function isInRange (event: IEvent, start: Date, range: { start: Date, end: Date }): boolean {
     if (start.getTime() > range.end.getTime()) return false
@@ -147,8 +131,6 @@ export function expandRecurrence (
     if (!start) return []
 
     if (!event.rrule) {
-        // Pass-through. We still filter against the range so callers
-        // never receive events outside the visible window.
         return isInRange(event, start, range) ? [event] : []
     }
 
@@ -175,20 +157,26 @@ export function expandRecurrence (
     return occurrences
 }
 
-/**
- * Move the cursor forward by one tick of the rule. For WEEKLY+BYDAY
- * we advance one day at a time so the `passesByDay` filter can
- * accept the right weekdays; otherwise we jump by `interval` units.
- */
+/*********************************************************
+ * advance
+ *
+ * @description
+ * With `WEEKLY` and `BYDAY`, one day at a time so that `passesByDay` can pick
+ * the weekdays. Otherwise by `interval` units.
+ ********************************************************/
 function advance (cursor: Date, rule: ICalendarParsedRule, anchor: Date): Date {
     if (rule.freq === 'WEEKLY' && rule.byDay && rule.byDay.length > 0) {
         return addDays(cursor, 1)
     }
     if (rule.freq === 'DAILY') return addDays(cursor, rule.interval)
     if (rule.freq === 'WEEKLY') return addDays(cursor, 7 * rule.interval)
-    // MONTHLY — preserve the day-of-month from the anchor so e.g.
-    // "the 15th of every month" stays on the 15th even when
-    // intermediate months have fewer days.
+    /*********************************************************
+     * Monthly
+     *
+     * @description
+     * The day comes from the anchor, so "the 15th" stays the 15th after a
+     * shorter month.
+     ********************************************************/
     const next = addMonths(cursor, rule.interval)
     next.setDate(anchor.getDate())
     return next

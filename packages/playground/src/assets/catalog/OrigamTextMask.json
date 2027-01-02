@@ -96,7 +96,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -137,7 +137,7 @@
       "defaultValue": "span",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -159,7 +159,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     },
     {
@@ -203,7 +203,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontStyle",
+      "description": "CSS `font-style` keyword, such as `italic`, applied as is.",
       "source": "types"
     },
     {
@@ -220,7 +220,7 @@
         "capitalize"
       ],
       "control": "select",
-      "description": "textTransform",
+      "description": "CSS `text-transform` keyword (`none`, `uppercase`, `lowercase`, `capitalize`).\nHonoured by Chip, Title, TextMask and Blockquote.",
       "source": "types"
     }
   ],

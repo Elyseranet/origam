@@ -153,12 +153,13 @@
    ********************************************************/
   const { rawItems, registerDefaultDuration, pause, resume } = useSnackbarGroupInternal(() => props.id)
 
-  // Publishes `defaultDuration` into the shared store so `notify()` —
-  // called from ANY `useSnackbarGroup({ id })` instance targeting this
-  // stack — honours the value declared here, without every call site
-  // having to repeat it as a composable option. `immediate: true`
-  // registers it before any consumer interaction can fire `notify()`;
-  // the watcher keeps it in sync across reactive prop updates too.
+  /*********************************************************
+   * defaultDuration
+   *
+   * @description
+   * Shared with every `useSnackbarGroup({ id })` that targets this stack,
+   * before the first `notify()`.
+   ********************************************************/
   watch(() => props.defaultDuration, (duration) => {
     registerDefaultDuration(duration)
   }, { immediate: true })
@@ -166,10 +167,12 @@
   const visibleItems = computed<ReadonlyArray<ISnackbarGroupItem>>(() => {
     const items = rawItems.value
 
-    // FIFO trim — visible slice respects the `max` cap. The
-    // composable also enforces a max if its `max` option is set,
-    // but the component cap is independent: consumers can keep
-    // many items in the store while only painting a few.
+    /*********************************************************
+     * max
+     *
+     * @description
+     * Only limits what is shown: the store can hold more.
+     ********************************************************/
     const sliced = items.slice(-props.max)
 
     return effectiveDirection.value === SNACKBAR_GROUP_DIRECTION.BOTTOM_UP ? [...sliced].reverse() : sliced
@@ -305,9 +308,6 @@
     ]
   })
 
-  // The teleport target re-uses the consumer's `id` prop as both the
-  // store key AND the DOM id of the rendered region. Doing it once
-  // keeps screen-reader announcements addressable from outside.
   const resolvedDomId = computed(() => `origam-snackbar-group-${props.id}`)
 
   /*********************************************************

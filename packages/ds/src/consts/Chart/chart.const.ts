@@ -25,22 +25,6 @@ export const CHART_Y_TICK_COUNT = 5
  ********************************************************/
 export const CHART_ANIMATION_DURATION_DEFAULT = 600
 
-/**
- * Default buttons shown in the range-selector toolbar when the consumer
- * enables `rangeSelector.enabled` without providing a custom `buttons`
- * array. Labels match common time-series conventions; counts are supplied
- * as documentation — the component resolves the actual window size at
- * runtime from `dataLength`.
- */
-export const CHART_RANGE_SELECTOR_DEFAULT_BUTTONS = [
-    { label: '1w', count: 7 },
-    { label: '1m', count: 30 },
-    { label: '3m', count: 90 },
-    { label: '6m', count: 180 },
-    { label: '1y', count: 365 },
-    { label: 'all', fraction: 1 }
-] as const
-
 /*********************************************************
  * CHART_DEFAULT_PALETTE
  *
@@ -53,13 +37,61 @@ export const CHART_RANGE_SELECTOR_DEFAULT_BUTTONS = [
  * them into CSS.
  ********************************************************/
 export const CHART_DEFAULT_PALETTE: Array<TIntent> = [
+    /*********************************************************
+     * INTENT.PRIMARY
+     *
+     * @description
+     * Primary intent color of the default series palette.
+     ********************************************************/
     INTENT.PRIMARY,
+    /*********************************************************
+     * INTENT.SUCCESS
+     *
+     * @description
+     * Success intent color of the default series palette.
+     ********************************************************/
     INTENT.SUCCESS,
+    /*********************************************************
+     * INTENT.WARNING
+     *
+     * @description
+     * Warning intent color of the default series palette.
+     ********************************************************/
     INTENT.WARNING,
+    /*********************************************************
+     * INTENT.DANGER
+     *
+     * @description
+     * Danger intent color of the default series palette.
+     ********************************************************/
     INTENT.DANGER,
+    /*********************************************************
+     * INTENT.INFO
+     *
+     * @description
+     * Info intent color of the default series palette.
+     ********************************************************/
     INTENT.INFO,
+    /*********************************************************
+     * INTENT.SECONDARY
+     *
+     * @description
+     * Secondary intent color of the default series palette.
+     ********************************************************/
     INTENT.SECONDARY,
+    /*********************************************************
+     * INTENT.GHOST
+     *
+     * @description
+     * Ghost intent color of the default series palette.
+     ********************************************************/
     INTENT.GHOST,
+    /*********************************************************
+     * INTENT.NEUTRAL
+     *
+     * @description
+     * Neutral intent color of the default series palette.
+     ********************************************************/
     INTENT.NEUTRAL
 ]
 
@@ -301,9 +333,33 @@ export const CHART_TICK_LABEL_PRECISION_FACTOR = 1000
  * upper bound.
  ********************************************************/
 export const CHART_NICE_STEP_LADDER = [
+    /*********************************************************
+     * { below: 1.5, step: 1 }
+     *
+     * @description
+     * A normalized tick interval below 1.5 is rounded to a step of 1.
+     ********************************************************/
     { below: 1.5, step: 1 },
+    /*********************************************************
+     * { below: 3, step: 2 }
+     *
+     * @description
+     * A normalized tick interval below 3 is rounded to a step of 2.
+     ********************************************************/
     { below: 3, step: 2 },
+    /*********************************************************
+     * { below: 7, step: 5 }
+     *
+     * @description
+     * A normalized tick interval below 7 is rounded to a step of 5.
+     ********************************************************/
     { below: 7, step: 5 },
+    /*********************************************************
+     * { below: Number.POSITIVE_INFINITY, step: 10 }
+     *
+     * @description
+     * Any larger normalized tick interval is rounded to a step of 10.
+     ********************************************************/
     { below: Number.POSITIVE_INFINITY, step: 10 }
 ] as const
 
@@ -327,13 +383,6 @@ export const CHART_BAR_SLOT_FILL_RATIO = 0.7
  * Radius of the point markers on line, area and spline series.
  ********************************************************/
 export const CHART_POINT_MARKER_RADIUS = 4
-/*********************************************************
- * CHART_RADAR_MARKER_RADIUS
- *
- * @description
- * Radius of the point markers on a radar chart.
- ********************************************************/
-export const CHART_RADAR_MARKER_RADIUS = 3.5
 
 /*********************************************************
  * CHART_PIE_MIN_RADIUS
@@ -354,23 +403,6 @@ export const CHART_PIE_MIN_RADIUS = 10
  * Space left between a pie or donut and the edge of the plot.
  ********************************************************/
 export const CHART_PIE_RADIUS_INSET = 4
-/*********************************************************
- * CHART_RADAR_MIN_RADIUS
- *
- * @description
- * Smallest radius of a radar chart.
- ********************************************************/
-export const CHART_RADAR_MIN_RADIUS = 10
-/*********************************************************
- * CHART_RADAR_RADIUS_INSET
- *
- * @description
- * Space left around a radar chart for its axis labels.
- *
- * @remarks
- * Same rule as the pie radius, with a wider inset.
- ********************************************************/
-export const CHART_RADAR_RADIUS_INSET = 8
 
 /*********************************************************
  * CHART_SCATTER_DEFAULT_RADIUS
@@ -475,36 +507,49 @@ export const CHART_SERIES_ATTR = 'data-chart-series'
  * (same emit as a click); Tab is left to the browser and leaves the chart.
  ********************************************************/
 export const CHART_ROVING_KEY_ACTIONS: Readonly<Record<string, TChartRovingAction>> = {
+    /*********************************************************
+     * ArrowRight
+     *
+     * @description
+     * Moves focus to the next data point.
+     ********************************************************/
     ArrowRight: 'next',
+    /*********************************************************
+     * ArrowLeft
+     *
+     * @description
+     * Moves focus to the previous data point.
+     ********************************************************/
     ArrowLeft: 'previous',
+    /*********************************************************
+     * ArrowDown
+     *
+     * @description
+     * Moves focus to the next series.
+     ********************************************************/
     ArrowDown: 'nextSeries',
+    /*********************************************************
+     * ArrowUp
+     *
+     * @description
+     * Moves focus to the previous series.
+     ********************************************************/
     ArrowUp: 'previousSeries',
+    /*********************************************************
+     * Home
+     *
+     * @description
+     * Moves focus to the first data point.
+     ********************************************************/
     Home: 'first',
+    /*********************************************************
+     * End
+     *
+     * @description
+     * Moves focus to the last data point.
+     ********************************************************/
     End: 'last'
 }
-
-/*********************************************************
- * CHART_AXIS_LABEL_CHAR_WIDTH
- *
- * @description
- * Estimated width of one X-axis label character, used to decide how
- * many labels to skip before the text is measured.
- *
- * @remarks
- * Pixels per character, sized on a wide glyph of the default 0.75rem font;
- * only used before mount (SSR), so a much larger
- * `--origam-chart__axis-label---font-size` can be underestimated on that
- * first render. `CHART_AXIS_LABEL_MIN_GAP` still applies once measured.
- ********************************************************/
-export const CHART_AXIS_LABEL_CHAR_WIDTH = 8
-/*********************************************************
- * CHART_AXIS_LABEL_MIN_GAP
- *
- * @description
- * Minimum space between two X-axis labels; labels are skipped to
- * keep it.
- ********************************************************/
-export const CHART_AXIS_LABEL_MIN_GAP = 8
 
 /*********************************************************
  * CHART_SIZE_FALLBACK
@@ -519,23 +564,131 @@ export const CHART_AXIS_LABEL_MIN_GAP = 8
  * that same ratio.
  ********************************************************/
 export const CHART_SIZE_FALLBACK = {
+    /*********************************************************
+     * boxPlot
+     *
+     * @description
+     * Size used for the box plot until its container is measured.
+     ********************************************************/
     boxPlot: { width: 600, height: 400 },
+    /*********************************************************
+     * bullet
+     *
+     * @description
+     * Size used for the bullet chart until its container is measured.
+     ********************************************************/
     bullet: { width: 600, height: 400 },
+    /*********************************************************
+     * candlestick
+     *
+     * @description
+     * Size used for the candlestick chart until its container is measured.
+     ********************************************************/
     candlestick: { width: 600, height: 400 },
+    /*********************************************************
+     * pareto
+     *
+     * @description
+     * Size used for the Pareto chart until its container is measured.
+     ********************************************************/
     pareto: { width: 640, height: 400 },
+    /*********************************************************
+     * pictorial
+     *
+     * @description
+     * Size used for the pictorial chart until its container is measured.
+     ********************************************************/
     pictorial: { width: 600, height: 400 },
+    /*********************************************************
+     * pyramid
+     *
+     * @description
+     * Size used for the pyramid chart until its container is measured.
+     ********************************************************/
     pyramid: { width: 600, height: 400 },
+    /*********************************************************
+     * sankey
+     *
+     * @description
+     * Size used for the Sankey diagram until its container is measured.
+     ********************************************************/
     sankey: { width: 600, height: 400 },
+    /*********************************************************
+     * streamgraph
+     *
+     * @description
+     * Size used for the streamgraph until its container is measured.
+     ********************************************************/
     streamgraph: { width: 700, height: 420 },
+    /*********************************************************
+     * treemap
+     *
+     * @description
+     * Size used for the treemap until its container is measured.
+     ********************************************************/
     treemap: { width: 600, height: 400 },
+    /*********************************************************
+     * variwide
+     *
+     * @description
+     * Size used for the variwide chart until its container is measured.
+     ********************************************************/
     variwide: { width: 600, height: 400 },
+    /*********************************************************
+     * wordCloud
+     *
+     * @description
+     * Size used for the word cloud until its container is measured.
+     ********************************************************/
     wordCloud: { width: 800, height: 500 },
+    /*********************************************************
+     * gauge
+     *
+     * @description
+     * Size used for the gauge until its container is measured.
+     ********************************************************/
     gauge: { width: 360, height: 280 },
+    /*********************************************************
+     * map
+     *
+     * @description
+     * Size used for the map chart until its container is measured.
+     ********************************************************/
     map: { width: 1000, height: 500 },
+    /*********************************************************
+     * sparkline
+     *
+     * @description
+     * Size used for the sparkline until its container is measured.
+     ********************************************************/
     sparkline: { width: 120, height: 30 },
+    /*********************************************************
+     * polar
+     *
+     * @description
+     * Size used for the polar chart until its container is measured.
+     ********************************************************/
     polar: { width: 360, height: 360 },
+    /*********************************************************
+     * polarBar
+     *
+     * @description
+     * Size used for the polar bar chart until its container is measured.
+     ********************************************************/
     polarBar: { width: 400, height: 400 },
+    /*********************************************************
+     * radar
+     *
+     * @description
+     * Size used for the radar chart until its container is measured.
+     ********************************************************/
     radar: { width: 360, height: 360 },
+    /*********************************************************
+     * sunburst
+     *
+     * @description
+     * Size used for the sunburst chart until its container is measured.
+     ********************************************************/
     sunburst: { width: 400, height: 400 }
 } as const
 
@@ -551,7 +704,25 @@ export const CHART_SIZE_FALLBACK = {
  * (1:1), `gauge` a half ring (280 / 360), `map` a 2:1 planisphere.
  ********************************************************/
 export const CHART_ASPECT_RATIO = {
+    /*********************************************************
+     * radial
+     *
+     * @description
+     * Height to width ratio of radial charts: square.
+     ********************************************************/
     radial: 1,
+    /*********************************************************
+     * gauge
+     *
+     * @description
+     * Height to width ratio of the gauge.
+     ********************************************************/
     gauge: 280 / 360,
+    /*********************************************************
+     * map
+     *
+     * @description
+     * Height to width ratio of the map: twice as wide as tall.
+     ********************************************************/
     map: 0.5
 } as const

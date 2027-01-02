@@ -24,62 +24,26 @@ import type { IActiveState, IHoverState, IStateEffectOptions } from '../../inter
 import type { TBgFgRole, TColor } from '../../types/Commons/color.type'
 import type { TStateEffectProps } from '../../types/Commons/state-effect.type'
 
-// ────────────────────────────────────────────────────────────────────────────
-// `useStateEffect` — single composable for state-aware visual styles.
-//
-// Replaces the chain `useColorEffect` + `useBorder` + `useRounded` +
-// `useElevation` + `usePadding` + `useMargin` that every visual component
-// had to repeat. Reads the consumer's `hover` / `active` props (which are
-// now `boolean | IHoverState | IActiveState`) and emits 8 axes of state-
-// aware classes + styles.
-//
-// Axes covered (10 — matches the surface of IStateEffectConfig; 9 opacity
-// and 10 borderColor are documented at their pickEffective call below):
-//   1. color          — foreground / text
-//   2. bgColor        — surface background
-//   3. border         — width / style / direction / color
-//   4. rounded        — corner radius
-//   5. elevation      — box-shadow
-//   6. padding        — inner spacing (single scalar)
-//   7. margin         — outer spacing (single scalar)
-//   8. gap            — flex / grid gap (single scalar)
-// Color resolution is the single algorithm in `utils/Commons/color-effect.util`
-// (shared with `useColorEffect`, #541) (intent darkening at -20 % hover / -30 % active, same-intent
-// rule, color-clash auto-contrast). Only the WIRING changes: instead
-// of reading `props.hoverColor` / `props.hoverBgColor` / etc., we read
-// `hoverState.value?.color` / `hoverState.value?.bgColor` and the
-// active-state mirror.
-//
-// Other axes simply delegate to the existing per-axis composables —
-// `useBorder`, `useRounded`, `useElevation`, `usePadding`, `useMargin`
-// — but with a `computed` Ref that swaps to the override value when
-// the state is engaged. The downstream composables already accept a
-// `Ref` argument (single value overload), so no signature changes on
-// their side.
-// ────────────────────────────────────────────────────────────────────────────
-
-/**
- * Pick the effective value for a given axis based on the active state.
+/*********************************************************
+ * pickEffective
  *
- * Resolution order (per axis), matching the body below line for line:
- *   1. isHover=true  AND hoverState?.{axis}  != null  → hoverState.{axis}
- *   2. isActive=true AND activeState?.{axis} != null  → activeState.{axis}
- *   3. default                                        → rest()
+ * @description
+ * Effective value of one axis, in this order: the hover state when hovered,
+ * the active state when active, then the resting value.
  *
- * ⛔ `hover` outranks `active`, not the reverse: hovering an element that is
- * already pressed or selected shows the HOVER surface. This block previously
- * claimed the opposite while the body did what it does now — measured with
- * hoverState.bgColor='success' / activeState.bgColor='danger' over a resting
- * 'primary', both engaged resolves to 'success'. Same precedence as the
- * `bgRole` ternary in `colorStyles` below, and as `useColorEffect`.
- */
+ * @description
+ * ⛔ `hover` outranks `active`, here as in `resolveBgRole` and
+ * `useColorEffect`: hovering a pressed or selected element shows the hover
+ * surface.
+ ********************************************************/
 function pickEffective<T> (
-    // The RESTING value is passed as a GETTER, not an eager value: reading
-    // `props.color` at the call site would capture the value at setup time and
-    // the `return rest` default branch would never see later prop changes — so
-    // changing `color` / `bgColor` / … at runtime (controls, v-model, parent
-    // re-render) silently did nothing. A getter keeps the default branch
-    // reactive on the underlying prop.
+    /*********************************************************
+     * Resting value as a getter
+     *
+     * @description
+     * ⛔ Read at the call site, `props.color` would be captured at setup and
+     * the default branch would never see it change.
+     ********************************************************/
     rest: () => T | undefined,
     isHover: Ref<boolean> | ComputedRef<boolean>,
     isActive: Ref<boolean> | ComputedRef<boolean>,
@@ -88,8 +52,6 @@ function pickEffective<T> (
     key: keyof IHoverState,
 ): ComputedRef<T | undefined> {
     return computed(() => {
-        // Display priority: normal → active → HOVER. Hover wins over active,
-        // so hovering a pressed / selected element shows the hover surface.
         if (isHover.value && hoverState.value?.[key] != null) {
             return hoverState.value[key] as unknown as T
         }
@@ -102,10 +64,6 @@ function pickEffective<T> (
 
 const noopRef = computed(() => false)
 
-/**
- * Display priority: normal → active → HOVER. Hover takes precedence over
- * active, so a simultaneous press+hover lands on the hover surface.
- */
 function resolveBgRole (isHover: boolean, isActive: boolean, hoverHasOwnBg: boolean, activeHasOwnBg: boolean): TBgFgRole {
     if (isHover && !hoverHasOwnBg) return 'hover'
     if (isActive && !activeHasOwnBg) return 'active'
@@ -161,12 +119,13 @@ export function useStateEffect (
     isDisabled: Ref<boolean> | ComputedRef<boolean> = noopRef,
     {flat = noopRef, statusForcesIntent = true, isPreset = () => false}: IStateEffectOptions = {},
 ) {
-    // ── Status overrides color/bgColor (non-overridable by props) ────
-    // A `status` ('success' | 'info' | 'warning' | 'error') carries its
-    // own semantic surface: it forces the matching feedback intent on the
-    // color axis and WINS over any `color` / `bgColor` the consumer passed
-    // — otherwise the status would be cosmetically pointless. `error` maps
-    // to the `danger` intent (TStatus uses `error`, TIntent uses `danger`).
+    /*********************************************************
+     * Status
+     *
+     * @description
+     * A `status` forces its feedback intent and wins over any `color` or
+     * `bgColor` of the consumer. `error` maps to the `danger` intent.
+     ********************************************************/
     const statusToIntent: Record<string, TColor> = {
         success: 'success',
         info: 'info',
@@ -178,11 +137,15 @@ export function useStateEffect (
         return status ? (statusToIntent[status] ?? (status as TColor)) : undefined
     })
 
-    // ── Effective per-axis values (computed, swap on state) ──────────
     const baseColor   = pickEffective<TColor>(() => props.color, isHover, isActive, hoverState, activeState, 'color')
     const baseBgColor = pickEffective<TColor>(() => props.bgColor, isHover, isActive, hoverState, activeState, 'bgColor')
-    // When a status is active, drop the consumer's foreground so the bg
-    // intent auto-pairs its own contrasting text, and force the bg intent.
+    /*********************************************************
+     * Foreground under a status
+     *
+     * @description
+     * The consumer's text colour is dropped, so that the background intent
+     * pairs its own contrasting text.
+     ********************************************************/
     const isPresetBg = computed(() => isPreset('bgColor') && baseBgColor.value === props.bgColor)
     const isPresetColorYielding = computed(() => {
         return !!baseBgColor.value && !isPresetBg.value && isPreset('color') && baseColor.value === props.color
@@ -243,7 +206,12 @@ export function useStateEffect (
 
         return intent ? tonalTokensForIntent(intent) : null
     })
-    // An explicit `borderColor` (prop or state override) wins over the tonal border.
+    /*********************************************************
+     * borderColor
+     *
+     * @description
+     * An explicit value, from the prop or a state, wins over the tonal border.
+     ********************************************************/
     const borderColor = computed(() => {
         if (isPreset('borderColor') && restBorderColor.value === props.borderColor) {
             if (tonalTokens.value) return tonalTokens.value.border
@@ -253,28 +221,26 @@ export function useStateEffect (
         return restBorderColor.value ?? tonalTokens.value?.border
     })
 
-    // ── Color axis (shared resolver, #541) ──────────
-    // Helper: same intent on the override slot is equivalent to no
-    // override → bump to bgHover / bgActive rung (canonical -20 % / -30 %
-    // darken). Matches the rule introduced in commit d62cc4e.
+    /*********************************************************
+     * sameIntent
+     *
+     * @description
+     * The same intent on the state override counts as no override: the surface
+     * then takes the hover or active rung (-20 % or -30 %).
+     ********************************************************/
     const sameIntent = (a: TColor | undefined | null, b: TColor | undefined | null) => {
         return !!a && !!b && a === b && isIntent(a)
     }
 
     const colorClasses = computed<string[]>(() => {
-        // Bypass utility layer in hover/active/disabled — resolved token
-        // is no longer the resting `--origam-color__action--*---bg`.
         if (isHover.value || isActive.value || isDisabled.value || tonalTokens.value) return []
 
         return resolveColorClasses(color.value, bgColor.value)
     })
 
     const colorStyles = computed<string[]>(() => {
-        track(isDisabled.value) // accepted for API symmetry; disabled is an opacity veil, not a token swap
+        track(isDisabled.value)
 
-        // Display priority: normal → active → HOVER. Hover takes precedence
-        // over active, so a simultaneous press+hover lands on the hover
-        // surface (matches `pickEffective`).
         const hoverHasOwnBg  = hoverState.value?.bgColor != null && !sameIntent(hoverState.value.bgColor, props.bgColor)
         const activeHasOwnBg = activeState.value?.bgColor != null && !sameIntent(activeState.value.bgColor, props.bgColor)
 
@@ -284,8 +250,14 @@ export function useStateEffect (
 
         const tonal = tonalTokens.value
         if (tonal) {
-            // A CUSTOM `color` (hex, `var()`) keeps painting the text; an intent `color`
-            // (a theme often pins one on the component) never overrides the tonal text.
+            /*********************************************************
+             * customFg
+             *
+             * @description
+             * A custom `color` (hex, `var()`) keeps painting the text. An
+             * intent, which a theme often pins on the component, never
+             * overrides the tonal text.
+             ********************************************************/
             const customFg = color.value && !isIntent(color.value) && !isGradient(color.value)
                 ? resolveColorStyles(color.value, undefined, 'default')[0]
                 : null
@@ -296,25 +268,20 @@ export function useStateEffect (
         return resolveColorStyles(color.value, bgColor.value, bgRole)
     })
 
-    // ── Other axes — delegate to existing composables via Ref overloads
-    // Border goes through the props-object overload (not the bare Ref) so
-    // the standalone `borderColor` / `borderStyle` props are honoured in
-    // addition to the state-resolved `border` shorthand. The shorthand
-    // stays state-aware via the reactive getter (same pattern as
-    // padding / margin); `borderColor` / `borderStyle` — and the per-side
-    // `borderTop`/`borderRight`/`borderBottom`/`borderLeft` (+ `*Color`)
-    // props from issue #215, plus the logical-axis `borderBlock` /
-    // `borderInline` props — are not state-swappable, so they read
-    // straight from the base props. Forwarding these was the same "declared
-    // but never read" bug the ticket fixes at the `useBorder` level: without
-    // this explicit pass-through, any consumer of `useStateEffect` (Card,
-    // Sheet, …) would have the props typed on `IBorderProps` yet silently
-    // dropped before reaching `useBorder`. `borderBlock` / `borderInline`
-    // hit exactly this gap a second time: `useBorder` itself was fixed to
-    // read them, but this curated getter list was never updated to forward
-    // them, so every one of the ~30 components routed through
-    // `useStateEffect` (Card, Btn, Sheet, Alert, …) still silently dropped
-    // them even after that fix.
+    /*********************************************************
+     * Border through the props object
+     *
+     * @description
+     * The bare Ref overload only carries the shorthand. The props object also
+     * carries `borderColor`, `borderStyle`, the sides and the logical axes.
+     * The shorthand stays state-aware through its getter; the others are not
+     * state-swappable and read the base props.
+     *
+     * @description
+     * ⛔ The getter list must name every prop of `IBorderProps`. A missing one
+     * is typed, accepted, and silently dropped for every component routed
+     * through `useStateEffect`.
+     ********************************************************/
     /*********************************************************
      * #1013 — LES 8 CLES LOGIQUES PAR COTE
      *
@@ -372,21 +339,14 @@ export function useStateEffect (
             get borderInlineEndColor () { return props.borderInlineEndColor },
         }) as IBorderProps,
     )
-    // Rounded goes through the props-object overload (not the bare Ref) for
-    // the same reason border does: the `Ref` overload carries ONLY the
-    // `rounded` shorthand scalar, so the per-corner `roundedTopLeft` /
-    // `roundedTopRight` / `roundedBottomLeft` / `roundedBottomRight` props
-    // were structurally unreachable — every component routed through
-    // `useStateEffect` (Card, Btn, Sheet, Alert, …) dropped them even once
-    // `useRounded` learned to read them. This is the third instance of the
-    // exact same "curated getter list was never updated" bug (border per-side
-    // → borderBlock/borderInline → here); the shorthand stays state-aware via
-    // the reactive getter, the corners read straight from the base props
-    // (they are not state-swappable). The four LOGICAL corners
-    // (`roundedStartStart` & co, issue #1013) are forwarded alongside the
-    // physical ones for the same reason, and would have been the FOURTH
-    // instance had they been left out — see the count warning on the
-    // padding bag below, which applies verbatim here.
+    /*********************************************************
+     * Rounded through the props object
+     *
+     * @description
+     * Same reason as the border: the Ref overload only carries the shorthand,
+     * so the four physical corners and the four logical ones would be
+     * unreachable. ⛔ Every corner of `IRoundedProps` must be named here.
+     ********************************************************/
     const { roundedClasses, roundedStyles }     = useRounded(
         reactive({
             get rounded () { return rounded.value },
@@ -404,14 +364,14 @@ export function useStateEffect (
         elevation as Ref<number | string | undefined>,
         flat as Ref<boolean>,
     )
-    // `usePadding` / `useMargin` consume an `IPaddingProps` / `IMarginProps`
-    // and read `props.padding` / `props.margin` inside `computed`s. If we
-    // pass a plain literal (`{ padding: padding.value }`), Vue captures
-    // the value once at call time and downstream computeds never re-run
-    // when `padding` changes — which is exactly what happens on
-    // hover/active swaps. Wrap with a `reactive` getter so the read goes
-    // through the ref every time, preserving the dependency chain.
-    //
+    /*********************************************************
+     * Reactive getters for padding and margin
+     *
+     * @description
+     * ⛔ A plain literal (`{ padding: padding.value }`) would capture the value
+     * once, and the computeds downstream would never re-run on a hover or
+     * active swap.
+     ********************************************************/
     /*********************************************************
      * Forwarding the directional padding / margin props
      *
@@ -476,9 +436,6 @@ export function useStateEffect (
         }) as IMarginProps,
     )
 
-    // Gap support: there's no `useGap` composable today. Emit an inline
-    // style when the override is present (and a runtime gap class if we
-    // ever expose one). For now we just emit the style declaration.
     const gapStyles = computed<string[]>(() => {
         const v = gap.value
         if (v == null || v === false) return []
@@ -507,7 +464,6 @@ export function useStateEffect (
     )
 
     return {
-        // Resolved scalar refs (so consumers can read the effective value)
         color,
         bgColor,
         border,
@@ -519,7 +475,6 @@ export function useStateEffect (
         opacity,
         borderColor,
 
-        // Per-axis classes + styles (state-aware)
         colorClasses,
         colorStyles,
         borderClasses,

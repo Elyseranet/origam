@@ -44,6 +44,10 @@ export class DocRelation extends DocRowBase {
     @Column({ type: 'boolean', default: false })
     edited_by_user!: boolean
 
+    /** Edge computed from the component props by the re-sync (#2125); false = hand-written. */
+    @Column({ type: 'boolean', default: false })
+    computed!: boolean
+
     @Column({ type: 'timestamptz', nullable: true })
     editorial_locked_at!: Date | null
 

@@ -1,6 +1,9 @@
 export enum LINES {
+    /** Display only one line of text per item. */
     ONE = 'one',
+    /** Display up to two lines of text per item. */
     TWO = 'two',
+    /** Display up to three lines of text per item. */
     THREE = 'three'
 }
 
@@ -19,7 +22,10 @@ export enum LINES {
  * rows can never disagree.
  ********************************************************/
 export enum LIST_ROLE {
+    /** Plain list. */
     LIST = 'list',
+    /** Selection list. */
     LISTBOX = 'listbox',
+    /** Group of related rows. */
     GROUP = 'group'
 }

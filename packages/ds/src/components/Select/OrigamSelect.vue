@@ -434,11 +434,13 @@
 	const origamListRef = ref<TOrigamList>()
 	const origamChipsRef = ref<TOrigamChip>()
 
-	// Component instance — used as a fallback path to reach the
-	// underlying `<input>` (`vm.proxy.$el.querySelector('input')`) when
-	// the `forwardRefs`-based proxy on `origamTextFieldRef` doesn't
-	// expose certain props/methods (notably `$el`, which the proxy filters
-	// because of its `$` prefix).
+	/*********************************************************
+	 * vm
+	 *
+	 * @description
+	 * Gives access to the native `<input>`: the proxy made by `forwardRefs`
+	 * hides `$el`.
+	 ********************************************************/
 	const vm = getCurrentInstance()
 	const hasListener = (name: string) => hasEvent(vm?.vnode.props ?? {}, name)
 	const appendInnerRelay = computed(() => hasListener('click:appendInner') ? handleClickAppendInner : undefined)
@@ -458,8 +460,6 @@
 	const listboxId = `origam-select-listbox-${_uid}`
 	const optionId = (index: number) => `${listboxId}-opt-${index}`
 
-	// Index of the currently keyboard-highlighted option.
-	// -1 = no highlight (listbox closed or nothing highlighted).
 	const highlightIndex = shallowRef(-1)
 
 	/*********************************************************
@@ -469,12 +469,6 @@
 	 * Locale, slots, color, items, model and search bindings.
 	 ********************************************************/
 	const slots = useSlots()
-
-	// Phase 3 (Vague B) — class-first companion alongside inline styles.
-	// When `color` resolves to a tokenisable intent, `textColorClasses`
-	// hits `.origam--color-{intent}` on the selection chip; `textColorStyles`
-	// stays in parallel to cover legacy raw colors and to keep zero-regression
-	// during the transition (strategy "a").
 
 	/*********************************************************
 	 * Color
@@ -611,14 +605,15 @@
 	const menuDisabled = computed(() => {
 		return (props.hideNoData && !displayItems.value.length) || props.readonly || form?.isReadonly.value
 	})
-	// Typography bridge across the teleport — see `useTeleportTypography` for
-	// the full rationale (the menu is teleported out of the select's DOM
-	// subtree, so a consumer's CSS never reaches it, and `rem`-sized option
-	// text would stay pinned to the document root even if it did).
+	/*********************************************************
+	 * Typography of the menu
+	 *
+	 * @description
+	 * The menu is teleported, so the consumer's CSS does not reach it. See
+	 * `useTeleportTypography`.
+	 ********************************************************/
 	const { typographyStyles: menuTypographyStyles } = useTeleportTypography(origamTextFieldRef, menu, (fontSize) => ({
 		'--origam-list-item__title---font-size': fontSize,
-		// Kept proportional to the title rather than pinned, so the pair
-		// keeps its relationship at any scale.
 		'--origam-list-item__subtitle---font-size': `calc(${ fontSize } * 0.875)`
 	}))
 
@@ -648,8 +643,6 @@
 			},
 			contentProps: {
 				...consumerContentProps,
-				// The consumer's own style is listed last so it still wins —
-				// the bridge is a default, not a lock.
 				style: [menuTypographyStyles.value, consumerContentProps.style]
 			}
 		}
@@ -682,24 +675,20 @@
 		return labelledby ? {labelledby} : {label}
 	})
 
-	// Computed ARIA attrs forwarded to the TextField (→ <input>).
-	// `aria-activedescendant` is only emitted when the menu is open
-	// AND a real option is highlighted.
 	const comboboxAriaAttrs = computed(() => {
 		const activeDescendant =
 			menu.value && highlightIndex.value >= 0
 				? optionId(highlightIndex.value)
 				: undefined
 
-		/*
-		 * `role="combobox"` MUST sit on the same element as the
-		 * `aria-haspopup` / `aria-expanded` / `aria-controls`
-		 * attributes — axe-core's `aria-allowed-attr` rule will
-		 * flag those attrs as illegal on an element without the
-		 * matching combobox role. We force the role here so
-		 * regardless of how `OrigamTextField` distributes the
-		 * fall-through attrs, the role travels with them.
-		 */
+		/*********************************************************
+		 * role
+		 *
+		 * @description
+		 * ⛔ Must sit on the element that carries `aria-haspopup`,
+		 * `aria-expanded` and `aria-controls`: they are not allowed without
+		 * it.
+		 ********************************************************/
 		return {
 			role: 'combobox',
 			'aria-haspopup': 'listbox',
@@ -727,11 +716,6 @@
 		return selectedValues.value.includes(item.value)
 	}
 
-	// Type-narrow helpers used in the template to avoid TS18048 / TS2365.
-	// `getMatches(item)?.title` is `TFilterMatch | undefined` (union of
-	// boolean | number | tuples) — coerce to number before arithmetic.
-	// `search` is `string | undefined` from the VLS context — fallback to 0
-	// for the length so substr stays well-typed.
 	const getMatchStart = (item: IInternalListItem): number =>
 		Number(getMatches(item)?.title ?? 0)
 	const getSearchLength = (): number =>
@@ -909,30 +893,19 @@
 
 		menu.value = !menu.value
 
-		// Select-all the input text on every field click in autocomplete-
-		// single mode when there's a selection. The focus watcher already
-		// runs select() on the focus TRANSITION, but that fires only on
-		// the false→true edge — clicking an already-focused field, OR a
-		// click that races with the menu's focus management (focusin
-		// steal / scroll-strategy refocus), leaves the cursor at the end
-		// with the selection cleared. Wiring it here too means EVERY
-		// mousedown re-selects, so the next keystroke always replaces.
-		// We DOM-query the `<input>` instead of going through the
-		// `origamTextFieldRef` proxy — `forwardRefs` doesn't reliably
-		// expose the underlying HTMLInputElement's `select()` method.
-		// Two `nextTick`s — one for Vue to flush, one to land AFTER the
-		// menu's focusin handler has run.
+		/*********************************************************
+		 * Select the text on every click
+		 *
+		 * @description
+		 * In single autocomplete, typing must replace the current choice. The
+		 * focus watcher only runs when the field gains focus, not on a click
+		 * in a focused field.
+		 *
+		 * @description
+		 * ⛔ A macrotask and not `nextTick`: the browser places the caret after
+		 * the microtasks and would clear the selection.
+		 ********************************************************/
 		if (props.autocomplete && !props.multiple && search.value) {
-			// `setTimeout(0)` instead of `nextTick` — the browser's
-			// click cursor-placement and the TextField's
-			// `handleFocus` chain (which calls `input.focus()` →
-			// cursor jumps to end) run AFTER mousedown's synchronous
-			// handlers AND after Vue's microtask queue. A microtask
-			// `nextTick` resolves too early (before the click cycle
-			// finishes its cursor placement) so our select() takes
-			// effect for an instant then gets clobbered. A macrotask
-			// (setTimeout) lands AFTER all that, so the selection
-			// sticks.
 			scheduleMacrotask(() => {
 				const root = vm?.proxy?.$el as HTMLElement | undefined
 				const input = root?.querySelector('input') as HTMLInputElement | null
@@ -944,19 +917,18 @@
 		if (menuDisabled.value) return
 
 		if (isFocused.value) {
-			// Field is already focused: stop propagation so the bubbling
-			// mousedown does NOT also reach handleMousedownControl (which
-			// would toggle the menu a second time and cancel the opening).
+			/*********************************************************
+			 * Focused field
+			 *
+			 * @description
+			 * The event stops here: `handleMousedownControl` would toggle the
+			 * menu a second time. An unfocused field lets it bubble, and that
+			 * handler opens the menu and sets the focus.
+			 ********************************************************/
 			e.preventDefault()
 			e.stopPropagation()
 			menu.value = !menu.value
 		}
-		// When the field is NOT yet focused, let the event bubble up to
-		// handleControlMousedown in OrigamTextField.  That handler emits
-		// mousedown:control → handleMousedownControl toggles the menu AND
-		// manages focus in a single step.  Without this guard the first
-		// click double-toggles (icon → open, control → close again) because
-		// stopPropagation is only called after the first focus is set.
 	}
 	/*********************************************************
 	 * Keyboard handling — split by concern (#1398). The helpers below keep
@@ -965,9 +937,13 @@
 	 * passed down.
 	 ********************************************************/
 
-	// WAI-ARIA combobox: highlight navigation stays on the <input>.
-	// DOM focus never leaves the input — only aria-activedescendant changes.
-	// Returns true when Enter selected the highlighted item (stop handling).
+	/*********************************************************
+	 * handleHighlightNavigation
+	 *
+	 * @description
+	 * Focus stays on the `<input>`; only `aria-activedescendant` moves.
+	 * Returns true when Enter picked the highlighted option.
+	 ********************************************************/
 	const handleHighlightNavigation = (e: KeyboardEvent): boolean => {
 		const itemCount = displayItems.value.length
 		if (!menu.value || itemCount <= 0) return false
@@ -997,8 +973,12 @@
 		return false
 	}
 
-	// Backspace / Delete in autocomplete mode. Returns true when it removed the
-	// single selection (the caller stops handling the key).
+	/*********************************************************
+	 * handleAutocompleteBack
+	 *
+	 * @description
+	 * Returns true when the key removed the single selection.
+	 ********************************************************/
 	const handleAutocompleteBack = (e: KeyboardEvent, length: number): boolean => {
 		if (
 				!props.multiple &&
@@ -1069,8 +1049,7 @@
 	}
 
 	const handleTypeAheadKeydown = (e: KeyboardEvent) => {
-		// html select hotkeys
-		const KEYBOARD_LOOKUP_THRESHOLD = 1000 // milliseconds
+		const KEYBOARD_LOOKUP_THRESHOLD = 1000
 
 		const checkPrintable = (e: KeyboardEvent) => {
 			const isPrintableChar = e.key.length === 1
@@ -1262,18 +1241,13 @@
 
 		if (val) {
 			isSelecting.value = true
-			// Sync `search` (the input value) from the current model on focus
-			// — but ONLY in autocomplete mode, where the input is meant to
-			// be editable so the user can refine their pick. In non-
-			// autocomplete mode this writes the selected title into the
-			// `<input value>`, which then renders ALONGSIDE the
-			// `.origam-select__selection` div that ALSO carries the title
-			// → user sees "Germany Germany" in the field after a re-focus
-			// (tab-out-then-back, click-elsewhere-then-back, …). The input
-			// in non-autocomplete is effectively a screen-reader proxy
-			// (`pointer-events: none`, opacity flipped on by --active) —
-			// it must stay empty so it doesn't visually duplicate the
-			// selection.
+			/*********************************************************
+			 * Text of the input
+			 *
+			 * @description
+			 * ⛔ Only in autocomplete: elsewhere the selection is already shown
+			 * next to the input, and the title would appear twice.
+			 ********************************************************/
 			if (props.autocomplete) {
 				// @ts-expect-error model items are loosely typed (props.title)
 				search.value = props.multiple ? '' : String(model.value?.at(-1)?.props.title ?? '')
@@ -1283,19 +1257,6 @@
 			nextTick(() => {
 				isSelecting.value = false
 
-				// Select-all the input text in single-autocomplete mode
-				// when there IS a selection. The user expects: "click
-				// the field with `France` already picked, start typing
-				// → my keystrokes REPLACE the selection". Without the
-				// select-all the cursor lands at the end and typing
-				// appends — `France` + `S` → `FranceS` filters against
-				// nothing and looks broken.
-				// Skip in multiple mode (the input is meant to be a
-				// fresh filter input, NOT a copy of any chip).
-				// We DOM-query the input instead of going through
-				// `origamTextFieldRef.value.select()` — the
-				// `forwardRefs` proxy on TextField doesn't reliably
-				// expose the HTMLInputElement's `select()` method.
 				if (props.autocomplete && !props.multiple && search.value) {
 					const root = vm?.proxy?.$el as HTMLElement | undefined
 				const input = root?.querySelector('input') as HTMLInputElement | null
@@ -1380,12 +1341,13 @@
 		return pickPassed(filterPropsOf(OrigamTextField, props, ['class', 'id', 'style', 'counterValue', 'dirty', 'modelValue', 'placeholder', 'validationValue', 'focused', 'autocomplete', 'multiple']), wasPropPassed, OrigamTextField)
 	})
 
-	// The dropdown rows must sit on the same height rung as the control, so the
-	// popup never dwarfs a small field. `size` is optional on the select and an
-	// unsized `.origam-field` still resolves its control height from the `md`
-	// rung — the list has to be told that explicitly, because with no `size` at
-	// all `useSize` emits no rung class and the row would fall back to the
-	// standalone-list height instead.
+	/*********************************************************
+	 * Size of the list
+	 *
+	 * @description
+	 * Given even when `size` is unset: the field then uses its default height,
+	 * while the list would use the height of a standalone list.
+	 ********************************************************/
 	const listSize = computed(() => {
 		return props.size ?? SIZES.DEFAULT
 	})

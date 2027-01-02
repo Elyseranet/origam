@@ -72,7 +72,7 @@
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 
-	import { MEDIA_SCRUBBER_MIN_RANGE } from '../../consts/Media/media.const'
+	import { MEDIA_SCRUBBER_MIN_RANGE } from '../../consts/Media/media-scrubber.const'
 
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
 
@@ -116,13 +116,13 @@
 	 * buffer stay neutral by design).
 	 ********************************************************/
 	const { backgroundColorStyles } = useBackgroundColor(toRef(props, 'color'))
-	// The props-OBJECT overload, not `toRef(props, 'rounded')`: the `Ref`
-	// overload of `useRounded` carries a single scalar — the `rounded`
-	// shorthand — so `roundedTopLeft` / `roundedTopRight` /
-	// `roundedBottomLeft` / `roundedBottomRight` were unreachable by
-	// construction, whatever `useRounded` did internally. `roundedStyles`
-	// was also being dropped on the floor, which silently discarded every
-	// non-tokenised radius (a length, a `var()`, a `calc()`).
+	/*********************************************************
+	 * useRounded(props)
+	 *
+	 * @description
+	 * ⛔ The whole props object: a single ref would lose the props of each
+	 * corner.
+	 ********************************************************/
 	const { roundedClasses, roundedStyles } = useRounded(props)
 
 	/*********************************************************
@@ -178,12 +178,12 @@
 	 * to `-1` when disabled (slider stays addressable for tests, but
 	 * out of the user's tab order).
 	 ********************************************************/
-	// `dataCy` is DECLARED as a prop, which removes it from `$attrs` — so the
-	// interface's "passed through $attrs to the host element" note could never
-	// hold, and the template's hardcoded `data-cy` meant a parent
-	// (OrigamMediaController, OrigamMediaVolumeControl) forwarding its own
-	// selector was silently overridden. The prop now wins, with the historical
-	// literal as the fallback so existing selectors keep matching.
+	/*********************************************************
+	 * resolvedDataCy
+	 *
+	 * @description
+	 * `dataCy` is a prop, so it is not in `$attrs` and must be bound by hand.
+	 ********************************************************/
 	const resolvedDataCy = computed(() => props.dataCy ?? 'origam-media-scrubber')
 
 	const resolvedRole = computed(() => (props.disabled ? undefined : 'slider'))

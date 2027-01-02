@@ -77,16 +77,19 @@ export const useChartGauge = (options: IUseChartGaugeOptions): {
         const outerR = Math.max(thickness, Math.min(availableW, availableH) / 2 - CHART_GAUGE_RADIUS_INSET)
         const innerR = Math.max(0, outerR - thickness)
 
-        // Normalise value into [0..1] for the partial sweep.
         const span = Math.max(CHART_GAUGE_SPAN_EPSILON, max - min)
         const clamped = Math.max(min, Math.min(max, value))
         const ratio = (clamped - min) / span
         const sweep = endAngle - startAngle
         const valueAngle = startAngle + ratio * sweep
 
-        // Reuse `arcPath` so we get the same SVG d-string format
-        // as pie / donut slices. Empty when sweep is zero so the
-        // track / value don't paint a degenerate `M0,0` segment.
+        /*********************************************************
+         * Gauge arcs
+         *
+         * @description
+         * Built with `arcPath`, like pie and donut slices. Empty when the
+         * sweep is zero, so that no degenerate `M0,0` segment is painted.
+         ********************************************************/
         const trackD = arcPath(cx, cy, outerR, innerR, startAngle, endAngle)
         const valueD = ratio > CHART_GAUGE_RATIO_EPSILON
             ? arcPath(cx, cy, outerR, innerR, startAngle, valueAngle)

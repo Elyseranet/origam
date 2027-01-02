@@ -76,7 +76,7 @@
 	import type { IBreadcrumbEmits, IBreadcrumbProps, IBreadcrumbSlots } from '../../interfaces/Breadcrumb/breadcrumb.interface'
 	import type { IStateEffectConfig } from '../../interfaces/Commons/state-effect.interface'
 
-	import type { TBreadcrumbItem } from '../../types/Breadcrumb/breadcrumb.type'
+	import type { TBreadcrumbItem } from '../../types/Breadcrumb/breadcrumb-item.type'
 
 	import { computed, StyleValue, useSlots } from 'vue'
 
@@ -101,20 +101,17 @@
 	defineSlots<IBreadcrumbSlots>()
 	const {t} = useLocale()
 
-	// Push visual-token props down to every descendant `<origam-breadcrumb-item>`
-	// as DEFAULTS — items that pass their own props still win.
-	//
-	// `bgColor` is propagated alongside `color` so each item's
-	// `useStateEffect` sees the BOTH axes — without it, the
-	// `color===bgColor` auto-contrast branch never triggers on the
-	// items, so a `<OrigamBreadcrumb color="primary" bgColor="primary">`
-	// renders items with `primary-fgSubtle` (violet) ON a `primary-bg`
-	// surface — unreadable. Same goes for hover/active overrides.
-	// Forward ONLY what the consumer actually passed — see #263. `disabled` is
-	// boolean, `hover` / `active` are `boolean | IHoverState / IActiveState`,
-	// and `color` / `bgColor` are `TColor` (which includes `false`), so Vue
-	// coerces every one of them to a concrete `false` when unset —
-	// `omitUndefined` alone cannot see it.
+	/*********************************************************
+	 * Defaults of the items
+	 *
+	 * @description
+	 * An item's own props still win. `bgColor` goes with `color`, so that the
+	 * item can pick a readable text colour.
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed: `mergeDeep` would otherwise
+	 * write over the theme's `origam-breadcrumb-item` defaults (#263).
+	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const slotDefaults = computed(() => ({
 		'origam-breadcrumb-item': omitUndefined({
@@ -136,18 +133,12 @@
 	 * Normalises string/object items, marks the last item as
 	 * disabled and active, and exposes slot presence flag.
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color
 	 ********************************************************/
 
 	const { colorClasses, colorStyles, borderClasses, borderStyles, roundedClasses, roundedStyles, elevationClasses, elevationStyles, paddingClasses, paddingStyles, marginClasses, marginStyles } = useStateEffect(props, undefined, undefined, undefined, undefined, computed(() => !!props.disabled))
-
-	// The ADR-005 resolver handles each `OrigamBreadcrumbItem`'s
-	// density/color fallback — no manual merge needed here.
-	// `disabled` and `isActive` are structural (not visual tokens), so
-	// they remain explicitly set on the item object.
 
 	/*********************************************************
 	 * resolveActive

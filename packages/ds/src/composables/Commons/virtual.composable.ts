@@ -148,12 +148,15 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
         last.value = estimateLast()
     })
 
-    /** The scrollable element */
     const containerRef = ref<HTMLElement>()
-    /** An element marking the top of the scrollable area,
-     * used to add an offset if there's padding or other elements above the virtual list */
+    /*********************************************************
+     * markerRef
+     *
+     * @description
+     * An element marking the top of the scrollable area, used to add an offset
+     * when padding or other elements sit above the virtual list.
+     ********************************************************/
     const markerRef = ref<HTMLElement>()
-    /** markerRef's offsetTop, lazily evaluated */
     let markerOffset = 0
 
     const {resizeRef, contentRect} = useResizeObserver()
@@ -163,15 +166,19 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
     })
 
     const viewportHeight = computed(() => {
-        // SSR-safe: `document` is undefined server-side; the container
-        // ref is also unset until mount, so we always take the non-DOM
-        // branch during SSR — no crash, no hydration mismatch.
+        /*********************************************************
+         * Server side
+         *
+         * @description
+         * ⛔ `document` does not exist there and the container is unset until
+         * mount. The branch without DOM is always taken, which also avoids a
+         * hydration mismatch.
+         ********************************************************/
         if (!IN_BROWSER) return int(props.height!) || 0
         return containerRef.value === document.documentElement
             ? display.height.value
             : contentRect.value?.height || int(props.height!) || 0
     })
-    /** All static elements have been rendered and we have an assumed item height */
     const hasInitialRender = computed(() => {
         return !!(containerRef.value && markerRef.value && viewportHeight.value && itemHeight.value)
     })
@@ -197,8 +204,13 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
 
     const unwatch = watch(hasInitialRender, (v) => {
         if (!v) return
-        // First render is complete, update offsets and visible
-        // items in case our assumed item height was incorrect
+        /*********************************************************
+         * First render complete
+         *
+         * @description
+         * Offsets and visible items are updated, in case the assumed item
+         * height was wrong.
+         ********************************************************/
 
         unwatch()
         markerOffset = markerRef.value!.offsetTop
@@ -275,8 +287,12 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
         if (scrollDeltaT > VIRTUAL_SCROLL_SEQUENCE_MS) {
             scrollVelocity = Math.sign(scrollTop - lastScrollTop)
 
-            // Not super important, only update at the
-            // start of a scroll sequence to avoid reflows
+            /*********************************************************
+             * Marker offset
+             *
+             * @description
+             * Read only at the start of a scroll sequence, to avoid reflows.
+             ********************************************************/
             markerOffset = markerRef.value.offsetTop
         } else {
             scrollVelocity = scrollTop - lastScrollTop
@@ -314,8 +330,13 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
         const end = clamp(calculateIndex(endPx) + 1, start + 1, items.value.length)
 
         if (
-            // Only update the side we're scrolling towards,
-            // the other side will be updated incidentally
+            /*********************************************************
+             * Scroll direction
+             *
+             * @description
+             * Only the side being scrolled towards is updated; the other one
+             * follows.
+             ********************************************************/
             (direction !== UP || start < first.value) &&
             (direction !== DOWN || end > last.value)
         ) {
@@ -327,7 +348,6 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
                 first.value = start
                 last.value = end
             } else {
-                // Only update the side that's reached its limit if there's still buffer left
                 if (start <= 0) first.value = start
                 if (end >= items.value.length) last.value = end
             }
@@ -340,32 +360,39 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
     const scrollToIndex = (index: number, options: Partial<IGoToOptions> = {}) => {
         const offset = calculateOffset(index)
         if (!containerRef.value || (index && !offset)) {
-            // The list hasn't measured yet — defer the scroll to the
-            // first-render watcher above, which will retry once layout
-            // is stable.
+            /*********************************************************
+             * List not measured yet
+             *
+             * @description
+             * The scroll is left to the first-render watcher above, which
+             * retries once the layout is stable.
+             ********************************************************/
             targetScrollIndex = index
             return
         }
 
-        // Resolve animation options. Component-level props provide the
-        // defaults; the per-call `options` argument lets a consumer
-        // override (e.g. instant scroll for a "jump to top" button while
-        // the rest of the app keeps the smooth feel).
         const duration = options.duration ?? props.scrollDuration ?? VIRTUAL_SCROLL_DURATION_MS
         const easing = options.easing ?? props.scrollEasing ?? VIRTUAL_SCROLL_EASING
 
-        // `duration: 0` skips the rAF loop in `useGoTo` and falls through
-        // to a plain assignment — we expose it as the "instant" escape
-        // hatch (matches the native Web API's `behavior: 'instant'`).
+        /*********************************************************
+         * duration 0
+         *
+         * @description
+         * Instant scroll: a plain assignment, without the animation loop of
+         * `useGoTo`.
+         ********************************************************/
         if (duration <= 0) {
             containerRef.value.scrollTop = offset
             return
         }
 
-        // `useGoTo` reads the container from the options bag and writes
-        // `scrollTop` over `duration` ms using the named easing. It
-        // returns a Promise<number> resolving to the final position; we
-        // intentionally don't await it so the caller stays sync.
+        /*********************************************************
+         * goTo
+         *
+         * @description
+         * Returns a promise, deliberately not awaited so that the caller stays
+         * synchronous.
+         ********************************************************/
         void goTo(offset, {
             container: containerRef.value,
             duration,

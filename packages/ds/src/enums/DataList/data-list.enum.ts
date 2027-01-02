@@ -11,6 +11,8 @@
  * backwards compatibility.
  ********************************************************/
 export enum DATA_LIST_MODE {
+    /** Title above text rows. */
     AVATAR = 'avatar',
+    /** Table with the key on the left and the value on the right. */
     KV = 'kv'
 }

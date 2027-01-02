@@ -53,6 +53,10 @@ export type TDirectionBoth = TBlock | TInline
  * cannot drift from the axis props reading the same members. The
  * axis enum is border-named but not border-scoped: padding and
  * margin maps use it too.
+ * @value block-start :: Start side on the block axis.
+ * @value block-end :: End side on the block axis.
+ * @value inline-start :: Start side on the inline axis.
+ * @value inline-end :: End side on the inline axis.
  ********************************************************/
 export type TLogicalSide = `${BORDER_LOGICAL_AXIS}-${START_END}`
 
@@ -66,6 +70,10 @@ export type TLogicalSide = `${BORDER_LOGICAL_AXIS}-${START_END}`
  * @remarks
  * Order of the native `border-{block}-{inline}-radius` names: block
  * end first, then inline end.
+ * @value start-start :: Corner at block start and inline start.
+ * @value start-end :: Corner at block start and inline end.
+ * @value end-start :: Corner at block end and inline start.
+ * @value end-end :: Corner at block end and inline end.
  ********************************************************/
 export type TLogicalCorner = `${START_END}-${START_END}`
 
@@ -75,11 +83,35 @@ export type TLogicalCorner = `${START_END}-${START_END}`
  * @description
  * Position of the `location` prop: a side, `center`, or a side followed by an
  * alignment such as `'top left'`.
+ * @value top left :: Top side, aligned on the left.
+ * @value top right :: Top side, aligned on the right.
+ * @value top center :: Top side, centred.
+ * @value bottom left :: Bottom side, aligned on the left.
+ * @value bottom right :: Bottom side, aligned on the right.
+ * @value bottom center :: Bottom side, centred.
+ * @value left center :: Left side, centred.
+ * @value left top :: Left side, aligned on the top.
+ * @value left bottom :: Left side, aligned on the bottom.
+ * @value right center :: Right side, centred.
+ * @value right top :: Right side, aligned on the top.
+ * @value right bottom :: Right side, aligned on the bottom.
  ********************************************************/
 export type TAnchor =
     | TBlock
     | TInline
+    /*********************************************************
+     * 'center'
+     *
+     * @description
+     * Anchored at the center.
+     ********************************************************/
     | 'center'
+    /*********************************************************
+     * 'center center'
+     *
+     * @description
+     * Centered on both axes.
+     ********************************************************/
     | 'center center'
     | `${TBlock} ${TInline | 'center'}`
     | `${TInline} ${TBlock | 'center'}`
@@ -89,8 +121,16 @@ export type TAnchor =
  *
  * @description
  * An anchor split into its side and its alignment.
+ * @value { side: "left" | "right"; align: "center" | "top" | "bottom"; } :: Anchor on the left or right side, with its vertical alignment.
+ * @value { side: "top" | "bottom"; align: "center" | "left" | "right"; } :: Anchor on the top or bottom side, with its horizontal alignment.
  ********************************************************/
 export type TParsedAnchor =
+    /*********************************************************
+     * { side: 'center', align: 'center' }
+     *
+     * @description
+     * Centered on both axes.
+     ********************************************************/
     | { side: 'center', align: 'center' }
     | { side: TBlock, align: TInline | 'center' }
     | { side: TInline, align: TBlock | 'center' }

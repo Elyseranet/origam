@@ -4,9 +4,14 @@
  * widest 0.0893em
  */
 export enum LETTER_SPACING {
+    /** -0.025em. */
     TIGHT = 'tight',
+    /** 0em. */
     NORMAL = 'normal',
+    /** 0.0094em. */
     WIDE = 'wide',
+    /** 0.0125em. */
     WIDER = 'wider',
+    /** 0.0893em. */
     WIDEST = 'widest'
 }

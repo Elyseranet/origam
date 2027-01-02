@@ -13,11 +13,6 @@ import type { IUseInlineEditOptions, TInlineEditValidator } from '../../interfac
 
 import { collectRuleErrors } from '../../utils/Commons/validation.util'
 
-/**
- * Coerce any v-model value into a string for the input draft. Numbers
- * are stringified via `String()` (preserves the locale-free decimal
- * representation), `null` and `undefined` become the empty string.
- */
 const toDraft = (value: unknown): string => {
     if (value === null || value === undefined) return ''
     return String(value)
@@ -134,29 +129,19 @@ export function useInlineEdit (
     const error: Ref<string | null> = ref(null)
     const isPending: Ref<boolean> = ref(false)
 
-    /**
-     * Token used to discard stale async validations. Each `confirm()`
-     * bumps the counter; when a Promise resolves, it compares its
-     * captured snapshot against the current token and aborts if the
-     * user has since cancelled (or fired another confirm).
-     */
+    /*********************************************************
+     * validationToken
+     *
+     * @description
+     * Discards stale async validations. Each `confirm()` bumps it, and a
+     * promise that resolves with an older token is ignored.
+     ********************************************************/
     let validationToken = 0
 
-    /**
-     * Resolved (post-trim) string used by the validator and by the
-     * emitted value. Always re-derived from `draft.value` — exposing it
-     * as a computed costs nothing and keeps the contract testable.
-     */
     const normalisedDraft = computed<string>(() => trim.value ? draft.value.trim() : draft.value)
 
-    /** True when the live draft would resolve to an empty string. */
     const isDraftEmpty = computed<boolean>(() => normalisedDraft.value.length === 0)
 
-    /**
-     * Enter edit mode. Snapshots the current v-model into the draft
-     * ref so the user can mutate it freely without touching the parent
-     * state until they Confirm.
-     */
     const edit = (): void => {
         if (isEditing.value) return
         draft.value = toDraft(unref(modelValue))
@@ -165,20 +150,20 @@ export function useInlineEdit (
         isEditing.value = true
     }
 
-    /** Programmatic setter — used by the slot binding and the textarea oninput. */
     const setValue = (next: string): void => {
         draft.value = next
         if (error.value !== null) {
-            // Clear stale error as soon as the user types — re-validate
-            // on the next confirm.
             error.value = null
         }
     }
 
-    /**
-     * Discard the draft and return to display mode. Cancels any
-     * in-flight async validator by bumping the token.
-     */
+    /*********************************************************
+     * cancel
+     *
+     * @description
+     * Drops the draft and returns to display mode. Bumping the token cancels a
+     * pending validation.
+     ********************************************************/
     const cancel = (): void => {
         validationToken += 1
         isPending.value = false
@@ -188,18 +173,19 @@ export function useInlineEdit (
         resolveOptions().onCancel?.()
     }
 
-    /**
-     * Run the validator (if any). Resolves to the error message
-     * (`string`) when the value is rejected, or `null` when the value
-     * is accepted (or there is no validator).
+    /*********************************************************
+     * runValidator
      *
-     * A validator that rejects WITHOUT returning its own message falls
-     * back to `options.invalidMessage` — the localisation seam that keeps
-     * this composable free of `useLocale()`, and therefore usable without
-     * `createOrigam()`. `<OrigamInlineEdit>` fills it with
-     * `t('origam.inline_edit.invalid_value')`; headless consumers that
-     * omit it keep the English literal.
-     */
+     * @description
+     * Gives the error message when the value is rejected, or `null` when it is
+     * accepted or when there is no validator.
+     *
+     * @description
+     * A validator that rejects without a message falls back to
+     * `options.invalidMessage`. ⛔ This option keeps the composable free of
+     * `useLocale()`, hence usable without `createOrigam()`;
+     * `<origam-inline-edit>` fills it with its translation.
+     ********************************************************/
     const runValidator = async (
         value: string,
         validator?: TInlineEditValidator
@@ -212,24 +198,20 @@ export function useInlineEdit (
             : (resolveOptions().invalidMessage ?? 'Invalid value')
     }
 
-    /**
-     * Validate the draft and, on success, commit it through `onConfirm`
-     * (which is wired to `emit('update:modelValue', value)` by the SFC).
+    /*********************************************************
+     * confirm
      *
-     * Evaluation order when both `rules` and `validate` are provided:
-     * 1. `rules` are evaluated first (sequential, stops at first failure).
-     * 2. `validate` is only evaluated if all rules pass.
-     * This ensures the declarative contract (`rules`) takes precedence
-     * and the imperative callback (`validate`) is the last gate.
+     * @description
+     * Validates the draft, then commits it through `onConfirm`. `rules` run
+     * first and stop at the first failure; `validate` runs only when they all
+     * pass.
      *
-     * The `rules` pass is `collectRuleErrors(…, 1)` — the SAME loop
-     * `useValidation.validate()` runs, capped at one error. This file
-     * used to carry its own `runRules()` copy, which had silently
-     * diverged: a rule returning `false` passed here and failed there.
-     * Only the LOOP is shared — it is a pure util, so `useInlineEdit`
-     * keeps its deliberate independence from `ORIGAM_FORM_KEY` and from
-     * every lifecycle hook `useValidation` installs.
-     */
+     * @description
+     * The rules use `collectRuleErrors`, the loop of `useValidation`, so that
+     * both treat a rule returning `false` the same way. ⛔ Only this pure loop
+     * is shared: the composable stays independent from `ORIGAM_FORM_KEY` and
+     * from the lifecycle hooks of `useValidation`.
+     ********************************************************/
     const confirm = async (): Promise<boolean> => {
         if (!isEditing.value) return false
 
@@ -260,7 +242,6 @@ export function useInlineEdit (
             } catch (err) {
                 verdict = err instanceof Error ? err.message : String(err)
             }
-            // Stale Promise — user cancelled in the meantime.
             if (token !== validationToken) return false
             isPending.value = false
             if (verdict !== null) {
@@ -273,7 +254,6 @@ export function useInlineEdit (
         isEditing.value = false
         currentOptions.onConfirm?.(next)
         draft.value = ''
-        // Yield once so consumers can observe the post-commit state.
         await nextTick()
         return true
     }

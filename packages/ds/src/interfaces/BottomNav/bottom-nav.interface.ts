@@ -63,19 +63,9 @@ export interface IBottomNavEmits extends ICommonsComponentEmits, IHoverEmits {}
  *  `item.0`) overrides a single button by position; `item` is the
  *  fallback used by every index without its own `item.{index}` slot. */
 export interface IBottomNavSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Replaces the whole list of items.
-     ********************************************************/
+    /** Replaces the whole list of items. */
     default?: () => any
     [key: `item.${number}`]: ((data: { props: IBtnProps }) => any) | undefined
-    /*********************************************************
-     * item
-     *
-     * @description
-     * Replaces one item; receives its button props and index.
-     ********************************************************/
+    /** Replaces one item; receives its button props and index. */
     item?: (data: { props: IBtnProps, index: number }) => any
 }

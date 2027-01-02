@@ -59,22 +59,12 @@
 
 	const {filterProps} = useProps<ICounterProps>(props)
 
-	// `useBothColor` produces inline `color: …` and `background-color: …`
-	// declarations from intent props. ICounterProps already extends
-	// IColorProps but the component never consumed it — `<origam-counter
-	// color="primary">` was a silent no-op despite the type system
-	// promising otherwise. Audit-fix.
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 	/*********************************************************
 	 * Composables
 	 ********************************************************/
 
 	const {colorClasses, colorStyles} = useBothColor(toRef(props, 'bgColor'), toRef(props, 'color'))
 
-	// Same audit-fix as `color` above, one rung out: ICounterProps also
-	// extends IPaddingProps / IMarginProps / IBorderProps / IRoundedProps /
-	// IElevationProps and consumed none of them, so 33 typed props resolved
-	// to nothing at runtime.
 	const {paddingClasses, paddingStyles} = usePadding(props)
 	const {marginClasses, marginStyles} = useMargin(props)
 	const {borderClasses, borderStyles} = useBorder(props)

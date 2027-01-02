@@ -229,8 +229,6 @@
   })
 
   const hasActions = computed<boolean>(() => {
-    // Show actions section when action buttons are provided via prop OR
-    // via the `actions` slot (e.g. OrigamSnackbar's #action slot forwarding).
     return (Array.isArray(props.actions) && props.actions.length > 0) || !!slots['actions']
   })
 

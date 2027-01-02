@@ -44,11 +44,15 @@ export type TMergeDefault<T, D> = unknown extends D ? TInferPropType<T> : (NonNu
  * Value type described by a Vue prop definition.
  ********************************************************/
 export type TInferPropType<T> = [T] extends [null]
-    ? any // null & true would fail to infer
+    ? any
     : [T] extends [{ type: null | true }]
-        // As TS issue https://github.com/Microsoft/TypeScript/issues/14829
-        // somehow `ObjectConstructor` when inferred from { (): T } becomes `any`
-        // `BooleanConstructor` when inferred from PropConstructor(with PropMethod) becomes `Boolean`
+        /*********************************************************
+         * any
+         *
+         * @description
+         * TypeScript turns some constructors into `any` when it infers them:
+         * https://github.com/Microsoft/TypeScript/issues/14829
+         ********************************************************/
         ? any
         : [T] extends [ObjectConstructor | { type: ObjectConstructor }]
             ? Record<string, any>

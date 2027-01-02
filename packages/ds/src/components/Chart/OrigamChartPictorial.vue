@@ -643,12 +643,6 @@
 		fillCategoryCount.value * (props.series?.length ?? 0)
 	)
 
-	/**
-	 * fillIconWidth — horizontal space per column (derived from svgWidth).
-	 * fillIconHeight — vertical space each icon occupies (= full plot height).
-	 * Keeping them separate allows portrait icons to fill the column vertically
-	 * while the column width remains constrained by the number of categories.
-	 */
 	const fillIconWidth = computed<number>(() => {
 		const totalCols = fillTotalCols.value
 		if (totalCols <= 0) return 0

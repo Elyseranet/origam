@@ -102,8 +102,32 @@ export const LAYOUT_FULL_HEIGHT_CLASS = 'origam-layout--full-height'
  * and Toolbar. `as const` keeps the computed style keys exact.
  ********************************************************/
 export const LAYOUT_POSITION_VARS = {
+    /*********************************************************
+     * left
+     *
+     * @description
+     * CSS variable holding the left offset of a layout item.
+     ********************************************************/
     left: '--origam-layout---position-left',
+    /*********************************************************
+     * right
+     *
+     * @description
+     * CSS variable holding the right offset of a layout item.
+     ********************************************************/
     right: '--origam-layout---position-right',
+    /*********************************************************
+     * top
+     *
+     * @description
+     * CSS variable holding the top offset of a layout item.
+     ********************************************************/
     top: '--origam-layout---position-top',
+    /*********************************************************
+     * bottom
+     *
+     * @description
+     * CSS variable holding the bottom offset of a layout item.
+     ********************************************************/
     bottom: '--origam-layout---position-bottom'
 } as const

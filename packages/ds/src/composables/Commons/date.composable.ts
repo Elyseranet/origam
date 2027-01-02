@@ -31,7 +31,6 @@ export function createDate (options: IDateOptions | undefined, locale: ILocaleIn
         adapter: DateAdapter,
         locale: {
             af: 'af-ZA',
-            // ar: '', # not the same value for all variants
             bg: 'bg-BG',
             ca: 'ca-ES',
             ckb: '',
@@ -39,11 +38,9 @@ export function createDate (options: IDateOptions | undefined, locale: ILocaleIn
             de: 'de-DE',
             el: 'el-GR',
             en: 'en-US',
-            // es: '', # not the same value for all variants
             et: 'et-EE',
             fa: 'fa-IR',
             fi: 'fi-FI',
-            // fr: '', #not the same value for all variants
             hr: 'hr-HR',
             hu: 'hu-HU',
             he: 'he-IL',

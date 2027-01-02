@@ -281,9 +281,7 @@
 	const { onKeydown: onChartKeydown } = useChartRoving(svgRef)
 	const center = computed(() => svgWidth.value / 2)
 
-	/** Radial clearance between outermost wedge and the SVG edge for labels. */
 	const LABEL_RADIAL_OFFSET = 14
-	/** Minimum angular span (radians) for an in-wedge value label to be shown. */
 	const VALUE_LABEL_MIN_ANGLE = 0.25
 
 	/*********************************************************

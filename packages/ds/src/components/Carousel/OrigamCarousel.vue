@@ -171,11 +171,13 @@
 	let restartFrame = -1
 	let disposed = false
 
-	// Real-time progress driven by the cycle timer: starts at 0 the moment
-	// the timer is (re)armed, climbs to 100 over `interval` ms via rAF,
-	// resets on every slide change or timer restart. This is what users
-	// expect when they enable `progress: true` alongside `cycle: true` —
-	// not the previous "current-slide / total-slides" step bar.
+	/*********************************************************
+	 * progressPercent
+	 *
+	 * @description
+	 * Time spent on the current slide, not its position in the list: goes from
+	 * 0 to 100 over `interval`.
+	 ********************************************************/
 	const progressPercent = ref(0)
 	let progressRaf = -1
 	let progressStart = 0
@@ -345,16 +347,12 @@
 		value: unknown
 		disabled: boolean | undefined
 	}, index: number, group: IGroupProvide) => {
-		// The SELECTED dot is active. When the consumer passes an `active`
-		// STATE object, the selected dot wears that surface (forced);
-		// otherwise it just reads as active.
 		const selectedActive = props.active && typeof props.active === 'object' ? { ...props.active, enabled: true } : true
 
 		return {
 				...item,
 					id: `carousel-item-${item.id}`,
 					'aria-label': t('origam.carousel.aria_label.delimiter', index + 1, group.items.value.length),
-					// Hover applies to any dot on hover.
 					active: group.isSelected(item.id) ? selectedActive : false,
 					hover: props.hover,
 					class: [
@@ -397,11 +395,12 @@
 			props.class
 		]
 	})
-	// Pagination dots: the dot surface takes `bgColor`; its CENTER (the
-	// delimiter glyph) is always a MIX of that bgColor (a lighter shade)
-	// rather than a flat white — so the dot reads as one coherent coloured
-	// element. Resolved to a `color-mix(...)` expression from the intent
-	// token (or the raw custom colour).
+	/*********************************************************
+	 * dotCenterColor
+	 *
+	 * @description
+	 * A lighter shade of `bgColor`.
+	 ********************************************************/
 	const dotCenterColor = computed<string | undefined>(() => {
 		const bg = props.bgColor
 

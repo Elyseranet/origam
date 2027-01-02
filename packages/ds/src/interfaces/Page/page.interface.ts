@@ -14,14 +14,11 @@ import type { IPaddingProps } from '../Commons/padding.interface'
  * No scroll, sticky or business behaviour.
  ********************************************************/
 export interface IPageProps extends ICommonsComponentProps, ITagProps, IDimensionProps, IMarginProps, IPaddingProps {
-    /*********************************************************
-     * contentTag
-     *
-     * @description
+    /**
      * Element wrapping the default slot. `main` by default, `div` when
      * the page itself is a `main`. Under `OrigamMain` it is always `div`.
      * Pass `div` when a native `<main>` already wraps the page.
-     ********************************************************/
+     */
     contentTag?: string
 }
 
@@ -32,26 +29,11 @@ export interface IPageProps extends ICommonsComponentProps, ITagProps, IDimensio
  * Slots of `<OrigamPage>`.
  ********************************************************/
 export interface IPageSlots {
-    /*********************************************************
-     * header
-     *
-     * @description
-     * Content at the top of the page column.
-     ********************************************************/
+    /** Content at the top of the page column. */
     header?: () => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Main content, wrapped in the `contentTag` element.
-     ********************************************************/
+    /** Main content, wrapped in the `contentTag` element. */
     default?: () => any
-    /*********************************************************
-     * footer
-     *
-     * @description
-     * Content at the bottom of the page column.
-     ********************************************************/
+    /** Content at the bottom of the page column. */
     footer?: () => any
 }
 

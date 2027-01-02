@@ -42,11 +42,8 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
 
-	import {
-		COLOR_NULL,
-		COLOR_PICKER_MODES,
-		COLOR_PICKER_UNFOLD_LESS_HORIZONTAL_ICON
-	} from '../../consts/ColorPicker/color-picker.const'
+	import { COLOR_NULL } from '../../consts/ColorPicker/color-picker.const'
+	import { COLOR_PICKER_MODES, COLOR_PICKER_UNFOLD_LESS_HORIZONTAL_ICON } from '../../consts/ColorPicker/color-picker-edit.const'
 
 	import { COLOR_MODES_NAMES } from '../../enums/ColorPicker/color-picker.enum'
 

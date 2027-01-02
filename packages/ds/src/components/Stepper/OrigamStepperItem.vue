@@ -64,7 +64,7 @@
 	import { ORIGAM_STEPPER_KEY } from '../../consts/Stepper/stepper.const'
 	import { STEPPER_ITEM_CHECK_ICON, STEPPER_ITEM_EXCLAMATION_ICON } from '../../consts/Stepper/stepper-item.const'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
-	import { STEPPER_ITEM_STATUS } from '../../enums/Stepper/stepper.enum'
+	import { STEPPER_ITEM_STATUS } from '../../enums/Stepper/stepper-item.enum'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import vContrast from '../../directives/Contrast/contrast.directive'
@@ -97,23 +97,20 @@
 
 	const { filterProps } = useProps<IStepperItemProps>(props)
 
-	// Inject stepper context from parent
 	const stepper = inject(ORIGAM_STEPPER_KEY)
 
-	// Resolved clickable: parent wrapper's `clickable` prop wins by default
-	// (set via provide/inject), and the item-level `clickable` prop can
-	// only OVERRIDE it when explicitly `true`. Pre-fix this used a
-	// `props.clickable !== undefined` check, but Vue 3 auto-coerces
-	// unprovided Boolean props to `false` (not `undefined`), so the item
-	// always reported `clickable=false` and never consulted the inject —
-	// reproduced by the `Clickable item click updates the active step`
-	// e2e (item rendered as `<div>` instead of `<button>`).
+	/*********************************************************
+	 * isClickable
+	 *
+	 * @description
+	 * ⛔ Only `true` counts: an unset boolean prop is `false`, which would hide
+	 * the value given by the stepper.
+	 ********************************************************/
 	const isClickable = computed(() => {
 		if (props.clickable === true) return true
 		return stepper?.clickable.value ?? false
 	})
 
-	// Status resolution: explicit prop wins, else compute from modelValue
 	const resolvedStatus = computed(() => {
 		if (props.status !== undefined) return props.status
 		const modelValue = stepper?.modelValue.value ?? 0

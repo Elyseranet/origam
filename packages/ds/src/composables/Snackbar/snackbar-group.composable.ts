@@ -74,12 +74,14 @@ export function useSnackbarGroup (options: IUseSnackbarGroupOptions = {}): IUseS
 
     const notify = (opts: ISnackbarGroupItemOptions): string => {
         const itemId = generateId(state)
-        // Precedence: per-item override > explicit `useSnackbarGroup({
-        // defaultDuration })` call-site option > the stack's registered
-        // default (`<OrigamSnackbarGroup defaultDuration="…">`, kept in
-        // sync via `useSnackbarGroupInternal`'s `registerDefaultDuration`
-        // — falls back to `SNACKBAR_GROUP_DEFAULT_DURATION` itself when
-        // no component instance is mounted for this stack `id`).
+        /*********************************************************
+         * Duration
+         *
+         * @description
+         * The one of the item, else the `defaultDuration` of this call, else
+         * the one registered by the mounted `<origam-snackbar-group>`, itself
+         * `SNACKBAR_GROUP_DEFAULT_DURATION` by default.
+         ********************************************************/
         const duration = opts.duration ?? options.defaultDuration ?? state.defaultDuration.value
 
         const item: ISnackbarGroupItem = {
@@ -90,10 +92,14 @@ export function useSnackbarGroup (options: IUseSnackbarGroupOptions = {}): IUseS
 
         state.items.value.push(item)
 
-        // FIFO eviction against the composable-level max. The component
-        // (`<OrigamSnackbarGroup max="…">`) enforces its own cap on the
-        // *visible* slice; this one prevents unbounded memory growth
-        // when callers spam `notify` programmatically.
+        /*********************************************************
+         * Max
+         *
+         * @description
+         * The oldest item leaves first. The `max` of the component only caps
+         * the visible items; this one prevents the list from growing without
+         * limit.
+         ********************************************************/
         if (options.max != null && state.items.value.length > options.max) {
             const evicted = state.items.value.shift()
 
@@ -109,19 +115,24 @@ export function useSnackbarGroup (options: IUseSnackbarGroupOptions = {}): IUseS
     }
 
     const dismissAll = (): void => {
-        // Snapshot the ids first — `dismiss` mutates `items.value`.
+        /*********************************************************
+         * Ids first
+         *
+         * @description
+         * `dismiss` changes the list while it is read.
+         ********************************************************/
         const ids = state.items.value.map(item => item.id)
         ids.forEach(dismiss)
     }
 
-    // NOTE: we return the raw ref (not `readonly()`-wrapped) to avoid a
-    // Histoire bug where its `applyState` deep-watcher does
-    // `Object.assign(target.items, state.items)` on a readonly proxy and
-    // throws "'set' on proxy: trap returned falsish for property 'items'".
-    // The read-only contract is enforced at the TS level via the
-    // `ReadonlyArray<…>` return type — consumers shouldn't mutate items
-    // directly; the official mutators are `notify` / `dismiss` /
-    // `dismissAll`.
+    /*********************************************************
+     * Read-only by type
+     *
+     * @description
+     * The raw ref is returned, and the `ReadonlyArray` type carries the
+     * contract: items change through `notify`, `dismiss` and `dismissAll`
+     * only.
+     ********************************************************/
     return {
         items: state.items as Ref<ReadonlyArray<ISnackbarGroupItem>>,
         notify,

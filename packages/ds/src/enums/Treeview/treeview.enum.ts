@@ -4,8 +4,11 @@
  * allows any number (drives `aria-multiselectable`).
  */
 export enum TREEVIEW_SELECT_MODE {
+    /** One selected node at a time. */
     SINGLE = 'single',
+    /** Any number of selected nodes. */
     MULTIPLE = 'multiple',
+    /** No selection. */
     NONE = 'none'
 }
 
@@ -14,6 +17,8 @@ export enum TREEVIEW_SELECT_MODE {
  * to nodes without children; `ALL` allows branch nodes too.
  */
 export enum TREEVIEW_SELECTABLE_NODES {
+    /** Only nodes without children can be selected. */
     LEAF = 'leaf',
+    /** Branch nodes can be selected too. */
     ALL = 'all'
 }

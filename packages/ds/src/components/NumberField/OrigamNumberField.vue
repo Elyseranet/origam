@@ -478,21 +478,19 @@
 	} = useAdjacent(props)
 
 	const correctPrecision = (val: number | string, precision = props.precision) => {
-		// `val` arrives as a number from the model in the happy path,
-		// but a parent could legitimately pass a numeric string
-		// (`v-model="someStringRef"`, JSON-deserialised payload, etc.).
-		// Without coercion, `.toFixed` crashes — strings have no
-		// `toFixed` method, but `isNaN("42")` returns `false` so the
-		// upstream watch guard lets the string through.
-		// We only coerce when needed and keep the original number path
-		// untouched to avoid any subtle change in formatting semantics.
+		/*********************************************************
+		 * num
+		 *
+		 * @description
+		 * The parent can pass a numeric string, which has no `toFixed`.
+		 ********************************************************/
 		const num = typeof val === 'number' ? val : Number(val)
 		if (Number.isNaN(num)) return String(val)
 		const fixed = precision == null
 				? String(num)
 				: num.toFixed(precision)
 		return isFocused.value
-				? Number(fixed).toString() // trim zeros
+				? Number(fixed).toString()
 				: fixed
 	}
 
@@ -535,8 +533,6 @@
 		set: (val) => { _inputTextRaw.value = val }
 	})
 
-	// Sync from external model changes (parent v-model updates) — no
-	// `immediate`, the lazy seed above already covers the initial value.
 	watch(() => props.modelValue, (val) => {
 		if (isFocused.value && !controlsDisabled.value) return
 
@@ -676,11 +672,9 @@
 
 		if (props.precision == null) return
 
-		// Ignore decimal digits above precision limit
 		if (potentialNewInputVal.split('.')[1]?.length > props.precision) {
 			e.preventDefault()
 		}
-		// Ignore decimal separator when precision = 0
 		if (props.precision === 0 && potentialNewInputVal.includes('.')) {
 			e.preventDefault()
 		}
@@ -694,7 +688,12 @@
 		if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
 			e.preventDefault()
 			clampModel()
-			// _model is controlled, so need to wait until props['modelValue'] is updated
+			/*********************************************************
+			 * nextTick
+			 *
+			 * @description
+			 * The parent must have updated `modelValue` first.
+			 ********************************************************/
 			await nextTick()
 			if (e.key === 'ArrowDown') {
 				toggleUpDown(false)

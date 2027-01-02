@@ -4,38 +4,15 @@ import type { IMaskApplyResult, IMaskToken } from '../../interfaces/Commons/mask
 
 import type { TMaskTokenKind } from '../../types/TextField/text-field.type'
 
-/**
- * Token-walker that converts a raw input string into a
- * formatted display string for a given mask pattern.
+/*********************************************************
+ * Applying a mask
  *
- * Algorithm — single forward pass, O(n + m):
- *
- *   1. Parse the pattern into tokens (consumer slots vs
- *      literals). Cached per pattern.
- *   2. Strip every literal from the raw input — the user
- *      may have pasted "06.12.34.56.78" and we want only
- *      "0612345678" before reapplying our own literals.
- *   3. Walk the tokens left-to-right:
- *        - literal      → output the literal, do NOT
- *                         consume input.
- *        - digit slot   → consume next digit (skip non-
- *                         digit chars silently).
- *        - letter slot  → consume next letter, skip the
- *                         rest.
- *        - any slot     → consume the next input char.
- *      Stop when input is exhausted.
- *   4. Report `complete` if every consumer slot was filled.
- *
- * Skipped characters are dropped silently. This matches
- * imask.js / cleave.js behaviour and keeps the typing
- * experience non-surprising — a digit-only field rejects
- * letters as you'd expect.
- */
+ * @description
+ * The literals of the pattern are removed from the input, since a pasted value
+ * may contain them, then the slots are filled from left to right. Characters
+ * that do not fit are dropped silently.
+ ********************************************************/
 
-/**
- * Set of pattern → tokens cache. Most apps reuse a handful
- * of patterns; parsing once per pattern is cheap.
- */
 const TOKEN_CACHE = new Map<string, Array<IMaskToken>>()
 
 export function parsePattern (pattern: string): Array<IMaskToken> {
@@ -64,12 +41,6 @@ const isDigit = (c: string): boolean => c >= '0' && c <= '9'
 const isLetter = (c: string): boolean =>
     (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
 
-/**
- * Returns the set of literal characters used in a pattern.
- * Cached. Used to strip literals from the input before
- * walking — required when the user pastes a value that
- * already contains separators ("06 12 …" or "06.12.…").
- */
 const LITERALS_CACHE = new Map<string, Set<string>>()
 function literalSetOf (pattern: string): Set<string> {
     if (LITERALS_CACHE.has(pattern)) return LITERALS_CACHE.get(pattern)!
@@ -81,12 +52,6 @@ function literalSetOf (pattern: string): Set<string> {
     return set
 }
 
-/**
- * Strip every literal-character occurrence from the raw
- * input. We also strip the most common "alien" separators
- * a human might type (`.` `,` `_`) so paste handling stays
- * forgiving. Consumer slots receive whatever survives.
- */
 function stripLiterals (raw: string, pattern: string): string {
     const literals = literalSetOf(pattern)
     let out = ''
@@ -133,16 +98,12 @@ export function applyMask (value: string, pattern: string): IMaskApplyResult {
 
     for (const tok of tokens) {
         if (!tok.consumer) {
-            // Literal — only emitted while we still have
-            // value to potentially append after it.
             if (consumed < stripped.length || unmasked.length > 0) {
                 masked += tok.char
             }
             continue
         }
 
-        // Consumer — find the next character that matches
-        // this slot's kind. Skip mismatches silently.
         let matched: string | null = null
         while (consumed < stripped.length) {
             const c = stripped[consumed++]
@@ -150,11 +111,9 @@ export function applyMask (value: string, pattern: string): IMaskApplyResult {
                 matched = c
                 break
             }
-            // mismatch → drop silently and keep walking
         }
 
         if (matched === null) {
-            // exhausted input before filling this slot
             break
         }
 

@@ -35,7 +35,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -79,7 +79,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -104,7 +104,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Content of the application.",
       "source": "types"
     }
   ],

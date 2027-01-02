@@ -22,12 +22,7 @@ export interface ISelectionControlGroupProps extends ICommonsComponentProps, ICo
     modelValue?: any
     type?: string
     valueComparator?: (a: any, b: any) => boolean
-    /*********************************************************
-     * items
-     *
-     * @description
-     * Entries exposed to the `default`, `item` and `item.{index}` slots.
-     ********************************************************/
+    /** Entries exposed to the `default`, `item` and `item.{index}` slots. */
     items?: Array<any> | Record<string, any>
 }
 

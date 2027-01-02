@@ -25,13 +25,13 @@ import {
 
 import type { IUseWatermarkOptions, IWatermarkResolvedOptions } from '../../interfaces/Watermark/watermark.interface'
 
-/**
- * Escape the five XML metacharacters before embedding a user-controlled
- * value into a `data:image/svg+xml,…` URL. The watermark text is passed
- * verbatim by the consumer, so dropping it into a raw SVG without
- * escaping would let any consumer string break out of the
- * `<text>…</text>` body (and, in extreme cases, inject a `<script>`).
- */
+/*********************************************************
+ * escapeXml
+ *
+ * @description
+ * ⛔ The text comes from the consumer and goes into an SVG data URL. Without
+ * escaping, it could close the `<text>` tag and inject markup.
+ ********************************************************/
 function escapeXml (raw: string): string {
     return raw
         .replace(/&/g, '&amp;')
@@ -41,18 +41,13 @@ function escapeXml (raw: string): string {
         .replace(/'/g, '&apos;')
 }
 
-/**
- * Build a `data:image/svg+xml,…` URL that paints a single rotated
- * glyph centred inside a `tile × tile` rectangle. The CSS
- * `background-repeat: repeat` rule on the consumer layer takes over
- * from there.
+/*********************************************************
+ * buildPatternUrl
  *
- * The geometry is intentionally simple: the tile is square, the glyph
- * is centred on `(tile/2, tile/2)`, and the rotation pivots around the
- * same anchor. This makes the maths trivial and keeps the SVG payload
- * tiny — a few hundred bytes per pattern, well below any meaningful
- * data-URL limit.
- */
+ * @description
+ * A square tile with one rotated glyph in its centre, as an SVG data URL. The
+ * layer repeats it with `background-repeat`.
+ ********************************************************/
 function buildPatternUrl (options: IWatermarkResolvedOptions): string {
     const tile = options.gap + Math.max(options.fontSize, WATERMARK_MIN_FONT_SIZE_PX)
     const cx = tile / 2
@@ -103,12 +98,6 @@ function paintStyles (options: IWatermarkResolvedOptions, pattern: string): Reco
         : { maskImage: pattern, backgroundColor: options.color }
 }
 
-/**
- * Resolves a partial options bag into a fully-defaulted snapshot. The
- * resolution layer is the single point of truth for default values —
- * the component reads from the same getter so consumer omitted props
- * never have to be defaulted twice.
- */
 function resolveOptions (raw: IUseWatermarkOptions | undefined): IWatermarkResolvedOptions {
     const opts = raw ?? {}
     return {
@@ -126,11 +115,6 @@ function resolveOptions (raw: IUseWatermarkOptions | undefined): IWatermarkResol
     }
 }
 
-/**
- * Applies the resolved options as inline styles on the watermark layer.
- * Extracted so `install()` and the anti-tamper re-injection path share
- * the same styling code.
- */
 function applyLayerStyles (layer: HTMLElement, options: IWatermarkResolvedOptions, pattern: string): void {
     layer.style.position = 'absolute'
     layer.style.top = '0'
@@ -242,23 +226,27 @@ export function useWatermark (
     let observer: MutationObserver | null = null
     let reinjectScheduled = false
 
-    /**
-     * Anti-tamper re-injection. Called from the MutationObserver
-     * callback when our layer disappears or its inline style is
-     * mutated. We rebuild the layer from scratch — cheaper than trying
-     * to diff individual CSS properties, and immune to any creative
-     * DOM-attribute tampering.
-     */
+    /*********************************************************
+     * reinject
+     *
+     * @description
+     * Called when the layer disappears or its inline style changes. The layer
+     * is rebuilt from scratch, which resists any kind of tampering better than
+     * comparing properties.
+     ********************************************************/
     const reinject = () => {
         if (reinjectScheduled) return
         reinjectScheduled = true
-        // Defer by one microtask so the DOM mutation that triggered us
-        // settles before we touch the tree again — avoids ping-pong.
+        /*********************************************************
+         * One microtask later
+         *
+         * @description
+         * ⛔ The mutation that triggered this must settle first, otherwise both
+         * sides keep answering each other.
+         ********************************************************/
         Promise.resolve().then(() => {
             reinjectScheduled = false
             if (!host) return
-            // If a previous layer is still attached but tampered with,
-            // remove it before re-creating a clean one.
             if (layer && host.contains(layer)) {
                 host.removeChild(layer)
             }
@@ -300,12 +288,14 @@ export function useWatermark (
         host = target ?? document.body
         if (!host) return null
 
-        // Ensure the host is a positioning context — otherwise our
-        // `position: absolute; inset: 0` layer escapes to the nearest
-        // positioned ancestor and the pattern stretches unexpectedly.
-        // `getComputedStyle` may return an empty string in jsdom for a
-        // freshly-created element with no rules attached — treat that
-        // case as equivalent to `static` (the CSS default).
+        /*********************************************************
+         * Positioning context
+         *
+         * @description
+         * ⛔ A `static` host would let the absolute layer escape to the nearest
+         * positioned ancestor. jsdom may return an empty string, which counts
+         * as `static`.
+         ********************************************************/
         const computedPosition = getComputedStyle(host).position
         if (!computedPosition || computedPosition === 'static') {
             host.style.position = 'relative'

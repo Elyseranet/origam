@@ -80,7 +80,7 @@
         "h6"
       ],
       "control": "select",
-      "description": "titleTag",
+      "description": "Element rendered for the title. `div` (default) keeps the\nhistorical markup; `h2`..`h6` render a real heading with the\nsame look.",
       "source": "alias"
     },
     {
@@ -146,7 +146,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -187,7 +187,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -209,7 +209,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     },
     {

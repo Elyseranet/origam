@@ -44,19 +44,9 @@ export interface ITouchStoredHandlers {
  * listener that was added with `capture: true`.
  ********************************************************/
 export interface ITouchStoredEntry {
-    /*********************************************************
-     * handlers
-     *
-     * @description
-     * Listeners registered for one component.
-     ********************************************************/
+    /** Listeners registered for one component. */
     handlers: ITouchStoredHandlers
-    /*********************************************************
-     * options
-     *
-     * @description
-     * Options the listeners were added with, needed to remove them.
-     ********************************************************/
+    /** Options the listeners were added with, needed to remove them. */
     options: AddEventListenerOptions
 }
 

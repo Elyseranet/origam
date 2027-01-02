@@ -44,8 +44,6 @@
 
 	defineSlots<IColSlots>()
 
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
-
 	/*********************************************************
 	 * Color
 	 ********************************************************/

@@ -27,11 +27,6 @@ export interface IDataTextEmits extends IAdjacentEmits {}
 
 /** Slot signatures for `<OrigamDataText>`. */
 export interface IDataTextSlots extends IAdjacentSlots {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Replaces the text of the data text.
-     ****************************************************/
+    /** Replaces the text of the data text. */
     default?: () => any
 }

@@ -80,32 +80,12 @@ export interface IBracketMatchProps extends ICommonsComponentProps, ITagProps, I
 /** Emits fired by `<OrigamBracketMatch>` — click on the card itself
  *  (outside a competitor row), and the two per-competitor channels the
  *  card re-emits on behalf of its `competitor` slot / default rows. */
-/* Même défaut que `IBracketCompetitorEmits` : `useActive(props)` émet
- * `update:active` via `onActive()`, câblé sur le clic. Prouvé au runtime
- * dans `packages/tests/TU/origam/relay-emits-declaration.spec.ts`.
- * ⛔ #1152 — idem pour `update:hover` : `set()` / `unset()` cables sur
- * `@mouseenter` / `@mouseleave`, prouve dans le meme fichier. */
 export interface IBracketMatchEmits extends IActiveEmits, IHoverEmits {
-    /*********************************************************
-     * click
-     *
-     * @description
-     * The element was clicked.
-     ********************************************************/
+    /** The element was clicked. */
     (e: 'click', match: IBracketMatch, domEvent: MouseEvent): void
-    /*********************************************************
-     * competitor-click
-     *
-     * @description
-     * A competitor was clicked.
-     ********************************************************/
+    /** A competitor was clicked. */
     (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, side: 'A' | 'B', domEvent: MouseEvent | KeyboardEvent): void
-    /*********************************************************
-     * winner-click
-     *
-     * @description
-     * The winner of a match was clicked.
-     ********************************************************/
+    /** The winner of a match was clicked. */
     (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
 }
 
@@ -113,33 +93,13 @@ export interface IBracketMatchEmits extends IActiveEmits, IHoverEmits {
  *  `competitor` is `null` for a not-yet-determined participant (renders
  *  "TBD" by default). */
 export interface IBracketMatchCompetitorSlot {
-    /*********************************************************
-     * competitor
-     *
-     * @description
-     * Competitor of the row, or `null` when the slot is still empty.
-     ********************************************************/
+    /** Competitor of the row, or `null` when the slot is still empty. */
     competitor: IBracketCompetitor | null
-    /*********************************************************
-     * match
-     *
-     * @description
-     * Match the row belongs to.
-     ********************************************************/
+    /** Match the row belongs to. */
     match: IBracketMatch
-    /*********************************************************
-     * isWinner
-     *
-     * @description
-     * Whether this competitor won the match.
-     ********************************************************/
+    /** Whether this competitor won the match. */
     isWinner: boolean
-    /*********************************************************
-     * side
-     *
-     * @description
-     * Side of the match the row is on: `'A'` or `'B'`.
-     ********************************************************/
+    /** Side of the match the row is on: `'A'` or `'B'`. */
     side: 'A' | 'B'
 }
 
@@ -150,11 +110,6 @@ export interface IBracketMatchCompetitorSlot {
  * Slots of `<OrigamBracketMatch>`: `competitor` replaces one competitor row.
  ********************************************************/
 export interface IBracketMatchSlots {
-    /*********************************************************
-     * competitor
-     *
-     * @description
-     * Replaces one competitor row of the match.
-     ********************************************************/
+    /** Replaces one competitor row of the match. */
     competitor?: (props: IBracketMatchCompetitorSlot) => any
 }

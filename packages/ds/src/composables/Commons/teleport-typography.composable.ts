@@ -74,9 +74,13 @@ export function useTeleportTypography (
 
         if (!fontSize) return
 
-        // Nothing diverges from the design system's own unstyled baseline —
-        // leave every surface at its OWN historical default rather than
-        // forcing it to the neutral size on every open.
+        /*********************************************************
+         * Nothing differs from the baseline
+         *
+         * @description
+         * Each surface keeps its own default size, instead of being forced to
+         * the neutral one.
+         ********************************************************/
         if (fontSize === neutralFontSize) {
             typographyStyles.value = {}
 

@@ -8,8 +8,12 @@
  * it).
  ********************************************************/
 export enum FONT_FAMILY {
+    /** Sans-serif stack. */
     SANS = 'sans',
+    /** Monospace stack. */
     MONO = 'mono',
+    /** Serif stack. */
     SERIF = 'serif',
+    /** Display stack, for headings. */
     DISPLAY = 'display'
 }

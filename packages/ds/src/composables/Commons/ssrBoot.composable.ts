@@ -1,7 +1,4 @@
-// Utilities
 import { computed, onMounted, onScopeDispose, readonly, shallowRef } from 'vue'
-
-// Composables
 
 /*********************************************************
  * useSsrBoot

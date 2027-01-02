@@ -18,26 +18,11 @@ import type { IInternalDataTableHeader } from './data-table-header.interface'
  * file.
  ********************************************************/
 export interface IDataTableHeaderCellProps extends ICommonsComponentProps, IHeaderCellProps, IColorProps, IBgColorProps {
-    /*****************************************************
-     * column
-     *
-     * @description
-     * Column definition rendered by this header cell.
-     ****************************************************/
+    /** Column definition rendered by this header cell. */
     column: IInternalDataTableHeader
-    /*****************************************************
-     * x
-     *
-     * @description
-     * Column index of the cell in the header grid.
-     ****************************************************/
+    /** Column index of the cell in the header grid. */
     x: number
-    /*****************************************************
-     * y
-     *
-     * @description
-     * Header row index of the cell, used to offset sticky rows.
-     ****************************************************/
+    /** Header row index of the cell, used to offset sticky rows. */
     y: number
 }
 

@@ -6,15 +6,6 @@ import { noop, tryOnMounted, tryOnScopeDispose } from '../../utils/Commons/commo
 
 let _id = 0
 
-/**
- * Inject <style> element in head.
- *
- * Overload: Omitted id
- *
- * @param css
- * @param options
- */
-
 /*********************************************************
  * useStyleTag
  *

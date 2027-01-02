@@ -48,9 +48,14 @@ export function useColorEffect (
     const color = computed(() => props.color)
     const bgColor = computed(() => props.bgColor)
 
-    // Utility classes for the resting state ONLY: in hover / active / disabled
-    // the resolved token is not the resting one the utility class names, so we
-    // emit nothing and let the inline styles win.
+    /*********************************************************
+     * colorClasses
+     *
+     * @description
+     * Resting state only: in hover, active or disabled, the resolved token is
+     * not the one the utility class names, so nothing is emitted and the
+     * inline styles win.
+     ********************************************************/
     const colorClasses = computed<string[]>(() => {
         if (isHover.value || isActive.value || isDisabled.value) return []
 
@@ -58,11 +63,16 @@ export function useColorEffect (
     })
 
     const colorStyles = computed<string[]>(() => {
-        // `isDisabled` is read so the computed stays subscribed, but disabled is a
-        // VEIL/opacity overlay on the resting colour, never a token swap.
-        if (isDisabled.value) { /* subscription only */ }
+        if (isDisabled.value) {
+            /*********************************************************
+             * Disabled
+             *
+             * @description
+             * Read only to keep the computed subscribed: disabled is an opacity
+             * veil on the resting colour, never a token swap.
+             ********************************************************/
+        }
 
-        // hover and active resolve to DIFFERENT roles (-20 % / -30 %); hover wins.
         let bgRole: TBgFgRole = 'default'
         if (isHover.value) bgRole = 'hover'
         else if (isActive.value) bgRole = 'active'

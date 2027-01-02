@@ -6,35 +6,18 @@ import type { TCssFeatureName } from '../../types/Commons/css-support.type'
 import { rawSupports } from '../../utils/Commons/css-support.util'
 import type { TAnyString } from '../../types/Commons/commons.type'
 
-// ────────────────────────────────────────────────────────────────────────────
-// `useCssSupportClient` — hydration-safe variant
-// ────────────────────────────────────────────────────────────────────────────
-//
-// PROBLEM
-// ───────
-// `useCssSupport()` returns a flag that stays `false` during SSR and flips
-// to the real value after hydration. If a component renders a different
-// DOM tree based on that flag (e.g. CSS-vs-JS branch), the SSR markup
-// shows the JS fallback, the client hydrates into the CSS branch, and
-// Vue logs a hydration mismatch.
-//
-// SOLUTION
-// ────────
-// `useCssSupportClient()` returns a `Ref<boolean>` that starts at the
-// caller-provided `defaultValue` (defaults to `false`) and only flips to
-// the real `CSS.supports()` result inside an `onMounted` callback. Both
-// SSR and the first client render therefore see the same `defaultValue`
-// — no mismatch — and the runtime branch resolves a tick after mount.
-//
-// Use when a feature flag drives **markup** (template `v-if` /
-// `<component :is>` / different DOM structure). For style-only
-// branches (CSS variables, class toggles), the regular
-// `useCssSupport()` is fine because the post-hydration class flip is
-// invisible to the reconciler.
-//
-// Shares the cached `rawSupports` primitive with `useCssSupport` (its
-// non-hydration-safe sibling, in its own file) — it lives in
-// `utils/Commons/css-support.util.ts` so neither hook duplicates it.
+/*********************************************************
+ * Why a second composable
+ *
+ * @description
+ * With `useCssSupport()`, a component that renders a different DOM tree per
+ * flag gets the JS branch from the server and the CSS branch on the client,
+ * hence a hydration mismatch. Here the server and the first client render both
+ * see `defaultValue`, and the real answer comes after mount.
+ *
+ * @description
+ * For a style-only branch, `useCssSupport()` is enough.
+ ********************************************************/
 
 /*********************************************************
  * useCssSupportClient
@@ -64,10 +47,14 @@ export function useCssSupportClient (
     const flag = ref(defaultValue)
 
     onMounted(() => {
-        // We don't reuse the `useCssSupport` singleton's flags because it
-        // might not be initialised yet (the caller may be the first
-        // consumer). Going through `rawSupports` keeps the shared cache
-        // warm regardless of call order.
+        /*********************************************************
+         * rawSupports
+         *
+         * @description
+         * The flags of `useCssSupport` may not be initialised yet if this
+         * caller is the first. `rawSupports` fills the shared cache in any
+         * order.
+         ********************************************************/
         const query = (FEATURE_QUERIES as Record<string, string>)[feature] ?? feature
         flag.value = rawSupports(query)
     })

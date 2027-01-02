@@ -158,7 +158,7 @@
 
 		const saturationGradient = ctx.createLinearGradient(0, 0, canvas.width, 0)
 
-		saturationGradient.addColorStop(0, 'hsla(0, 0%, 100%, 1)') // white
+		saturationGradient.addColorStop(0, 'hsla(0, 0%, 100%, 1)')
 		saturationGradient.addColorStop(1, `hsla(${props.colorHsv?.h ?? 0}, 100%, 50%, 1)`)
 
 		ctx.fillStyle = saturationGradient
@@ -166,8 +166,8 @@
 
 		const valueGradient = ctx.createLinearGradient(0, 0, 0, canvas.height)
 
-		valueGradient.addColorStop(0, 'hsla(0, 0%, 0%, 0)') // transparent
-		valueGradient.addColorStop(1, 'hsla(0, 0%, 0%, 1)') // black
+		valueGradient.addColorStop(0, 'hsla(0, 0%, 0%, 0)')
+		valueGradient.addColorStop(1, 'hsla(0, 0%, 0%, 1)')
 
 		ctx.fillStyle = valueGradient
 		ctx.fillRect(0, 0, canvas.width, canvas.height)
@@ -220,12 +220,13 @@
 		if (props.disabled) return
 
 		const step = e.shiftKey ? STEP_LARGE : STEP_SMALL
-		// A picker that has no colour yet (an empty OrigamColorPickerField
-		// opens in exactly that state) must still answer the keyboard: a
-		// mouse click on this same canvas commits a colour from null, and
-		// this element advertises `role="slider"`, `tabindex="0"` and a
-		// live `aria-valuetext`. Bailing out on a null colour made it inert
-		// for keyboard users precisely when they had nothing to start from.
+		/*********************************************************
+		 * No colour yet
+		 *
+		 * @description
+		 * ⛔ The keyboard must still work, as a click does: start from
+		 * `COLOR_NULL`.
+		 ********************************************************/
 		const hsv = props.colorHsv ?? COLOR_NULL
 
 		const {h, a} = hsv
@@ -281,7 +282,6 @@
 
 	const handleMouseDown = (e: MouseEvent | TouchEvent) => {
 		if (e.type === 'mousedown') {
-			// Prevent text selection while dragging
 			e.preventDefault()
 		}
 

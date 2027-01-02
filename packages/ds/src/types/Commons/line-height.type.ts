@@ -23,4 +23,11 @@ export type TLineHeight = `${LINE_HEIGHT}`
  * Free values are emitted verbatim; `TAnyString` keeps the key
  * autocompletion.
  ********************************************************/
-export type TLineHeightValue = TLineHeight | TAnyString
+export type TLineHeightValue = TLineHeight |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Any other CSS line height value.
+     ********************************************************/
+    TAnyString

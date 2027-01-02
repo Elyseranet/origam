@@ -185,81 +185,26 @@ export interface IUseWatermarkOptions {
  * all-optional shape a caller passes in.
  */
 export interface IWatermarkResolvedOptions {
-    /*********************************************************
-     * text
-     *
-     * @description
-     * Text repeated across the overlay.
-     ********************************************************/
+    /** Text repeated across the overlay. */
     text: string
-    /*********************************************************
-     * image
-     *
-     * @description
-     * Image repeated instead of the text.
-     ********************************************************/
+    /** Image repeated instead of the text. */
     image: string
-    /*********************************************************
-     * opacity
-     *
-     * @description
-     * Opacity of the repeated glyph, from 0 to 1.
-     ********************************************************/
+    /** Opacity of the repeated glyph, from 0 to 1. */
     opacity: number
-    /*********************************************************
-     * angle
-     *
-     * @description
-     * Rotation of each tile, in degrees.
-     ********************************************************/
+    /** Rotation of each tile, in degrees. */
     angle: number
-    /*********************************************************
-     * gap
-     *
-     * @description
-     * Space between tiles, in px.
-     ********************************************************/
+    /** Space between tiles, in px. */
     gap: number
-    /*********************************************************
-     * fontSize
-     *
-     * @description
-     * Font size of the text, in px.
-     ********************************************************/
+    /** Font size of the text, in px. */
     fontSize: number
-    /*********************************************************
-     * fontFamily
-     *
-     * @description
-     * Font family of the text.
-     ********************************************************/
+    /** Font family of the text. */
     fontFamily: string
-    /*********************************************************
-     * color
-     *
-     * @description
-     * Colour of the text.
-     ********************************************************/
+    /** Colour of the text. */
     color: string
-    /*********************************************************
-     * fontWeight
-     *
-     * @description
-     * Font weight of the text.
-     ********************************************************/
+    /** Font weight of the text. */
     fontWeight: number | string
-    /*********************************************************
-     * pointerEvents
-     *
-     * @description
-     * Whether the overlay lets clicks through (`none`) or blocks them (`auto`).
-     ********************************************************/
+    /** Whether the overlay lets clicks through (`none`) or blocks them (`auto`). */
     pointerEvents: 'none' | 'auto'
-    /*********************************************************
-     * zIndex
-     *
-     * @description
-     * Stacking order of the overlay.
-     ********************************************************/
+    /** Stacking order of the overlay. */
     zIndex: number
 }

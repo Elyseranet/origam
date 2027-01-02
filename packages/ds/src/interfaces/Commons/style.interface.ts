@@ -35,20 +35,10 @@ export interface IStyleTagOptions extends IConfigurableDocument {
  * One style rule produced by `useStyle` during server rendering.
  ********************************************************/
 export interface ISsrStyleEntry {
-    /*********************************************************
-     * id
-     *
-     * @description
-     * DOM id of the `<style>` tag the rule belongs to.
-     ********************************************************/
+    /** DOM id of the `<style>` tag the rule belongs to. */
     id: string
 
-    /*********************************************************
-     * css
-     *
-     * @description
-     * The CSS rule, already safe to embed in a `<style>` tag.
-     ********************************************************/
+    /** The CSS rule, already safe to embed in a `<style>` tag. */
     css: string
 }
 
@@ -60,20 +50,10 @@ export interface ISsrStyleEntry {
  * collected, so the values of the last render pass are the ones shipped.
  ********************************************************/
 export interface ISsrStyleCollector {
-    /*********************************************************
-     * add
-     *
-     * @description
-     * Records the CSS of a style id during server rendering.
-     ********************************************************/
+    /** Records the CSS of a style id during server rendering. */
     add (id: string, css: () => string): void
 
-    /*********************************************************
-     * entries
-     *
-     * @description
-     * Returns the styles recorded during server rendering.
-     ********************************************************/
+    /** Returns the styles recorded during server rendering. */
     entries (): ISsrStyleEntry[]
 }
 
@@ -84,20 +64,10 @@ export interface ISsrStyleCollector {
  * A CSS rule of the shared `<style>` element, with the number of instances using it.
  ********************************************************/
 export interface ISharedStyleRule {
-    /*********************************************************
-     * rule
-     *
-     * @description
-     * The rule inserted in the stylesheet.
-     ********************************************************/
+    /** The rule inserted in the stylesheet. */
     rule: CSSRule
 
-    /*********************************************************
-     * count
-     *
-     * @description
-     * Number of instances that still use the rule.
-     ********************************************************/
+    /** Number of instances that still use the rule. */
     count: number
 }
 
@@ -108,27 +78,12 @@ export interface ISharedStyleRule {
  * The single `<style>` element that holds every `useStyle` rule of the document.
  ********************************************************/
 export interface ISharedStyleSheet {
-    /*********************************************************
-     * el
-     *
-     * @description
-     * The `<style>` element.
-     ********************************************************/
+    /** The `<style>` element. */
     el: HTMLStyleElement
 
-    /*********************************************************
-     * rules
-     *
-     * @description
-     * Inserted rules, in the order of the stylesheet.
-     ********************************************************/
+    /** Inserted rules, in the order of the stylesheet. */
     rules: CSSRule[]
 
-    /*********************************************************
-     * byCss
-     *
-     * @description
-     * Rules indexed by their CSS text, so identical rules are shared.
-     ********************************************************/
+    /** Rules indexed by their CSS text, so identical rules are shared. */
     byCss: Map<string, ISharedStyleRule>
 }

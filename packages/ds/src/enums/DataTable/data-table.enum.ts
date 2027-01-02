@@ -1,6 +1,9 @@
 export enum DATATABLE_SELECT_STRATEGY {
+    /** Only one row can be selected at a time. */
     SINGLE = 'single',
+    /** The header checkbox toggles all rows on the current page. */
     PAGE = 'page',
+    /** The header checkbox toggles all rows across every page. */
     ALL = 'all'
 }
 
@@ -16,7 +19,10 @@ export enum DATATABLE_SELECT_STRATEGY {
  * expand chevron).
  ********************************************************/
 export enum DATATABLE_SKELETON_CELL {
+    /** Bar from the start edge. */
     TEXT = 'text',
+    /** Shorter bar against the end edge, for numbers and amounts. */
     END = 'end',
+    /** Small square, for a checkbox or an expand chevron. */
     CONTROL = 'control'
 }

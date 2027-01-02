@@ -17,7 +17,21 @@ export type TSliderFieldType = `${SLIDER_FIELD_TYPE}`
  * @description
  * Raw numeric prop as received (`min` / `max` / `step`): a number, a numeric string, or nothing.
  ********************************************************/
-export type TSliderFieldNumeric = string | number | null | undefined
+export type TSliderFieldNumeric =
+    /*********************************************************
+     * string
+     *
+     * @description
+     * A number written as a string.
+     ********************************************************/
+    string |
+    /*********************************************************
+     * number
+     *
+     * @description
+     * A number.
+     ********************************************************/
+    number | null | undefined
 
 export type TAlways = boolean | 'always'
 
@@ -27,7 +41,35 @@ export type TAlways = boolean | 'always'
  * @description
  * Value of a slider: one value, or an array of values for a range.
  ********************************************************/
-export type TSliderFieldValue = number | string | Array<number> | Array<string>
+export type TSliderFieldValue =
+    /*********************************************************
+     * number
+     *
+     * @description
+     * A single value.
+     ********************************************************/
+    number |
+    /*********************************************************
+     * string
+     *
+     * @description
+     * A single value as a string.
+     ********************************************************/
+    string |
+    /*********************************************************
+     * Array<number>
+     *
+     * @description
+     * Several values.
+     ********************************************************/
+    Array<number> |
+    /*********************************************************
+     * Array<string>
+     *
+     * @description
+     * Several values as strings.
+     ********************************************************/
+    Array<string>
 
 /*********************************************************
  * TSliderData

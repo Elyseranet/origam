@@ -13,11 +13,6 @@ export interface IClickOutsideBindingArgs {
 /** `click:outside` emit — fires when a pointer down event lands outside
  *  the component's root (Dialog, Drawer, Sheet, …). */
 export interface IClickOutsideEmits {
-    /*********************************************************
-     * click:outside
-     *
-     * @description
-     * A click happened outside the element.
-     ********************************************************/
+    /** A click happened outside the element. */
     (e: 'click:outside', domEvent: MouseEvent): void
 }

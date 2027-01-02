@@ -467,14 +467,13 @@
   })
   const isErrored = computed(() => Boolean(props.error))
   const errorMessage = computed(() => typeof props.error === 'string' ? props.error : '')
-  // Concrete array of files used by the v-for sites below. Going
-  // through a dedicated computed (rather than reading `model.value`
-  // directly in the template) sidesteps a Vue compiler quirk where
-  // re-binding `<v-for="(file, index) in model">` failed to invalidate
-  // when the model was updated via the synthetic `change` event the
-  // tests dispatch. The variable name `(item, idx)` is also used in
-  // the templates for the same reason — `(file, …)` collided with the
-  // implicit `file` reactive ref in the slot scope.
+  /*********************************************************
+   * fileList
+   *
+   * @description
+   * ⛔ Used by the lists of the template instead of `model`, which did not
+   * refresh them after a `change` event.
+   ********************************************************/
   const fileList = computed(() => {
     const mv = props.modelValue as unknown
     if (Array.isArray(mv)) return mv as Array<File>
@@ -909,10 +908,6 @@
       props.class
     ]
   })
-  // Phase 3 (Vague B) — class-first companion alongside inline styles.
-  // `dropzoneColorClasses` carries `.origam--bg-{intent}` /
-  // `.origam--color-{intent}` for tokenised intents on the dropzone;
-  // `dropzoneColorStyles` keeps the legacy fallback for raw colors.
 
   /*********************************************************
    * Color

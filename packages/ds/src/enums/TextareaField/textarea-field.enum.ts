@@ -8,7 +8,12 @@
  *   Markdown, depending on the `output` prop).
  */
 export enum TEXTAREA_MODE {
+    /** Legacy mode — uses a native <textarea> element with a raw string v-model. */
     PLAIN = 'plain',
+    /**
+     * Rich text mode — uses a contenteditable surface; v-model emits sanitised HTML or Markdown depending
+     * on the output prop.
+     */
     RICH = 'rich'
 }
 
@@ -23,6 +28,11 @@ export enum TEXTAREA_MODE {
  *   Markdown has no underline syntax.
  */
 export enum TEXTAREA_OUTPUT {
+    /** Emits sanitised HTML (allowlisted tags, attributes and URL schemes). */
     HTML = 'html',
+    /**
+     * Emits CommonMark-flavoured Markdown (bold, italic, links, lists, headings, code). Underline is
+     * preserved verbatim.
+     */
     MARKDOWN = 'markdown'
 }

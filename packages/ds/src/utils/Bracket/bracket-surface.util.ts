@@ -8,17 +8,14 @@ import type { TBracketBorder, TBracketColor, TBracketElevation, TBracketRounded 
 
 export type { IBracketSurfaceInput } from '../../interfaces/Bracket/bracket-surface.interface'
 
-/**
- * Shared resolvers for the Bracket family surface. The match card's
- * background / radius / shadow / border are driven through
- * `--origam-bracket-match---*` CSS custom properties; both `OrigamBracket`
- * (which paints every match from the tree root) and `OrigamBracketMatch`
- * (standalone) resolve their props the same way through here — single
- * source of truth, no per-component duplication.
+/*********************************************************
+ * Surface of the Bracket family
  *
- * Tokenised intents / rungs resolve to the generated theme vars; custom
- * numbers and CSS values pass through `convertToUnit` (or verbatim).
- */
+ * @description
+ * The single resolver of the `--origam-bracket-match---*` variables, shared by
+ * `OrigamBracket`, which paints every match from its root, and by
+ * `OrigamBracketMatch` on its own.
+ ********************************************************/
 
 const ROUNDED_RUNGS = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'full']
 const SHADOW_RUNGS = ['none', 'xs', 'sm', 'md', 'lg', 'xl']
@@ -166,16 +163,12 @@ export function bracketSurfaceVars (input: IBracketSurfaceInput): Record<string,
     const borderColor = resolveBracketBorderColor(input.borderColor)
     if (borderColor) vars['--origam-bracket-match---border-color'] = borderColor
 
-    // ── Per-corner radius ────────────────────────────────────────────
-    // Driven off the SAME `ROUNDED_CORNER_MAP` that `useRounded` uses, so
-    // the two cannot drift on corner naming or prop spelling.
     ROUNDED_CORNER_MAP.forEach(({corner, prop}) => {
         const resolved = resolveBracketRadius(input[prop])
 
         if (resolved) vars[`--origam-bracket-match---border-${corner}-radius`] = resolved
     })
 
-    // ── Per-side border width + color ────────────────────────────────
     BORDER_POSITION_MAP.forEach(({side, widthProp, colorProp}) => {
         const width = resolveBracketBorderWidth(input[widthProp as keyof IBracketSurfaceInput] as TBracketBorder)
         if (width) vars[`--origam-bracket-match---border-${side}-width`] = width
@@ -184,7 +177,6 @@ export function bracketSurfaceVars (input: IBracketSurfaceInput): Record<string,
         if (sideColor) vars[`--origam-bracket-match---border-${side}-color`] = sideColor
     })
 
-    // ── Logical-axis border width ────────────────────────────────────
     BORDER_LOGICAL_AXIS_MAP.forEach(({axis, widthProp}) => {
         const width = resolveBracketBorderWidth(input[widthProp as keyof IBracketSurfaceInput] as TBracketBorder)
 

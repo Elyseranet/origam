@@ -94,7 +94,6 @@
 	 ********************************************************/
 	const {classes: hoverClasses, isOn: isHover, config: hoverState, unset: handleMouseleave, set: handleMouseenter} = useStateFlag(props, {state: 'hover'})
 	const {classes: activeClasses, isOn: isActive, config: activeState, toggle: handleClick} = useStateFlag(props, {state: 'active'})
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color

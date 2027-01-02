@@ -17,13 +17,18 @@ import type { TMode, TTheme } from '../types/Commons/theme.type'
 import { defineNuxtPlugin, useCookie, useHead, useRuntimeConfig } from '#app'
 import type { NuxtApp } from '#app'
 
-/**
- * Resolve the brand theme SSR-side. The brand axis is driven exclusively by
- * the cookie and the configured default — never by the color-scheme hint
- * (that hint feeds the `mode` axis).
- */
+/*********************************************************
+ * resolveServerTheme
+ *
+ * @description
+ * Cookie, then configured default. The color-scheme hint only concerns the
+ * mode.
+ *
+ * @description
+ * ⛔ The cookie is untrusted input: only an installed theme name passes
+ * (#1120).
+ ********************************************************/
 function resolveServerTheme (cookieValue: string | null | undefined, config: IOrigamNuxtRuntimeConfig): TTheme {
-    // #1120: the cookie is untrusted input, only an installed theme name passes.
     const brand = knownBrand(cookieValue, config.themes)
     if (brand && brand !== ORIGAM_THEME_AUTO) {
         return brand
@@ -78,10 +83,14 @@ export default defineNuxtPlugin({
         const modePinned = isModePinned(modeCookie.value, config.defaultMode)
         const resolvedMode = resolveServerMode(modeCookie.value, config)
 
-        // `data-mode` is written (concrete) only when the mode is PINNED; otherwise
-        // the `@media` blocks below carry it (#1103). `data-theme` is omitted
-        // when the brand resolves to `'auto'`, deferring to the DS default
-        // sheet's `:root` rules.
+        /*********************************************************
+         * Attributes
+         *
+         * @description
+         * `data-mode` is written only when the mode is pinned; otherwise the
+         * `@media` blocks below carry it (#1103). An `auto` brand writes no
+         * `data-theme`.
+         ********************************************************/
         const htmlAttrs: Record<string, string> = {}
         if (modePinned) {
             htmlAttrs[ORIGAM_MODE_ATTR] = resolvedMode
@@ -90,17 +99,16 @@ export default defineNuxtPlugin({
             htmlAttrs[ORIGAM_THEME_ATTR] = resolvedTheme
         }
 
-        // Install the configured theme OBJECTS (ADR-004 — no preset-name
-        // resolution; the objects travel in the runtime config).
         const themes = config.themes ?? []
 
-        // SSR no-flash: `applyTheme` (runtime DOM injection) is a no-op on the
-        // server, so we emit the ACTIVE theme×mode block as a real `<style>` in
-        // the SSR HTML via `useHead`. Only the active block is inlined (not all
-        // installed themes) — enough to paint the first frame correctly with
-        // zero flash and zero payload bloat; the client plugin injects every
-        // installed theme at mount so runtime switching works. The active block
-        // is matched on the resolved brand (or `'auto'`/`:root`) AND mode.
+        /*********************************************************
+         * Theme in the HTML
+         *
+         * @description
+         * `applyTheme` does nothing on the server, so the active block is
+         * written in the head, to paint the first frame without a flash. The
+         * client plugin injects the other themes at mount.
+         ********************************************************/
         /*********************************************************
          * Mode not pinned (#1103)
          *
@@ -122,18 +130,14 @@ export default defineNuxtPlugin({
                 : []
         })
 
-        // `ssr: true` keeps the server display state seeded from width 0 (no
-        // window) so the SSR markup matches the client's first (hydration)
-        // render — see the matching note in `plugin.client.ts`. On the server
-        // `IN_BROWSER` is already false so widths are 0 regardless, but passing
-        // the flag keeps both plugins symmetric and future-proofs any
-        // server-side display branching.
         const origam = createOrigam({ themes, ssr: true, ...nuxtLocaleOptions(config), ...nuxtIconsOptions(config) })
 
-        // Seed the per-component DEFAULT PROPS for the ACTIVE brand×mode BEFORE
-        // the render so SSR markup already reflects the theme defaults — no flash
-        // of withDefaults values at hydration (mirrors the inlined SSR theme CSS).
-        // `auto` brand maps to '' (the DS `:root` default — no brand component map).
+        /*********************************************************
+         * Default props before the render
+         *
+         * @description
+         * Seeded first, so the markup already reflects the theme at hydration.
+         ********************************************************/
         origam._defaultsRef.value = origam._activeDefaultsFor(
             resolvedTheme === ORIGAM_THEME_AUTO ? '' : resolvedTheme,
             resolvedMode

@@ -106,13 +106,10 @@ export interface IChartCartesianProps extends IChartBaseProps {
      * Default `false`.
      */
     zoomable?: boolean
-    /*********************************************************
-     * zoomResetLabel
-     *
-     * @description
+    /**
      * Text and accessible name of the button that resets the zoom: a translation key
      * or plain text. Defaults to a localised label.
-     ********************************************************/
+     */
     zoomResetLabel?: string
     /**
      * Optional band-style range-selector toolbar rendered above the chart.

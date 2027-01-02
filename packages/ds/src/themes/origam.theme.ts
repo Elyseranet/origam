@@ -1,13 +1,17 @@
 import type { IOrigamTheme } from '../interfaces/Commons/theme.interface'
 
-// origam's DEFAULT identity authored as clean IOrigamTheme objects —
-// vars (semantic + scale tokens) + per-component default props, NO CSS dump.
-// Component variables reference the semantic tier, so these few vars cascade to
-// every component.
-//   - origamLightTheme : no name, no mode → injected at `:root` (the default).
-//   - origamDarkTheme  : mode:'dark'      → injected at `[data-mode="dark"]`.
-// Component default props live on the mode-less light object so they apply in
-// BOTH modes (no duplication); dark only retunes colour + brand shadows.
+/*********************************************************
+ * The neutral theme
+ *
+ * @description
+ * Semantic variables and default props only: component variables read the
+ * semantic ones, so these few values reach every component.
+ *
+ * @description
+ * The light object has no mode and goes to `:root`. It carries the default
+ * props, which therefore apply in both modes; the dark one only changes
+ * colours and shadows.
+ ********************************************************/
 
 /*********************************************************
  * #1514 — identity of the A1 brand kit

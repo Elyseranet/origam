@@ -12,7 +12,10 @@
  *   programmatically (slot / exposed composable methods).
  */
 export enum CONTROLS_SOURCE {
+    /** Origam controls. */
     CUSTOM = 'custom',
+    /** Browser controls. */
     NATIVE = 'native',
+    /** No controls. */
     NONE = 'none'
 }

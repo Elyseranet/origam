@@ -126,12 +126,13 @@
 		tag: 'div',
 		location: 'top right',
 		label: 'origam.badge',
-		// Default transition: fade — the canonical default for any
-		// `modelValue: boolean` show/hide component. Passed as a
-		// component descriptor (not a bare name string) so the matching
-		// `<style>` block of `OrigamFade` is guaranteed to be injected
-		// globally without depending on another OrigamFade instance
-		// being already mounted in the page.
+		/*********************************************************
+		 * transition
+		 *
+		 * @description
+		 * ⛔ The component and not its name: its stylesheet is only loaded when
+		 * it is imported.
+		 ********************************************************/
 		transition: () => ({component: OrigamFade}) as unknown as TTransitionProps
 	})
 
@@ -156,9 +157,6 @@
 	 * `modelValue` is the VISIBILITY (v-show): it keeps its `--active` marker class but must not feed the colour effect (#1307).
 	 ********************************************************/
 	const {classes: activeClasses} = useStateFlag(props, {state: 'active', source: 'modelValue'})
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
-	// The badge pill (`__badge` span) is the visual surface; classes go
-	// there, not on the wrapper root.
 
 	/*********************************************************
 	 * Color

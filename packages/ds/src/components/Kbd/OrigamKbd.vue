@@ -72,7 +72,6 @@
 	const { roundedClasses, roundedStyles } = useRounded(props)
 	const { borderClasses, borderStyles } = useBorder(props)
 	const { elevationClasses, elevationStyles } = useElevation(props)
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 	const { typographyStyles } = useTypography(props, 'kbd')
 
 	/*********************************************************

@@ -57,7 +57,6 @@
 	 * When `scrim` is a color string, backgroundColorStyles injects
 	 * an inline background-color declaration.
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Composables

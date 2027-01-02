@@ -6,6 +6,8 @@
   />
   <!-- @vue-expect-error a wrong prop type is still refused -->
   <origam-btn :disabled="{ no: 1 }"/>
+  <!-- @vue-expect-error `to` keeps the vue-router type when the router is installed -->
+  <origam-btn :to="12"/>
   <!-- @vue-expect-error a wrong event handler is still refused -->
   <origam-number-field @click:clear="(value: string) => value"/>
 </template>

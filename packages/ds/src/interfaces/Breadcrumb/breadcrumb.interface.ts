@@ -15,7 +15,7 @@ import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 
-import type { TBreadcrumbItem } from '../../types/Breadcrumb/breadcrumb.type'
+import type { TBreadcrumbItem } from '../../types/Breadcrumb/breadcrumb-item.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 
 export interface IBreadcrumbProps extends IColorProps, IBgColorProps, ITagProps, ICommonsComponentProps, IDensityProps, IRoundedProps, IPaddingProps, IMarginProps, IBorderProps, IElevationProps, IHoverProps, IActiveProps {
@@ -39,36 +39,20 @@ export interface IBreadcrumbEmits {}
  *  `item` / `divider` are the fallback used by every index without its
  *  own indexed slot. */
 export interface IBreadcrumbSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Replaces all the items.
-     ********************************************************/
+    /** Replaces all the items. */
     default?: () => any
     [key: `item.${number}`]: ((data: { item: TBreadcrumbItem, index: number }) => any) | undefined
-    /*********************************************************
-     * item
-     *
-     * @description
+    /**
      * Replaces every item that has no `item.{index}` slot. Receives the item and its
      * index.
-     ********************************************************/
+     */
     item?: (data: { item: TBreadcrumbItem, index: number }) => any
-    /*********************************************************
-     * item.title
-     *
-     * @description
-     * Replaces the title of an item.
-     ********************************************************/
+    /** Replaces the title of an item. */
     'item.title'?: () => any
     [key: `divider.${number}`]: ((data: { divider: string | TIcon | undefined }) => any) | undefined
-    /*********************************************************
-     * divider
-     *
-     * @description
+    /**
      * Replaces every divider that has no `divider.{index}` slot. Receives the
      * `divider` value.
-     ********************************************************/
+     */
     divider?: (data: { divider: string | TIcon | undefined }) => any
 }

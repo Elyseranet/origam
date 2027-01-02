@@ -273,22 +273,20 @@
 	const center = computed(() => svgWidth.value / 2)
 	const MAX_DEPTH_CAP = 4
 
-	/**
-	 * Angular-span thresholds for label rendering strategy:
-	 * - ≥ LABEL_ANGLE_INLINE  (~5.7°): render label horizontally inside the arc.
-	 * - ≥ LABEL_ANGLE_ROTATED (~2.9°): render label rotated along the arc midpoint.
-	 * - < LABEL_ANGLE_ROTATED          : render label outside via leader line.
-	 */
+	/*********************************************************
+	 * Label thresholds
+	 *
+	 * @description
+	 * In radians. Above `LABEL_ANGLE_INLINE` the label is horizontal in the
+	 * arc, above `LABEL_ANGLE_ROTATED` it follows the arc, below it goes
+	 * outside with a leader line.
+	 ********************************************************/
 	const LABEL_ANGLE_INLINE = 0.1
 	const LABEL_ANGLE_ROTATED = 0.05
 
-	/** Estimated character width factor (fraction of font-size) for truncation. */
 	const CHAR_WIDTH_FACTOR = 0.6
-	/** Font size in SVG units (matches CSS 0.625rem at 16px base). */
 	const LABEL_FONT_SIZE = 10
-	/** Extra radial clearance beyond outerR for leader elbow. */
 	const LEADER_ELBOW_OFFSET = 18
-	/** Horizontal extension past the elbow for the label anchor. */
 	const LEADER_HORIZ_OFFSET = 28
 
 	/*********************************************************
@@ -430,16 +428,14 @@
 			].join(' ')
 		}
 
-		/*
-		 * Donut wedge: start at outer-START, sweep clockwise to
-		 * outer-END (sweep=1), radial line in to inner-END, then
-		 * sweep counter-clockwise back to inner-START (sweep=0).
+		/*********************************************************
+		 * Path of a wedge
 		 *
-		 * Prior agent inverted both directions (started at inner
-		 * end, swept the WRONG way around the circle) which made
-		 * each wedge draw across the entire ring — visible as
-		 * petals / bulges in the rendered chart.
-		 */
+		 * @description
+		 * ⛔ The outer arc is drawn clockwise and the inner one back
+		 * counter-clockwise: the other way round, the wedge covers the whole
+		 * ring.
+		 ********************************************************/
 		return [
 			`M ${ ox0 },${ oy0 }`,
 			`A ${ outerR },${ outerR } 0 ${ largeArc },1 ${ ox1 },${ oy1 }`,

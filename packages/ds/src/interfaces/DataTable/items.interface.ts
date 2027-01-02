@@ -4,23 +4,18 @@ import type { IDataTableSortItem } from './sort.interface'
 import type { IInternalDataTableHeader } from './data-table-header.interface'
 import type { IInternalItem } from '../List/list-children.interface'
 
-import type {
-    TDataTableCell,
-    TDataTableRow
-} from '../../types/DataTable/data-table.type'
+import type { TDataTableCell } from '../../types/DataTable/data-table.type'
+import type { TDataTableRow } from '../../types/DataTable/data-table-row.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 import type { TSelectItemKey } from '../../types/Commons/commons.type'
 
 export interface IDataTableItemsProps {
     items?: Array<any>
     itemValue?: TSelectItemKey
-    /*****************************************************
-     * itemSelectable
-     *
-     * @description
+    /**
      * Item property (or function) telling whether a row can be selected; rows
      * are selectable by default.
-     ****************************************************/
+     */
     itemSelectable?: TSelectItemKey
     rowProps?: TDataTableRow<any>
     cellProps?: TDataTableCell<any>

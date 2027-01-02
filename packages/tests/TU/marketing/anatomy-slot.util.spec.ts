@@ -78,3 +78,12 @@ describe('anatomySlotZones', () => {
         expect(anatomySlotZones(code, legend, anatomyMarkerNums(svg))).toEqual({ prepend: [2] })
     })
 })
+
+describe('anatomySlotZones — déclaration de la légende', () => {
+    it('remplace la zone déduite du snippet', () => {
+        const code = '<div class="a"><slot name="x" /></div>'
+        const legend = [{ cls: '.a', num: 1 }, { cls: '.b', num: 2, slots: ['x'] }]
+
+        expect(anatomySlotZones(code, legend as never)).toEqual({ x: [2] })
+    })
+})

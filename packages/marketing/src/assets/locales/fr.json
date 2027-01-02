@@ -1370,7 +1370,8 @@
                 "root": "Élément racine. Applique les classes utilitaires RTL et transmet toutes les props à l'OrigamLayout interne.",
                 "figcaption": "Anatomie de <code>&lt;origam-app&gt;</code> — 2 parties. La racine ① délègue à OrigamLayout ② qui reçoit color/bgColor/fullHeight/overlaps comme props transmises.",
                 "svg_title": "Anatomie de OrigamApp",
-                "svg_desc": "Schéma du composant App avec 2 parties internes numérotées."
+                "svg_desc": "Schéma du composant App avec 3 parties internes numérotées.",
+                "wrapper_zone": "Enveloppe du layout qui contient le contenu de la page."
             }
         },
         "app_bar": {
@@ -1381,7 +1382,8 @@
                 "prepend": "Zone de début. Héberge l'icône de navigation, le logo ou une image de fond optionnelle via le slot #img.",
                 "figcaption": "Anatomie de <code>&lt;origam-app-bar&gt;</code> — 4 zones : prepend ①, contenu par défaut ②, append ③ et slot de contenu optionnel ④ sous la barre principale.",
                 "svg_title": "Anatomie de OrigamAppBar",
-                "svg_desc": "Schéma du composant AppBar avec 4 parties internes numérotées."
+                "svg_desc": "Schéma du composant AppBar avec 6 parties internes numérotées.",
+                "title_zone": "Zone de titre de la barre."
             }
         },
         "audio": {
@@ -1394,7 +1396,9 @@
                 "waveform": "Visualiseur de forme d'onde : les pics décodés sont dessinés en barres SVG. Visible uniquement si la prop waveform est vraie.",
                 "figcaption": "Anatomie de <code>&lt;origam-audio&gt;</code> — 5 parties internes. L'élément <code>&lt;audio&gt;</code> masqué (⓪) pilote l'état ; la coque visuelle est une colonne flex : pochette ①, en-tête de métadonnées ②, forme d'onde ③, contrôleur de transport ④, playlist optionnelle ⑤.",
                 "svg_title": "Anatomie de OrigamAudio",
-                "svg_desc": "Schéma du composant Audio avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant Audio avec 8 parties internes numérotées.",
+                "loading_zone": "Affiché pendant le chargement de l’audio.",
+                "error_zone": "Affiché quand la lecture échoue."
             }
         },
         "avatar": {
@@ -1459,7 +1463,8 @@
                 "rounds": "Rangée flex (horizontale) ou colonne (verticale) qui contient toutes les colonnes de tours.",
                 "figcaption": "Anatomie de <code>&lt;origam-bracket&gt;</code> — 5 parties : conteneur racine ①, colonne de tour ②, carte de match ③, tracés SVG des connecteurs ④, ligne de concurrent ⑤.",
                 "svg_title": "Anatomie de OrigamBracket",
-                "svg_desc": "Schéma du composant Bracket avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Bracket avec 6 parties internes numérotées.",
+                "round_zone": "Une colonne de tour avec son titre et ses rencontres."
             }
         },
         "bracket_competitor": {
@@ -1484,7 +1489,8 @@
                 "row_b": "Ligne du concurrent B : identique à A, pour le second participant.",
                 "figcaption": "Anatomie de <code>&lt;origam-bracket-match&gt;</code> — 5 parties : carte racine, en-tête de métadonnées, corps, lignes de concurrents (A / B) et séparateur.",
                 "svg_title": "Anatomie de OrigamBracketMatch",
-                "svg_desc": "Schéma de la carte BracketMatch avec 5 parties numérotées."
+                "svg_desc": "Schéma de la carte BracketMatch avec 6 parties numérotées.",
+                "body_zone": "Corps qui contient les deux lignes de concurrents."
             }
         },
         "bracket_round": {
@@ -1572,7 +1578,9 @@
                 "weekdays": "Rangée d'en-tête des jours de la semaine. role=\"row\" avec des enfants columnheader. Affichée uniquement en vue mensuelle.",
                 "figcaption": "Anatomie de <code>&lt;origam-calendar&gt;</code> — 4 parties visibles : barre d'outils ①, rangée d'en-tête des jours ②, grille des jours ③ et pastilles d'événements ④. La racine role=\"application\" gère tous les événements clavier via un unique gestionnaire {'@'}keydown.",
                 "svg_title": "Anatomie de OrigamCalendar",
-                "svg_desc": "Schéma du composant Calendar avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Calendar avec 7 parties internes numérotées.",
+                "day_header_zone": "En-tête d’une colonne de jour.",
+                "agenda_empty_zone": "Affiché quand l’agenda n’a aucun évènement."
             }
         },
         "card": {
@@ -1600,7 +1608,8 @@
                 "underlay": "Span de calque inférieur en position absolue. Réservé aux surcouches d'interaction (position: absolute, inset: 0).",
                 "figcaption": "Anatomie de <code>&lt;origam-card-header&gt;</code> — grille racine ① (3 colonnes : prepend / content / append), underlay ② (absolu), prepend ③, zone de contenu ④, titre ⑤, sous-titre ⑥.",
                 "svg_title": "Anatomie de OrigamCardHeader",
-                "svg_desc": "Schéma du composant CardHeader avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant CardHeader avec 7 parties internes numérotées.",
+                "append_zone": "Zone après le bloc du titre."
             }
         },
         "card_text": {
@@ -1621,7 +1630,10 @@
                 "root": "Élément racine. Délègue l'affichage des diapositives à un OrigamWindow interne.",
                 "figcaption": "Anatomie de <code>&lt;origam-carousel&gt;</code> — 5 parties internes.",
                 "svg_title": "Anatomie de OrigamCarousel",
-                "svg_desc": "Schéma du composant Carousel avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Carousel avec 8 parties internes numérotées.",
+                "container_zone": "Conteneur des diapositives.",
+                "controls_zone": "Flèches précédent et suivant.",
+                "play_pause_zone": "Bouton lecture / pause."
             }
         },
         "carousel_item": {
@@ -1631,7 +1643,9 @@
                 "root": "Élément racine. Délègue à OrigamWindowItem et hérite de la hauteur du Carousel parent.",
                 "figcaption": "Anatomie de <code>&lt;origam-carousel-item&gt;</code> — 3 parties internes. La racine délègue à OrigamWindowItem ; l'image remplit la hauteur héritée.",
                 "svg_title": "Anatomie de OrigamCarouselItem",
-                "svg_desc": "Schéma du composant CarouselItem avec 3 parties internes numérotées."
+                "svg_desc": "Schéma du composant CarouselItem avec 5 parties internes numérotées.",
+                "placeholder_zone": "Affiché pendant le chargement de l’image.",
+                "error_zone": "Affiché quand l’image échoue."
             }
         },
         "chart-candlestick": {
@@ -1676,7 +1690,9 @@
                 "whisker": "Lignes verticales des moustaches, de Q1/Q3 jusqu'aux bornes min/max, plus les segments de capuchon.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-box-plot&gt;</code> — 5 parties visuelles par catégorie : racine ①, boîte interquartile ②, ligne médiane ③, moustaches ④, points aberrants ⑤.",
                 "svg_title": "Anatomie de OrigamChartBoxPlot",
-                "svg_desc": "Schéma montrant une boîte, des moustaches et un point aberrant."
+                "svg_desc": "Schéma montrant une boîte, des moustaches et un point aberrant.",
+                "header": "En-tête au-dessus du graphique. Affiche `title` et `subtitle` ; le slot `#title` remplace les deux.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_bullet": {
@@ -1689,7 +1705,8 @@
                 "target": "<line> SVG qui représente le repère de cible/objectif. stroke-linecap: round.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-bullet&gt;</code> — 6 parties internes. Chaque ligne contient des bandes qualitatives empilées, une barre de valeur réelle et un repère de cible.",
                 "svg_title": "Anatomie de OrigamChartBullet",
-                "svg_desc": "Schéma du composant ChartBullet avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartBullet avec 7 parties internes numérotées.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_candlestick": {
@@ -1740,7 +1757,8 @@
                 "y_label": "Libellés des lignes de l'axe Y (à gauche). Masqués lorsque showAxis=false.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-heatmap&gt;</code> — 6 parties internes. La couleur des cellules est interpolée via <code>color-mix(in srgb, …)</code> en CSS.",
                 "svg_title": "Anatomie de OrigamChartHeatmap",
-                "svg_desc": "Schéma du composant ChartHeatmap avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartHeatmap avec 7 parties internes numérotées.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_honeycomb": {
@@ -1752,7 +1770,8 @@
                 "tile_active": "Modificateur BEM appliqué au survol/focus : ajoute un filtre de luminosité.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-honeycomb&gt;</code> — 5 parties internes. Les points des hexagones sont calculés en JavaScript à partir de <code>tileSize</code> et <code>orientation</code>.",
                 "svg_title": "Anatomie de OrigamChartHoneycomb",
-                "svg_desc": "Schéma du composant ChartHoneycomb avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartHoneycomb avec 6 parties internes numérotées.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_legend": {
@@ -1763,7 +1782,8 @@
                 "swatch": "<span> dont le background-color provient de la couleur résolue de la série. aria-hidden=\"true\".",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-legend&gt;</code> — 4 parties internes. Un simple moteur de rendu : il reçoit des éléments déjà résolus et émet des événements de bascule.",
                 "svg_title": "Anatomie de OrigamChartLegend",
-                "svg_desc": "Schéma du composant ChartLegend avec 4 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartLegend avec 5 parties internes numérotées.",
+                "legend_item_zone": "Une entrée de légende : pastille de couleur et libellé."
             }
         },
         "chart_map": {
@@ -1777,7 +1797,9 @@
                 "route": "Arc de Bézier quadratique en mode routes aériennes (M x1,y1 Q cx,cy x2,y2). Épaisseur du trait pilotée par log(value + 1) × 1.5.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-map&gt;</code> — 7 parties internes. Canevas SVG : projection de Mercator 1000 × 500. Deux modes : dégradé choroplèthe ou arcs de Bézier de routes aériennes.",
                 "svg_title": "Anatomie de OrigamChartMap",
-                "svg_desc": "Schéma du composant ChartMap avec 7 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartMap avec 9 parties internes numérotées.",
+                "header": "En-tête au-dessus du graphique. Affiche `title` et `subtitle` ; le slot `#title` remplace les deux.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_pareto": {
@@ -1792,7 +1814,9 @@
                 "root": "Enveloppe racine. Grille CSS avec les rangées header / body / legend.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-pareto&gt;</code> — 8 parties internes. Le SVG occupe <code>__body</code> ; les barres ④, la ligne ⑤ et les points ⑥ sont des enfants du SVG. Les axes ⑦⑧ encadrent la zone de tracé.",
                 "svg_title": "Anatomie de OrigamChartPareto",
-                "svg_desc": "Schéma du composant ChartPareto avec 8 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartPareto avec 10 parties internes numérotées.",
+                "legend": "Légende sous le graphique, une entrée par élément. Le slot `#legend-item` remplace chaque entrée.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_pictorial": {
@@ -1806,7 +1830,9 @@
                 "value_label": "Texte de la valeur formatée, affiché à côté de la colonne lorsque showLabel=true.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-pictorial&gt;</code> — 7 parties internes. Le SVG héberge des colonnes ④ qui contiennent des éléments <code>&lt;use&gt;</code> d'icônes vides ⑤ et remplies ⑥, ainsi que des libellés de valeur optionnels ⑦.",
                 "svg_title": "Anatomie de OrigamChartPictorial",
-                "svg_desc": "Schéma du composant ChartPictorial avec 7 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartPictorial avec 9 parties internes numérotées.",
+                "legend": "Légende sous le graphique, une entrée par élément. Le slot `#legend-item` remplace chaque entrée.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "chart_polar": {
@@ -1831,7 +1857,9 @@
                 "wedge": "Arc <path> SVG d'un point de donnée. Focalisable au clavier (role=\"button\", tabindex=\"0\"). Reçoit le modificateur --active au survol.",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-polar-bar&gt;</code> — 6 parties internes. Les secteurs ④ sont des éléments SVG <code>&lt;path&gt;</code> dans un <code>&lt;g&gt;</code> centré. Les libellés de catégorie ⑤ et les libellés de valeur optionnels ⑥ se placent à l'extérieur / à l'intérieur du rayon externe.",
                 "svg_title": "Anatomie de OrigamChartPolarBar",
-                "svg_desc": "Schéma du composant ChartPolarBar avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartPolarBar avec 8 parties internes numérotées.",
+                "legend": "Légende sous le graphique, une entrée par élément. Le slot `#legend-item` remplace chaque entrée.",
+                "empty": "Remplace le graphique quand `series` ne contient aucune donnée. Le slot `#empty` remplace le texte « aucune donnée » par défaut."
             }
         },
         "checkbox": {
@@ -1843,7 +1871,8 @@
                 "root": "Élément racine qui étend OrigamInput. Contient le libellé, l'aide et le cadre des messages.",
                 "figcaption": "Anatomie de <code>&lt;origam-checkbox&gt;</code> — 5 parties internes.",
                 "svg_title": "Anatomie de OrigamCheckbox",
-                "svg_desc": "Schéma du composant Checkbox avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Checkbox avec 6 parties internes numérotées.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace."
             }
         },
         "checkbox_btn": {
@@ -1854,7 +1883,8 @@
                 "selection_control": "Le primitif de sélection sous-jacent. Gère la liaison du modèle, le focus, le clavier, l'ARIA et l'affichage de l'icône.",
                 "figcaption": "Anatomie de <code>&lt;origam-checkbox-btn&gt;</code> — 4 parties internes. La racine ① porte un unique enfant <code>origam-selection-control</code> ② qui affiche l'icône ③ et le libellé ④.",
                 "svg_title": "Anatomie de OrigamCheckboxBtn",
-                "svg_desc": "Schéma du composant CheckboxBtn — délègue à origam-selection-control."
+                "svg_desc": "Schéma du composant CheckboxBtn — délègue à origam-selection-control.",
+                "wrapper_zone": "Enveloppe de la saisie et du slot par défaut."
             }
         },
         "chip": {
@@ -1868,7 +1898,8 @@
                 "underlay": "Calque inférieur absolu réservé. <code>position: absolute</code>. Actuellement non peint (sans arrière-plan).",
                 "figcaption": "Anatomie de <code>&lt;origam-chip&gt;</code> — 7 parties internes. La puce est une pilule arrondie par défaut. Les calques absolus (overlay ⑥, underlay ⑦) gèrent les états d'interaction.",
                 "svg_title": "Anatomie de OrigamChip",
-                "svg_desc": "Schéma du composant Chip avec 7 parties internes numérotées."
+                "svg_desc": "Schéma du composant Chip avec 8 parties internes numérotées.",
+                "append_zone": "Zone après le contenu du chip."
             }
         },
         "chip_group": {
@@ -1879,7 +1910,8 @@
                 "slide_group": "Conteneur à défilement horizontal avec boutons précédent/suivant. Reçoit les props SlideGroup filtrées.",
                 "figcaption": "Anatomie de <code>&lt;origam-chip-group&gt;</code> — 4 parties internes. La racine ① enveloppe un <code>origam-slide-group</code> ② qui contient les puces enfants ③. Un <code>origam-defaults-provider</code> ④ propage les props de tokens visuels à toutes les puces descendantes.",
                 "svg_title": "Anatomie de OrigamChipGroup",
-                "svg_desc": "Schéma du composant ChipGroup avec 4 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChipGroup avec 5 parties internes numérotées.",
+                "content_zone": "Contenu défilant qui contient les chips."
             }
         },
         "class_icon": {
@@ -1946,7 +1978,10 @@
                 "swatches": "Grille de pastilles prédéfinies (OrigamColorPickerSwatches). Visible uniquement si showSwatches=true.",
                 "figcaption": "Anatomie de <code>&lt;origam-color-picker&gt;</code> — 6 zones composables.",
                 "svg_title": "Anatomie de OrigamColorPicker",
-                "svg_desc": "Schéma du ColorPicker avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du ColorPicker avec 9 parties internes numérotées.",
+                "title_zone": "Ligne de titre du sélecteur.",
+                "header_zone": "En-tête du sélecteur.",
+                "actions_zone": "Ligne d’actions du sélecteur."
             }
         },
         "color_picker_canvas": {
@@ -1978,7 +2013,18 @@
                 "swatch": "Petit carré coloré dans le préfixe du champ. Affiche la couleur sélectionnée. Un clic ouvre le sélecteur.",
                 "figcaption": "Anatomie de <code>&lt;origam-color-picker-field&gt;</code> — 4 parties visuelles.",
                 "svg_title": "Anatomie de OrigamColorPickerField",
-                "svg_desc": "Schéma du ColorPickerField avec 4 parties internes numérotées."
+                "svg_desc": "Schéma du ColorPickerField avec 15 parties internes numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "prepend_inner_zone": "Début du champ, à l'intérieur de sa bordure.",
+                "prefix_zone": "Texte affiché juste avant la valeur.",
+                "outline_zone": "Contour du champ. Le libellé flottant se place sur son bord supérieur.",
+                "loader_zone": "Barre de progression sur le bord inférieur, affichée pendant `loading`.",
+                "suffix_zone": "Texte affiché juste après la valeur.",
+                "clearable_zone": "Bouton d'effacement, affiché avec `clearable` quand le champ a une valeur.",
+                "append_inner_zone": "Fin du champ, à l'intérieur de sa bordure.",
+                "field_zone": "Zone de saisie du champ : le contrôle lui-même et son libellé.",
+                "selection_text_zone": "Texte de la couleur sélectionnée."
             }
         },
         "color_picker_preview": {
@@ -2017,7 +2063,8 @@
                 "search": "Rangée de la barre de recherche. Contient une icône de loupe et un <code>&lt;input role=\"combobox\"&gt;</code>.",
                 "figcaption": "Anatomie de <code>&lt;origam-command-palette&gt;</code> — 6 zones internes. L'arrière-plan ① est un voile fixe avec flou ; la boîte de dialogue ② contient la barre de recherche, la liste et le pied.",
                 "svg_title": "Anatomie de OrigamCommandPalette",
-                "svg_desc": "Schéma du composant CommandPalette avec ses parties internes numérotées."
+                "svg_desc": "Schéma du composant CommandPalette avec ses parties internes numérotées.",
+                "loading_zone": "Affiché pendant le chargement des résultats."
             }
         },
         "component_icon": {
@@ -2099,7 +2146,12 @@
                 "row": "Ligne du corps (OrigamDataTableRow). Arrière-plan alterné pour la variante striped. Arrière-plan au survol issu du token row.hover-background-color. Les lignes sélectionnées utilisent row.selected-background-color.",
                 "figcaption": "Anatomie de <code>&lt;origam-data-table&gt;</code> — 4 zones principales : enveloppe racine ①, ligne d'en-tête ②, lignes du corps ③ et pied de pagination ④. Des sous-composants gèrent chaque zone indépendamment.",
                 "svg_title": "Anatomie de OrigamDataTable",
-                "svg_desc": "Schéma du composant DataTable avec ses zones internes numérotées."
+                "svg_desc": "Schéma du composant DataTable avec ses zones internes numérotées.",
+                "progress_cell_zone": "Ligne de la barre de chargement sous les en-têtes.",
+                "origam_data_table_group_header_row_zone": "Ligne d’en-tête de groupe.",
+                "tbody_zone": "Ligne ajoutée sous un élément déplié.",
+                "loading_zone": "Ligne affichée pendant le chargement.",
+                "no_data_zone": "Ligne affichée quand il n’y a pas de données."
             }
         },
         "data_table_footer": {
@@ -2191,7 +2243,9 @@
                 "root": "Élément racine. Largeur fixe de 328px (368px avec showWeek). Construit sur OrigamPicker avec overflow:hidden. Modificateur --year / --months appliqué pendant le changement de vue.",
                 "figcaption": "Anatomie de <code>&lt;origam-date-picker&gt;</code> — 5 zones : racine ①, bandeau d'en-tête ②, contrôles de navigation ③, grille des jours ④ et actions optionnelles ⑤.",
                 "svg_title": "Anatomie de OrigamDatePicker",
-                "svg_desc": "Schéma du composant DatePicker avec ses zones internes numérotées."
+                "svg_desc": "Schéma du composant DatePicker avec ses zones internes numérotées.",
+                "title_zone": "Ligne de titre du sélecteur.",
+                "body_zone": "Corps qui contient les contrôles et le mois."
             }
         },
         "date_picker_controls": {
@@ -2233,7 +2287,8 @@
                 "weeks": "Colonne optionnelle des numéros de semaine. Visible lorsque showWeek=true. Utilise grid-template-rows: repeat(7, 1fr).",
                 "figcaption": "Anatomie de <code>&lt;origam-date-picker-month&gt;</code> — 4 parties : ① enveloppe racine, ② colonne des numéros de semaine (showWeek), ③ rangée d'en-tête des jours de la semaine, ④ cellules de boutons de jour.",
                 "svg_title": "Anatomie de OrigamDatePickerMonth",
-                "svg_desc": "Schéma du composant DatePickerMonth montrant les libellés des jours de la semaine, les cellules de jour et la colonne des numéros de semaine."
+                "svg_desc": "Schéma du composant DatePickerMonth montrant les libellés des jours de la semaine, les cellules de jour et la colonne des numéros de semaine.",
+                "row_zone": "Une ligne de semaine de boutons de jour."
             }
         },
         "date_picker_months": {
@@ -2284,7 +2339,9 @@
                 "root": "Élément racine : il englobe toutes les autres parties du composant.",
                 "figcaption": "Anatomie de <code>&lt;origam-dialog&gt;</code> — 4 zones : ① voile de l'overlay, ② en-tête de carte (prepend / titre / append), ③ corps de contenu défilant, ④ pied pour les actions.",
                 "svg_title": "Anatomie de OrigamDialog",
-                "svg_desc": "Schéma du composant Dialog montrant l'enveloppe de l'overlay, le corps de carte, l'en-tête, le contenu et le pied."
+                "svg_desc": "Schéma du composant Dialog montrant l'enveloppe de l'overlay, le corps de carte, l'en-tête, le contenu et le pied.",
+                "asset_zone": "Zone média de la carte interne.",
+                "skeleton_zone": "État de chargement de la carte interne."
             }
         },
         "dialog_confirmation": {
@@ -2316,7 +2373,8 @@
                 "root": "Élément nav racine. Téléporté dans <code>#layout-id .origam-layout__wrapper</code> pour participer à la grille du layout. Affiché en ligne lorsqu'aucun ancêtre OrigamLayout n'existe.",
                 "figcaption": "Anatomie de <code>&lt;origam-drawer&gt;</code> — 4 parties : ① panneau racine (téléporté dans la grille du layout), ② zone prepend (en-tête fixe), ③ zone append (pied fixe), ④ contenu défilant (slot #default).",
                 "svg_title": "Anatomie de OrigamDrawer",
-                "svg_desc": "Schéma du composant Drawer montrant la disposition en trois zones : prepend, contenu, append."
+                "svg_desc": "Schéma du composant Drawer montrant la disposition en trois zones : prepend, contenu, append.",
+                "wrapper_zone": "Enveloppe du contenu du tiroir."
             }
         },
         "empty_state": {
@@ -2367,7 +2425,8 @@
                 "shadow": "Calque d'ombre en position absolue. Utilise le token box-shadow. z-index: -1 évite de rogner le contenu.",
                 "figcaption": "Anatomie de <code>&lt;origam-expansion-panel&gt;</code> — 4 parties internes. L'ombre ① est un frère en position absolue. L'en-tête ③ est un <code>&lt;button&gt;</code> avec aria-expanded. Le contenu ④ porte <code>role=\"region\"</code> et <code>aria-labelledby</code> qui pointe vers l'en-tête.",
                 "svg_title": "Anatomie de OrigamExpansionPanel",
-                "svg_desc": "Schéma du composant ExpansionPanel avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant ExpansionPanel avec 5 parties internes numérotées.",
+                "loader_zone": "Barre de chargement du panneau."
             }
         },
         "expansion_panel_content": {
@@ -2397,7 +2456,9 @@
                 "root": "Conteneur flex racine. Enveloppe tous les panneaux. Les classes de mode (--accordion, --flat, --popout, --inset) pilotent la disposition et le border-radius des enfants.",
                 "figcaption": "Anatomie de <code>&lt;origam-expansion-panels&gt;</code>. La racine ① est un conteneur flex qui enveloppe tous les panneaux enfants ②. Les modificateurs de mode (accordion, flat, popout, inset) sont appliqués comme classes de la racine.",
                 "svg_title": "Anatomie de OrigamExpansionPanels",
-                "svg_desc": "Schéma du conteneur ExpansionPanels avec 3 parties internes numérotées."
+                "svg_desc": "Schéma du conteneur ExpansionPanels avec 4 parties internes numérotées.",
+                "header_zone": "En-tête de chaque panneau enfant.",
+                "content_zone": "Contenu de chaque panneau enfant."
             }
         },
         "fade": {
@@ -2421,7 +2482,10 @@
                 "root": "Conteneur racine en grille. display: grid; grid-template-areas: \"prepend-inner field clear append-inner\".",
                 "figcaption": "Anatomie de <code>&lt;origam-field&gt;</code> — 7 zones internes. Le champ est une grille CSS avec les colonnes : prepend-inner / input / clear / append-inner. Le libellé flotte au-dessus du bord supérieur lorsqu'il est actif.",
                 "svg_title": "Anatomie de OrigamField",
-                "svg_desc": "Schéma du composant Field avec 7 parties internes numérotées."
+                "svg_desc": "Schéma du composant Field avec 10 parties internes numérotées.",
+                "prefix_zone": "Texte affiché juste avant la valeur.",
+                "outline_zone": "Contour du champ. Le libellé flottant se place sur son bord supérieur.",
+                "suffix_zone": "Texte affiché juste après la valeur."
             }
         },
         "file_field": {
@@ -2433,7 +2497,23 @@
                 "root": "Élément racine. Étend OrigamInput, qui affiche lui-même un OrigamField avec libellé, zones prepend/append et effacement.",
                 "figcaption": "Anatomie de <code>&lt;origam-file-field&gt;</code>. La racine ① étend OrigamInput → OrigamField (libellé, icônes, effaçable). Sous le champ ②, la zone d'affichage prend l'un de trois modes : liste (pile de cartes), puces (rangée de puces fermables) ou compteur (« {'{'}n{'}'} fichiers »).",
                 "svg_title": "Anatomie de OrigamFileField",
-                "svg_desc": "Schéma du composant FileField avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant FileField avec 21 parties internes numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "prepend_inner_zone": "Début du champ, à l'intérieur de sa bordure.",
+                "prefix_zone": "Texte affiché juste avant la valeur.",
+                "outline_zone": "Contour du champ. Le libellé flottant se place sur son bord supérieur.",
+                "loader_zone": "Barre de progression sur le bord inférieur, affichée pendant `loading`.",
+                "suffix_zone": "Texte affiché juste après la valeur.",
+                "clearable_zone": "Bouton d'effacement, affiché avec `clearable` quand le champ a une valeur.",
+                "append_inner_zone": "Fin du champ, à l'intérieur de sa bordure.",
+                "field_zone": "Zone de saisie du champ : le contrôle lui-même et son libellé.",
+                "selection_zone": "Un fichier sélectionné, en pastille ou en texte.",
+                "selection_text_zone": "Texte des fichiers sélectionnés.",
+                "details_zone": "Ligne sous le champ pour les messages et les compléments.",
+                "message_zone": "Un message de la ligne de détails.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace.",
+                "counter_zone": "Compteur de caractères ou de fichiers dans la ligne de détails."
             }
         },
         "file_field_drag_n_drop_item": {
@@ -2468,7 +2548,7 @@
                 "root": "Élément <form> racine avec novalidate (désactive la validation native du navigateur). Gère {'@'}submit et {'@'}reset nativement.",
                 "figcaption": "Anatomie de <code>&lt;origam-form&gt;</code> — 3 zones internes. La racine ① est un <code>&lt;form novalidate&gt;</code> natif. Le contenu ② contient les champs de saisie. Les détails ③ affichent les messages d'erreur/d'aide du formulaire via OrigamMessages.",
                 "svg_title": "Anatomie de OrigamForm",
-                "svg_desc": "Schéma du composant Form avec 3 parties internes numérotées."
+                "svg_desc": "Schéma du composant Form avec 4 parties internes numérotées."
             }
         },
         "grid": {
@@ -2575,7 +2655,8 @@
                 "root": "Élément racine. <code>role=\"listbox\"</code>. Gère la navigation au clavier (flèches, Début, Fin) et le suivi du focus.",
                 "figcaption": "Anatomie de <code>&lt;origam-list&gt;</code> — 5 zones structurelles : racine (①), ListItem (②), élément actif (③), activateur de ListGroup (④) et élément enfant imbriqué (⑤).",
                 "svg_title": "Anatomie de OrigamList",
-                "svg_desc": "Schéma du composant List avec sous-titre, éléments et groupe."
+                "svg_desc": "Schéma du composant List avec sous-titre, éléments et groupe.",
+                "item_zone": "Ligne enfant rendue en séparateur ou en sous-titre."
             }
         },
         "list_group": {
@@ -2585,7 +2666,7 @@
                 "root": "Élément racine. Porte les classes de modificateur : <code>--prepend</code>, <code>--append</code>, <code>--fluid</code>, <code>--open</code>. Utilise la directive <code>v-contrast</code> pour la correction automatique du contraste.",
                 "figcaption": "Anatomie de <code>&lt;origam-list-group&gt;</code> — 3 zones principales : racine ①, enveloppe de l'activateur ② et conteneur d'éléments repliable ③ avec une transition animée OrigamExpandY.",
                 "svg_title": "Anatomie de OrigamListGroup",
-                "svg_desc": "Schéma du composant ListGroup avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant ListGroup avec 3 parties internes numérotées."
             }
         },
         "list_item": {
@@ -2712,7 +2793,18 @@
                 "root": "Conteneur OrigamField racine. Contient le libellé, la zone de saisie et la zone de détails.",
                 "figcaption": "Anatomie de <code>&lt;origam-number-field&gt;</code> — 6 parties : champ racine, zone de saisie, conteneur de contrôles, bouton d'incrément, bouton de décrément et ligne de messages/détails.",
                 "svg_title": "Anatomie de OrigamNumberField",
-                "svg_desc": "Schéma du composant NumberField avec 6 parties numérotées."
+                "svg_desc": "Schéma du composant NumberField avec 17 parties numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "prefix_zone": "Texte affiché juste avant la valeur.",
+                "outline_zone": "Contour du champ. Le libellé flottant se place sur son bord supérieur.",
+                "loader_zone": "Barre de progression sur le bord inférieur, affichée pendant `loading`.",
+                "suffix_zone": "Texte affiché juste après la valeur.",
+                "clearable_zone": "Bouton d'effacement, affiché avec `clearable` quand le champ a une valeur.",
+                "field_zone": "Zone de saisie du champ : le contrôle lui-même et son libellé.",
+                "details_zone": "Ligne sous le champ pour les messages et les compléments.",
+                "message_zone": "Un message de la ligne de détails.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace."
             }
         },
         "overlay_scrim": {
@@ -2760,7 +2852,21 @@
                 "toggle_icon": "Bouton afficher/masquer dans le slot appendInner. L'icône alterne entre onIcon et offIcon.",
                 "figcaption": "Anatomie de <code>&lt;origam-password-field&gt;</code> — 7 parties : champ de saisie, bouton afficher/masquer, barre de robustesse, conteneur de la liste des exigences et exigences individuelles.",
                 "svg_title": "Anatomie de OrigamPasswordField",
-                "svg_desc": "Schéma du composant PasswordField avec 7 parties numérotées."
+                "svg_desc": "Schéma du composant PasswordField avec 21 parties numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "prepend_inner_zone": "Début du champ, à l'intérieur de sa bordure.",
+                "prefix_zone": "Texte affiché juste avant la valeur.",
+                "outline_zone": "Contour du champ. Le libellé flottant se place sur son bord supérieur.",
+                "loader_zone": "Barre de progression sur le bord inférieur, affichée pendant `loading`.",
+                "suffix_zone": "Texte affiché juste après la valeur.",
+                "clearable_zone": "Bouton d'effacement, affiché avec `clearable` quand le champ a une valeur.",
+                "field_zone": "Zone de saisie du champ : le contrôle lui-même et son libellé.",
+                "details_zone": "Ligne sous le champ pour les messages et les compléments.",
+                "message_zone": "Un message de la ligne de détails.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace.",
+                "counter_zone": "Compteur de caractères ou de fichiers dans la ligne de détails.",
+                "info_zone": "Contenu de l’infobulle des critères."
             }
         },
         "picker": {
@@ -2840,7 +2946,12 @@
                 "selection_control": "SelectionControl interne qui héberge la zone d'ondulation, l'input natif et le libellé.",
                 "figcaption": "Anatomie de <code>&lt;origam-radio&gt;</code> — 5 parties internes : l'enveloppe Input ①, le SelectionControl ②, la zone de saisie circulaire ③, le point de sélection ④ et le libellé ⑤.",
                 "svg_title": "Anatomie de OrigamRadio",
-                "svg_desc": "Schéma du composant Radio avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Radio avec 10 parties internes numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "details_zone": "Ligne sous le champ pour les messages et les compléments.",
+                "message_zone": "Un message de la ligne de détails.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace."
             }
         },
         "radio_btn": {
@@ -2851,7 +2962,8 @@
                 "root": "Classe racine appliquée à l'enveloppe OrigamSelectionControl. Délègue tout le rendu au selection-control via filterProps.",
                 "figcaption": "Anatomie de <code>&lt;origam-radio-btn&gt;</code> — 4 parties internes : la racine selection-control ①, l'anneau du radio ②, le point de sélection ③ et la zone du libellé ④.",
                 "svg_title": "Anatomie de OrigamRadioBtn",
-                "svg_desc": "Schéma du composant RadioBtn qui délègue à OrigamSelectionControl."
+                "svg_desc": "Schéma du composant RadioBtn qui délègue à OrigamSelectionControl.",
+                "wrapper_zone": "Enveloppe de la saisie et du slot par défaut."
             }
         },
         "radio_group": {
@@ -2863,7 +2975,8 @@
                 "scg": "SelectionControlGroup interne enveloppé dans un DefaultsProvider qui propage color, density et size à tous les Radio enfants.",
                 "figcaption": "Anatomie de <code>&lt;origam-radio-group&gt;</code> — 5 parties internes. La racine OrigamInput ① enveloppe le libellé du groupe ②, le SelectionControlGroup ③ avec chaque élément Radio ④ et la zone de messages ⑤.",
                 "svg_title": "Anatomie de OrigamRadioGroup",
-                "svg_desc": "Schéma du composant RadioGroup avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant RadioGroup avec 6 parties internes numérotées.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace."
             }
         },
         "rating_field": {
@@ -2875,7 +2988,12 @@
                 "wrapper": "Enveloppe de chaque position d'étoile. Héberge un itemLabel optionnel au-dessus ou en dessous de l'étoile.",
                 "figcaption": "Anatomie de <code>&lt;origam-rating-field&gt;</code> — 5 parties : racine ①, libellé ②, enveloppe d'étoile ③, élément d'étoile individuel ④ et bouton d'effacement ⑤.",
                 "svg_title": "Anatomie de OrigamRatingField",
-                "svg_desc": "Schéma du composant RatingField avec 5 parties numérotées."
+                "svg_desc": "Schéma du composant RatingField avec 10 parties numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "details_zone": "Ligne sous le champ pour les messages et les compléments.",
+                "message_zone": "Un message de la ligne de détails.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace."
             }
         },
         "rating_field_item": {
@@ -2933,7 +3051,18 @@
                 "text": "Libellé de chaque élément. Inclut .origam-select__mask et .origam-select__unmask pour l'animation de surlignage de la recherche.",
                 "figcaption": "Anatomie de <code>&lt;origam-select&gt;</code> — 6 parties : le champ racine ①, le libellé ②, le texte de sélection ③, le chevron du menu ④, le conteneur de la liste déroulante ⑤ et les éléments de liste ⑥.",
                 "svg_title": "Anatomie de OrigamSelect",
-                "svg_desc": "Schéma du composant Select avec 6 parties numérotées."
+                "svg_desc": "Schéma du composant Select avec 17 parties numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "prepend_inner_zone": "Début du champ, à l'intérieur de sa bordure.",
+                "prefix_zone": "Texte affiché juste avant la valeur.",
+                "outline_zone": "Contour du champ. Le libellé flottant se place sur son bord supérieur.",
+                "loader_zone": "Barre de progression sur le bord inférieur, affichée pendant `loading`.",
+                "suffix_zone": "Texte affiché juste après la valeur.",
+                "clearable_zone": "Bouton d'effacement, affiché avec `clearable` quand le champ a une valeur.",
+                "field_zone": "Zone de saisie du champ : le contrôle lui-même et son libellé.",
+                "details_zone": "Ligne sous le champ pour les messages et les compléments.",
+                "message_zone": "Un message de la ligne de détails."
             }
         },
         "selection_control": {
@@ -3013,7 +3142,13 @@
                 "tick": "Points de repère affichés lorsque showTicks est défini. Un point par incrément de pas.",
                 "figcaption": "Anatomie de <code>&lt;origam-slider-field&gt;</code> — 5 parties internes : racine ①, libellé ②, remplissage de la piste ③, poignée ④ et graduations ⑤.",
                 "svg_title": "Anatomie de OrigamSliderField",
-                "svg_desc": "Schéma du composant SliderField avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant SliderField avec 11 parties internes numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "track_zone": "Piste du curseur, avec son remplissage et ses graduations.",
+                "details_zone": "Ligne sous le champ pour les messages et les compléments.",
+                "message_zone": "Un message de la ligne de détails.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace."
             }
         },
         "slider_field_track": {
@@ -3139,7 +3274,20 @@
                 "toolbar": "Barre d'outils de mise en forme (mode riche uniquement). Position haut/bas pilotée par la prop toolbarPosition.",
                 "figcaption": "Anatomie de <code>&lt;origam-textarea-field&gt;</code> — 6 parties internes : racine ①, libellé ②, barre d'outils riche ③ (mode riche uniquement), surface d'édition ④, poignée de redimensionnement ⑤, compteur ⑥.",
                 "svg_title": "Anatomie de OrigamTextareaField",
-                "svg_desc": "Schéma du composant TextareaField avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant TextareaField avec 19 parties internes numérotées.",
+                "prepend_zone": "Zone avant le champ, à l'extérieur de sa bordure.",
+                "append_zone": "Zone après le champ, à l'extérieur de sa bordure.",
+                "prepend_inner_zone": "Début du champ, à l'intérieur de sa bordure.",
+                "prefix_zone": "Texte affiché juste avant la valeur.",
+                "outline_zone": "Contour du champ. Le libellé flottant se place sur son bord supérieur.",
+                "loader_zone": "Barre de progression sur le bord inférieur, affichée pendant `loading`.",
+                "suffix_zone": "Texte affiché juste après la valeur.",
+                "clearable_zone": "Bouton d'effacement, affiché avec `clearable` quand le champ a une valeur.",
+                "append_inner_zone": "Fin du champ, à l'intérieur de sa bordure.",
+                "field_zone": "Zone de saisie du champ : le contrôle lui-même et son libellé.",
+                "details_zone": "Ligne sous le champ pour les messages et les compléments.",
+                "message_zone": "Un message de la ligne de détails.",
+                "control_zone": "Le champ entier, sans prepend, append ni détails. Le slot le remplace."
             }
         },
         "theme_provider": {
@@ -3158,7 +3306,8 @@
                 "root": "Élément racine avec role=\"list\". Contient un div track-wrapper en mode horizontal.",
                 "figcaption": "Anatomie de <code>&lt;origam-timeline&gt;</code> — 4 parties internes : liste racine ①, point ②, connecteur ③ et zone de contenu ④ pour chaque élément.",
                 "svg_title": "Anatomie de OrigamTimeline",
-                "svg_desc": "Schéma du composant Timeline avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Timeline avec 5 parties internes numérotées.",
+                "track_wrapper_zone": "Enveloppe de la piste qui contient les éléments."
             }
         },
         "timeline_item": {
@@ -3192,7 +3341,8 @@
                 "title": "Zone du titre. Contient un <code>OrigamTitle</code> par défaut, ou le slot #title.",
                 "figcaption": "Anatomie de <code>&lt;origam-toolbar&gt;</code> — 5 parties internes. Le <code>__wrapper</code> dispose prepend, titre, contenu et append en rangée ; la ligne d'ombre optionnelle ① marque le bord inférieur.",
                 "svg_title": "Anatomie de OrigamToolbar",
-                "svg_desc": "Schéma du composant Toolbar avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant Toolbar avec 6 parties internes numérotées.",
+                "wrapper_zone": "Enveloppe de toute la ligne de la barre."
             }
         },
         "tooltip": {
@@ -3250,7 +3400,9 @@
                 "scrubber": "Curseur de la chronologie : input range stylé en CSS. Affiche la zone mise en mémoire tampon et la position de lecture.",
                 "figcaption": "Anatomie de <code>&lt;origam-video&gt;</code> — 5 parties internes. L'enveloppe ① positionne le <code>&lt;video&gt;</code> natif avec son affiche ② ; la barre de contrôle ③ recouvre le bord inférieur et contient le curseur ④ et les boutons d'action ⑤.",
                 "svg_title": "Anatomie de OrigamVideo",
-                "svg_desc": "Schéma du lecteur Video avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du lecteur Video avec 7 parties internes numérotées.",
+                "loading_zone": "Affiché pendant le chargement de la vidéo.",
+                "error_zone": "Affiché quand la lecture échoue."
             }
         },
         "virtual_scroll": {
@@ -3260,7 +3412,8 @@
                 "spacer_bottom": "Div d'espacement du bas. padding-bottom comble la hauteur de tous les éléments sous la fenêtre visible.",
                 "figcaption": "Anatomie de <code>&lt;origam-virtual-scroll&gt;</code> — le conteneur ① contient un espaceur du haut ② (padding-top), les VirtualScrollItems actuellement visibles et un espaceur du bas ③ (padding-bottom). Les éléments hors de la zone visible sont démontés.",
                 "svg_title": "Anatomie de OrigamVirtualScroll",
-                "svg_desc": "Schéma montrant le conteneur de défilement virtuel avec ses espaceurs et ses éléments visibles."
+                "svg_desc": "Schéma montrant le conteneur de défilement virtuel avec ses espaceurs et ses éléments visibles.",
+                "item_zone": "Une ligne rendue de la liste."
             }
         },
         "watermark": {

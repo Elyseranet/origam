@@ -120,8 +120,6 @@
 		const useCompact = props.format === 'compact' || props.notation === 'compact'
 		if (!useCompact) return undefined
 
-		// Rebuild a long-form formatter on demand. The LRU cache will
-		// promote it to a hot entry as soon as the same locale is reused.
 		try {
 			let locales: string | string[]
 			if (props.locale === 'auto' || !props.locale) {

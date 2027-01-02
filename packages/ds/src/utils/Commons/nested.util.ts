@@ -14,8 +14,12 @@ export function independentSelectStrategy (mandatory?: boolean): TStrategySelect
         select: ({id, value, selected}) => {
             id = toRaw(id)
 
-            // When mandatory and we're trying to deselect when id
-            // is the only currently selected item then do nothing
+            /*********************************************************
+             * Mandatory
+             *
+             * @description
+             * The last selected item cannot be deselected.
+             ********************************************************/
             if (mandatory && !value) {
                 const on = Array.from(selected.entries()).reduce((arr, [key, value]) => value === SELECTED.ON ? [...arr, key] : arr, [] as Array<unknown>)
                 if (on.length === 1 && on[0] === id) return selected
@@ -172,8 +176,12 @@ export function classicSelectStrategy (mandatory?: boolean): TStrategySelect {
                 parent = parents.get(parent)
             }
 
-            // If mandatory and planned deselect results in no selected
-            // items then we can't do it, so return original state
+            /*********************************************************
+             * Mandatory
+             *
+             * @description
+             * The last selected item cannot be deselected.
+             ********************************************************/
             if (mandatory && !value) {
                 const on = Array.from(selected.entries()).reduce((arr, [key, value]) => value === SELECTED.ON ? [...arr, key] : arr, [] as Array<unknown>)
                 if (on.length === 0) return original

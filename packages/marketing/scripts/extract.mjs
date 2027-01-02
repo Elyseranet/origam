@@ -138,6 +138,12 @@ function getJsDocBlock (node) {
     return { description: '', examples: [], params: {}, returns: '' }
 }
 
+/** An array element hosts no JSDoc in the AST: its block is read from the comments before it. */
+function leadingDoc (sf, node) {
+    const last = ts.getLeadingCommentRanges(sf.text, node.pos)?.filter(r => sf.text.startsWith('/**', r.pos)).at(-1)
+    return last ? parseJsDocBlock(sf.text.slice(last.pos, last.end)).description : ''
+}
+
 function getJsDoc (node) {
     return getJsDocBlock(node).description
 }
@@ -326,6 +332,7 @@ export function extractFile (domainKey, file, program, checker) {
             const def = verbatimDefinition(sf, node)
             const values = node.members.map(m => ({
                 value: `${name}.${m.name.getText(sf)}`,
+                jsdoc: getJsDoc(m),
             }))
             results.push({ kind, name, slug: toSlug(name, slugStyle), category, sourceFile, definition: def, values, jsdoc: getJsDoc(node) })
         }
@@ -367,13 +374,15 @@ export function extractFile (domainKey, file, program, checker) {
                 if (unwrapped && ts.isObjectLiteralExpression(unwrapped)) {
                     // Object literal → one copiable `key: value` member per property.
                     entry.values = unwrapped.properties.filter(ts.isPropertyAssignment).map(p => ({
-                        value: readableSvg(name, p.name.getText(sf), `${p.name.getText(sf)}: ${p.initializer.getText(sf).replace(/\s+/g, ' ')}`),
+                        value: readableSvg(name, p.name.getText(sf), `${p.name.getText(sf)}: ${withoutComments(sf, p.initializer).replace(/\s+/g, ' ')}`),
+                        jsdoc: getJsDoc(p),
                     }))
                 } else if (unwrapped && ts.isArrayLiteralExpression(unwrapped)) {
                     // Array literal → one copiable member per element (matches the
                     // curated convention, e.g. BREAKPOINTS_ARRAY → BREAKPOINTS.SM, …).
                     entry.values = unwrapped.elements.map(el => ({
-                        value: el.getText(sf).replace(/\s+/g, ' '),
+                        value: withoutComments(sf, el).replace(/\s+/g, ' '),
+                        jsdoc: leadingDoc(sf, el),
                     }))
                 } else if (unwrapped) {
                     // Scalar / Set / Map / call expression → single scalar value.
@@ -417,7 +426,7 @@ export function extractFile (domainKey, file, program, checker) {
                 category,
                 sourceFile,
                 definition: typeDefinition(sf, node, checker),
-                values: unionValues(checker, node).map(value => ({ value })),
+                values: withValueDocs(checker, node, unionValues(checker, node)),
                 jsdoc: getJsDoc(node),
             })
         }
@@ -672,6 +681,60 @@ function unionValues (checker, node) {
         if (p.isStringLiteral?.() || p.isNumberLiteral?.()) return String(p.value)
         return checker.typeToString(p).replace(/\s+/g, ' ')
     })
+}
+
+/** Each value of a union with the comment of the member that brings it: its own, or an enum member's (#1687). */
+function withValueDocs (checker, node, values) {
+    const docs = new Map()
+    const seen = new Set()
+    const note = (type, doc) => {
+        if (!doc) return
+        for (const part of type.isUnion?.() ? type.types : [type]) {
+            const value = part.isStringLiteral?.() || part.isNumberLiteral?.() ? String(part.value) : checker.typeToString(part).replace(/\s+/g, ' ')
+            if (!docs.has(value)) docs.set(value, doc)
+        }
+    }
+    const visit = (n) => {
+        if (ts.isUnionTypeNode(n)) {
+            // The comment of a member sits before its `|`, outside the member's own trivia.
+            n.types.forEach((member, i) => {
+                const sf = member.getSourceFile()
+                const before = sf.text.slice(i ? n.types[i - 1].end : n.pos, member.getStart(sf))
+                const block = before.match(/\/\*\*(?:(?!\*\/)[\s\S])*\*+\//g)?.at(-1)
+                note(checker.getTypeFromTypeNode(member), block ? parseJsDocBlock(block).description : '')
+            })
+        }
+        if (ts.isTypeReferenceNode(n)) {
+            let symbol = checker.getSymbolAtLocation(n.typeName)
+            if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol)
+            const decl = symbol?.declarations?.[0]
+            if (decl && !seen.has(decl) && !decl.getSourceFile().fileName.includes('node_modules')) {
+                seen.add(decl)
+                if (ts.isEnumDeclaration(decl)) decl.members.forEach(m => note(checker.getTypeAtLocation(m), getJsDoc(m)))
+                if (ts.isTypeAliasDeclaration(decl)) visit(decl.type)
+            }
+        }
+        if (ts.isTypeQueryNode(n)) {
+            let symbol = checker.getSymbolAtLocation(n.exprName)
+            if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol)
+            const init = symbol?.valueDeclaration?.initializer
+            const object = init && (ts.isAsExpression(init) ? init.expression : init)
+            if (object && ts.isObjectLiteralExpression(object)) {
+                for (const p of object.properties.filter(ts.isPropertyAssignment)) {
+                    note(checker.getTypeAtLocation(p.initializer), getJsDoc(p))
+                    if (!docs.has(p.name.getText())) docs.set(p.name.getText(), getJsDoc(p))
+                }
+            }
+        }
+        ts.forEachChild(n, visit)
+    }
+    // `@value <value> :: <text>` describes a value no declaration writes out (template types, `T['x']`).
+    for (const tag of ts.getJSDocTags(node)) {
+        const [value, text] = tag.tagName.text === 'value' ? String(ts.getTextOfJSDocComment(tag.comment)).split(' :: ') : []
+        if (text) docs.set(value.trim(), text.replace(/\s+/g, ' ').replace(/\s*\*+$/, '').trim())
+    }
+    visit(node.type)
+    return values.map(value => ({ value, jsdoc: docs.get(value) ?? '' }))
 }
 
 function isLiteralType (t) {

@@ -63,3 +63,10 @@ describe('docs:sync — type definition (#1088)', () => {
         expect(t.definition).toBe('export type TU = `${MODE.A}`')
     })
 })
+
+describe('docs:sync — value descriptions (#1687)', () => {
+    it('takes each value\'s comment from the enum member or the union member', () => {
+        const [t] = extract("    /** Alpha. */\n    A = 'a',\n    B = 'b'", "export type TU =\n    | `${MODE}`\n    /** Custom. */\n    | 'c'")
+        expect(Object.fromEntries(t.values.map((v: { value: string, jsdoc: string }) => [v.value, v.jsdoc]))).toEqual({ a: 'Alpha.', b: '', c: 'Custom.' })
+    })
+})

@@ -91,9 +91,6 @@
 	const { densityClasses } = useDensity(props)
 	const { sizeClasses } = useSize(props)
 
-	// Provide context to nested OrigamTimelineItem children — `orientation`
-	// is exposed too so an item dropped manually in the slot picks up the
-	// parent layout direction without having to pass the prop explicitly.
 	provide(TIMELINE_CONTEXT_KEY, {
 		get side() { return props.side ?? TIMELINE_SIDE.START },
 		get truncateLine() { return props.truncateLine ?? false },

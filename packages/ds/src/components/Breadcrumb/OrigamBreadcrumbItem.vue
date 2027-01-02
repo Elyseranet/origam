@@ -124,8 +124,6 @@
 		return active.value || (props.active === false ? false : link.isActive?.value)
 	})
 
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
-
 	/*********************************************************
 	 * Color
 	 ********************************************************/

@@ -131,8 +131,6 @@
 			styles.zIndex = String(props.zIndex)
 		}
 
-		// Initial paint — `translate3d(offsetX, offsetY, 0)` so the layer
-		// sits at its static offset before the runtime takes over.
 		styles.transform = `translate3d(${props.offsetX ?? 0}px, ${props.offsetY ?? 0}px, 0)`
 
 		return [styles, props.style] as StyleValue

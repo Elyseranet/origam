@@ -3,52 +3,24 @@ import type { IPickerTitleProps } from './picker-title.interface'
 import type { ISheetProps } from '../Sheet/sheet.interface'
 
 export interface IPickerProps extends ISheetProps, IBgColorProps, IPickerTitleProps {
-    /*********************************************************
-     * landscape
-     *
-     * @description
-     * Uses the landscape layout.
-     ********************************************************/
+    /** Uses the landscape layout. */
     landscape?: boolean
-    /*********************************************************
-     * hideHeader
-     *
-     * @description
-     * Hides the whole header area, title included.
-     ********************************************************/
+    /** Hides the whole header area, title included. */
     hideHeader?: boolean
 }
 
 /** Slot signatures for `<OrigamPicker>`. */
 export interface IPickerSlots {
-    /*********************************************************
-     * title
-     *
-     * @description
+    /**
      * Replaces the default title; rendered when `title` or this slot is
      * provided.
-     ********************************************************/
+     */
     title?: () => any
-    /*********************************************************
-     * header
-     *
-     * @description
-     * Extra content under the title.
-     ********************************************************/
+    /** Extra content under the title. */
     header?: () => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Body of the picker.
-     ********************************************************/
+    /** Body of the picker. */
     default?: () => any
-    /*********************************************************
-     * actions
-     *
-     * @description
-     * Action area below the body.
-     ********************************************************/
+    /** Action area below the body. */
     actions?: () => any
 }
 

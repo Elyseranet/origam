@@ -30,8 +30,6 @@ const upsert = (cmd: ICommand): void => {
     if (idx === -1) {
         REGISTRY.items.value.push(cmd)
     } else {
-        // Replace in place so the array reference stays the same; that
-        // way subscribers watching `length` only see one mutation.
         REGISTRY.items.value.splice(idx, 1, cmd)
     }
 }
@@ -88,9 +86,6 @@ export function useCommand (): IUseCommandReturn {
 
         const dispose = () => removeById(cmd.id)
 
-        // Auto-cleanup when the caller lives inside a Vue effect scope
-        // (component setup, custom scope). Silently no-ops outside one,
-        // matching the behaviour of `tryOnScopeDispose`.
         tryOnScopeDispose(dispose)
 
         return dispose

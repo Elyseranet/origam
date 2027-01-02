@@ -17,7 +17,7 @@
       v-if="symbol.description"
       class="composable-symbol__desc"
     >
-      {{ symbol.description }}
+      <inline-code-text :text="symbol.description" />
     </p>
 
     <origam-code

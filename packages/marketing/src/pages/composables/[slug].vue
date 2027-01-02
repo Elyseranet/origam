@@ -68,7 +68,7 @@
           v-if="composableDescFb"
           #intro
         >
-          {{ composableDescFb }}
+          <inline-code-text :text="composableDescFb" />
         </template>
 
         <template #default>
@@ -202,7 +202,7 @@
                 />
               </dt>
               <dd class="prop-list__dd">
-                {{ item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback }}
+                <inline-code-text :text="(item.descriptionKey ? t(item.descriptionKey, item.descriptionFallback) : item.descriptionFallback) ?? ''" />
               </dd>
             </template>
           </row-list>
@@ -322,7 +322,7 @@
                       </div>
 
                       <p class="composable-related__card-desc">
-                        {{ composablesCatalog.find(e => e.slug === relSlug)?.descriptionFallback ?? '' }}
+                        <inline-code-text :text="composablesCatalog.find(e => e.slug === relSlug)?.descriptionFallback ?? ''" />
                       </p>
                     </div>
                   </template>
@@ -363,6 +363,7 @@
   import { useLocaleHref } from '~/composables/useLocaleHref'
   import { useReferenceDoc, useReferenceCatalog } from '~/composables/useApiReference'
   import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
+  import { stripInlineCode } from '~/utils/inline-code.util'
   import { githubSourceUrl } from '~/utils/github-source.util'
   import type { IComposableDoc, IComposableEntry } from '~/interfaces/composables-catalog.interface'
 
@@ -454,9 +455,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
   /* ── SEO ──────────────────────────────────────────────────────────── */
   useSeoMeta({
     title: () => t('composables.detail.meta.title', `${ composableName.value } · composables`, { name: composableName.value }),
-    description: () => composableDescFb.value,
+    description: () => stripInlineCode(composableDescFb.value),
     ogTitle: () => t('composables.detail.meta.title', `${ composableName.value } · composables`, { name: composableName.value }),
-    ogDescription: () => composableDescFb.value,
+    ogDescription: () => stripInlineCode(composableDescFb.value),
   })
 </script>
 

@@ -7,7 +7,10 @@
  * elimination.
  ********************************************************/
 export enum BRACKET_ROUND_SIDE {
+    /** Round of the winners tree. */
     WINNER = 'winner',
+    /** Round of the losers tree. */
     LOSER = 'loser',
+    /** Grand final round. */
     GRAND_FINAL = 'grand-final'
 }

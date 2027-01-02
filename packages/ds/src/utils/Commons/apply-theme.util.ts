@@ -8,25 +8,25 @@ import type { TThemeVars } from '../../types/Commons/token-tree.type'
 
 import { tokenPathToCssVar } from './token-name.util'
 
-/**
- * `<style>` element id used for runtime theme injection. A single element is
- * reused per `data-style-id` so re-applying a theme replaces the block rather
- * than stacking duplicates.
- */
+/*********************************************************
+ * STYLE_ELEMENT_PREFIX
+ *
+ * @description
+ * One `<style>` per theme and mode, replaced when the theme is applied again.
+ ********************************************************/
 const STYLE_ELEMENT_PREFIX = 'origam-theme'
 
-/** Normalise a CSS-var key to its `--origam-…` form (idempotent). */
 function normaliseVarName (key: string): string {
     return key.startsWith('--') ? key : `--${key}`
 }
 
-/**
- * Friendly `vars` token GROUP → token-path root. `vars` is the normal authoring
- * bucket (see `IThemeVars`): each group's tree is prefixed with its root so a
- * leaf at `vars.color.surface.default` resolves to
- * `--origam-color__surface---default`, and `vars.rounded.md` →
- * `--origam-radius---md`, `vars.typo.family.sans` → `--origam-font__family---sans`.
- */
+/*********************************************************
+ * VARS_GROUP_ROOTS
+ *
+ * @description
+ * Root of the variable for each group of `vars`: `vars.rounded.md` gives
+ * `--origam-radius---md`.
+ ********************************************************/
 const VARS_GROUP_ROOTS: Record<string, ReadonlyArray<string>> = {
     color: ['color'],
     rounded: ['radius'],
@@ -150,13 +150,14 @@ export function themeSelector (theme: IOrigamTheme): string {
         return `${root}, ${subtree}`
     }
 
-    // Named brand themes emit TWO selectors:
-    //   - `:root:root[data-theme=…]` (specificity 0,3,0) → wins at the document
-    //     root over consumer base layers that use the `:root:root { … }` boosting
-    //     trick (e.g. marketing `_shared.css`), so full-page brand switching works.
-    //   - `[data-theme=…]` (0,1,0) → applies inside a SUB-TREE
-    //     (`<OrigamThemeProvider theme>`), where the `:root:root` form can't match
-    //     because the wrapper element isn't the document root.
+    /*********************************************************
+     * Two selectors per brand
+     *
+     * @description
+     * ⛔ Both are needed. `:root:root[data-theme]` wins over the base layers of
+     * a consumer at the document root. `[data-theme]` reaches the sub-tree of
+     * an `<origam-theme-provider>`, where the first cannot match.
+     ********************************************************/
     const modeAttr = hasMode ? `[data-mode="${theme.mode}"]` : ''
     const attrs = `[data-theme="${theme.name}"]${modeAttr}`
     return `:root:root${attrs}, ${attrs}`
@@ -271,10 +272,13 @@ export function applyTheme (theme: IOrigamTheme): string | null {
     const vars = resolveThemeVars(theme)
     if (Object.keys(vars).length === 0) return null
 
-    // The id is keyed by BOTH name and mode so a brand installed for several
-    // modes (brand-light + brand-dark) gets one `<style>` block per mode
-    // instead of overwriting itself. Re-applying the same name×mode replaces
-    // its block in place.
+    /*********************************************************
+     * Id of the block
+     *
+     * @description
+     * ⛔ Keyed by name and mode: otherwise the dark block of a brand would
+     * overwrite its light one.
+     ********************************************************/
     const namePart = theme.name ? `-${theme.name}` : ''
     const modePart = theme.mode === 'light' || theme.mode === 'dark' ? `-${theme.mode}` : ''
     const id = `${STYLE_ELEMENT_PREFIX}${namePart}${modePart}`

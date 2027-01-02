@@ -23,10 +23,7 @@ import type {
  * column and layout.
  ********************************************************/
 export interface ISectionProps extends ICommonsComponentProps, ITagProps, IDimensionProps, IMarginProps, IPaddingProps, IColorProps, IBgColorProps {
-    /*********************************************************
-     * layout
-     *
-     * @description
+    /**
      * Layout of the section: `hero` (tall, centred), `split` (content and
      * `#media` side by side from 48rem of section width), `centered` (narrow,
      * centred) or `full-bleed` (no max width, no inline padding).
@@ -34,21 +31,11 @@ export interface ISectionProps extends ICommonsComponentProps, ITagProps, IDimen
      * @remarks
      * Not named `variant`, which is reserved for props presets. `split`
      * puts the columns side by side from 48rem of section width.
-     ********************************************************/
+     */
     layout?: TSectionLayout
-    /*********************************************************
-     * title
-     *
-     * @description
-     * Heading of the section. It names the section (`aria-labelledby`).
-     ********************************************************/
+    /** Heading of the section. It names the section (`aria-labelledby`). */
     title?: string
-    /*********************************************************
-     * titleTag
-     *
-     * @description
-     * HTML element of the heading. Defaults to `h2`.
-     ********************************************************/
+    /** HTML element of the heading. Defaults to `h2`. */
     titleTag?: TSectionTitleTag
 }
 
@@ -59,26 +46,11 @@ export interface ISectionProps extends ICommonsComponentProps, ITagProps, IDimen
  * Slots of `<OrigamSection>`.
  ********************************************************/
 export interface ISectionSlots {
-    /*********************************************************
-     * title
-     *
-     * @description
-     * Replaces the heading text.
-     ********************************************************/
+    /** Replaces the heading text. */
     title?: () => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content under the heading.
-     ********************************************************/
+    /** Content under the heading. */
     default?: () => any
-    /*********************************************************
-     * media
-     *
-     * @description
-     * Media column, rendered only when provided.
-     ********************************************************/
+    /** Media column, rendered only when provided. */
     media?: () => any
 }
 

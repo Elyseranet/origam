@@ -75,6 +75,16 @@ export default defineBuildConfig({
                 fs.copyFileSync(source, source.replace(/\.vue\.d\.ts$/, '.d.vue.ts'))
             }
 
+            // #2121 — `vue-router` is an optional peer. Without it, its types become `any` instead of a
+            // TS2307 in the consumer's project; with it, the ignored line has no error and `to` stays typed.
+            for (const file of fs.readdirSync('./dist/src', {recursive: true, encoding: 'utf-8'})) {
+                if (!file.endsWith('.d.ts')) continue
+                const target = path.join('./dist/src', file)
+                const source = fs.readFileSync(target, 'utf-8')
+                const next = source.replace(/^import type .* from ['"]vue-router['"]/gm, '// @ts-ignore\n$&')
+                if (next !== source) fs.writeFileSync(target, next, 'utf-8')
+            }
+
             // ----------------------------------------------------------
             // Restore `lang="ts"` on dist SFC <script setup> tags.
             //

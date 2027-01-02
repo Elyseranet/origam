@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Disables every field of the form.",
       "source": "types"
     },
     {
@@ -23,7 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "fastFail",
+      "description": "Stops validation at the first invalid field.",
       "source": "types"
     },
     {
@@ -34,7 +34,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "readonly",
+      "description": "Makes every field of the form read-only.",
       "source": "types"
     },
     {
@@ -69,7 +69,7 @@
         "lazy"
       ],
       "control": "select",
-      "description": "validateOn",
+      "description": "When fields validate, unless a field sets its own value; defaults to\n`input`.",
       "source": "types"
     },
     {
@@ -136,7 +136,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -182,7 +182,7 @@
         "grid"
       ],
       "control": "select",
-      "description": "contentDisplay",
+      "description": "`display` of the content wrapper. `contents` flattens it into the host's own layout.",
       "source": "types"
     },
     {
@@ -196,7 +196,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "contentGap",
+      "description": "`gap` between the blocks of the content wrapper — a CSS length, or a number read as px. Needs `flex` / `grid`.",
       "source": "types"
     },
     {
@@ -207,7 +207,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     },
     {

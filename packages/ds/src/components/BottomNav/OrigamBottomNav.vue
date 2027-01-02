@@ -96,12 +96,13 @@
 		position: 'start',
 		location: BLOCK.BOTTOM,
 		items: () => [] as Array<TOrigamBtn>,
-		// Default transition — slide up from the bottom of the viewport.
-		// Passed as a component descriptor (not just a name string) so the
-		// matching `<style>` block of `OrigamTranslateBottom` is guaranteed
-		// to be injected globally; a bare name like
-		// `'origam-transition--translate-bottom'` only works if the
-		// component is already mounted somewhere else (fragile).
+		/*********************************************************
+		 * transition
+		 *
+		 * @description
+		 * ⛔ The component and not its name: its stylesheet is only loaded when
+		 * it is imported.
+		 ********************************************************/
 		transition: () => ({component: OrigamTranslateBottom}) as unknown as TTransitionProps
 	})
 
@@ -112,31 +113,19 @@
 	const {filterProps} = useProps<IBottomNavProps>(props)
 	const {t} = useLocale()
 
-	// When `color` is explicitly set, mark the element so `v-contrast` keeps
-	// the chosen foreground instead of forcing black/white for legibility.
 	const colorLocked = computed(() => (props.color ? 'true' : undefined))
 
-	// Push visual-token props down to every descendant `<origam-btn>` (the
-	// bottom-nav button children) as DEFAULTS — items that pass their own
-	// props still win. The ADR-005 resolver picks this up automatically.
-	// Forward ONLY what the consumer actually passed — see #263 and the same
-	// guard on `OrigamBtnGroup` / `OrigamAvatarGroup`. A prop the consumer
-	// never set must NOT be forwarded: `mergeDeep` (used by
-	// `provideDefaults` to combine this map with an
-	// ancestor/theme `'origam-btn'` entry) copies it unconditionally and
-	// silently overwrites the theme default.
-	//
-	// A plain `omitUndefined` is NOT enough here: `color` / `bgColor` are
-	// `TColor` (which includes `false`) and `hover` / `active` are
-	// `boolean | IHoverState / IActiveState`, so Vue's boolean-prop coercion
-	// resolves every one of them to the concrete value `false` when unset —
-	// there is no `undefined` left to filter. `density` was the reverse case:
-	// it leaked a bare `undefined`, which `mergeDeep` copies just the same and
-	// which therefore ERASED any themed button density. Measured before the
-	// fix: under a theme setting `'origam-btn': { color: 'success', density:
-	// 'comfortable' }`, a standalone button rendered
-	// `origam--color-success origam-btn--density-comfortable` while the very
-	// same button inside `<origam-bottom-nav>` rendered neither.
+	/*********************************************************
+	 * Defaults of the buttons
+	 *
+	 * @description
+	 * A button's own props still win.
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed: `mergeDeep` would otherwise
+	 * write over the theme's `origam-btn` defaults (#263). `omitUndefined` is
+	 * not enough, Vue turns an unset boolean prop into `false`.
+	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const slotDefaults = computed(() => ({
 		'origam-btn': omitUndefined({
@@ -144,10 +133,6 @@
 			variant: props.variant,
 			color: wasPropPassed('color') ? props.color : undefined,
 			bgColor: wasPropPassed('bgColor') ? props.bgColor : undefined,
-			// New API: forward `hover` / `active` (boolean | object)
-			// to each child OrigamBtn; the legacy split `hoverColor` /
-			// `hoverBgColor` / `activeColor` / `activeBgColor` props no
-			// longer exist on the parent or the children.
 			hover: wasPropPassed('hover') ? props.hover : undefined,
 			active: wasPropPassed('active') ? props.active : undefined
 		})
@@ -165,11 +150,6 @@
 	 ********************************************************/
 	const {isOn: isActive, classes: activeClasses} = useStateFlag(props, {state: 'active', source: 'modelValue'})
 	const {classes: hoverClasses, set: handleMouseenter, unset: handleMouseleave} = useStateFlag(props, {state: 'hover'})
-	// Phase 3 (Vague C) — class-first companion alongside inline styles.
-	// `colorClasses` ships `.origam--bg-{intent}` / `.origam--color-{intent}`
-	// ONLY for the resting state — `useStateEffect` returns `[]` for
-	// hover/active so the inline `colorStyles` keeps owning those slots
-	// (no utility class exists for `bgHover`/`bgActive` rungs).
 
 	/*********************************************************
 	 * Color
@@ -319,9 +299,6 @@
 		absolute: toRef(props, 'absolute')
 	})
 
-	// The ADR-005 resolver handles each `OrigamBtn`'s visual-token fallback —
-	// no manual merge needed here. Items are spread as-is; `provideDefaults`
-	// above supplies the group-level defaults.
 	const items = computed(() => {
 		return props.items as Array<IBreadcrumbItemProps>
 	})
@@ -363,9 +340,6 @@
 	const bottomNavStyles = computed(() => {
 		return [
 			layoutItemStyles.value,
-			// All dimension props (width / minWidth / maxWidth / minHeight /
-			// maxHeight / height). `heightStyle` only overrides `height` in
-			// `density="compact"` — otherwise it stays `undefined` and this wins.
 			dimensionStyles.value,
 			{
 				height: heightStyle.value
@@ -485,12 +459,15 @@
 				transform: var(--origam-bottom-nav__content---transform);
 			}
 
+			> :deep(.origam-btn--icon) {
+				--origam-btn---width: auto;
+			}
+
 			> :deep(.origam-btn) {
 				--origam-btn---font-size: 0.75rem;
 				--origam-btn---text-transform: none;
 
 				--origam-btn---height: 100%;
-				--origam-btn---width: auto;
 				--origam-btn---max-width: 168px;
 				--origam-btn---min-width: 80px;
 

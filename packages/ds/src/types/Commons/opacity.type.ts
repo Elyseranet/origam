@@ -13,4 +13,18 @@
  * The split is at 1 so that `opacity={1}` stays opaque; write `'1%'` for one
  * percent.
  ********************************************************/
-export type TOpacity = number | string
+export type TOpacity =
+    /*********************************************************
+     * number
+     *
+     * @description
+     * A fraction up to 1, or a percentage above 1.
+     ********************************************************/
+    number |
+    /*********************************************************
+     * string
+     *
+     * @description
+     * A CSS opacity or percentage string.
+     ********************************************************/
+    string

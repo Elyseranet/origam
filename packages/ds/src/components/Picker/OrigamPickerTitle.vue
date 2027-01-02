@@ -48,7 +48,6 @@
 	 * from tokens but the consumer's `color`/`bgColor` props had no path
 	 * to the rendered element.
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 	const {colorClasses, colorStyles} = useBothColor(toRef(props, 'bgColor'), toRef(props, 'color'))
 	const {typographyStyles} = useTypography(props, 'picker-title')
 

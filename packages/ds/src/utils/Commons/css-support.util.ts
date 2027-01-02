@@ -11,7 +11,6 @@
  * instance so every component (and both hooks) sees the same answers.
  ********************************************************/
 
-// Module-level cache so every component sees the same answers.
 const _cache = new Map<string, boolean>()
 
 /*********************************************************
@@ -35,8 +34,6 @@ export function rawSupports (query: string): boolean {
     if (_cache.has(query)) return _cache.get(query)!
     let result = false
     try {
-        // CSS.supports accepts two signatures: (property, value) or (query).
-        // We always use the single-string form for consistency.
         result = CSS.supports(query)
     } catch {
         result = false

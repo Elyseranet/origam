@@ -6,25 +6,15 @@ import { mergeDeep } from '../../utils/Commons/commons.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 import { usePassedProps } from './passedProps.composable'
 
-// ────────────────────────────────────────────────────────────────────────────
-// Defaults system — ported from origam(Lot 3.0)
-// ────────────────────────────────────────────────────────────────────────────
-//
-// Lets a `<OrigamDefaultsProvider>` ancestor inject default prop values for
-// every descendant of a given component name (or globally). Components opt
-// in via `useDefaults(props)` which returns a Proxy that resolves each prop
-// against the parent provider before falling back to `withDefaults()`.
-//
-// Resolution order, per prop:
-//   1. Value explicitly passed by the parent in template (highest priority).
-//   2. Component-specific defaults from the closest provider, e.g.
-//      `defaults['origam-btn'].color`.
-//   3. Global defaults from the closest provider: `defaults.global.color`.
-//   4. The component's own `withDefaults()` value (lowest priority).
-//
-// SSR-safe: no DOM access. The injection key is a global symbol so multiple
-// bundle copies of origam still cooperate.
-//
+/*********************************************************
+ * Resolution order
+ *
+ * @description
+ * 1. The value passed in the template.
+ * 2. The closest provider's defaults for the component, `defaults['origam-btn'].color`.
+ * 3. The closest provider's global defaults, `defaults.global.color`.
+ * 4. The `withDefaults()` value of the component.
+ ********************************************************/
 /*********************************************************
  * POURQUOI `useDefaults` RESTE, sans aucun appelant interne (#544)
  *
@@ -77,24 +67,6 @@ import { usePassedProps } from './passedProps.composable'
  * le genre d'affirmation non remesuree qui a fait ouvrir #544.
  ********************************************************/
 
-// `usePassedProps` (the "was this prop explicitly passed?" primitive this
-// hook depends on) lives in its own file — see `passedProps.composable.ts`.
-// `camelize` (kebab→camel prop-name matching) moved to
-// `utils/Commons/commons.util.ts`, shared with `theme-props-resolver`.
-
-/**
- * Component-side hook: resolve `props` against the closest DefaultsProvider.
- *
- * The returned object proxies the original props — every read goes through
- * the resolution chain above, but `Object.keys(...)`, spread, `filterProps`,
- * etc. still see the original prop names. Pass-through reads of non-prop
- * keys (Vue internals, symbols) hit the original `props` directly.
- *
- * Pass `name` if the consumer is not a component (e.g. a child composable
- * that wants to read another component's defaults). Defaults to the current
- * instance's kebab-cased name (`getCurrentInstanceName()`).
- */
-
 /*********************************************************
  * useDefaults
  *
@@ -113,34 +85,31 @@ export function useDefaults<T extends object> (
     const propNames = Object.keys(props)
     if (!propNames.length) return props
 
-    // Determine which props were explicitly passed by the parent template —
-    // see `usePassedProps()` for why this can't be a plain `!== undefined`
-    // check.
     const wasPropPassed = usePassedProps(props, 'useDefaults')
 
     const result = {} as Record<string, any>
 
     for (const key of propNames) {
         const c = computed(() => {
-            // Read the component's own prop value EAGERLY so it is always a
-            // tracked dependency of this computed. Without this, a prop that
-            // starts "not passed" (resolves via the provider branch below)
-            // would never re-evaluate when the parent later forwards it
-            // through a dynamic `v-bind` — the computed would have tracked
-            // only `defaults.value`, not `props[key]`, and stay stale.
+            /*********************************************************
+             * Own value read first
+             *
+             * @description
+             * ⛔ It must stay a tracked dependency. A prop that starts out not
+             * passed resolves through the provider: the computed would then
+             * track `defaults.value` only, and stay stale when the parent
+             * later forwards the prop.
+             ********************************************************/
             const ownValue = (props as any)[key]
 
-            // Parent override always wins.
             if (wasPropPassed(key)) return ownValue
 
-            // Otherwise, resolve from the closest DefaultsProvider.
             const componentDefs = defaults.value?.[name]
             if (componentDefs?.[key] !== undefined) return componentDefs[key]
 
             const globalDefs = defaults.value?.global
             if (globalDefs?.[key] !== undefined) return globalDefs[key]
 
-            // Fall through to the value baked in by `withDefaults()`.
             return ownValue
         })
 
@@ -151,8 +120,6 @@ export function useDefaults<T extends object> (
         })
     }
 
-    // Forward non-prop accesses (Vue internals, symbols, etc.) to the
-    // original `props` so reactive bindings keep working.
     return new Proxy(result as T, {
         get (target, prop, receiver) {
             if (typeof prop === 'symbol' || !(prop in target)) {
@@ -164,8 +131,13 @@ export function useDefaults<T extends object> (
             return prop in target || prop in props
         },
         ownKeys () {
-            // `filterProps`/spread must see EVERY declared prop name, even
-            // those whose effective value comes from the provider.
+            /*********************************************************
+             * ownKeys
+             *
+             * @description
+             * `filterProps` and spreads must see every declared prop, even one
+             * whose value comes from the provider.
+             ********************************************************/
             const symbols = Reflect.ownKeys(props).filter(k => typeof k === 'symbol')
             return [...propNames, ...symbols]
         },

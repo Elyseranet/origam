@@ -8,12 +8,7 @@ export interface IColorPickerCanvasProps extends ICommonsComponentProps, IDimens
     colorHsv?: THSVA | null
     disabled?: boolean
     dotSize?: string | number
-    /*********************************************************
-     * ariaLabel
-     *
-     * @description
-     * Accessible name of the colour area.
-     ********************************************************/
+    /** Accessible name of the colour area. */
     ariaLabel?: string
 }
 

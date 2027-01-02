@@ -15,20 +15,6 @@ import type { IPasswordRequirement } from './password-requirement.interface'
 import type { TIcon } from '../../types/Icon/icon.type'
 import type { TPasswordStrengthLevel, TPasswordFieldTextFieldProps } from '../../types/PasswordField/password-field.type'
 
-/**
- * Props for `<OrigamPasswordField>` — a TextField specialised for password
- * entry, with three add-ons over a plain TextField:
- *
- *   1. Show/hide toggle on the appendInner icon (`onIcon` / `offIcon`).
- *   2. Optional strength-requirements popup (`requirements` + a set of
- *      `need*` flags + `minLength`). When enabled, a menu opens on focus
- *      and shows a checkmark per met requirement.
- *   3. Each enabled requirement is auto-injected as a validation rule —
- *      consumers don't have to repeat the regex in their `rules` prop.
- *
- * Extends `ITextFieldProps` so anything you can pass to TextField
- * (counter, placeholder, persistentPlaceholder, etc.) flows through.
- */
 /*********************************************************
  * IPasswordFieldProps
  *
@@ -119,19 +105,9 @@ export interface IPasswordFieldProps extends TPasswordFieldTextFieldProps {
  * `unemitted-declarations`, `PasswordField:update:active`).
  ********************************************************/
 export interface IPasswordFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
-    /*********************************************************
-     * click:control
-     *
-     * @description
-     * The field control was clicked.
-     ********************************************************/
+    /** The field control was clicked. */
     (e: 'click:control', domEvent: MouseEvent): void
-    /*********************************************************
-     * mousedown:control
-     *
-     * @description
-     * The mouse button was pressed on the field control.
-     ********************************************************/
+    /** The mouse button was pressed on the field control. */
     (e: 'mousedown:control', domEvent: MouseEvent): void
     /** Fires when the computed strength level changes (v-model:strength). */
     (e: 'update:strength', value: TPasswordStrengthLevel): void

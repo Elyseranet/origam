@@ -9,6 +9,12 @@ export const ORIGAM_DISPLAY_KEY: InjectionKey<IDisplayInstance> = Symbol.for('or
 
 export const DEFAULT_DISPLAY_OPTIONS: IDisplayOptions = {
     mobileBreakpoint: 'lg',
+    /*********************************************************
+     * thresholds
+     *
+     * @description
+     * Minimum viewport width in pixels of each breakpoint, from xs to xxl.
+     ********************************************************/
     thresholds: {
         xs: 0,
         sm: 600,

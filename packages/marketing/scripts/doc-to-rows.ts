@@ -356,7 +356,7 @@ function withJsDoc (record, doc) {
     const carry = (row, text) => { const lede = jsDocLede(text ?? ''); if (row && lede) row.jsdoc = lede }
     carry(record.entry, doc.jsdoc)
     // Rows are mapped one to one, in the order of the source collection.
-    for (const name of ['props', 'emits', 'slots', 'params'] as const) arr(doc[name]).forEach((src, i) => carry(record[name][i], src.jsdoc))
+    for (const name of ['props', 'emits', 'slots', 'params', 'values'] as const) arr(doc[name]).forEach((src, i) => carry(record[name][i], src.jsdoc))
     carry(record.returns[0], doc.returnsJsdoc)
     return record
 }

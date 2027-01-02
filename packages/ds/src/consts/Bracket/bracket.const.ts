@@ -1,7 +1,5 @@
-import { BRACKET_MATCH_STATUS } from '../../enums/Bracket/bracket-match.enum'
 import { BRACKET_TYPE } from '../../enums/Bracket/bracket.enum'
 
-import type { TBracketMatchStatus } from '../../types/Bracket/bracket-match.type'
 import type { TBracketType } from '../../types/Bracket/bracket.type'
 
 /**
@@ -10,11 +8,6 @@ import type { TBracketType } from '../../types/Bracket/bracket.type'
  * without duplicating string literals.
  */
 export const BRACKET_TYPES: ReadonlyArray<TBracketType> = Object.values(BRACKET_TYPE)
-
-/**
- * Closed list of valid `status` values for `IBracketMatch.status`.
- */
-export const BRACKET_MATCH_STATUSES: ReadonlyArray<TBracketMatchStatus> = Object.values(BRACKET_MATCH_STATUS)
 
 /**
  * Default match card width (in px) used by the layout algorithm when

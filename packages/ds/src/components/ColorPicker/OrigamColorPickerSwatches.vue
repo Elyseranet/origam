@@ -42,7 +42,7 @@
 		lang="ts"
 		setup
 >
-	import { COLOR_PICKER_CHECK_CIRCLE_OUTLINE_ICON } from '../../consts/ColorPicker/color-picker.const'
+	import { COLOR_PICKER_CHECK_CIRCLE_OUTLINE_ICON } from '../../consts/ColorPicker/color-picker-swatches.const'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useDimension } from '../../composables/Commons/dimension.composable'
@@ -79,9 +79,6 @@
 
 	const {t} = useLocale()
 
-	// `swatches` items are typed as TColorType (string | number | THSVA | TRGBA | THSLA)
-	// in the interface. At runtime the consumer always passes RGBA objects, so the
-	// cast via unknown is safe and avoids TS2345 on the template bindings.
 	const rgba = (color: TColorType) => {
 		return parseColor(color as unknown as TRGBA)
 	}

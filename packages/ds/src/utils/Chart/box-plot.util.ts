@@ -1,25 +1,16 @@
-/**
- * Tukey five-number summary computation with 1.5·IQR outlier detection.
+/*********************************************************
+ * Tukey summary
  *
- * Algorithm:
- *  1. Sort samples ascending.
- *  2. Compute Q1 and Q3 via linear interpolation at the 25th and 75th
- *     percentile positions (same as PERCENTILE.INC in Excel / numpy).
- *  3. Compute IQR = Q3 − Q1.
- *  4. Lower fence = Q1 − 1.5·IQR; upper fence = Q3 + 1.5·IQR.
- *  5. Whisker min = smallest sample >= lower fence.
- *     Whisker max = largest sample <= upper fence.
- *  6. Outliers = samples outside [lower fence, upper fence].
- */
+ * @description
+ * Quartiles use inclusive linear interpolation, like PERCENTILE.INC in Excel.
+ * Whiskers stop at the last sample within 1.5 times the interquartile range,
+ * and the samples beyond are outliers.
+ ********************************************************/
 
 import type { IBoxPlotStats } from '../../interfaces/Chart/chart-box-plot.interface'
 
 export type { IBoxPlotStats }
 
-/**
- * Interpolates the value at position `p` (0..1) in a sorted array.
- * Uses the "inclusive" linear-interpolation rule (same as PERCENTILE.INC).
- */
 const interpolate = (sorted: Array<number>, p: number): number => {
 	const n = sorted.length
 	if (n === 0) return 0

@@ -337,11 +337,14 @@
 		return resolveColor(scheme[columnIndex % scheme.length])
 	}
 
-	/*
-	 * Kahn's topological sort — assigns each node the maximum
-	 * column depth reachable from any source node.
-	 * Returns an empty map on cycle detection (logs a warning).
-	 */
+	/*********************************************************
+	 * topoColumns
+	 *
+	 * @description
+	 * Kahn's topological sort: the column of a node is its longest distance
+	 * from a source. Returns an empty map, with a warning, when the links form
+	 * a cycle.
+	 ********************************************************/
 	const topoColumns = (
 		nodeNames: Array<string>,
 		edges: Array<{ from: string, to: string }>
@@ -484,15 +487,13 @@
 		const srcOffsetMap = stackSankeyBands(specs, nodeMap, 'source')
 		const tgtOffsetMap = stackSankeyBands(specs, nodeMap, 'target')
 
-		/*
-		 * Filled ribbon path — two Bezier curves (top + bottom)
-		 * joined by short vertical segments at each node face.
-		 * Each curve uses control points midway between source
-		 * and target so the band hugs both ends. Drawing the
-		 * ribbon as a fill instead of a stroke means the band's
-		 * vertical extent matches the source / target band exactly
-		 * — no spillover above / below the node bars.
-		 */
+		/*********************************************************
+		 * Ribbon
+		 *
+		 * @description
+		 * Filled and not stroked, so that its height matches the source and
+		 * target bands exactly.
+		 ********************************************************/
 		const links: Array<IChartSankeyLink> = []
 		for (const s of specs) {
 			const srcOff = srcOffsetMap.get(s.index)

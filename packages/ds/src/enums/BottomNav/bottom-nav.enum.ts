@@ -9,7 +9,10 @@
  * redeclaring the strings.
  */
 export enum BOTTOM_NAV_POSITION {
+    /** Align the bottom nav to the inline-start (left in LTR) of the layout region. */
     START = 'start',
+    /** Center the bottom nav horizontally in the layout region. */
     CENTER = 'center',
+    /** Align the bottom nav to the inline-end (right in LTR) of the layout region. */
     END = 'end'
 }

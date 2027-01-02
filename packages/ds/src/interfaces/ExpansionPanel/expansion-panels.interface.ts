@@ -43,40 +43,15 @@ export interface IExpansionPanelsEmits extends ICommonsComponentEmits {}
 
 /** Scope forwarded to the per-item `item.{index}` / `item` slots. */
 export interface IExpansionPanelsItemSlotProps {
-    /*****************************************************
-     * collapseIcon
-     *
-     * @description
-     * Collapse icon set on the panels container.
-     ****************************************************/
+    /** Collapse icon set on the panels container. */
     collapseIcon?: TIcon
-    /*****************************************************
-     * expandIcon
-     *
-     * @description
-     * Expand icon set on the panels container.
-     ****************************************************/
+    /** Expand icon set on the panels container. */
     expandIcon?: TIcon
-    /*****************************************************
-     * hideActions
-     *
-     * @description
-     * Whether the expand icons are hidden.
-     ****************************************************/
+    /** Whether the expand icons are hidden. */
     hideActions?: boolean
-    /*****************************************************
-     * item
-     *
-     * @description
-     * Panel definition taken from `items`.
-     ****************************************************/
+    /** Panel definition taken from `items`. */
     item: IExpansionPanelProps
-    /*****************************************************
-     * index
-     *
-     * @description
-     * Position of the panel in `items`.
-     ****************************************************/
+    /** Position of the panel in `items`. */
     index: number
 }
 
@@ -90,61 +65,21 @@ export interface IExpansionPanelsItemSlotProps {
  * checks (`slots[\`header.${index}\`] || slots.header`, …).
  */
 export interface IExpansionPanelsSlots {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Replaces all panels.
-     ****************************************************/
+    /** Replaces all panels. */
     default?: () => any
-    /*****************************************************
-     * item
-     *
-     * @description
-     * Replaces each panel built from `items`.
-     ****************************************************/
+    /** Replaces each panel built from `items`. */
     item?: (data: IExpansionPanelsItemSlotProps) => any
-    /*****************************************************
-     * header
-     *
-     * @description
-     * Replaces the header of every panel; `header.{index}` targets one.
-     ****************************************************/
+    /** Replaces the header of every panel; `header.{index}` targets one. */
     header?: (props: Partial<IExpansionPanelHeaderProps>) => any
-    /*****************************************************
-     * prepend
-     *
-     * @description
-     * Content before every header title; `prepend.{index}` targets one.
-     ****************************************************/
+    /** Content before every header title; `prepend.{index}` targets one. */
     prepend?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * title
-     *
-     * @description
-     * Replaces every header title; `title.{index}` targets one.
-     ****************************************************/
+    /** Replaces every header title; `title.{index}` targets one. */
     title?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * append
-     *
-     * @description
-     * Content after every header title; `append.{index}` targets one.
-     ****************************************************/
+    /** Content after every header title; `append.{index}` targets one. */
     append?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * wrapper
-     *
-     * @description
-     * Replaces the content block of every panel; `wrapper.{index}` targets one.
-     ****************************************************/
+    /** Replaces the content block of every panel; `wrapper.{index}` targets one. */
     wrapper?: (props: Partial<IExpansionPanelContentProps>) => any
-    /*****************************************************
-     * content
-     *
-     * @description
-     * Body of every panel; `content.{index}` targets one.
-     ****************************************************/
+    /** Body of every panel; `content.{index}` targets one. */
     content?: () => any
     [key: `item.${number}`]: ((data: IExpansionPanelsItemSlotProps) => any) | undefined
     [key: `header.${number}`]: ((props: Partial<IExpansionPanelHeaderProps>) => any) | undefined

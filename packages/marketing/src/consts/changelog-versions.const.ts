@@ -18,6 +18,20 @@ import type { IChangelogVersion } from '~/interfaces/changelog.interface'
 export const CHANGELOG_VERSIONS: IChangelogVersion[] = [
     {
         // extracted from CHANGELOG.md
+        version: '2.55.1',
+        date: '2027-01-02',
+        type: 'patch',
+        breaking: false,
+        summaryKey: 'changelog.versions.v2551.summary',
+        summaryFallback: '3 fixes. See the full changelog for detail.',
+        highlights: [
+            { type: 'fixed', textKey: 'changelog.versions.v2551.h1', textFallback: 'Types : un projet TypeScript sans vue-router, en skipLibCheck: false, n\'a plus d\'erreur venant d\'Origam (#2121).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2551.h2', textFallback: 'OrigamBottomNav : un thème peut de nouveau régler la largeur des boutons avec texte (#367).' },
+            { type: 'fixed', textKey: 'changelog.versions.v2551.h3', textFallback: 'Documentation dans l\'éditeur : les valeurs des enums, des types et des constantes ont une description (#1687).' }
+        ]
+    },
+    {
+        // extracted from CHANGELOG.md
         version: '2.55.0',
         date: '2027-01-01',
         type: 'minor',

@@ -43,7 +43,7 @@
 		lang="ts"
 		setup
 >
-	import { RATING_FIELD_STAR_ICON, RATING_FIELD_STAR_OUTLINE_ICON } from '../../consts/RatingField/rating-field.const'
+	import { RATING_FIELD_STAR_ICON, RATING_FIELD_STAR_OUTLINE_ICON } from '../../consts/RatingField/rating-field-item.const'
 	import { computed, StyleValue } from 'vue'
 	import OrigamBtn from '../Btn/OrigamBtn.vue'
 

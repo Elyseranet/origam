@@ -68,7 +68,7 @@
           v-if="interfaceDescKey || interfaceDescFb"
           #intro
         >
-          {{ t(interfaceDescKey, interfaceDescFb) }}
+          <inline-code-text :text="t(interfaceDescKey, interfaceDescFb)" />
         </template>
 
         <template #default>
@@ -241,6 +241,7 @@ import { useT } from '~/composables/useT'
 import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useReferenceDoc } from '~/composables/useApiReference'
 import { useLocaleHref } from '~/composables/useLocaleHref'
+import { stripInlineCode } from '~/utils/inline-code.util'
 import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
@@ -321,9 +322,9 @@ const tocSections = computed(() => {
 
 useSeoMeta({
     title: () => t('interfaces.detail.meta.title', `${interfaceName.value} · API interfaces`, { name: interfaceName.value }),
-    description: () => t(interfaceDescKey.value, interfaceDescFb.value),
+    description: () => stripInlineCode(t(interfaceDescKey.value, interfaceDescFb.value)),
     ogTitle: () => t('interfaces.detail.meta.title', `${interfaceName.value} · API interfaces`, { name: interfaceName.value }),
-    ogDescription: () => t(interfaceDescKey.value, interfaceDescFb.value),
+    ogDescription: () => stripInlineCode(t(interfaceDescKey.value, interfaceDescFb.value)),
 })
 </script>
 

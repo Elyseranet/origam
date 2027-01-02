@@ -57,82 +57,7 @@ still list these three advisories, which pnpm reads from a different feed.
 Keep this list short by preference: a waiver is the fallback for what cannot be
 fixed, not a way to close a ticket.
 
-### GHSA-fc5q-39xc-vjpf (`picomatch`)
-
-- **Granted**: 2026-11-17, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2027-04-06 (re-checked 2027-01-01: picomatch 4.0.7 is still the latest release, the advisory names no patched version. Renewal approved by the maintainer on 2027-01-01; previously re-checked 2026-12-06: `npm view picomatch versions` ends at 4.0.7, the advisory still reads `first_patched_version: null`, `<= 4.0.7`; lockfile resolves 2.3.2 / 4.0.5 / 4.0.7. Renewal approved by the maintainer on 2026-12-06)
-- **Remediation ticket**: #1370 (found while closing #1366, PR #1369)
-- **Why a waiver**: no patched version is published (`patched_versions: <0.0.0`).
-  Re-checked with `npm view picomatch versions` on 2026-11-17: 4.0.7 is the
-  latest release and `vulnerable_versions` is `<=4.0.7`.
-
-| advisory | severity | module | chain |
-|---|---|---|---|
-| GHSA-fc5q-39xc-vjpf | high | `picomatch <=4.0.7` (ReDoS through single-branch repeated extglobs) | 18 408 audit paths. Tooling: `eslint-plugin-vue`, `typescript-eslint`, `lint-staged`, `vite`, `vitest`, `unbuild`, `histoire`, `vitepress`. Runtime chain: `nuxt@4.6.4`, `@nuxtjs/seo`, `@nuxtjs/i18n`, `typeorm` (`tinyglobby` / `fdir` > `picomatch`) |
-
-- **Reachability** (assessment, not a proof): unlike the entries above, the
-  module **is shipped** in `packages/marketing/.output/server`
-  (`picomatch`, `tinyglobby`, `fdir` in its `node_modules`). The only runtime
-  importer found in the server bundle is
-  `typeorm/util/DirectoryExportedClassesLoader.js`, which globs the entity /
-  migration patterns of the `DataSource` configuration — server config, never
-  user input. `vue-router` only declares it (traced `package.json`). The
-  published `origam` package carries no occurrence (`packages/ds/dist`: 0).
-  A ReDoS needs an attacker-controlled pattern; none was found.
-- **Exit**: as soon as a patched `picomatch` is published, force it with an
-  override, re-run `npm audit` with a
-  positive control (re-pin the vulnerable version, see the advisory return).
-
-### GHSA-vfj7-8cjw-p6xm (`braces`), GHSA-hp3w-g68c-fv3c (`sprintf-js`)
-
-> **GHSA-hp3w-g68c-fv3c (`sprintf-js`) : LEVÉE le 2026-12-05** (#1727). La seule chaîne qui y menait
-> (`@origam/stories > histoire > gray-matter > js-yaml@3 > argparse@1`) est supprimée avec
-> `packages/stories` ; `sprintf-js` n'est plus dans `pnpm-lock.yaml`. Entrée retirée de
-> `ignoreGhsas`. La ligne du tableau ci-dessous est conservée pour l'historique.
->
-> **GHSA-86w9-cpqp-85rv (`node-forge`) : LEVÉE le 2026-11-01** (#1301). `node-forge` 1.4.1 est publié
-> et corrige l'avis (`vulnerable_versions: <=1.4.0`, vérifié via l'API npm bulk advisories) ;
-> l'override `node-forge@1: ^1.4.2` résout 1.4.2. Entrée retirée de `ignoreGhsas`. Les lignes
-> ci-dessous qui la mentionnent sont conservées pour l'historique.
-
-- **Granted**: 2026-10-13, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2027-04-06 (re-checked 2027-01-01: braces 3.0.3 is still the latest release, the advisory names no patched version. Renewal approved by the maintainer on 2027-01-01; previously re-checked 2026-12-06: `npm view braces versions` ends at 3.0.3, advisory `first_patched_version: null`, `<= 3.0.3`; still reached through `nitropack 2.14.0 > globby > fast-glob > micromatch 4.0.8 > braces 3.0.3`, nothing else in the tree. Renewal approved by the maintainer on 2026-12-06)
-- **Remediation ticket**: #1070 (parent audit ticket: #1065, PR #1068)
-- **Why a waiver**: no patched version is published for any of the three
-  (`patched_versions: <0.0.0`). Re-checked with `npm view` on 2026-10-13:
-  `node-forge` 1.4.0, `braces` 3.0.3 and `sprintf-js` 1.1.3 are the latest
-  releases. Removing the source was investigated and is not possible.
-
-| advisory | severity | module | chain |
-|---|---|---|---|
-| GHSA-86w9-cpqp-85rv | high | `node-forge <=1.4.0` (RSA PKCS#1 v1.5 signature verification accepts extra nested DigestAlgorithm elements) | `nuxt > @nuxt/nitro-server > nitropack@2.13.4 > listhen > node-forge`. `nitropack` 2.13.4 and `listhen` 1.10.1 are the latest; `listhen` still depends on `node-forge ^1.4.0`. `nuxt` 4.6.1 / `@nuxt/cli` 4.0.1 dropped the CLI path, `nitropack` 2.x keeps its own |
-| GHSA-vfj7-8cjw-p6xm | high | `braces <=3.0.3` (stack exhaustion on deeply nested brace patterns) | `@nuxtjs/i18n > @intlify/unplugin-vue-i18n > fast-glob > micromatch@4.0.8 > braces`, and `nitropack > globby > fast-glob > micromatch`. `vite-plugin-commonjs` (declared, never imported) was removed from `packages/ds` but is not the main source |
-| GHSA-hp3w-g68c-fv3c | moderate | `sprintf-js <=1.1.3` | `@origam/stories > histoire > gray-matter > js-yaml@3 > argparse@1 > sprintf-js@1.0.3` |
-
-- **Reachability** (assessment, not a proof): all three are build and dev
-  tooling. After `npm run build -w @origam/marketing`, `.output/server` contains no
-  occurrence of `node-forge`, `braces` or `listhen`. Patterns and certificates
-  are not supplied by end users: glob patterns come from build configuration,
-  and `listhen` HTTPS is a dev-server feature. `sprintf-js` is reached only by
-  the stories package (dev).
-- **Exit**: retire this section as soon as a patched version
-  is published or the chain no longer resolves the module.
-
-### GHSA-gcqx-w48m-w2h4 (`deepmerge`)
-
-- **Granted**: 2026-10-28, by the maintainer (Arnaud Prioul), explicitly
-- **Review date**: 2027-01-28 (re-checked 2026-12-06: `deepmerge` latest is still 4.3.1, advisory `first_patched_version: null`; still pulled by `@rollup/plugin-node-resolve 16.0.3`)
-- **Remediation ticket**: #1277
-- **Why a waiver**: severity **low**. No patched version is published
-  (`patched_versions: <0.0.0`, `deepmerge >=4.2.0 <=4.3.1`: `mergeObject()` allows
-  prototype poisoning). `deepmerge@4.3.1` is the latest 4.x, and
-  `@rollup/plugin-node-resolve@16.0.3` (latest) still depends on `^4.2.2`.
-- **Chain**: `@rollup/plugin-node-resolve@16.0.3 > deepmerge@4.3.1`, reached through
-  `unbuild` (`packages/ds` devDependency) and `nuxt > @nuxt/nitro-server > nitropack`.
-- **Reachability** (assessment, not a proof): build tooling only, absent from the
-  published `origam` tarball; the inputs are build configuration, not end-user data.
-- **Exit**: retire this section as soon as a patched `deepmerge` is
-  published or `@rollup/plugin-node-resolve` stops depending on it.
+None since 2027-01-02.
 
 ### Retired: `patches/@nuxt__devtools@3.4.2.patch` (not a waiver)
 
@@ -149,6 +74,17 @@ override moved to `^3.4.4`; the patch, `pnpm.patchedDependencies` and the
 ---
 
 ## Revoked
+
+### GHSA-fc5q-39xc-vjpf (`picomatch`), GHSA-vfj7-8cjw-p6xm (`braces`), GHSA-gcqx-w48m-w2h4 (`deepmerge`): withdrawn
+
+- **Retired**: 2027-01-02. GitHub withdrew the three advisories: `picomatch` on
+  2026-11-18 ("not a security issue"), `braces` on 2026-10-23 ("not a practically
+  exploitable vulnerability"), `deepmerge` on 2026-11-16. Nothing is left to waive. Tickets #1370, #1070 and #1277.
+- **Verified**: `gh api advisories/<id>` returns a `withdrawn_at` date; the npm bulk
+  endpoint returns nothing for `picomatch@2.3.2`, `4.0.7` and `braces@3.0.3`, while
+  the same call reports `minimist@1.2.0` (positive control).
+- **Habit to keep**: at a review date, read `withdrawn_at`, not only
+  `first_patched_version`. Both renewals of 2027-01-01 missed it.
 
 ### GHSA-g3hv-75wg-m249 (`minimatch`) and GHSA-3g3m-2fjr-6pw4 (`glob`)
 

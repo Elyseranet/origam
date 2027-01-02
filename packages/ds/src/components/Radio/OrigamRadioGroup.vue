@@ -220,22 +220,17 @@
 
 		return pickPassed(filterPropsOf(OrigamSelectionControlGroup, props, props.segmented ? [...excluded, 'color'] : excluded), wasPropPassed)
 	})
-	// Radios inherit the group's visual props through the
-	// `<origam-defaults-provider :defaults="radioDefaults">` wrapper. Reading
-	// `origamRadioRef` (a v-for array ref, reassigned every render) inside a
-	// computed to derive the radios' own props re-triggered the render
-	// endlessly — "Maximum recursive updates in OrigamInput". Defaults provide
-	// the same forwarding with no ref read; per-item props still win.
-	//
-	// Forward ONLY what the consumer actually passed — see #263 and the same
-	// guard on `OrigamBtnGroup` / `OrigamAvatarGroup`. `color` / `bgColor` are
-	// `TColor` (which includes `false`), so Vue's boolean-prop coercion
-	// resolves each UNSET prop to the concrete value `false` — there is no
-	// `undefined` left for `omitUndefined` to filter. `density` additionally
-	// carries this group's OWN `withDefaults` value (`'default'`), which is
-	// not the consumer's intent either; forwarded unconditionally it won the
-	// `mergeDeep` against an ancestor/theme `'origam-radio'` entry and
-	// silently erased it.
+	/*********************************************************
+	 * Defaults of the radios
+	 *
+	 * @description
+	 * A radio's own props still win. ⛔ Do not read the radios' refs to build
+	 * their props, the render would loop.
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed: `mergeDeep` would otherwise
+	 * write over the theme's `origam-radio` defaults (#263).
+	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const radioDefaults = computed(() => ({
 		'origam-radio': omitUndefined({

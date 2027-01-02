@@ -167,11 +167,13 @@
 	 * Effect
 	 ********************************************************/
 
-	// Visibility (show / hide on scroll) is a WRITABLE state — the hide
-	// behaviour assigns it. `useActive` only exposed a readonly computed, so
-	// the previous `isActive.value = …` writes silently failed and hide /
-	// inverted never worked. `useVModel` keeps the `modelValue` v-model contract
-	// (controlled) AND an internal ref fallback (uncontrolled), both writable.
+	/*********************************************************
+	 * visible
+	 *
+	 * @description
+	 * Writable, because the hide behaviour assigns it: `useActive` only gives
+	 * a read-only value.
+	 ********************************************************/
 	const visible = useVModel(props, 'modelValue')
 
 	/*********************************************************
@@ -189,12 +191,8 @@
 			inverted: behavior.has('inverted'),
 			collapse: behavior.has('collapse'),
 			elevate: behavior.has('elevate'),
-			// Engage the bar's `active` design-state once the page is scrolled
-			// (transparent at the top → painted/`--active` on scroll). Opt-in,
-			// like every other behaviour token.
 			active: behavior.has('active'),
 			fadeImage: behavior.has('fade-image')
-			// shrink: behavior.has('shrink'),
 		}
 	})
 	const canScroll = computed(() => {

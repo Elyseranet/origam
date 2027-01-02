@@ -47,13 +47,10 @@ export interface IChartDrilldownProps {
      * segment. Default `'← Back'`.
      */
     backLabel?: string
-    /*********************************************************
-     * navAriaLabel
-     *
-     * @description
+    /**
      * Accessible name of the drilldown breadcrumb: a translation key or plain text.
      * Defaults to a localised label.
-     ********************************************************/
+     */
     navAriaLabel?: string
 }
 

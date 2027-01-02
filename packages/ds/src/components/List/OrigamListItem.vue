@@ -210,13 +210,15 @@
 	 * same hook `<origam-list>` / `<origam-list-subheader>` already use;
 	 * it resolves the pair and delegates to `useColor`.
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 	const {colorClasses, colorStyles} = useBothColor(toRef(props, 'bgColor'), toRef(props, 'color'))
 	const {densityClasses} = useDensity(props)
-	// Only `sizeClasses` is consumed — NEVER `sizeStyles`. Its non-tokenised
-	// branch emits an identical `width` AND `height` (a square), which would
-	// destroy a list row. The rung classes below drive `min-height` + block
-	// padding instead; see the `&--size-*` rules in the style block.
+	/*********************************************************
+	 * sizeClasses
+	 *
+	 * @description
+	 * ⛔ Never `sizeStyles`: a custom size sets the same width and height,
+	 * which would break the row.
+	 ********************************************************/
 	const {sizeClasses} = useSize(props)
 
 	const {isOn: isHover, config: hoverState} = useStateFlag(props, {state: 'hover'})
@@ -357,23 +359,14 @@
 	const ariaDisabled = computed(() => {
 		return isOption.value || itemRole.value === LIST_ITEM_ROLE.MENUITEM ? props.disabled : undefined
 	})
-	// `isClickable` drives cursor: pointer, the ripple, the keydown
-	// handler, the `--link` modifier class, the focusable tabindex, and
-	// the click bridge. It must be true whenever the item is interactive
-	// for any reason — i.e. when ANY of the following holds:
-	//   • `props.link` toggles explicit router-link mode
-	//   • `link.isClickable.value` — useLink detects an `href`, a `to`,
-	//     OR an `onClick` listener (on attrs or props)
-	//   • `props.value != null && !!list` — selectable value inside a
-	//     list group (e.g. the items inside the Select dropdown)
-	//
-	// Pre-fix the chain was `… && props.link && (props.link || …)`. The
-	// middle `props.link` short-circuited the whole expression to false
-	// whenever the consumer didn't opt into link mode, killing cursor
-	// feedback / ripple / keyboard activation on every click-only item
-	// (notably Select dropdown items, which only carry `onClick` in
-	// `menuListItemProps`). Drop the redundant precondition and let the
-	// OR chain own the decision.
+	/*********************************************************
+	 * isClickable
+	 *
+	 * @description
+	 * True for a link, a click listener or a selectable value in a list. ⛔ Do
+	 * not require `props.link` as well: the options of a select only have a
+	 * listener.
+	 ********************************************************/
 	const isClickable = computed(() => {
 		return !props.disabled && (props.link || link.isClickable.value || (props.value != null && !!list))
 	})

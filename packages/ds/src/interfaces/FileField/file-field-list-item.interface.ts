@@ -8,19 +8,9 @@ export interface IFileFieldListItemProps extends ICommonsComponentProps, IColorP
     progress?: number
     fileIcon?: string
     removeIcon?: string
-    /*****************************************************
-     * downloadIcon
-     *
-     * @description
-     * Icon of the download button.
-     ****************************************************/
+    /** Icon of the download button. */
     downloadIcon?: string
-    /*****************************************************
-     * downloadable
-     *
-     * @description
-     * Adds a download button to the file.
-     ****************************************************/
+    /** Adds a download button to the file. */
     downloadable?: boolean
     disabled?: boolean
     readonly?: boolean
@@ -28,19 +18,9 @@ export interface IFileFieldListItemProps extends ICommonsComponentProps, IColorP
 }
 
 export interface IFileFieldListItemEmits {
-    /*********************************************************
-     * click:remove
-     *
-     * @description
-     * The remove button of a file was clicked.
-     ********************************************************/
+    /** The remove button of a file was clicked. */
     (e: 'click:remove', value: { file: File, index: number }): void
-    /*********************************************************
-     * click:download
-     *
-     * @description
-     * The download button of a file was clicked.
-     ********************************************************/
+    /** The download button of a file was clicked. */
     (e: 'click:download', value: { file: File, index: number }): void
 }
 

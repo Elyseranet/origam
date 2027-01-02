@@ -1,7 +1,7 @@
 {
   "kind": "const",
-  "exportedAt": "2027-01-01T21:56:40.766Z",
-  "sourceCommit": "3b917da1e",
+  "exportedAt": "2027-01-02T15:07:06.563Z",
+  "sourceCommit": "14c478a25",
   "entryCount": 492,
   "entries": [
     {
@@ -221,37 +221,37 @@
           "value": "ul: ['class']",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the ul element: class."
         },
         {
           "value": "ol: ['class']",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the ol element: class."
         },
         {
           "value": "li: ['class']",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the li element: class."
         },
         {
           "value": "h1: ['class']",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the h1 element: class."
         },
         {
           "value": "h2: ['class']",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the h2 element: class."
         },
         {
           "value": "h3: ['class']",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the h3 element: class."
         },
         {
           "value": "code: ['class']",
@@ -263,31 +263,31 @@
           "value": "strong: ['class']",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the strong element: class."
         },
         {
           "value": "em: ['class']",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the em element: class."
         },
         {
           "value": "u: ['class']",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the u element: class."
         },
         {
           "value": "b: ['class']",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the b element: class."
         },
         {
           "value": "i: ['class']",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes kept on the i element: class."
         }
       ],
       "params": [],
@@ -418,25 +418,25 @@
           "value": "'strong'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The strong element is kept by the HTML sanitizer."
         },
         {
           "value": "'b'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The b element is kept by the HTML sanitizer."
         },
         {
           "value": "'em'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The em element is kept by the HTML sanitizer."
         },
         {
           "value": "'i'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The i element is kept by the HTML sanitizer."
         },
         {
           "value": "'u'",
@@ -454,37 +454,37 @@
           "value": "'ul'",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The ul element is kept by the HTML sanitizer."
         },
         {
           "value": "'ol'",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The ol element is kept by the HTML sanitizer."
         },
         {
           "value": "'li'",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The li element is kept by the HTML sanitizer."
         },
         {
           "value": "'h1'",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The h1 element is kept by the HTML sanitizer."
         },
         {
           "value": "'h2'",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The h2 element is kept by the HTML sanitizer."
         },
         {
           "value": "'h3'",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The h3 element is kept by the HTML sanitizer."
         },
         {
           "value": "'code'",
@@ -677,7 +677,7 @@
           "value": "layout: AUDIO_LAYOUT.EXPANDED",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default player layout: expanded."
         },
         {
           "value": "coverPosition: COVER_POSITION.LEFT",
@@ -725,7 +725,7 @@
           "value": "playbackRates: [0.5, 0.75, 1, 1.25, 1.5, 2] as ReadonlyArray<number>",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Playback speeds offered by default, from 0.5x to 2x."
         },
         {
           "value": "playbackRate: 1",
@@ -855,31 +855,31 @@
           "value": "xs: 'var(--origam-blur---xs, 4px)'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the extra small backdrop blur step."
         },
         {
           "value": "sm: 'var(--origam-blur---sm, 6px)'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the small backdrop blur step."
         },
         {
           "value": "md: 'var(--origam-blur---md, 8px)'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the medium backdrop blur step."
         },
         {
           "value": "lg: 'var(--origam-blur---lg, 16px)'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the large backdrop blur step."
         },
         {
           "value": "xl: 'var(--origam-blur---xl, 24px)'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the extra large backdrop blur step."
         }
       ],
       "params": [],
@@ -960,49 +960,49 @@
           "value": "core: []",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Foundation components of the core module: none."
         },
         {
           "value": "nav: []",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Foundation components of the navigation module: none."
         },
         {
           "value": "overlay: ['Overlay']",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Foundation component of the overlay module: Overlay."
         },
         {
           "value": "feedback: []",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Foundation components of the feedback module: none."
         },
         {
           "value": "form: ['Input', 'Field', 'Picker', 'SelectionControl', 'Label', 'Messages', 'Counter']",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Foundation components of the form module, such as Input and Field."
         },
         {
           "value": "data: []",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Foundation components of the data module: none."
         },
         {
           "value": "media: []",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Foundation components of the media module: none."
         },
         {
           "value": "chart: []",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Foundation components of the chart module: none."
         }
       ],
       "params": [],
@@ -1351,13 +1351,13 @@
           "value": "'object'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The object element is removed with all its content by the sanitizer."
         },
         {
           "value": "'embed'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The embed element is removed with all its content by the sanitizer."
         },
         {
           "value": "'form'",
@@ -1369,31 +1369,31 @@
           "value": "'svg'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The svg element is removed with all its content by the sanitizer."
         },
         {
           "value": "'math'",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The math element is removed with all its content by the sanitizer."
         },
         {
           "value": "'link'",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The link element is removed with all its content by the sanitizer."
         },
         {
           "value": "'meta'",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The meta element is removed with all its content by the sanitizer."
         },
         {
           "value": "'base'",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The base element is removed with all its content by the sanitizer."
         }
       ],
       "params": [],
@@ -1531,19 +1531,19 @@
           "value": "variant: 'default' as TBlockquoteVariant",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default visual variant: default."
         },
         {
           "value": "lang: 'auto' as TBlockquoteLang",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default quote language: auto, detected from the document."
         },
         {
           "value": "align: 'left' as TBlockquoteAlign",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default text alignment: left."
         },
         {
           "value": "tag: 'blockquote'",
@@ -1668,31 +1668,31 @@
           "value": "default: { borderInlineStart: 'var(--origam-blockquote__accent---width, 4px) solid var(--origam-blockquote---resolved-accent-color, currentColor)', paddingInlineStart: 'calc(var(--origam-blockquote---padding-inline, 24px) + var(--origam-blockquote__accent---width, 4px))' }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for the default variant: accent rule on the inline start and matching padding."
         },
         {
           "value": "elegant: { fontFamily: 'serif', fontSize: 'xl', fontStyle: 'var(--origam-blockquote__elegant---font-style, italic)', lineHeight: 'loose', paddingBlock: 'var(--origam-blockquote__elegant---padding-block, 24px)', borderInlineStart: 'var(--origam-blockquote__accent---width, 4px) solid var(--origam-blockquote---resolved-accent-color, currentColor)', paddingInlineStart: 'calc(var(--origam-blockquote---padding-inline, 24px) + var(--origam-blockquote__accent---width, 4px))' }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for the elegant variant: italic serif in a large size, loose line height and accent rule."
         },
         {
           "value": "quoted: { quoteMark: true, paddingTop: 'calc(var(--origam-blockquote---padding-block, 16px) + var(--origam-blockquote--quoted---glyph-padding-extra, 1rem))' }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for the quoted variant: shows the quote mark and adds top padding for the glyph."
         },
         {
           "value": "minimal: { fontSize: 'md', fontStyle: 'var(--origam-blockquote__minimal---font-style, italic)', paddingBlock: 0, paddingInline: 'var(--origam-blockquote__minimal---padding-inline, 12px)', borderInlineStart: 'var(--origam-blockquote__minimal---accent-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)', paddingInlineStart: 'calc(var(--origam-blockquote__minimal---padding-inline, 12px) + var(--origam-blockquote__minimal---accent-width, 2px))' }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for the minimal variant: medium italic text with a thin accent rule and tight padding."
         },
         {
           "value": "pull: { fontFamily: 'serif', fontSize: '3xl', fontWeight: 'medium', lineHeight: 'snug', align: 'center', paddingBlock: 'var(--origam-blockquote__pull---padding-block, 24px)', borderBlock: 'var(--origam-blockquote__pull---rule-width, 2px) solid var(--origam-blockquote---resolved-accent-color, currentColor)' }",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for the pull variant: large centered serif text between two horizontal rules."
         }
       ],
       "params": [],
@@ -1770,7 +1770,7 @@
         "icon": null,
         "description_key": "consts.catalog.block_start_end_array.description",
         "description_fallback": "Extended block-axis anchor array that includes logical start/end values in addition to the physical top/bottom from BLOCK_ARRAY. Enables logical CSS property alignment alongside physical positioning.",
-        "definition": "export const BLOCK_START_END_ARRAY: Array<TBlockStartEnd> = [...BLOCK_ARRAY, START_END.START, START_END.END]",
+        "definition": "export const BLOCK_START_END_ARRAY: Array<TBlockStartEnd> = [\n    ...BLOCK_ARRAY, START_END.START, START_END.END]",
         "signature": null,
         "tag": null,
         "value": null,
@@ -1792,7 +1792,7 @@
           "value": "...BLOCK_ARRAY",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The block sides, top and bottom."
         },
         {
           "value": "START_END.START",
@@ -1887,19 +1887,19 @@
           "value": "none: 'var(--origam-border__width---0)'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Zero border width."
         },
         {
           "value": "thin: 'var(--origam-border__width---thin)'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Thin border width."
         },
         {
           "value": "thick: 'var(--origam-border__width---2)'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Thick border width."
         }
       ],
       "params": [],
@@ -1943,13 +1943,13 @@
           "value": "{axis: BORDER_LOGICAL_AXIS.BLOCK, widthProp: 'borderBlock'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block axis and its border prop."
         },
         {
           "value": "{axis: BORDER_LOGICAL_AXIS.INLINE, widthProp: 'borderInline'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline axis and its border prop."
         }
       ],
       "params": [],
@@ -1993,25 +1993,25 @@
           "value": "{side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.START}`, widthProp: 'borderBlockStart', colorProp: 'borderBlockStartColor'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block start edge and its border width and color props."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.END}`, widthProp: 'borderBlockEnd', colorProp: 'borderBlockEndColor'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block end edge and its border width and color props."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.START}`, widthProp: 'borderInlineStart', colorProp: 'borderInlineStartColor'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline start edge and its border width and color props."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.END}`, widthProp: 'borderInlineEnd', colorProp: 'borderInlineEndColor'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline end edge and its border width and color props."
         }
       ],
       "params": [],
@@ -2055,25 +2055,25 @@
           "value": "{side: BLOCK.TOP, widthProp: 'borderTop', colorProp: 'borderTopColor'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top side and its border width and color props."
         },
         {
           "value": "{side: INLINE.RIGHT, widthProp: 'borderRight', colorProp: 'borderRightColor'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Right side and its border width and color props."
         },
         {
           "value": "{side: BLOCK.BOTTOM, widthProp: 'borderBottom', colorProp: 'borderBottomColor'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom side and its border width and color props."
         },
         {
           "value": "{side: INLINE.LEFT, widthProp: 'borderLeft', colorProp: 'borderLeftColor'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Left side and its border width and color props."
         }
       ],
       "params": [],
@@ -2117,127 +2117,127 @@
           "value": "'border'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The border prop, part of the border prop set."
         },
         {
           "value": "'borderTop'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderTop prop, part of the border prop set."
         },
         {
           "value": "'borderRight'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderRight prop, part of the border prop set."
         },
         {
           "value": "'borderBottom'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderBottom prop, part of the border prop set."
         },
         {
           "value": "'borderLeft'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderLeft prop, part of the border prop set."
         },
         {
           "value": "'borderBlock'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderBlock prop, part of the border prop set."
         },
         {
           "value": "'borderInline'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderInline prop, part of the border prop set."
         },
         {
           "value": "'borderBlockStart'",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderBlockStart prop, part of the border prop set."
         },
         {
           "value": "'borderBlockEnd'",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderBlockEnd prop, part of the border prop set."
         },
         {
           "value": "'borderInlineStart'",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderInlineStart prop, part of the border prop set."
         },
         {
           "value": "'borderInlineEnd'",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderInlineEnd prop, part of the border prop set."
         },
         {
           "value": "'borderColor'",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderColor prop, part of the border prop set."
         },
         {
           "value": "'borderStyle'",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderStyle prop, part of the border prop set."
         },
         {
           "value": "'borderTopColor'",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderTopColor prop, part of the border prop set."
         },
         {
           "value": "'borderRightColor'",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderRightColor prop, part of the border prop set."
         },
         {
           "value": "'borderBottomColor'",
           "position": 15,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderBottomColor prop, part of the border prop set."
         },
         {
           "value": "'borderLeftColor'",
           "position": 16,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderLeftColor prop, part of the border prop set."
         },
         {
           "value": "'borderBlockStartColor'",
           "position": 17,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderBlockStartColor prop, part of the border prop set."
         },
         {
           "value": "'borderBlockEndColor'",
           "position": 18,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderBlockEndColor prop, part of the border prop set."
         },
         {
           "value": "'borderInlineStartColor'",
           "position": 19,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderInlineStartColor prop, part of the border prop set."
         },
         {
           "value": "'borderInlineEndColor'",
           "position": 20,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The borderInlineEndColor prop, part of the border prop set."
         }
       ],
       "params": [],
@@ -2711,7 +2711,7 @@
         "signature": null,
         "tag": null,
         "value": "Object.values(BRACKET_MATCH_STATUS)",
-        "source_file": "packages/ds/src/consts/Bracket/bracket.const.ts",
+        "source_file": "packages/ds/src/consts/Bracket/bracket-match.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -2938,13 +2938,13 @@
           "value": "outlined: 'var(--origam-btn---border-width-outlined, var(--origam-border__width---thin))'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Border width removed from the inline padding of outlined buttons, so they match borderless ones."
         },
         {
           "value": "ghost: 'var(--origam-btn---border-width-ghost, var(--origam-border__width---thin))'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Border width removed from the inline padding of ghost buttons, so they match borderless ones."
         }
       ],
       "params": [],
@@ -2988,43 +2988,43 @@
           "value": "flat: {}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a flat group: none."
         },
         {
           "value": "text: { bgColor: 'transparent' }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a text group: transparent background."
         },
         {
           "value": "elevated: { elevation: 'var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md))' }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for an elevated group: button shadow."
         },
         {
           "value": "tonal: { bgColor: 'var(--origam-btn---background-color-tonal, var(--origam-color__surface---overlay))' }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a tonal group: soft overlay background."
         },
         {
           "value": "outlined: { bgColor: 'transparent', border: 'var(--origam-btn---border-width-outlined,1px) solid', borderColor: 'var(--origam-btn---border-color, currentColor)' }",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for an outlined group: transparent background and a solid border."
         },
         {
           "value": "plain: { bgColor: 'transparent' }",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a plain group: transparent background."
         },
         {
           "value": "ghost: { bgColor: 'var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 12%, transparent))', border: 'var(--origam-btn---border-width-ghost,1px) solid', borderColor: 'var(--origam-btn---border-color-ghost, color-mix(in srgb, currentColor 24%, transparent))', elevation: 'var(--origam-btn---box-shadow-ghost, 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent), 0 4px 18px 0 color-mix(in srgb, currentColor 28%, transparent), 0 1px 0 0 color-mix(in srgb, white 35%, transparent) inset)', backdropFilter: 'var(--origam-btn---backdrop-filter-ghost, blur(8px))' }",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a ghost group: translucent tinted background, border, glow shadow and backdrop blur."
         }
       ],
       "params": [],
@@ -3068,43 +3068,43 @@
           "value": "flat: {}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a flat button: none."
         },
         {
           "value": "text: { bgColor: 'var(--origam-btn---background-color-text-state, transparent)' }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a text button: background transparent at rest."
         },
         {
           "value": "elevated: { elevation: 'var(--origam-btn---box-shadow-elevated, var(--origam-shadow---md))' }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for an elevated button: drop shadow."
         },
         {
           "value": "tonal: { bgColor: 'var(--origam-btn---background-color-tonal-state, var(--origam-btn---background-color-tonal, var(--origam-color__surface---overlay)))', elevation: 'var(--origam-btn---box-shadow-tonal-state, none)', fontWeight: 'var(--origam-btn---font-weight-tonal-state, var(--origam-btn---font-weight))' }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a tonal button: soft background, no shadow at rest."
         },
         {
           "value": "outlined: { bgColor: 'var(--origam-btn---background-color-outlined-state, transparent)', border: 'var(--origam-btn---border-width-outlined,1px) solid', borderColor: 'var(--origam-btn---background-color-outlined-state, var(--origam-btn---border-color, currentColor))' }",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for an outlined button: transparent background at rest and a solid border."
         },
         {
           "value": "plain: { bgColor: 'transparent', opacity: 'var(--origam-btn---opacity-plain-state, var(--origam-btn---opacity-plain, var(--origam-opacity---70)))' }",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a plain button: transparent background and reduced opacity."
         },
         {
           "value": "ghost: { color: 'var(--origam-btn--ghost---color, var(--origam-btn---color, rgba(30, 30, 30, 0.87)))', bgColor: 'var(--origam-btn---background-color-ghost-state, var(--origam-btn---background-color-ghost, color-mix(in srgb, currentColor 10%, transparent)))', border: 'var(--origam-btn---border-width-ghost,1px) solid', borderColor: 'var(--origam-btn---border-color-ghost, color-mix(in srgb, currentColor 24%, transparent))', elevation: 'var(--origam-btn---box-shadow-ghost-state, var(--origam-btn---box-shadow-ghost, 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent), 0 4px 18px 0 color-mix(in srgb, currentColor 28%, transparent), 0 1px 0 0 color-mix(in srgb, white 35%, transparent) inset))', backdropFilter: 'var(--origam-btn---backdrop-filter-ghost, blur(8px))' }",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a ghost button: translucent tinted background, border, glow shadow and backdrop blur."
         }
       ],
       "params": [],
@@ -3148,25 +3148,25 @@
           "value": "'onAfterscriptexecute'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The afterscriptexecute listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onAnimationcancel'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The animationcancel listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onAnimationend'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The animationend listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onAnimationiteration'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The animationiteration listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onAnimationstart'",
@@ -3178,19 +3178,19 @@
           "value": "'onAuxclick'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The auxclick listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onBeforeinput'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The beforeinput listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onBeforescriptexecute'",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The beforescriptexecute listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onChange'",
@@ -3208,91 +3208,91 @@
           "value": "'onCompositionend'",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The compositionend listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onCompositionstart'",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The compositionstart listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onCompositionupdate'",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The compositionupdate listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onContextmenu'",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The contextmenu listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onCopy'",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The copy listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onCut'",
           "position": 15,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The cut listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onDblclick'",
           "position": 16,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The dblclick listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onFocusin'",
           "position": 17,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The focusin listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onFocusout'",
           "position": 18,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The focusout listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onFullscreenchange'",
           "position": 19,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The fullscreenchange listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onFullscreenerror'",
           "position": 20,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The fullscreenerror listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onGesturechange'",
           "position": 21,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The gesturechange listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onGestureend'",
           "position": 22,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The gestureend listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onGesturestart'",
           "position": 23,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The gesturestart listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onGotpointercapture'",
           "position": 24,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The gotpointercapture listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onInput'",
@@ -3310,175 +3310,175 @@
           "value": "'onKeypress'",
           "position": 27,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The keypress listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onKeyup'",
           "position": 28,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The keyup listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onLostpointercapture'",
           "position": 29,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The lostpointercapture listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onMousedown'",
           "position": 30,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The mousedown listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onMousemove'",
           "position": 31,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The mousemove listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onMouseout'",
           "position": 32,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The mouseout listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onMouseover'",
           "position": 33,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The mouseover listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onMouseup'",
           "position": 34,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The mouseup listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onMousewheel'",
           "position": 35,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The mousewheel listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPaste'",
           "position": 36,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The paste listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPointercancel'",
           "position": 37,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The pointercancel listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPointerdown'",
           "position": 38,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The pointerdown listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPointerenter'",
           "position": 39,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The pointerenter listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPointerleave'",
           "position": 40,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The pointerleave listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPointermove'",
           "position": 41,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The pointermove listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPointerout'",
           "position": 42,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The pointerout listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPointerover'",
           "position": 43,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The pointerover listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onPointerup'",
           "position": 44,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The pointerup listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onReset'",
           "position": 45,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The reset listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onSelect'",
           "position": 46,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The select listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onSubmit'",
           "position": 47,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The submit listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onTouchcancel'",
           "position": 48,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The touchcancel listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onTouchend'",
           "position": 49,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The touchend listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onTouchmove'",
           "position": 50,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The touchmove listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onTouchstart'",
           "position": 51,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The touchstart listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onTransitioncancel'",
           "position": 52,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The transitioncancel listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onTransitionend'",
           "position": 53,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The transitionend listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onTransitionrun'",
           "position": 54,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The transitionrun listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onTransitionstart'",
           "position": 55,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The transitionstart listener stays on the input's root element and is not added to the inner input."
         },
         {
           "value": "'onWheel'",
@@ -3699,79 +3699,79 @@
           "value": "[BUILT_IN_PATTERN.PHONE_FR]: { pattern: '## ## ## ## ##', validator: null }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French phone number mask: five pairs of digits."
         },
         {
           "value": "[BUILT_IN_PATTERN.PHONE_US]: { pattern: '(###) ###-####', validator: null }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US phone number mask: (###) ###-####."
         },
         {
           "value": "[BUILT_IN_PATTERN.PHONE_INTERNATIONAL]: { pattern: '+## ## ## ## ## ##', validator: null }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "International phone number mask: a plus sign followed by digit pairs."
         },
         {
-          "value": "[BUILT_IN_PATTERN.IBAN]: { // IBAN max length is 34, FR is 27, EN is 22. // Pattern accepts up to 34 alphanumeric chars in // 4-char blocks. The `validator` enforces the // mod-97 checksum on the unmasked value. pattern: '**** **** **** **** **** **** **** **', validator: PATTERN_VALIDATOR.IBAN }",
+          "value": "[BUILT_IN_PATTERN.IBAN]: { pattern: '**** **** **** **** **** **** **** **', validator: PATTERN_VALIDATOR.IBAN }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "IBAN mask in blocks of four, checked with the IBAN validator."
         },
         {
           "value": "[BUILT_IN_PATTERN.SIRET]: { pattern: '### ### ### #####', validator: null }",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French SIRET number mask: 14 digits."
         },
         {
           "value": "[BUILT_IN_PATTERN.CREDIT_CARD]: { pattern: '#### #### #### ####', validator: PATTERN_VALIDATOR.LUHN }",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Card number mask: four groups of four digits, checked with the Luhn algorithm."
         },
         {
           "value": "[BUILT_IN_PATTERN.DATE_ISO]: { pattern: '####-##-##', validator: PATTERN_VALIDATOR.DATE_ISO }",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "ISO date mask (YYYY-MM-DD) with date validation."
         },
         {
           "value": "[BUILT_IN_PATTERN.DATE_FR]: { pattern: '##/##/####', validator: PATTERN_VALIDATOR.DATE_FR }",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French date mask (DD/MM/YYYY) with date validation."
         },
         {
           "value": "[BUILT_IN_PATTERN.DATE_US]: { pattern: '##/##/####', validator: PATTERN_VALIDATOR.DATE_US }",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US date mask (MM/DD/YYYY) with date validation."
         },
         {
           "value": "[BUILT_IN_PATTERN.TIME]: { pattern: '##:##', validator: null }",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Time mask: hours and minutes."
         },
         {
           "value": "[BUILT_IN_PATTERN.TIME_12H]: { pattern: '##:## AA', validator: null }",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "12-hour time mask with two letters for AM or PM."
         },
         {
           "value": "[BUILT_IN_PATTERN.POSTCODE_FR]: { pattern: '#####', validator: null }",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French postcode mask: five digits."
         },
         {
           "value": "[BUILT_IN_PATTERN.POSTCODE_US]: { pattern: '#####', validator: null }",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US ZIP code mask: five digits."
         }
       ],
       "params": [],
@@ -4547,19 +4547,19 @@
           "value": "radial: 1",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Height to width ratio of radial charts: square."
         },
         {
           "value": "gauge: 280 / 360",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Height to width ratio of the gauge."
         },
         {
           "value": "map: 0.5",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Height to width ratio of the map: twice as wide as tall."
         }
       ],
       "params": [],
@@ -4585,7 +4585,7 @@
         "signature": null,
         "tag": null,
         "value": "8",
-        "source_file": "packages/ds/src/consts/Chart/chart.const.ts",
+        "source_file": "packages/ds/src/consts/Chart/chart-axis.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -4622,7 +4622,7 @@
         "signature": null,
         "tag": null,
         "value": "8",
-        "source_file": "packages/ds/src/consts/Chart/chart.const.ts",
+        "source_file": "packages/ds/src/consts/Chart/chart-axis.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -4862,49 +4862,49 @@
           "value": "INTENT.PRIMARY",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Primary intent color of the default series palette."
         },
         {
           "value": "INTENT.SUCCESS",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Success intent color of the default series palette."
         },
         {
           "value": "INTENT.WARNING",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Warning intent color of the default series palette."
         },
         {
           "value": "INTENT.DANGER",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Danger intent color of the default series palette."
         },
         {
           "value": "INTENT.INFO",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Info intent color of the default series palette."
         },
         {
           "value": "INTENT.SECONDARY",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Secondary intent color of the default series palette."
         },
         {
           "value": "INTENT.GHOST",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ghost intent color of the default series palette."
         },
         {
           "value": "INTENT.NEUTRAL",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Neutral intent color of the default series palette."
         }
       ],
       "params": [],
@@ -5244,25 +5244,25 @@
           "value": "{ below: 1.5, step: 1 }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A normalized tick interval below 1.5 is rounded to a step of 1."
         },
         {
           "value": "{ below: 3, step: 2 }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A normalized tick interval below 3 is rounded to a step of 2."
         },
         {
           "value": "{ below: 7, step: 5 }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A normalized tick interval below 7 is rounded to a step of 5."
         },
         {
           "value": "{ below: Number.POSITIVE_INFINITY, step: 10 }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any larger normalized tick interval is rounded to a step of 10."
         }
       ],
       "params": [],
@@ -5732,7 +5732,7 @@
         "signature": null,
         "tag": null,
         "value": "3.5",
-        "source_file": "packages/ds/src/consts/Chart/chart.const.ts",
+        "source_file": "packages/ds/src/consts/Chart/chart-radar.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -5769,7 +5769,7 @@
         "signature": null,
         "tag": null,
         "value": "10",
-        "source_file": "packages/ds/src/consts/Chart/chart.const.ts",
+        "source_file": "packages/ds/src/consts/Chart/chart-radar.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -5806,7 +5806,7 @@
         "signature": null,
         "tag": null,
         "value": "8",
-        "source_file": "packages/ds/src/consts/Chart/chart.const.ts",
+        "source_file": "packages/ds/src/consts/Chart/chart-radar.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -5843,7 +5843,7 @@
         "signature": null,
         "tag": null,
         "value": null,
-        "source_file": "packages/ds/src/consts/Chart/chart.const.ts",
+        "source_file": "packages/ds/src/consts/Chart/chart-range-selector.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -5954,37 +5954,37 @@
           "value": "ArrowRight: 'next'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Moves focus to the next data point."
         },
         {
           "value": "ArrowLeft: 'previous'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Moves focus to the previous data point."
         },
         {
           "value": "ArrowDown: 'nextSeries'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Moves focus to the next series."
         },
         {
           "value": "ArrowUp: 'previousSeries'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Moves focus to the previous series."
         },
         {
           "value": "Home: 'first'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Moves focus to the first data point."
         },
         {
           "value": "End: 'last'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Moves focus to the last data point."
         }
       ],
       "params": [],
@@ -6176,109 +6176,109 @@
           "value": "boxPlot: { width: 600, height: 400 }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the box plot until its container is measured."
         },
         {
           "value": "bullet: { width: 600, height: 400 }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the bullet chart until its container is measured."
         },
         {
           "value": "candlestick: { width: 600, height: 400 }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the candlestick chart until its container is measured."
         },
         {
           "value": "pareto: { width: 640, height: 400 }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the Pareto chart until its container is measured."
         },
         {
           "value": "pictorial: { width: 600, height: 400 }",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the pictorial chart until its container is measured."
         },
         {
           "value": "pyramid: { width: 600, height: 400 }",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the pyramid chart until its container is measured."
         },
         {
           "value": "sankey: { width: 600, height: 400 }",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the Sankey diagram until its container is measured."
         },
         {
           "value": "streamgraph: { width: 700, height: 420 }",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the streamgraph until its container is measured."
         },
         {
           "value": "treemap: { width: 600, height: 400 }",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the treemap until its container is measured."
         },
         {
           "value": "variwide: { width: 600, height: 400 }",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the variwide chart until its container is measured."
         },
         {
           "value": "wordCloud: { width: 800, height: 500 }",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the word cloud until its container is measured."
         },
         {
           "value": "gauge: { width: 360, height: 280 }",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the gauge until its container is measured."
         },
         {
           "value": "map: { width: 1000, height: 500 }",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the map chart until its container is measured."
         },
         {
           "value": "sparkline: { width: 120, height: 30 }",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the sparkline until its container is measured."
         },
         {
           "value": "polar: { width: 360, height: 360 }",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the polar chart until its container is measured."
         },
         {
           "value": "polarBar: { width: 400, height: 400 }",
           "position": 15,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the polar bar chart until its container is measured."
         },
         {
           "value": "radar: { width: 360, height: 360 }",
           "position": 16,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the radar chart until its container is measured."
         },
         {
           "value": "sunburst: { width: 400, height: 400 }",
           "position": 17,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Size used for the sunburst chart until its container is measured."
         }
       ],
       "params": [],
@@ -6674,31 +6674,31 @@
           "value": "flat: { borderColor: 'transparent' }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a flat chip: transparent border."
         },
         {
           "value": "tonal: { tonal: true, borderColor: 'transparent' }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a tonal chip: tonal colors and a transparent border."
         },
         {
           "value": "outlined: { bgColor: 'var(--origam-chip--outlined---background-color, transparent)', border: 'var(--origam-chip---border-width-outlined,1px) solid' }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for an outlined chip: transparent background and a solid border."
         },
         {
           "value": "text: { bgColor: 'transparent', borderColor: 'transparent' }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a text chip: transparent background and border."
         },
         {
           "value": "status: { fontFamily: 'var(--origam-font__family---mono, monospace)', fontSize: 'var(--origam-chip---font-size-xs, 0.625rem)', letterSpacing: 'var(--origam-font__letterSpacing---widest, 0.0893em)', textTransform: 'uppercase' }",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a status chip: small uppercase monospace text with wide letter spacing."
         }
       ],
       "params": [],
@@ -7119,7 +7119,7 @@
         "definition": "export const CODE_DEFAULTS = Object.freeze({\n    lang: CODE_LANG.PLAINTEXT,\n    lineNumbers: false,\n    copyable: true,\n    wrap: false,\n    format: false,\n    copyFeedbackDurationMs: 2000\n} as const)",
         "signature": null,
         "tag": null,
-        "value": "Object.freeze({ lang: CODE_LANG.PLAINTEXT, lineNumbers: false, copyable: true, wrap: false, format: false, /** * Feedback duration for the \"Copied!\" pill, in ms. Matches the * snackbar default so the visual rhythm stays consistent. */ copyFeedbackDurationMs: 2000 } as const)",
+        "value": "Object.freeze({ lang: CODE_LANG.PLAINTEXT, lineNumbers: false, copyable: true, wrap: false, format: false, copyFeedbackDurationMs: 2000 } as const)",
         "source_file": "packages/ds/src/consts/Code/code.const.ts",
         "package_note": null,
         "note_key": null,
@@ -7204,25 +7204,25 @@
           "value": "tag: 'figure'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default root element: figure."
         },
         {
           "value": "copyable: true",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The copy button is shown by default."
         },
         {
           "value": "lineNumbers: false",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line numbers are hidden by default."
         },
         {
           "value": "wrap: false",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Long lines are not wrapped by default."
         }
       ],
       "params": [],
@@ -7266,19 +7266,19 @@
           "value": "hideHeader: true",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hides the header of each code block inside the group."
         },
         {
           "value": "flat: true",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders each code block inside the group flat."
         },
         {
           "value": "copyable: false",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns off the copy button of each code block inside the group."
         }
       ],
       "params": [],
@@ -7738,37 +7738,37 @@
           "value": "rgb: (r: number, g: number, b: number, a?: number) => ({r, g, b, a})",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Builds an RGB color from red, green, blue and alpha."
         },
         {
           "value": "rgba: (r: number, g: number, b: number, a?: number) => ({r, g, b, a})",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Builds an RGB color from red, green, blue and alpha."
         },
         {
           "value": "hsl: (h: number, s: number, l: number, a?: number) => HSLtoRGB({h, s, l, a})",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts hue, saturation, lightness and alpha to RGB."
         },
         {
           "value": "hsla: (h: number, s: number, l: number, a?: number) => HSLtoRGB({h, s, l, a})",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts hue, saturation, lightness and alpha to RGB."
         },
         {
           "value": "hsv: (h: number, s: number, v: number, a?: number) => HSVtoRGB({h, s, v, a})",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts hue, saturation, value and alpha to RGB."
         },
         {
           "value": "hsva: (h: number, s: number, v: number, a?: number) => HSVtoRGB({h, s, v, a})",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts hue, saturation, value and alpha to RGB."
         }
       ],
       "params": [],
@@ -7904,7 +7904,7 @@
         "signature": null,
         "tag": null,
         "value": "{ rgb: COLOR_PICKER_MODE_RGB, rgba: COLOR_PICKER_MODE_RGBA, hsl: COLOR_PICKER_MODE_HSL, hsla: COLOR_PICKER_MODE_HSLA, hex: COLOR_PICKER_MODE_HEX, hexa: COLOR_PICKER_MODE_HEXA } satisfies Record<string, IColorPickerMode>",
-        "source_file": "packages/ds/src/consts/ColorPicker/color-picker.const.ts",
+        "source_file": "packages/ds/src/consts/ColorPicker/color-picker-edit.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -8802,7 +8802,7 @@
         "definition": "export const CSS_NAMED_COLORS = new Set([\n    'aliceblue', 'antiquewhite', 'aqua', 'aquamarine', 'azure',\n    'beige', 'bisque', 'black', 'blanchedalmond', 'blue', 'blueviolet', 'brown', 'burlywood',\n    'cadetblue', 'chartreuse', 'chocolate', 'coral', 'cornflowerblue', 'cornsilk', 'crimson', 'cyan',\n    'darkblue', 'darkcyan', 'darkgoldenrod', 'darkgray', 'darkgreen', 'darkgrey', 'darkkhaki',\n    'darkmagenta', 'darkolivegreen', 'darkorange', 'darkorchid', 'darkred', 'darksalmon',\n    'darkseagreen', 'darkslateblue', 'darkslategray', 'darkslategrey', 'darkturquoise', 'darkviolet',\n    'deeppink', 'deepskyblue', 'dimgray', 'dimgrey', 'dodgerblue',\n    'firebrick', 'floralwhite', 'forestgreen', 'fuchsia',\n    'gainsboro', 'ghostwhite', 'gold', 'goldenrod', 'gray', 'green', 'greenyellow', 'grey',\n    'honeydew', 'hotpink',\n    'indianred', 'indigo', 'ivory',\n    'khaki',\n    'lavender', 'lavenderblush', 'lawngreen', 'lemonchiffon', 'lightblue', 'lightcoral', 'lightcyan',\n    'lightgoldenrodyellow', 'lightgray', 'lightgreen', 'lightgrey', 'lightpink', 'lightsalmon',\n    'lightseagreen', 'lightskyblue', 'lightslategray', 'lightslategrey', 'lightsteelblue', 'lightyellow',\n    'lime', 'limegreen', 'linen',\n    'magenta', 'maroon', 'mediumaquamarine', 'mediumblue', 'mediumorchid', 'mediumpurple',\n    'mediumseagreen', 'mediumslateblue', 'mediumspringgreen', 'mediumturquoise', 'mediumvioletred',\n    'midnightblue', 'mintcream', 'mistyrose', 'moccasin',\n    'navajowhite', 'navy',\n    'oldlace', 'olive', 'olivedrab', 'orange', 'orangered', 'orchid',\n    'palegoldenrod', 'palegreen', 'paleturquoise', 'palevioletred', 'papayawhip', 'peachpuff',\n    'peru', 'pink', 'plum', 'powderblue', 'purple',\n    'rebeccapurple', 'red', 'rosybrown', 'royalblue',\n    'saddlebrown', 'salmon', 'sandybrown', 'seagreen', 'seashell', 'sienna', 'silver', 'skyblue',\n    'slateblue', 'slategray', 'slategrey', 'snow', 'springgreen', 'steelblue',\n    'tan', 'teal', 'thistle', 'tomato', 'turquoise',\n    'violet',\n    'wheat', 'white', 'whitesmoke',\n    'yellow', 'yellowgreen',\n    'currentcolor', 'transparent', 'inherit', 'initial', 'unset', 'revert',\n])",
         "signature": null,
         "tag": null,
-        "value": "new Set([ 'aliceblue', 'antiquewhite', 'aqua', 'aquamarine', 'azure', 'beige', 'bisque', 'black', 'blanchedalmond', 'blue', 'blueviolet', 'brown', 'burlywood', 'cadetblue', 'chartreuse', 'chocolate', 'coral', 'cornflowerblue', 'cornsilk', 'crimson', 'cyan', 'darkblue', 'darkcyan', 'darkgoldenrod', 'darkgray', 'darkgreen', 'darkgrey', 'darkkhaki', 'darkmagenta', 'darkolivegreen', 'darkorange', 'darkorchid', 'darkred', 'darksalmon', 'darkseagreen', 'darkslateblue', 'darkslategray', 'darkslategrey', 'darkturquoise', 'darkviolet', 'deeppink', 'deepskyblue', 'dimgray', 'dimgrey', 'dodgerblue', 'firebrick', 'floralwhite', 'forestgreen', 'fuchsia', 'gainsboro', 'ghostwhite', 'gold', 'goldenrod', 'gray', 'green', 'greenyellow', 'grey', 'honeydew', 'hotpink', 'indianred', 'indigo', 'ivory', 'khaki', 'lavender', 'lavenderblush', 'lawngreen', 'lemonchiffon', 'lightblue', 'lightcoral', 'lightcyan', 'lightgoldenrodyellow', 'lightgray', 'lightgreen', 'lightgrey', 'lightpink', 'lightsalmon', 'lightseagreen', 'lightskyblue', 'lightslategray', 'lightslategrey', 'lightsteelblue', 'lightyellow', 'lime', 'limegreen', 'linen', 'magenta', 'maroon', 'mediumaquamarine', 'mediumblue', 'mediumorchid', 'mediumpurple', 'mediumseagreen', 'mediumslateblue', 'mediumspringgreen', 'mediumturquoise', 'mediumvioletred', 'midnightblue', 'mintcream', 'mistyrose', 'moccasin', 'navajowhite', 'navy', 'oldlace', 'olive', 'olivedrab', 'orange', 'orangered', 'orchid', 'palegoldenrod', 'palegreen', 'paleturquoise', 'palevioletred', 'papayawhip', 'peachpuff', 'peru', 'pink', 'plum', 'powderblue', 'purple', 'rebeccapurple', 'red', 'rosybrown', 'royalblue', 'saddlebrown', 'salmon', 'sandybrown', 'seagreen', 'seashell', 'sienna', 'silver', 'skyblue', 'slateblue', 'slategray', 'slategrey', 'snow', 'springgreen', 'steelblue', 'tan', 'teal', 'thistle', 'tomato', 'turquoise', 'violet', 'wheat', 'white', 'whitesmoke', 'yellow', 'yellowgreen', // CSS-wide keywords 'currentcolor', 'transparent', 'inherit', 'initial', 'unset', 'revert', ])",
+        "value": "new Set([ 'aliceblue', 'antiquewhite', 'aqua', 'aquamarine', 'azure', 'beige', 'bisque', 'black', 'blanchedalmond', 'blue', 'blueviolet', 'brown', 'burlywood', 'cadetblue', 'chartreuse', 'chocolate', 'coral', 'cornflowerblue', 'cornsilk', 'crimson', 'cyan', 'darkblue', 'darkcyan', 'darkgoldenrod', 'darkgray', 'darkgreen', 'darkgrey', 'darkkhaki', 'darkmagenta', 'darkolivegreen', 'darkorange', 'darkorchid', 'darkred', 'darksalmon', 'darkseagreen', 'darkslateblue', 'darkslategray', 'darkslategrey', 'darkturquoise', 'darkviolet', 'deeppink', 'deepskyblue', 'dimgray', 'dimgrey', 'dodgerblue', 'firebrick', 'floralwhite', 'forestgreen', 'fuchsia', 'gainsboro', 'ghostwhite', 'gold', 'goldenrod', 'gray', 'green', 'greenyellow', 'grey', 'honeydew', 'hotpink', 'indianred', 'indigo', 'ivory', 'khaki', 'lavender', 'lavenderblush', 'lawngreen', 'lemonchiffon', 'lightblue', 'lightcoral', 'lightcyan', 'lightgoldenrodyellow', 'lightgray', 'lightgreen', 'lightgrey', 'lightpink', 'lightsalmon', 'lightseagreen', 'lightskyblue', 'lightslategray', 'lightslategrey', 'lightsteelblue', 'lightyellow', 'lime', 'limegreen', 'linen', 'magenta', 'maroon', 'mediumaquamarine', 'mediumblue', 'mediumorchid', 'mediumpurple', 'mediumseagreen', 'mediumslateblue', 'mediumspringgreen', 'mediumturquoise', 'mediumvioletred', 'midnightblue', 'mintcream', 'mistyrose', 'moccasin', 'navajowhite', 'navy', 'oldlace', 'olive', 'olivedrab', 'orange', 'orangered', 'orchid', 'palegoldenrod', 'palegreen', 'paleturquoise', 'palevioletred', 'papayawhip', 'peachpuff', 'peru', 'pink', 'plum', 'powderblue', 'purple', 'rebeccapurple', 'red', 'rosybrown', 'royalblue', 'saddlebrown', 'salmon', 'sandybrown', 'seagreen', 'seashell', 'sienna', 'silver', 'skyblue', 'slateblue', 'slategray', 'slategrey', 'snow', 'springgreen', 'steelblue', 'tan', 'teal', 'thistle', 'tomato', 'turquoise', 'violet', 'wheat', 'white', 'whitesmoke', 'yellow', 'yellowgreen', 'currentcolor', 'transparent', 'inherit', 'initial', 'unset', 'revert', ])",
         "source_file": "packages/ds/src/consts/Commons/color.const.ts",
         "package_note": null,
         "note_key": null,
@@ -9313,13 +9313,13 @@
           "value": "'header.mobile'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The header.mobile slot addresses the table headers, not a column named mobile."
         },
         {
           "value": "'header.loader'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The header.loader slot addresses the table headers, not a column named loader."
         }
       ],
       "params": [],
@@ -9345,7 +9345,7 @@
         "signature": null,
         "tag": null,
         "value": null,
-        "source_file": "packages/ds/src/consts/DataTable/data-table.const.ts",
+        "source_file": "packages/ds/src/consts/DataTable/data-table-rows.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -9363,43 +9363,43 @@
           "value": "'loading'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The loading slot, forwarded by the data table to its rows."
         },
         {
           "value": "'no-data'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The no-data slot, forwarded by the data table to its rows."
         },
         {
           "value": "'item'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The item slot, forwarded by the data table to its rows."
         },
         {
           "value": "'group-header'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The group-header slot, forwarded by the data table to its rows."
         },
         {
           "value": "'expanded-row'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The expanded-row slot, forwarded by the data table to its rows."
         },
         {
           "value": "'data-table-group'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The data-table-group slot, forwarded by the data table to its rows."
         },
         {
           "value": "'data-table-select'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The data-table-select slot, forwarded by the data table to its rows."
         }
       ],
       "params": [],
@@ -9578,7 +9578,7 @@
           "value": "thresholds: { xs: 0, sm: 600, md: 960, lg: 1280, xl: 1920, xxl: 2560 }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Minimum viewport width in pixels of each breakpoint, from xs to xxl."
         }
       ],
       "params": [],
@@ -9843,25 +9843,25 @@
           "value": "{ id: 'min-length', label: '', labelKey: 'origam.password_field.requirement_min_length', labelParams: {count: PASSWORD_MIN_LENGTH}, test: (v: string) => (v ?? '').length >= PASSWORD_MIN_LENGTH }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "At least the minimum number of characters."
         },
         {
           "value": "{ id: 'uppercase', label: '', labelKey: 'origam.password_field.requirement_uppercase', test: (v: string) => PASSWORD_PATTERN_UPPERCASE.test(v ?? '') }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "At least one uppercase letter."
         },
         {
           "value": "{ id: 'number', label: '', labelKey: 'origam.password_field.requirement_number', test: (v: string) => PASSWORD_PATTERN_DIGIT.test(v ?? '') }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "At least one digit."
         },
         {
           "value": "{ id: 'special', label: '', labelKey: 'origam.password_field.requirement_special', test: (v: string) => PASSWORD_PATTERN_SPECIAL.test(v ?? '') }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "At least one special character."
         }
       ],
       "params": [],
@@ -10651,13 +10651,13 @@
           "value": "id: shallowRef()",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Empty item id, used outside a nested tree."
         },
         {
           "value": "root: { register: () => null, unregister: () => null, parents: ref(new Map()), children: ref(new Map()), open: () => null, openOnSelect: () => null, select: () => null, opened: ref(new Set()), selected: ref(new Map()), selectedValues: ref([]) }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No-op tree API, used outside a nested tree."
         }
       ],
       "params": [],
@@ -10829,31 +10829,31 @@
           "value": "[EMPTY_STATE_PRESET.NO_DATA]: { icon: 'mdi-database-off-outline' (embedded SVG), intent: 'neutral' }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default icon and intent of the no data empty state: neutral."
         },
         {
           "value": "[EMPTY_STATE_PRESET.NO_RESULTS]: { icon: 'mdi-magnify-close' (embedded SVG), intent: 'neutral' }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default icon and intent of the no results empty state: neutral."
         },
         {
           "value": "[EMPTY_STATE_PRESET.ERROR]: { icon: 'mdi-alert-circle-outline' (embedded SVG), intent: 'danger' }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default icon and intent of the error empty state: danger."
         },
         {
           "value": "[EMPTY_STATE_PRESET.OFFLINE]: { icon: 'mdi-wifi-off' (embedded SVG), intent: 'warning' }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default icon and intent of the offline empty state: warning."
         },
         {
           "value": "[EMPTY_STATE_PRESET.LOCKED]: { icon: 'mdi-lock-outline' (embedded SVG), intent: 'secondary' }",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default icon and intent of the locked empty state: secondary."
         }
       ],
       "params": [],
@@ -11189,31 +11189,31 @@
           "value": "outlined: { bgColor: 'var(--origam-field---background-color, var(--origam-field---variant-outlined-background-color, transparent))' }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for an outlined field: its background, transparent by default."
         },
         {
           "value": "filled: { bgColor: 'var(--origam-field--variant-filled---background-color, color-mix(in srgb, currentColor 12%, transparent))', rounded: 'var(--origam-field--variant-filled---border-radius, var(--origam-field---border-radius, 8px) var(--origam-field---border-radius, 8px) 0 0)' }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a filled field: tinted background with rounded top corners."
         },
         {
           "value": "solo: { elevation: 'var(--origam-field--variant-solo---box-shadow, var(--origam-shadow---sm))' }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a solo field: drop shadow."
         },
         {
           "value": "underlined: {}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for an underlined field: none."
         },
         {
           "value": "plain: {}",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a plain field: none."
         }
       ],
       "params": [],
@@ -12559,37 +12559,37 @@
           "value": "columns: 'auto' as string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default column template: auto."
         },
         {
           "value": "rows: 'auto' as string",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default row template: auto."
         },
         {
           "value": "gap: 'md' as TGridGapSize",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default gap size: md."
         },
         {
           "value": "autoFlow: 'row' as TGridAutoFlow",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default auto placement direction: row."
         },
         {
           "value": "alignItems: 'stretch' as TGridPlaceItems",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Items are stretched on the block axis by default."
         },
         {
           "value": "justifyItems: 'stretch' as TGridPlaceItems",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Items are stretched on the inline axis by default."
         },
         {
           "value": "inline: false",
@@ -13565,7 +13565,7 @@
         "icon": null,
         "description_key": "consts.catalog.inline_start_end_array.description",
         "description_fallback": "Extended set of horizontal anchor positions: left, right, start, end. Spreads INLINE_ARRAY and appends the logical-property equivalents (start / end) for RTL-aware layouts.",
-        "definition": "export const INLINE_START_END_ARRAY: Array<TInlineStartEnd> = [...INLINE_ARRAY, START_END.START, START_END.END]",
+        "definition": "export const INLINE_START_END_ARRAY: Array<TInlineStartEnd> = [\n    ...INLINE_ARRAY, START_END.START, START_END.END]",
         "signature": null,
         "tag": null,
         "value": null,
@@ -13587,7 +13587,7 @@
           "value": "...INLINE_ARRAY",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The inline sides, left and right."
         },
         {
           "value": "START_END.START",
@@ -13759,43 +13759,43 @@
           "value": "'OrigamListItemWrapper'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "OrigamListItemWrapper is an internal building block, left out of the public component catalog."
         },
         {
           "value": "'OrigamListGroupActivator'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "OrigamListGroupActivator is an internal building block, left out of the public component catalog."
         },
         {
           "value": "'OrigamVirtualScrollItem'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "OrigamVirtualScrollItem is an internal building block, left out of the public component catalog."
         },
         {
           "value": "'OrigamDataTableGroupHeaderRow'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "OrigamDataTableGroupHeaderRow is an internal building block, left out of the public component catalog."
         },
         {
           "value": "'OrigamDataTableHeadersCellMobile'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "OrigamDataTableHeadersCellMobile is an internal building block, left out of the public component catalog."
         },
         {
           "value": "'OrigamListChildren'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "OrigamListChildren is an internal building block, left out of the public component catalog."
         },
         {
           "value": "'OrigamRadioGroupSegmented'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "OrigamRadioGroupSegmented is an internal building block, left out of the public component catalog."
         }
       ],
       "params": [],
@@ -13839,19 +13839,19 @@
           "value": "outlined: { bgColor: 'var(--origam-kbd--outlined---background-color, var(--origam-color__surface---raised, #fff))', elevation: '0 1px 0 0 color-mix(in srgb, currentColor 12%, transparent), inset 0 1px 0 0 color-mix(in srgb, white 50%, transparent)' }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for an outlined key: raised background and a key-like shadow."
         },
         {
           "value": "filled: { bgColor: 'var(--origam-kbd__filled---background-color, var(--origam-color__surface---overlay, #f5f5f5))', elevation: '0 1px 2px 0 color-mix(in srgb, currentColor 18%, transparent), inset 0 1px 0 0 color-mix(in srgb, white 60%, transparent)' }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a filled key: overlay background and a soft shadow."
         },
         {
           "value": "tonal: { bgColor: 'var(--origam-kbd__tonal---background-color, color-mix(in srgb, currentColor 8%, transparent))', border: 'none', borderColor: 'transparent', elevation: 'none' }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props for a tonal key: light tint, no border and no shadow."
         }
       ],
       "params": [],
@@ -14475,25 +14475,25 @@
           "value": "left: '--origam-layout---position-left'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS variable holding the left offset of a layout item."
         },
         {
           "value": "right: '--origam-layout---position-right'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS variable holding the right offset of a layout item."
         },
         {
           "value": "top: '--origam-layout---position-top'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS variable holding the top offset of a layout item."
         },
         {
           "value": "bottom: '--origam-layout---position-bottom'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS variable holding the bottom offset of a layout item."
         }
       ],
       "params": [],
@@ -14574,13 +14574,13 @@
           "value": "open: MULTIPLE_OPEN_STRATEGY.open",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Opens like the multiple strategy, keeping other items open."
         },
         {
           "value": "select: ({id, value, opened, parents}) => { if (!value) return opened const path: Array<unknown> = [] let parent = parents.get(id) while (parent != null) { path.push(parent) parent = parents.get(parent) } return new Set(path) }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Selecting an item leaves only its ancestors open."
         }
       ],
       "params": [],
@@ -14890,7 +14890,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Suffixes tried to resolve a relative import.",
-        "definition": "export const LITE_TOKENS_MODULE_EXTENSIONS = ['', '.ts', '.js', '.mjs', '/index.ts', '/index.js']",
+        "definition": "export const LITE_TOKENS_MODULE_EXTENSIONS = [\n    '',\n    '.ts',\n    '.js',\n    '.mjs',\n    '/index.ts',\n    '/index.js']",
         "signature": null,
         "tag": null,
         "value": null,
@@ -14912,37 +14912,37 @@
           "value": "''",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Tries a relative import path as written."
         },
         {
           "value": "'.ts'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Suffix .ts tried when resolving a relative import."
         },
         {
           "value": "'.js'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Suffix .js tried when resolving a relative import."
         },
         {
           "value": "'.mjs'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Suffix .mjs tried when resolving a relative import."
         },
         {
           "value": "'/index.ts'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Suffix /index.ts tried when resolving a relative import."
         },
         {
           "value": "'/index.js'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Suffix /index.js tried when resolving a relative import."
         }
       ],
       "params": [],
@@ -15038,7 +15038,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Token stylesheets that are split per component in the Nuxt `lite` mode.",
-        "definition": "export const LITE_TOKENS_SHEETS = ['light.css', 'dark.css']",
+        "definition": "export const LITE_TOKENS_SHEETS = [\n    'light.css',\n    'dark.css']",
         "signature": null,
         "tag": null,
         "value": null,
@@ -15060,13 +15060,13 @@
           "value": "'light.css'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light theme token sheet read by the lite tokens build."
         },
         {
           "value": "'dark.css'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Dark theme token sheet read by the lite tokens build."
         }
       ],
       "params": [],
@@ -15250,13 +15250,13 @@
           "value": "static: staticLocationStrategy",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Places the content at a fixed viewport position, usually centered."
         },
         {
           "value": "connected: connectedLocationStrategy",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Places the content next to the element it is connected to."
         }
       ],
       "params": [],
@@ -15762,13 +15762,13 @@
           "value": "{axis: BORDER_LOGICAL_AXIS.BLOCK, prop: 'marginBlock'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block axis and its margin prop."
         },
         {
           "value": "{axis: BORDER_LOGICAL_AXIS.INLINE, prop: 'marginInline'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline axis and its margin prop."
         }
       ],
       "params": [],
@@ -15812,25 +15812,25 @@
           "value": "{side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.START}`, prop: 'marginBlockStart'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block start edge and its margin prop."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.END}`, prop: 'marginBlockEnd'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block end edge and its margin prop."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.START}`, prop: 'marginInlineStart'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline start edge and its margin prop."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.END}`, prop: 'marginInlineEnd'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline end edge and its margin prop."
         }
       ],
       "params": [],
@@ -15874,25 +15874,25 @@
           "value": "{side: BLOCK.TOP, prop: 'marginTop'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top side and its margin prop."
         },
         {
           "value": "{side: INLINE.RIGHT, prop: 'marginRight'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Right side and its margin prop."
         },
         {
           "value": "{side: BLOCK.BOTTOM, prop: 'marginBottom'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom side and its margin prop."
         },
         {
           "value": "{side: INLINE.LEFT, prop: 'marginLeft'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Left side and its margin prop."
         }
       ],
       "params": [],
@@ -16002,61 +16002,61 @@
           "value": "strong: (inner) => inner ? `**${inner}**` : ''",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts strong text to Markdown bold."
         },
         {
           "value": "b: (inner) => inner ? `**${inner}**` : ''",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts b text to Markdown bold."
         },
         {
           "value": "em: (inner) => inner ? `*${inner}*` : ''",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts em text to Markdown italic."
         },
         {
           "value": "i: (inner) => inner ? `*${inner}*` : ''",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts i text to Markdown italic."
         },
         {
           "value": "u: (inner) => inner ? `<u>${inner}</u>` : ''",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Keeps underlined text in a u tag, which Markdown lacks."
         },
         {
           "value": "code: (inner) => inner ? `\\`${inner}\\`` : ''",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts code to Markdown inline code."
         },
         {
           "value": "p: (inner) => inner ? `\\n\\n${inner}\\n\\n` : ''",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Surrounds a paragraph with blank lines."
         },
         {
           "value": "h1: (inner) => inner ? `\\n\\n# ${inner}\\n\\n` : ''",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts h1 to a level 1 Markdown heading."
         },
         {
           "value": "h2: (inner) => inner ? `\\n\\n## ${inner}\\n\\n` : ''",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts h2 to a level 2 Markdown heading."
         },
         {
           "value": "h3: (inner) => inner ? `\\n\\n### ${inner}\\n\\n` : ''",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Converts h3 to a level 3 Markdown heading."
         }
       ],
       "params": [],
@@ -16185,7 +16185,7 @@
           "value": "gap: 'md' as TGridGapSize",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default gap size: md."
         },
         {
           "value": "animated: true",
@@ -16197,7 +16197,7 @@
           "value": "align: 'top' as TMasonryAlign",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default alignment: top."
         },
         {
           "value": "tag: 'div'",
@@ -16266,31 +16266,31 @@
           "value": "{maxLevel: 0, rung: 'none'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Elevation level 0 maps to no shadow."
         },
         {
           "value": "{maxLevel: 1, rung: 'xs'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Elevation level 1 maps to the xs shadow."
         },
         {
           "value": "{maxLevel: 3, rung: 'sm'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Elevation levels up to 3 map to the sm shadow."
         },
         {
           "value": "{maxLevel: 8, rung: 'md'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Elevation levels up to 8 map to the md shadow."
         },
         {
           "value": "{maxLevel: 16, rung: 'lg'}",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Elevation levels up to 16 map to the lg shadow."
         }
       ],
       "params": [],
@@ -16371,7 +16371,7 @@
           "value": "component: (props: any) => h(OrigamClassIcon, { ...props, icon: typeof props.icon === 'string' && !props.icon.startsWith('mdi-') ? `mdi-${props.icon}` : props.icon, class: 'mdi' })",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders an MDI font icon, adding the mdi- prefix to bare names."
         }
       ],
       "params": [],
@@ -16530,235 +16530,235 @@
           "value": "collapse: 'mdi-chevron-up'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for collapsing."
         },
         {
           "value": "complete: 'mdi-check'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for a completed step."
         },
         {
           "value": "cancel: 'mdi-close-circle'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for cancelling."
         },
         {
           "value": "close: 'mdi-close'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for closing."
         },
         {
           "value": "delete: 'mdi-close-circle'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for deleting."
         },
         {
           "value": "clear: 'mdi-close-circle'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for clearing a field."
         },
         {
           "value": "success: 'mdi-check-circle' (embedded SVG)",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for success messages."
         },
         {
           "value": "info: 'mdi-information' (embedded SVG)",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for information messages."
         },
         {
           "value": "warning: 'mdi-alert-circle' (embedded SVG)",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for warning messages."
         },
         {
           "value": "error: 'mdi-close-circle' (embedded SVG)",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for error messages."
         },
         {
           "value": "prev: 'mdi-chevron-left'",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for going to the previous item."
         },
         {
           "value": "next: 'mdi-chevron-right'",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for going to the next item."
         },
         {
           "value": "checkboxOn: 'mdi-checkbox-marked'",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for a checked checkbox."
         },
         {
           "value": "checkboxOff: 'mdi-checkbox-blank-outline'",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for an unchecked checkbox."
         },
         {
           "value": "checkboxIndeterminate: 'mdi-minus-box'",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for an indeterminate checkbox."
         },
         {
           "value": "delimiter: 'mdi-circle'",
           "position": 15,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for slide delimiters."
         },
         {
           "value": "sortAsc: 'mdi-arrow-up'",
           "position": 16,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for ascending sort."
         },
         {
           "value": "sortDesc: 'mdi-arrow-down'",
           "position": 17,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for descending sort."
         },
         {
           "value": "expand: 'mdi-chevron-down'",
           "position": 18,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for expanding."
         },
         {
           "value": "menu: 'mdi-menu'",
           "position": 19,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for opening a menu."
         },
         {
           "value": "subgroup: 'mdi-menu-down'",
           "position": 20,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for opening a subgroup."
         },
         {
           "value": "dropdown: 'mdi-menu-down'",
           "position": 21,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for dropdowns."
         },
         {
           "value": "radioOn: 'mdi-radiobox-marked'",
           "position": 22,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for a selected radio button."
         },
         {
           "value": "radioOff: 'mdi-radiobox-blank'",
           "position": 23,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for an unselected radio button."
         },
         {
           "value": "edit: 'mdi-pencil'",
           "position": 24,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for editing."
         },
         {
           "value": "ratingEmpty: 'mdi-star-outline'",
           "position": 25,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for an empty rating item."
         },
         {
           "value": "ratingFull: 'mdi-star'",
           "position": 26,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for a full rating item."
         },
         {
           "value": "ratingHalf: 'mdi-star-half-full'",
           "position": 27,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for a half rating item."
         },
         {
           "value": "loading: 'mdi-cached'",
           "position": 28,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for loading."
         },
         {
           "value": "first: 'mdi-page-first'",
           "position": 29,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for going to the first page."
         },
         {
           "value": "last: 'mdi-page-last'",
           "position": 30,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for going to the last page."
         },
         {
           "value": "unfold: 'mdi-unfold-more-horizontal'",
           "position": 31,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for unfolding."
         },
         {
           "value": "file: 'mdi-paperclip'",
           "position": 32,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for file attachments."
         },
         {
           "value": "plus: 'mdi-plus'",
           "position": 33,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for adding or increasing."
         },
         {
           "value": "minus: 'mdi-minus'",
           "position": 34,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for removing or decreasing."
         },
         {
           "value": "calendar: 'mdi-calendar'",
           "position": 35,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for the calendar."
         },
         {
           "value": "eyeDropper: 'mdi-eyedropper'",
           "position": 36,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for the color eye dropper."
         },
         {
           "value": "eyeOff: 'mdi-eye-off-outline'",
           "position": 37,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for a hidden value."
         },
         {
           "value": "eyeOn: 'mdi-eye-outline'",
           "position": 38,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Icon alias for a visible value."
         }
       ],
       "params": [],
@@ -17158,7 +17158,7 @@
         "signature": null,
         "tag": null,
         "value": "0.0000001",
-        "source_file": "packages/ds/src/consts/Media/media.const.ts",
+        "source_file": "packages/ds/src/consts/Media/media-scrubber.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -17228,7 +17228,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Item keys that only apply to a menu row and are not passed to a submenu.",
-        "definition": "export const MENU_ROW_ONLY_KEYS = [\n    'active', 'activeClass', 'exact', 'hover', 'hoverClass', 'href', 'link', 'replace', 'subtitle', 'tag', 'to'\n]",
+        "definition": "export const MENU_ROW_ONLY_KEYS = [\n    'active',\n    'activeClass',\n    'exact',\n    'hover',\n    'hoverClass',\n    'href',\n    'link',\n    'replace',\n    'subtitle',\n    'tag',\n    'to'\n]",
         "signature": null,
         "tag": null,
         "value": null,
@@ -17250,67 +17250,67 @@
           "value": "'active'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The active item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'activeClass'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The activeClass item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'exact'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The exact item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'hover'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The hover item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'hoverClass'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The hoverClass item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'href'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The href item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'link'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The link item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'replace'",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The replace item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'subtitle'",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The subtitle item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'tag'",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The tag item key applies to the menu row only and is not passed to its submenu."
         },
         {
           "value": "'to'",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The to item key applies to the menu row only and is not passed to its submenu."
         }
       ],
       "params": [],
@@ -17354,19 +17354,19 @@
           "value": "'aria-haspopup': undefined",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Removes aria-haspopup from a wrapper that is not the menu activator."
         },
         {
           "value": "'aria-expanded': undefined",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Removes aria-expanded from a wrapper that is not the menu activator."
         },
         {
           "value": "'aria-owns': undefined",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Removes aria-owns from a wrapper that is not the menu activator."
         }
       ],
       "params": [],
@@ -17410,7 +17410,7 @@
           "value": "open: ({id, value, opened, parents}) => { if (value) { let parent = parents.get(id) opened.add(id) while (parent != null && parent !== id) { opened.add(parent) parent = parents.get(parent) } return opened } else { opened.delete(id) } return opened }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Opening an item also opens its ancestors and leaves other items open."
         },
         {
           "value": "select: () => null",
@@ -17536,37 +17536,37 @@
           "value": "'x-small': 'var(--origam-radius---xs, 2px)'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Radius of the x-small size: the xs radius token."
         },
         {
           "value": "'small': 'var(--origam-radius---sm, 4px)'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Radius of the small size: the sm radius token."
         },
         {
           "value": "'default': 'var(--origam-radius---md, 8px)'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Radius of the default size: the md radius token."
         },
         {
           "value": "'medium': 'var(--origam-radius---lg, 12px)'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Radius of the medium size: the lg radius token."
         },
         {
           "value": "'large': 'var(--origam-radius---xl, 16px)'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Radius of the large size: the xl radius token."
         },
         {
           "value": "'x-large': 'var(--origam-radius---2xl, 24px)'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Radius of the x-large size: the 2xl radius token."
         }
       ],
       "params": [],
@@ -18191,55 +18191,55 @@
           "value": "'0': 'var(--origam-opacity---0, 0)'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 0 percent opacity step."
         },
         {
           "value": "'12': 'var(--origam-opacity---12, 0.12)'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 12 percent opacity step."
         },
         {
           "value": "'26': 'var(--origam-opacity---26, 0.26)'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 26 percent opacity step."
         },
         {
           "value": "'32': 'var(--origam-opacity---32, 0.32)'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 32 percent opacity step."
         },
         {
           "value": "'50': 'var(--origam-opacity---50, 0.5)'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 50 percent opacity step."
         },
         {
           "value": "'60': 'var(--origam-opacity---60, 0.6)'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 60 percent opacity step."
         },
         {
           "value": "'70': 'var(--origam-opacity---70, 0.7)'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 70 percent opacity step."
         },
         {
           "value": "'87': 'var(--origam-opacity---87, 0.87)'",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 87 percent opacity step."
         },
         {
           "value": "'100': 'var(--origam-opacity---100, 1)'",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS value of the 100 percent opacity step."
         }
       ],
       "params": [],
@@ -18742,7 +18742,7 @@
         "signature": null,
         "tag": null,
         "value": "Symbol.for('origam:data-table-headers')",
-        "source_file": "packages/ds/src/consts/DataTable/data-table.const.ts",
+        "source_file": "packages/ds/src/consts/DataTable/data-table-headers.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -21257,7 +21257,7 @@
         "signature": null,
         "tag": null,
         "value": "Symbol.for('origam:selection-control-group')",
-        "source_file": "packages/ds/src/consts/SelectionControl/selection-control.const.ts",
+        "source_file": "packages/ds/src/consts/SelectionControl/selection-control-group.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -21379,7 +21379,7 @@
         "signature": null,
         "tag": null,
         "value": "Symbol.for('origam:skeleton-group')",
-        "source_file": "packages/ds/src/consts/Skeleton/skeleton.const.ts",
+        "source_file": "packages/ds/src/consts/Skeleton/skeleton-group.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -21621,7 +21621,7 @@
         "signature": null,
         "tag": null,
         "value": "Symbol.for('origam:tab-panels-ctx')",
-        "source_file": "packages/ds/src/consts/Tabs/tabs.const.ts",
+        "source_file": "packages/ds/src/consts/Tabs/tab-panels.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -21687,7 +21687,7 @@
         "signature": null,
         "tag": null,
         "value": "Symbol.for('origam:tab-panels')",
-        "source_file": "packages/ds/src/consts/Tabs/tabs.const.ts",
+        "source_file": "packages/ds/src/consts/Tabs/tab-panels.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -21753,7 +21753,7 @@
         "signature": null,
         "tag": null,
         "value": "Symbol.for('origam:tab-panels-link')",
-        "source_file": "packages/ds/src/consts/Tabs/tabs.const.ts",
+        "source_file": "packages/ds/src/consts/Tabs/tab-panels.const.ts",
         "package_note": null,
         "note_key": null,
         "note_fallback": null,
@@ -22559,13 +22559,13 @@
           "value": "{axis: BORDER_LOGICAL_AXIS.BLOCK, prop: 'paddingBlock'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block axis and its padding prop."
         },
         {
           "value": "{axis: BORDER_LOGICAL_AXIS.INLINE, prop: 'paddingInline'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline axis and its padding prop."
         }
       ],
       "params": [],
@@ -22609,25 +22609,25 @@
           "value": "{side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.START}`, prop: 'paddingBlockStart'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block start edge and its padding prop."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.BLOCK}-${START_END.END}`, prop: 'paddingBlockEnd'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block end edge and its padding prop."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.START}`, prop: 'paddingInlineStart'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline start edge and its padding prop."
         },
         {
           "value": "{side: `${BORDER_LOGICAL_AXIS.INLINE}-${START_END.END}`, prop: 'paddingInlineEnd'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline end edge and its padding prop."
         }
       ],
       "params": [],
@@ -22671,25 +22671,25 @@
           "value": "{side: BLOCK.TOP, prop: 'paddingTop'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top side and its padding prop."
         },
         {
           "value": "{side: INLINE.RIGHT, prop: 'paddingRight'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Right side and its padding prop."
         },
         {
           "value": "{side: BLOCK.BOTTOM, prop: 'paddingBottom'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom side and its padding prop."
         },
         {
           "value": "{side: INLINE.LEFT, prop: 'paddingLeft'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Left side and its padding prop."
         }
       ],
       "params": [],
@@ -23492,31 +23492,31 @@
           "value": "0: PASSWORD_STRENGTH_LEVEL.WEAK",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A score of 0 is rated weak."
         },
         {
           "value": "1: PASSWORD_STRENGTH_LEVEL.WEAK",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A score of 1 is rated weak."
         },
         {
           "value": "2: PASSWORD_STRENGTH_LEVEL.FAIR",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A score of 2 is rated fair."
         },
         {
           "value": "3: PASSWORD_STRENGTH_LEVEL.GOOD",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A score of 3 is rated good."
         },
         {
           "value": "4: PASSWORD_STRENGTH_LEVEL.STRONG",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A score of 4 is rated strong."
         }
       ],
       "params": [],
@@ -24187,85 +24187,85 @@
           "value": "'background-color': 'bgColor'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS background-color property is carried by the bgColor prop."
         },
         {
           "value": "'color': 'color'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS color property is carried by the color prop."
         },
         {
           "value": "'border-width': 'border'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS border-width property is carried by the border prop."
         },
         {
           "value": "'border-style': 'border'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS border-style property is carried by the border prop."
         },
         {
           "value": "'border-color': 'borderColor'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS border-color property is carried by the borderColor prop."
         },
         {
           "value": "'border-radius': 'rounded'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS border-radius property is carried by the rounded prop."
         },
         {
           "value": "'box-shadow': 'elevation'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS box-shadow property is carried by the elevation prop."
         },
         {
           "value": "'opacity': 'opacity'",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS opacity property is carried by the opacity prop."
         },
         {
           "value": "'backdrop-filter': 'backdropFilter'",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS backdrop-filter property is carried by the backdropFilter prop."
         },
         {
           "value": "'font-weight': 'fontWeight'",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS font-weight property is carried by the fontWeight prop."
         },
         {
           "value": "'font-family': 'fontFamily'",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS font-family property is carried by the fontFamily prop."
         },
         {
           "value": "'font-size': 'fontSize'",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS font-size property is carried by the fontSize prop."
         },
         {
           "value": "'letter-spacing': 'letterSpacing'",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS letter-spacing property is carried by the letterSpacing prop."
         },
         {
           "value": "'text-transform': 'textTransform'",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The CSS text-transform property is carried by the textTransform prop."
         }
       ],
       "params": [],
@@ -24961,19 +24961,19 @@
           "value": "'background-color': '--origam-radio-group__segment---background-color-checked'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variable for the background color of the checked segment."
         },
         {
           "value": "'background-image': '--origam-radio-group__segment---background-image-checked'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variable for the background image of the checked segment."
         },
         {
           "value": "color: '--origam-radio-group__segment---color-checked'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variable for the text color of the checked segment."
         }
       ],
       "params": [],
@@ -25054,7 +25054,7 @@
           "value": "color: '--origam-radio-group__segment---color'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variable for the text color of unchecked segments."
         }
       ],
       "params": [],
@@ -25135,43 +25135,43 @@
           "value": "KEYBOARD_VALUES.UP",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Arrow up key, blocked when the rating is read-only."
         },
         {
           "value": "KEYBOARD_VALUES.DOWN",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Arrow down key, blocked when the rating is read-only."
         },
         {
           "value": "KEYBOARD_VALUES.LEFT",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Arrow left key, blocked when the rating is read-only."
         },
         {
           "value": "KEYBOARD_VALUES.RIGHT",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Arrow right key, blocked when the rating is read-only."
         },
         {
           "value": "KEYBOARD_VALUES.HOME",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Home key, blocked when the rating is read-only."
         },
         {
           "value": "KEYBOARD_VALUES.END",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "End key, blocked when the rating is read-only."
         },
         {
           "value": "KEYBOARD_VALUES.EMPTY",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Space key, blocked when the rating is read-only."
         }
       ],
       "params": [],
@@ -25500,7 +25500,7 @@
           "value": "messageKey: 'origam.password_field.message_number'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Translation key of the digit validation message."
         },
         {
           "value": "icon: '1'",
@@ -25512,7 +25512,7 @@
           "value": "reg: /(?=.*\\d)/",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Matches a value containing a digit."
         }
       ],
       "params": [],
@@ -25581,7 +25581,7 @@
           "value": "messageKey: 'origam.password_field.message_special'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Translation key of the special character validation message."
         },
         {
           "value": "icon: '@'",
@@ -25662,7 +25662,7 @@
           "value": "messageKey: 'origam.password_field.message_tiny'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Translation key of the lowercase letter validation message."
         },
         {
           "value": "icon: 'a'",
@@ -25743,7 +25743,7 @@
           "value": "messageKey: 'origam.password_field.message_uppercase'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Translation key of the uppercase letter validation message."
         },
         {
           "value": "icon: 'A'",
@@ -26167,25 +26167,25 @@
           "value": "{corner: 'top-left', prop: 'roundedTopLeft'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top left corner and its rounded prop."
         },
         {
           "value": "{corner: 'top-right', prop: 'roundedTopRight'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top right corner and its rounded prop."
         },
         {
           "value": "{corner: 'bottom-left', prop: 'roundedBottomLeft'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom left corner and its rounded prop."
         },
         {
           "value": "{corner: 'bottom-right', prop: 'roundedBottomRight'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom right corner and its rounded prop."
         }
       ],
       "params": [],
@@ -26229,25 +26229,25 @@
           "value": "{corner: `${START_END.START}-${START_END.START}`, prop: 'roundedStartStart'}",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical start-start corner (block-inline) and its rounded prop."
         },
         {
           "value": "{corner: `${START_END.START}-${START_END.END}`, prop: 'roundedStartEnd'}",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical start-end corner (block-inline) and its rounded prop."
         },
         {
           "value": "{corner: `${START_END.END}-${START_END.START}`, prop: 'roundedEndStart'}",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical end-start corner (block-inline) and its rounded prop."
         },
         {
           "value": "{corner: `${START_END.END}-${START_END.END}`, prop: 'roundedEndEnd'}",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical end-end corner (block-inline) and its rounded prop."
         }
       ],
       "params": [],
@@ -26477,25 +26477,25 @@
           "value": "none: null",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Leaves page scrolling untouched."
         },
         {
           "value": "close: closeScrollStrategy",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Closes the overlay on scroll."
         },
         {
           "value": "block: blockScrollStrategy",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Blocks page scrolling while the overlay is open."
         },
         {
           "value": "reposition: repositionScrollStrategy",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Repositions the overlay on scroll."
         }
       ],
       "params": [],
@@ -26608,13 +26608,13 @@
           "value": "'2xl': 'var(--origam-shadow---xl)'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Shadow used for 2xl when no 2xl token exists: xl."
         },
         {
           "value": "'3xl': 'var(--origam-shadow---xl)'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Shadow used for 3xl when no 3xl token exists: xl."
         }
       ],
       "params": [],
@@ -26825,13 +26825,13 @@
           "value": "open: ({id, value, opened, parents}) => { if (value) { const newOpened = new Set<unknown>() newOpened.add(id) let parent = parents.get(id) while (parent != null) { newOpened.add(parent) parent = parents.get(parent) } return newOpened } else { opened.delete(id) return opened } }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Opening an item keeps only it and its ancestors open."
         },
         {
           "value": "select: () => null",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Selecting does not change which items are open."
         }
       ],
       "params": [],
@@ -27578,7 +27578,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Spacing scale steps that have utility classes. Pass them as strings (`padding=\"4\"`); a number is read as pixels.",
-        "definition": "export const SPACING_SCALE_STEPS: ReadonlyArray<string> = [\n    '0', '1', '2', '3', '4', '5', '6', '8', '10', '12'\n]",
+        "definition": "export const SPACING_SCALE_STEPS: ReadonlyArray<string> = [\n    '0',\n    '1',\n    '2',\n    '3',\n    '4',\n    '5',\n    '6',\n    '8',\n    '10',\n    '12'\n]",
         "signature": null,
         "tag": null,
         "value": null,
@@ -27600,61 +27600,61 @@
           "value": "'0'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 0."
         },
         {
           "value": "'1'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 1."
         },
         {
           "value": "'2'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 2."
         },
         {
           "value": "'3'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 3."
         },
         {
           "value": "'4'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 4."
         },
         {
           "value": "'5'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 5."
         },
         {
           "value": "'6'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 6."
         },
         {
           "value": "'8'",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 8."
         },
         {
           "value": "'10'",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 10."
         },
         {
           "value": "'12'",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spacing scale step 12."
         }
       ],
       "params": [],
@@ -28108,19 +28108,19 @@
           "value": "hover: 'hover'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Class suffix of the hover state."
         },
         {
           "value": "active: 'active'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Class suffix of the active state."
         },
         {
           "value": "focus: 'focused'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Class suffix of the focus state: focused."
         }
       ],
       "params": [],
@@ -28625,37 +28625,37 @@
           "value": "primary: { bg: 'var(--origam-color__action--primary---bgSubtle)', fg: 'var(--origam-color__action--primary---fgSubtle)', border: 'var(--origam-color__action--primary---fgSubtle)' }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Soft background, text and border colors of the primary intent."
         },
         {
           "value": "accent: { bg: 'var(--origam-color__action--accent---bgSubtle)', fg: 'var(--origam-color__action--accent---fgSubtle)', border: 'var(--origam-color__action--accent---fgSubtle)' }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Soft background, text and border colors of the accent intent."
         },
         {
           "value": "success: { bg: 'var(--origam-color__feedback--success---bgSubtle)', fg: 'var(--origam-color__feedback--success---fgSubtle)', border: 'var(--origam-color__feedback--success---border)' }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Soft background, text and border colors of the success intent."
         },
         {
           "value": "warning: { bg: 'var(--origam-color__feedback--warning---bgSubtle)', fg: 'var(--origam-color__feedback--warning---fgSubtle)', border: 'var(--origam-color__feedback--warning---border)' }",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Soft background, text and border colors of the warning intent."
         },
         {
           "value": "danger: { bg: 'var(--origam-color__feedback--danger---bgSubtle)', fg: 'var(--origam-color__feedback--danger---fgSubtle)', border: 'var(--origam-color__feedback--danger---border)' }",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Soft background, text and border colors of the danger intent."
         },
         {
           "value": "info: { bg: 'var(--origam-color__feedback--info---bgSubtle)', fg: 'var(--origam-color__feedback--info---fgSubtle)', border: 'var(--origam-color__feedback--info---border)' }",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Soft background, text and border colors of the info intent."
         }
       ],
       "params": [],
@@ -28847,25 +28847,25 @@
           "value": "left: 'right'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An element on the left edge opens with a fling to the right."
         },
         {
           "value": "right: 'left'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An element on the right edge opens with a fling to the left."
         },
         {
           "value": "top: 'down'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An element on the top edge opens with a downward fling."
         },
         {
           "value": "bottom: 'up'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An element on the bottom edge opens with an upward fling."
         }
       ],
       "params": [],
@@ -29049,49 +29049,49 @@
           "value": "none: '0'",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fallback radius of the none size: 0."
         },
         {
           "value": "xs: '2px'",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fallback radius of the xs size: 2px."
         },
         {
           "value": "sm: '4px'",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fallback radius of the sm size: 4px."
         },
         {
           "value": "md: '8px'",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fallback radius of the md size: 8px."
         },
         {
           "value": "lg: '12px'",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fallback radius of the lg size: 12px."
         },
         {
           "value": "xl: '16px'",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fallback radius of the xl size: 16px."
         },
         {
           "value": "'2xl': '24px'",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fallback radius of the 2xl size: 24px."
         },
         {
           "value": "full: '9999px'",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fallback radius of the full size: 9999px."
         }
       ],
       "params": [],
@@ -29191,37 +29191,37 @@
           "value": "'origam-blockquote': BLOCKQUOTE_VARIANT_PRESETS",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variant presets of `OrigamBlockquote`."
         },
         {
           "value": "'origam-btn': BTN_VARIANT_PRESETS",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variant presets of `OrigamBtn`."
         },
         {
           "value": "'origam-btn-group': BTN_GROUP_VARIANT_PRESETS",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variant presets of `OrigamBtnGroup`."
         },
         {
           "value": "'origam-chip': CHIP_VARIANT_PRESETS",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variant presets of `OrigamChip`."
         },
         {
           "value": "'origam-field': FIELD_VARIANT_PRESETS",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variant presets of `OrigamField`."
         },
         {
           "value": "'origam-kbd': KBD_VARIANT_PRESETS",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Variant presets of `OrigamKbd`."
         }
       ],
       "params": [],
@@ -30250,13 +30250,13 @@
       "props": [],
       "values": [
         {
-          "value": "US: [ [ // Contiguous mainland — clockwise from NW corner [-124.7, 48.4], [-117.0, 49.0], [-95.1, 49.0], [-83.0, 45.9], [-76.9, 44.0], [-71.5, 45.0], [-70.6, 43.1], [-69.9, 41.3], [-72.0, 41.0], [-73.9, 40.6], [-74.0, 38.9], [-76.3, 34.9], [-80.0, 32.0], [-81.3, 30.3], [-85.4, 29.9], [-89.6, 29.0], [-93.8, 29.7], [-97.0, 25.9], [-99.5, 26.4], [-100.8, 28.0], [-104.6, 29.6], [-108.2, 31.3], [-111.0, 31.3], [-117.1, 32.5], [-120.5, 34.5], [-122.4, 37.8], [-124.2, 40.4], [-124.7, 43.5], [-124.6, 46.2], [-124.7, 48.4] ], [ // Alaska mainland [-141.0, 60.3], [-141.0, 69.6], [-156.5, 71.3], [-163.0, 68.0], [-164.9, 63.9], [-167.9, 65.6], [-168.0, 63.0], [-162.5, 60.3], [-160.0, 58.6], [-152.5, 57.8], [-148.0, 60.0], [-146.4, 61.0], [-144.7, 59.7], [-141.5, 59.9], [-141.0, 60.3] ], [ // Hawaii (Big Island approximation) [-156.1, 18.9], [-154.8, 19.0], [-154.8, 19.5], [-155.6, 20.0], [-156.0, 20.0], [-156.1, 18.9] ] ]",
+          "value": "US: [ [ [-124.7, 48.4], [-117.0, 49.0], [-95.1, 49.0], [-83.0, 45.9], [-76.9, 44.0], [-71.5, 45.0], [-70.6, 43.1], [-69.9, 41.3], [-72.0, 41.0], [-73.9, 40.6], [-74.0, 38.9], [-76.3, 34.9], [-80.0, 32.0], [-81.3, 30.3], [-85.4, 29.9], [-89.6, 29.0], [-93.8, 29.7], [-97.0, 25.9], [-99.5, 26.4], [-100.8, 28.0], [-104.6, 29.6], [-108.2, 31.3], [-111.0, 31.3], [-117.1, 32.5], [-120.5, 34.5], [-122.4, 37.8], [-124.2, 40.4], [-124.7, 43.5], [-124.6, 46.2], [-124.7, 48.4] ], [ [-141.0, 60.3], [-141.0, 69.6], [-156.5, 71.3], [-163.0, 68.0], [-164.9, 63.9], [-167.9, 65.6], [-168.0, 63.0], [-162.5, 60.3], [-160.0, 58.6], [-152.5, 57.8], [-148.0, 60.0], [-146.4, 61.0], [-144.7, 59.7], [-141.5, 59.9], [-141.0, 60.3] ], [ [-156.1, 18.9], [-154.8, 19.0], [-154.8, 19.5], [-155.6, 20.0], [-156.0, 20.0], [-156.1, 18.9] ] ]",
           "position": 0,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "CA: [ [ // Southern mainland + east [-95.2, 49.0], [-76.5, 44.5], [-74.7, 45.0], [-72.5, 45.3], [-71.2, 45.3], [-67.0, 47.1], [-65.6, 44.6], [-66.9, 43.9], [-64.3, 44.3], [-60.0, 46.2], [-59.9, 47.1], [-64.2, 48.1], [-66.2, 49.1], [-74.7, 50.0], [-79.5, 51.4], [-80.6, 52.1], [-79.0, 54.7], [-83.0, 55.6], [-85.6, 56.3], [-88.0, 56.5], [-94.0, 58.8], [-95.2, 60.1], [-96.2, 59.4], [-102.0, 59.0], [-109.5, 60.0], [-120.0, 60.0], [-129.0, 60.0], [-135.0, 59.7], [-139.0, 60.1], [-141.0, 60.3], [-141.0, 69.6], [-116.0, 70.0], [-96.0, 73.0], [-77.0, 74.0], [-68.0, 72.0], [-64.0, 63.0], [-74.0, 62.5], [-80.0, 62.9], [-84.0, 65.3], [-96.0, 66.0], [-100.0, 66.5], [-110.0, 68.5], [-120.0, 70.0], [-133.0, 68.0], [-135.0, 59.7], [-124.7, 48.4], [-124.6, 46.2], [-117.0, 49.0], [-110.0, 49.0], [-100.0, 49.0], [-95.2, 49.0] ] ]",
+          "value": "CA: [ [ [-95.2, 49.0], [-76.5, 44.5], [-74.7, 45.0], [-72.5, 45.3], [-71.2, 45.3], [-67.0, 47.1], [-65.6, 44.6], [-66.9, 43.9], [-64.3, 44.3], [-60.0, 46.2], [-59.9, 47.1], [-64.2, 48.1], [-66.2, 49.1], [-74.7, 50.0], [-79.5, 51.4], [-80.6, 52.1], [-79.0, 54.7], [-83.0, 55.6], [-85.6, 56.3], [-88.0, 56.5], [-94.0, 58.8], [-95.2, 60.1], [-96.2, 59.4], [-102.0, 59.0], [-109.5, 60.0], [-120.0, 60.0], [-129.0, 60.0], [-135.0, 59.7], [-139.0, 60.1], [-141.0, 60.3], [-141.0, 69.6], [-116.0, 70.0], [-96.0, 73.0], [-77.0, 74.0], [-68.0, 72.0], [-64.0, 63.0], [-74.0, 62.5], [-80.0, 62.9], [-84.0, 65.3], [-96.0, 66.0], [-100.0, 66.5], [-110.0, 68.5], [-120.0, 70.0], [-133.0, 68.0], [-135.0, 59.7], [-124.7, 48.4], [-124.6, 46.2], [-117.0, 49.0], [-110.0, 49.0], [-100.0, 49.0], [-95.2, 49.0] ] ]",
           "position": 1,
           "description_key": null,
           "description_fallback": null
@@ -30280,7 +30280,7 @@
           "description_fallback": null
         },
         {
-          "value": "BR: [ [ [-34.8, -8.3], [-35.5, -5.4], [-37.3, -4.8], [-41.8, -2.9], [-44.6, -2.5], [-48.5, -1.5], [-51.1, 0.6], [-52.0, 3.6], [-51.6, 4.2], [-50.4, 1.8], [-49.3, -0.1], [-48.5, -1.0], [-44.0, -2.5], [-41.0, -2.8], [-34.9, -6.3], [-34.8, -8.3], [-39.0, -17.0], [-39.6, -19.0], [-40.6, -20.5], [-41.8, -21.3], [-43.3, -22.9], [-44.8, -23.2], [-48.5, -25.5], [-48.6, -27.2], [-53.4, -33.8], [-53.6, -32.6], [-51.2, -29.6], [-50.0, -28.3], [-48.7, -26.4], [-44.7, -23.1], [-43.5, -22.9], [-40.8, -21.2], [-39.0, -17.0], [-39.1, -15.0], [-37.7, -12.1], [-38.2, -9.8], [-35.0, -9.0], [-34.8, -8.3] ], [ // Western border with Peru / Bolivia / Colombia [-70.0, -9.5], [-72.5, -9.5], [-73.8, -10.5], [-73.5, -16.2], [-69.6, -17.0], [-69.5, -17.4], [-65.4, -22.1], [-57.8, -22.2], [-57.3, -20.4], [-58.2, -16.3], [-60.5, -15.1], [-63.6, -12.7], [-65.4, -10.5], [-69.6, -9.8], [-70.0, -9.5] ] ]",
+          "value": "BR: [ [ [-34.8, -8.3], [-35.5, -5.4], [-37.3, -4.8], [-41.8, -2.9], [-44.6, -2.5], [-48.5, -1.5], [-51.1, 0.6], [-52.0, 3.6], [-51.6, 4.2], [-50.4, 1.8], [-49.3, -0.1], [-48.5, -1.0], [-44.0, -2.5], [-41.0, -2.8], [-34.9, -6.3], [-34.8, -8.3], [-39.0, -17.0], [-39.6, -19.0], [-40.6, -20.5], [-41.8, -21.3], [-43.3, -22.9], [-44.8, -23.2], [-48.5, -25.5], [-48.6, -27.2], [-53.4, -33.8], [-53.6, -32.6], [-51.2, -29.6], [-50.0, -28.3], [-48.7, -26.4], [-44.7, -23.1], [-43.5, -22.9], [-40.8, -21.2], [-39.0, -17.0], [-39.1, -15.0], [-37.7, -12.1], [-38.2, -9.8], [-35.0, -9.0], [-34.8, -8.3] ], [ [-70.0, -9.5], [-72.5, -9.5], [-73.8, -10.5], [-73.5, -16.2], [-69.6, -17.0], [-69.5, -17.4], [-65.4, -22.1], [-57.8, -22.2], [-57.3, -20.4], [-58.2, -16.3], [-60.5, -15.1], [-63.6, -12.7], [-65.4, -10.5], [-69.6, -9.8], [-70.0, -9.5] ] ]",
           "position": 5,
           "description_key": null,
           "description_fallback": null
@@ -30316,7 +30316,7 @@
           "description_fallback": null
         },
         {
-          "value": "GB: [ [ // Great Britain mainland [-5.7, 50.1], [-3.3, 51.2], [-3.1, 51.6], [-3.3, 52.0], [-4.2, 52.9], [-3.0, 53.3], [-3.1, 53.8], [-3.4, 54.8], [-2.5, 55.8], [-1.7, 55.6], [-1.6, 56.0], [-2.1, 56.8], [-2.4, 57.0], [-3.8, 57.6], [-4.8, 57.6], [-5.0, 58.0], [-4.4, 58.5], [-3.1, 58.7], [-2.0, 58.6], [-1.5, 59.9], [-3.0, 60.4], [-3.6, 60.0], [-4.0, 60.3], [-5.3, 60.5], [-6.2, 59.0], [-5.2, 58.3], [-5.1, 57.9], [-5.8, 57.0], [-5.1, 55.9], [-4.8, 55.0], [-5.0, 55.0], [-4.7, 54.2], [-4.0, 53.4], [-3.1, 53.3], [-2.9, 52.0], [-3.1, 51.6], [-4.0, 51.3], [-5.7, 50.1] ], [ // Northern Ireland (simplified) [-8.2, 54.1], [-6.0, 54.0], [-5.6, 54.7], [-7.0, 55.2], [-8.2, 54.9], [-8.2, 54.1] ] ]",
+          "value": "GB: [ [ [-5.7, 50.1], [-3.3, 51.2], [-3.1, 51.6], [-3.3, 52.0], [-4.2, 52.9], [-3.0, 53.3], [-3.1, 53.8], [-3.4, 54.8], [-2.5, 55.8], [-1.7, 55.6], [-1.6, 56.0], [-2.1, 56.8], [-2.4, 57.0], [-3.8, 57.6], [-4.8, 57.6], [-5.0, 58.0], [-4.4, 58.5], [-3.1, 58.7], [-2.0, 58.6], [-1.5, 59.9], [-3.0, 60.4], [-3.6, 60.0], [-4.0, 60.3], [-5.3, 60.5], [-6.2, 59.0], [-5.2, 58.3], [-5.1, 57.9], [-5.8, 57.0], [-5.1, 55.9], [-4.8, 55.0], [-5.0, 55.0], [-4.7, 54.2], [-4.0, 53.4], [-3.1, 53.3], [-2.9, 52.0], [-3.1, 51.6], [-4.0, 51.3], [-5.7, 50.1] ], [ [-8.2, 54.1], [-6.0, 54.0], [-5.6, 54.7], [-7.0, 55.2], [-8.2, 54.9], [-8.2, 54.1] ] ]",
           "position": 11,
           "description_key": null,
           "description_fallback": null
@@ -30328,7 +30328,7 @@
           "description_fallback": null
         },
         {
-          "value": "FR: [ [ // Metropolitan France mainland [-1.8, 43.4], [1.8, 43.3], [3.2, 43.5], [5.0, 43.3], [6.1, 43.1], [7.5, 43.8], [7.5, 44.5], [6.7, 45.2], [7.0, 46.4], [6.0, 47.1], [5.0, 47.7], [3.8, 50.7], [2.6, 51.1], [1.6, 50.9], [0.1, 49.4], [-0.5, 47.5], [-1.8, 46.6], [-2.1, 47.6], [-4.8, 48.1], [-5.1, 48.7], [-2.5, 49.7], [-1.2, 49.7], [-0.5, 49.4], [0.1, 49.4], [1.6, 50.9], [2.6, 51.1], [3.8, 50.7], [5.0, 47.7], [6.0, 47.1], [7.0, 46.4], [6.7, 45.2], [7.5, 44.5], [7.5, 43.8], [6.1, 43.1], [5.0, 43.3], [3.2, 43.5], [1.8, 43.3], [-1.8, 43.4] ], [ // Corsica [8.6, 41.4], [9.6, 43.0], [9.4, 43.0], [8.8, 42.4], [8.5, 41.6], [8.6, 41.4] ] ]",
+          "value": "FR: [ [ [-1.8, 43.4], [1.8, 43.3], [3.2, 43.5], [5.0, 43.3], [6.1, 43.1], [7.5, 43.8], [7.5, 44.5], [6.7, 45.2], [7.0, 46.4], [6.0, 47.1], [5.0, 47.7], [3.8, 50.7], [2.6, 51.1], [1.6, 50.9], [0.1, 49.4], [-0.5, 47.5], [-1.8, 46.6], [-2.1, 47.6], [-4.8, 48.1], [-5.1, 48.7], [-2.5, 49.7], [-1.2, 49.7], [-0.5, 49.4], [0.1, 49.4], [1.6, 50.9], [2.6, 51.1], [3.8, 50.7], [5.0, 47.7], [6.0, 47.1], [7.0, 46.4], [6.7, 45.2], [7.5, 44.5], [7.5, 43.8], [6.1, 43.1], [5.0, 43.3], [3.2, 43.5], [1.8, 43.3], [-1.8, 43.4] ], [ [8.6, 41.4], [9.6, 43.0], [9.4, 43.0], [8.8, 42.4], [8.5, 41.6], [8.6, 41.4] ] ]",
           "position": 13,
           "description_key": null,
           "description_fallback": null
@@ -30340,13 +30340,13 @@
           "description_fallback": null
         },
         {
-          "value": "IT: [ [ // Boot mainland (north to heel to toe) [6.6, 44.1], [7.5, 43.8], [8.0, 44.4], [9.5, 44.0], [12.3, 44.2], [13.7, 43.7], [15.2, 41.9], [16.0, 41.0], [18.5, 40.0], [18.0, 39.9], [16.6, 38.2], [16.0, 38.2], [15.7, 38.0], [15.6, 38.5], [15.6, 37.9], [16.5, 37.9], [15.7, 37.4], [15.5, 38.0], [15.1, 37.5], [14.5, 38.0], [16.0, 39.0], [15.9, 40.1], [16.0, 41.0], [14.0, 42.7], [12.3, 44.2], [9.5, 44.0], [8.0, 44.4], [7.5, 43.8], [6.6, 44.1], [6.9, 45.5], [8.0, 46.2], [10.5, 46.9], [12.2, 47.1], [13.9, 46.5], [13.6, 45.8], [13.4, 45.6], [13.7, 45.5], [12.3, 44.2], [13.7, 43.7], [15.2, 41.9], [15.4, 41.0], [16.0, 41.0], [18.5, 40.0], [15.5, 37.0], [15.0, 38.0], [15.7, 38.0], [15.6, 38.5], [15.6, 38.0], [15.1, 37.5], [14.5, 38.0], [15.9, 40.1], [14.0, 42.7], [13.7, 43.7], [12.3, 44.2], [8.0, 44.4], [6.6, 44.1] ], [ // Sicily [12.3, 38.1], [15.7, 38.2], [15.5, 37.9], [13.0, 37.5], [12.3, 37.8], [12.3, 38.1] ], [ // Sardinia [8.1, 39.1], [9.8, 41.2], [9.6, 40.1], [8.3, 38.9], [8.1, 39.1] ] ]",
+          "value": "IT: [ [ [6.6, 44.1], [7.5, 43.8], [8.0, 44.4], [9.5, 44.0], [12.3, 44.2], [13.7, 43.7], [15.2, 41.9], [16.0, 41.0], [18.5, 40.0], [18.0, 39.9], [16.6, 38.2], [16.0, 38.2], [15.7, 38.0], [15.6, 38.5], [15.6, 37.9], [16.5, 37.9], [15.7, 37.4], [15.5, 38.0], [15.1, 37.5], [14.5, 38.0], [16.0, 39.0], [15.9, 40.1], [16.0, 41.0], [14.0, 42.7], [12.3, 44.2], [9.5, 44.0], [8.0, 44.4], [7.5, 43.8], [6.6, 44.1], [6.9, 45.5], [8.0, 46.2], [10.5, 46.9], [12.2, 47.1], [13.9, 46.5], [13.6, 45.8], [13.4, 45.6], [13.7, 45.5], [12.3, 44.2], [13.7, 43.7], [15.2, 41.9], [15.4, 41.0], [16.0, 41.0], [18.5, 40.0], [15.5, 37.0], [15.0, 38.0], [15.7, 38.0], [15.6, 38.5], [15.6, 38.0], [15.1, 37.5], [14.5, 38.0], [15.9, 40.1], [14.0, 42.7], [13.7, 43.7], [12.3, 44.2], [8.0, 44.4], [6.6, 44.1] ], [ [12.3, 38.1], [15.7, 38.2], [15.5, 37.9], [13.0, 37.5], [12.3, 37.8], [12.3, 38.1] ], [ [8.1, 39.1], [9.8, 41.2], [9.6, 40.1], [8.3, 38.9], [8.1, 39.1] ] ]",
           "position": 15,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "ES: [ [ [-9.4, 43.3], [-8.0, 43.7], [-1.8, 43.4], [1.8, 43.3], [3.2, 42.4], [3.0, 41.9], [0.8, 40.7], [0.3, 39.4], [-0.2, 37.7], [-1.7, 37.2], [-5.4, 36.0], [-6.0, 37.0], [-8.8, 37.9], [-8.9, 39.0], [-9.5, 39.5], [-8.8, 41.8], [-8.4, 41.9], [-9.4, 43.3] ], [ // Balearic Islands (Mallorca) [2.3, 39.3], [3.5, 39.8], [3.5, 39.1], [2.3, 39.1], [2.3, 39.3] ] ]",
+          "value": "ES: [ [ [-9.4, 43.3], [-8.0, 43.7], [-1.8, 43.4], [1.8, 43.3], [3.2, 42.4], [3.0, 41.9], [0.8, 40.7], [0.3, 39.4], [-0.2, 37.7], [-1.7, 37.2], [-5.4, 36.0], [-6.0, 37.0], [-8.8, 37.9], [-8.9, 39.0], [-9.5, 39.5], [-8.8, 41.8], [-8.4, 41.9], [-9.4, 43.3] ], [ [2.3, 39.3], [3.5, 39.8], [3.5, 39.1], [2.3, 39.1], [2.3, 39.3] ] ]",
           "position": 16,
           "description_key": null,
           "description_fallback": null
@@ -30424,7 +30424,7 @@
           "description_fallback": null
         },
         {
-          "value": "DK: [ [ // Jutland [8.6, 54.9], [10.5, 57.8], [10.7, 57.3], [9.5, 55.4], [10.0, 55.0], [8.6, 54.9] ], [ // Zealand (Sjælland) [11.5, 55.2], [12.7, 56.1], [12.7, 55.5], [11.5, 55.2] ] ]",
+          "value": "DK: [ [ [8.6, 54.9], [10.5, 57.8], [10.7, 57.3], [9.5, 55.4], [10.0, 55.0], [8.6, 54.9] ], [ [11.5, 55.2], [12.7, 56.1], [12.7, 55.5], [11.5, 55.2] ] ]",
           "position": 29,
           "description_key": null,
           "description_fallback": null
@@ -30448,7 +30448,7 @@
           "description_fallback": null
         },
         {
-          "value": "RU: [ [ // European Russia (simplified rectangle-ish) [27.5, 55.5], [31.0, 60.0], [28.8, 61.0], [29.5, 69.7], [33.0, 69.1], [36.0, 68.0], [40.5, 67.5], [57.5, 68.0], [60.0, 64.0], [60.5, 55.0], [55.0, 50.0], [50.0, 46.2], [48.5, 45.8], [47.0, 42.0], [41.5, 41.5], [38.0, 44.0], [38.0, 47.0], [33.5, 46.2], [30.0, 46.2], [28.5, 49.5], [27.5, 55.5] ], [ // Asian Russia (very simplified — spans 180° meridian!) [60.0, 64.0], [60.5, 55.0], [68.0, 54.0], [77.0, 52.0], [83.0, 54.0], [90.0, 55.0], [100.0, 52.0], [110.0, 54.0], [120.0, 52.0], [130.0, 45.0], [134.5, 43.5], [141.0, 47.0], [141.0, 55.0], [135.0, 48.5], [130.0, 42.0], [128.0, 50.0], [120.0, 52.0], [110.0, 54.0], [100.0, 52.0], [90.0, 55.0], [83.0, 54.0], [77.0, 52.0], [68.0, 54.0], [60.0, 64.0], [57.5, 68.0], [60.0, 72.0], [68.0, 73.0], [80.0, 73.5], [100.0, 73.0], [120.0, 73.0], [140.0, 72.0], [160.0, 68.0], [170.0, 63.0], [178.0, 65.0], [178.0, 68.0], [168.0, 65.0], [160.0, 60.0], [150.0, 58.0], [141.0, 47.0], [130.0, 45.0], [120.0, 52.0], [110.0, 54.0], [100.0, 52.0], [83.0, 54.0], [77.0, 52.0], [68.0, 54.0], [60.0, 64.0] ] ]",
+          "value": "RU: [ [ [27.5, 55.5], [31.0, 60.0], [28.8, 61.0], [29.5, 69.7], [33.0, 69.1], [36.0, 68.0], [40.5, 67.5], [57.5, 68.0], [60.0, 64.0], [60.5, 55.0], [55.0, 50.0], [50.0, 46.2], [48.5, 45.8], [47.0, 42.0], [41.5, 41.5], [38.0, 44.0], [38.0, 47.0], [33.5, 46.2], [30.0, 46.2], [28.5, 49.5], [27.5, 55.5] ], [ [60.0, 64.0], [60.5, 55.0], [68.0, 54.0], [77.0, 52.0], [83.0, 54.0], [90.0, 55.0], [100.0, 52.0], [110.0, 54.0], [120.0, 52.0], [130.0, 45.0], [134.5, 43.5], [141.0, 47.0], [141.0, 55.0], [135.0, 48.5], [130.0, 42.0], [128.0, 50.0], [120.0, 52.0], [110.0, 54.0], [100.0, 52.0], [90.0, 55.0], [83.0, 54.0], [77.0, 52.0], [68.0, 54.0], [60.0, 64.0], [57.5, 68.0], [60.0, 72.0], [68.0, 73.0], [80.0, 73.5], [100.0, 73.0], [120.0, 73.0], [140.0, 72.0], [160.0, 68.0], [170.0, 63.0], [178.0, 65.0], [178.0, 68.0], [168.0, 65.0], [160.0, 60.0], [150.0, 58.0], [141.0, 47.0], [130.0, 45.0], [120.0, 52.0], [110.0, 54.0], [100.0, 52.0], [83.0, 54.0], [77.0, 52.0], [68.0, 54.0], [60.0, 64.0] ] ]",
           "position": 33,
           "description_key": null,
           "description_fallback": null
@@ -30460,7 +30460,7 @@
           "description_fallback": null
         },
         {
-          "value": "GR: [ [ // Mainland [20.5, 41.9], [22.5, 42.3], [24.0, 43.7], [26.0, 43.9], [26.5, 41.4], [23.0, 40.5], [22.0, 37.9], [21.5, 37.5], [21.7, 38.5], [20.6, 39.0], [20.0, 40.0], [20.5, 41.9] ], [ // Crete [23.5, 35.2], [26.3, 35.6], [26.3, 35.1], [23.5, 34.9], [23.5, 35.2] ] ]",
+          "value": "GR: [ [ [20.5, 41.9], [22.5, 42.3], [24.0, 43.7], [26.0, 43.9], [26.5, 41.4], [23.0, 40.5], [22.0, 37.9], [21.5, 37.5], [21.7, 38.5], [20.6, 39.0], [20.0, 40.0], [20.5, 41.9] ], [ [23.5, 35.2], [26.3, 35.6], [26.3, 35.1], [23.5, 34.9], [23.5, 35.2] ] ]",
           "position": 35,
           "description_key": null,
           "description_fallback": null
@@ -30502,7 +30502,7 @@
           "description_fallback": null
         },
         {
-          "value": "KZ: [ [ // Simplified — Kazakhstan is enormous [50.3, 46.1], [53.0, 51.7], [60.0, 55.0], [68.0, 54.0], [77.0, 52.0], [80.0, 50.0], [80.5, 46.2], [74.0, 40.5], [69.0, 41.4], [60.0, 41.3], [55.5, 41.3], [52.0, 42.5], [50.3, 46.1] ] ]",
+          "value": "KZ: [ [ [50.3, 46.1], [53.0, 51.7], [60.0, 55.0], [68.0, 54.0], [77.0, 52.0], [80.0, 50.0], [80.5, 46.2], [74.0, 40.5], [69.0, 41.4], [60.0, 41.3], [55.5, 41.3], [52.0, 42.5], [50.3, 46.1] ] ]",
           "position": 42,
           "description_key": null,
           "description_fallback": null
@@ -30514,7 +30514,7 @@
           "description_fallback": null
         },
         {
-          "value": "JP: [ [ // Honshu (main island) [130.9, 34.0], [132.7, 34.3], [135.8, 34.6], [136.7, 35.0], [139.8, 35.5], [141.5, 40.5], [141.5, 41.5], [140.5, 43.0], [141.0, 43.5], [141.9, 44.4], [140.0, 44.0], [138.0, 43.5], [135.0, 43.0], [130.5, 41.5], [130.0, 39.5], [131.0, 36.0], [130.9, 34.0] ], [ // Kyushu [130.2, 31.5], [131.5, 31.5], [132.0, 33.0], [130.5, 33.5], [130.2, 31.5] ], [ // Hokkaido [141.0, 43.5], [145.0, 43.8], [145.5, 44.8], [143.0, 45.5], [141.5, 45.5], [140.2, 44.3], [141.0, 43.5] ], [ // Shikoku [132.5, 33.5], [134.5, 34.0], [134.5, 33.5], [132.5, 33.2], [132.5, 33.5] ] ]",
+          "value": "JP: [ [ [130.9, 34.0], [132.7, 34.3], [135.8, 34.6], [136.7, 35.0], [139.8, 35.5], [141.5, 40.5], [141.5, 41.5], [140.5, 43.0], [141.0, 43.5], [141.9, 44.4], [140.0, 44.0], [138.0, 43.5], [135.0, 43.0], [130.5, 41.5], [130.0, 39.5], [131.0, 36.0], [130.9, 34.0] ], [ [130.2, 31.5], [131.5, 31.5], [132.0, 33.0], [130.5, 33.5], [130.2, 31.5] ], [ [141.0, 43.5], [145.0, 43.8], [145.5, 44.8], [143.0, 45.5], [141.5, 45.5], [140.2, 44.3], [141.0, 43.5] ], [ [132.5, 33.5], [134.5, 34.0], [134.5, 33.5], [132.5, 33.2], [132.5, 33.5] ] ]",
           "position": 44,
           "description_key": null,
           "description_fallback": null
@@ -30550,13 +30550,13 @@
           "description_fallback": null
         },
         {
-          "value": "PH: [ [ // Luzon [120.0, 18.5], [121.8, 18.5], [122.5, 17.0], [122.0, 15.0], [120.5, 13.8], [120.0, 14.5], [120.5, 16.0], [120.0, 18.5] ], [ // Mindanao [123.5, 9.8], [125.5, 8.5], [126.0, 7.5], [125.5, 6.0], [124.0, 7.0], [123.0, 7.5], [122.5, 8.5], [123.5, 9.8] ], [ // Visayas (Cebu simplified) [123.5, 10.5], [124.0, 11.2], [124.8, 11.0], [124.5, 10.3], [123.5, 10.5] ] ]",
+          "value": "PH: [ [ [120.0, 18.5], [121.8, 18.5], [122.5, 17.0], [122.0, 15.0], [120.5, 13.8], [120.0, 14.5], [120.5, 16.0], [120.0, 18.5] ], [ [123.5, 9.8], [125.5, 8.5], [126.0, 7.5], [125.5, 6.0], [124.0, 7.0], [123.0, 7.5], [122.5, 8.5], [123.5, 9.8] ], [ [123.5, 10.5], [124.0, 11.2], [124.8, 11.0], [124.5, 10.3], [123.5, 10.5] ] ]",
           "position": 50,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "MY: [ [ // Peninsular Malaysia [100.0, 6.4], [102.1, 6.2], [103.5, 1.5], [103.8, 1.4], [103.5, 2.0], [103.5, 4.0], [102.0, 4.5], [101.0, 5.5], [100.0, 6.4] ], [ // Sarawak (Borneo) [110.5, 1.5], [114.0, 4.0], [115.5, 5.0], [117.0, 5.0], [118.0, 4.0], [116.5, 2.0], [110.5, 1.5] ] ]",
+          "value": "MY: [ [ [100.0, 6.4], [102.1, 6.2], [103.5, 1.5], [103.8, 1.4], [103.5, 2.0], [103.5, 4.0], [102.0, 4.5], [101.0, 5.5], [100.0, 6.4] ], [ [110.5, 1.5], [114.0, 4.0], [115.5, 5.0], [117.0, 5.0], [118.0, 4.0], [116.5, 2.0], [110.5, 1.5] ] ]",
           "position": 51,
           "description_key": null,
           "description_fallback": null
@@ -30568,7 +30568,7 @@
           "description_fallback": null
         },
         {
-          "value": "ID: [ [ // Sumatra [95.3, 5.5], [98.5, 4.2], [100.5, 2.5], [103.0, 1.0], [105.5, -5.0], [105.0, -5.8], [102.5, -4.0], [99.5, -2.0], [96.0, 3.0], [95.3, 5.5] ], [ // Java [106.0, -6.1], [108.5, -6.5], [111.0, -7.0], [114.5, -8.0], [115.5, -8.5], [114.5, -8.3], [111.0, -7.5], [108.5, -7.0], [106.8, -6.8], [106.0, -6.1] ], [ // Borneo (Kalimantan) [108.5, 0.9], [114.0, 4.0], [117.0, 5.0], [118.0, 4.0], [117.5, 2.0], [117.0, 1.0], [116.0, -1.0], [116.5, -4.0], [113.5, -4.5], [110.5, -4.0], [109.0, -2.0], [108.5, 0.9] ], [ // Sulawesi (simplified K-shape) [121.0, 1.0], [124.0, 0.5], [122.5, -2.5], [121.5, -4.0], [120.5, -2.5], [121.0, 1.0] ] ]",
+          "value": "ID: [ [ [95.3, 5.5], [98.5, 4.2], [100.5, 2.5], [103.0, 1.0], [105.5, -5.0], [105.0, -5.8], [102.5, -4.0], [99.5, -2.0], [96.0, 3.0], [95.3, 5.5] ], [ [106.0, -6.1], [108.5, -6.5], [111.0, -7.0], [114.5, -8.0], [115.5, -8.5], [114.5, -8.3], [111.0, -7.5], [108.5, -7.0], [106.8, -6.8], [106.0, -6.1] ], [ [108.5, 0.9], [114.0, 4.0], [117.0, 5.0], [118.0, 4.0], [117.5, 2.0], [117.0, 1.0], [116.0, -1.0], [116.5, -4.0], [113.5, -4.5], [110.5, -4.0], [109.0, -2.0], [108.5, 0.9] ], [ [121.0, 1.0], [124.0, 0.5], [122.5, -2.5], [121.5, -4.0], [120.5, -2.5], [121.0, 1.0] ] ]",
           "position": 53,
           "description_key": null,
           "description_fallback": null
@@ -30628,13 +30628,13 @@
           "description_fallback": null
         },
         {
-          "value": "AU: [ [ // Mainland Australia [114.0, -22.0], [116.0, -20.5], [118.0, -20.0], [122.0, -17.5], [125.5, -14.5], [128.0, -13.5], [130.0, -11.5], [132.0, -11.0], [136.5, -12.5], [135.0, -14.0], [137.0, -14.5], [140.0, -16.5], [141.0, -18.0], [141.0, -26.0], [143.0, -29.0], [145.5, -30.0], [147.5, -32.5], [150.5, -35.0], [151.0, -33.5], [151.3, -34.0], [150.5, -37.0], [148.0, -38.0], [146.0, -39.0], [142.0, -38.5], [140.5, -36.0], [140.0, -38.0], [135.0, -35.0], [130.5, -33.5], [130.0, -32.0], [127.0, -33.5], [125.0, -33.5], [123.0, -34.0], [120.0, -33.7], [116.0, -34.0], [115.0, -33.9], [113.5, -24.0], [114.0, -22.0] ] ]",
+          "value": "AU: [ [ [114.0, -22.0], [116.0, -20.5], [118.0, -20.0], [122.0, -17.5], [125.5, -14.5], [128.0, -13.5], [130.0, -11.5], [132.0, -11.0], [136.5, -12.5], [135.0, -14.0], [137.0, -14.5], [140.0, -16.5], [141.0, -18.0], [141.0, -26.0], [143.0, -29.0], [145.5, -30.0], [147.5, -32.5], [150.5, -35.0], [151.0, -33.5], [151.3, -34.0], [150.5, -37.0], [148.0, -38.0], [146.0, -39.0], [142.0, -38.5], [140.5, -36.0], [140.0, -38.0], [135.0, -35.0], [130.5, -33.5], [130.0, -32.0], [127.0, -33.5], [125.0, -33.5], [123.0, -34.0], [120.0, -33.7], [116.0, -34.0], [115.0, -33.9], [113.5, -24.0], [114.0, -22.0] ] ]",
           "position": 63,
           "description_key": null,
           "description_fallback": null
         },
         {
-          "value": "NZ: [ [ // North Island [173.0, -34.5], [178.5, -37.7], [178.5, -39.5], [175.0, -41.3], [173.0, -41.0], [172.5, -40.0], [173.0, -34.5] ], [ // South Island [172.5, -40.5], [174.5, -41.3], [173.0, -43.5], [171.0, -44.5], [169.5, -46.5], [168.5, -46.0], [167.5, -46.5], [168.0, -46.0], [169.0, -45.0], [170.5, -43.5], [171.5, -42.5], [172.5, -40.5] ] ]",
+          "value": "NZ: [ [ [173.0, -34.5], [178.5, -37.7], [178.5, -39.5], [175.0, -41.3], [173.0, -41.0], [172.5, -40.0], [173.0, -34.5] ], [ [172.5, -40.5], [174.5, -41.3], [173.0, -43.5], [171.0, -44.5], [169.5, -46.5], [168.5, -46.0], [167.5, -46.5], [168.0, -46.0], [169.0, -45.0], [170.5, -43.5], [171.5, -42.5], [172.5, -40.5] ] ]",
           "position": 64,
           "description_key": null,
           "description_fallback": null

@@ -21,7 +21,12 @@ import { getScrollParents } from './scroll.util'
  * Static location strategy.
  */
 export function staticLocationStrategy () {
-    // Intentionally empty: the static strategy applies no positioning.
+    /*********************************************************
+     * Empty on purpose
+     *
+     * @description
+     * The static strategy applies no positioning.
+     ********************************************************/
 }
 
 /**
@@ -45,7 +50,6 @@ export function connectedLocationStrategy (data: ILocationStrategyData, props: I
         const parsedAnchor = parseAnchor(props.location as TAnchor)
         const parsedOrigin = resolveOrigin(props.origin, parsedAnchor)
 
-        // Some combinations of props may produce an invalid origin
         if (parsedAnchor.side === parsedOrigin.side && parsedAnchor.align === flipAlign(parsedOrigin).align) {
             return {
                 preferredAnchor: flipCorner(parsedAnchor),
@@ -154,12 +158,14 @@ export function connectedLocationStrategy (data: ILocationStrategyData, props: I
         const targetBox = getTargetBox(data.target.value)
         const contentBox = getIntrinsicSize(data.contentEl.value)
         const scrollParents = getScrollParents(data.contentEl.value)
-        // Configurable inward-shift guard. Defaults to 12px so the floating
-        // content never sits flush with a viewport edge. Components whose
-        // activator legitimately spans the full viewport (e.g. an
-        // `<origam-select>` filling a row) should pass `viewportMargin: 0`
-        // — otherwise the strategy would shift the dropdown 12px inward,
-        // breaking the visual alignment with the field's left edge.
+        /*********************************************************
+         * viewportMargin
+         *
+         * @description
+         * Keeps the content away from the edges of the viewport. Components
+         * whose activator spans the whole width, such as a select, must pass
+         * 0, otherwise the content shifts out of line with the field.
+         ********************************************************/
         const viewportMargin = (props as { viewportMargin?: number }).viewportMargin ?? 12
 
         if (!scrollParents.length) {
@@ -221,18 +227,15 @@ export function connectedLocationStrategy (data: ILocationStrategyData, props: I
             contentBox.x += _x
             contentBox.y += _y
 
-            // flip
             const flip = flipPlacement(placement, overflows, flipped, checkOverflow)
             placement = flip.placement
             if (flip.reset) continue
 
-            // shift
             x = shiftAxis(x, overflows.x)
             contentBox.x = shiftAxis(contentBox.x, overflows.x)
             y = shiftAxis(y, overflows.y)
             contentBox.y = shiftAxis(contentBox.y, overflows.y)
 
-            // size
             {
                 const overflows = getOverflow(contentBox, viewport)
                 available.x = viewport.width - overflows.x.before - overflows.x.after
@@ -279,8 +282,13 @@ export function connectedLocationStrategy (data: ILocationStrategyData, props: I
         () => updateLocation()
     )
 
-    // A single call is enough, even for overflowing content: a size change that follows the
-    // applied `max-height` is re-measured by the ResizeObserver above (#1409).
+    /*********************************************************
+     * A single call is enough
+     *
+     * @description
+     * Even for overflowing content: a size change that follows `max-height` is
+     * measured again by the ResizeObserver above (#1409).
+     ********************************************************/
     nextTick(() => {
         if (disposed) return
 

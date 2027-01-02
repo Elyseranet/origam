@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "target",
+      "description": "Element or `[x, y]` point the content animates from and back to.",
       "source": "types"
     },
     {
@@ -23,7 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Turns the transition off.",
       "source": "types"
     },
     {
@@ -35,7 +35,7 @@
       "defaultValue": "origam-transition--transform-scale",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "name",
+      "description": "Name of the Vue transition, which prefixes its CSS classes.",
       "source": "types"
     },
     {
@@ -46,7 +46,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "origin",
+      "description": "CSS `transform-origin` applied to the element when it enters.",
       "source": "types"
     }
   ],
@@ -56,7 +56,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Element that is transitioned.",
       "source": "types"
     }
   ],

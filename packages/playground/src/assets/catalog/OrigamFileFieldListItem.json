@@ -65,7 +65,7 @@
       "defaultValue": "M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "downloadIcon",
+      "description": "Icon of the download button.",
       "source": "types"
     },
     {
@@ -76,7 +76,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "downloadable",
+      "description": "Adds a download button to the file.",
       "source": "types"
     },
     {
@@ -120,7 +120,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -164,7 +164,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -175,7 +175,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     },
     {

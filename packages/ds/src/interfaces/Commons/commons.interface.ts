@@ -15,11 +15,6 @@ import { TIconOptions } from '../../types/Icon/icon.type'
 import { TOrigamPluginOptionsImport } from '../../types/Commons/commons.type'
 import { TSSROptions } from '../../types/Commons/display.type'
 
-/**
- * Runtime text-contrast guard config (consumed by the `v-contrast` directive).
- * `enabled` toggles the whole feature; `threshold` is the minimum acceptable
- * WCAG contrast ratio (default 4.5:1 — AA for normal text).
- */
 /*********************************************************
  * IContrastScheduled
  *
@@ -30,20 +25,10 @@ import { TSSROptions } from '../../types/Commons/display.type'
  * the element as `_contrastTimers`.
  ********************************************************/
 export interface IContrastScheduled {
-    /*********************************************************
-     * timeout
-     *
-     * @description
-     * Identifier of the pending timer.
-     ********************************************************/
+    /** Identifier of the pending timer. */
     timeout?: number
 
-    /*********************************************************
-     * cancelled
-     *
-     * @description
-     * Set when the scheduled work must no longer run.
-     ********************************************************/
+    /** Set when the scheduled work must no longer run. */
     cancelled?: boolean
 }
 
@@ -60,36 +45,16 @@ export interface IContrastScheduled {
  * first use.
  ********************************************************/
 export interface IContrastBatch {
-    /*********************************************************
-     * styles
-     *
-     * @description
-     * Computed style of each element already read.
-     ********************************************************/
+    /** Computed style of each element already read. */
     styles: Map<Element, CSSStyleDeclaration>
 
-    /*********************************************************
-     * backgrounds
-     *
-     * @description
-     * Painted background already resolved for each element.
-     ********************************************************/
+    /** Painted background already resolved for each element. */
     backgrounds: Map<Element, { r: number, g: number, b: number, a: number } | null | false>
 
-    /*********************************************************
-     * writes
-     *
-     * @description
-     * DOM writes to apply once every element has been measured.
-     ********************************************************/
+    /** DOM writes to apply once every element has been measured. */
     writes: Array<() => void>
 
-    /*********************************************************
-     * transitions
-     *
-     * @description
-     * Color transitions running on each target.
-     ********************************************************/
+    /** Color transitions running on each target. */
     transitions?: Map<Element, Animation[]>
 }
 
@@ -135,12 +100,7 @@ export interface IOrigamOptions {
      */
     themes?: IOrigamTheme[]
 
-    /*********************************************************
-     * code
-     *
-     * @description
-     * Options of the code components.
-     ********************************************************/
+    /** Options of the code components. */
     code?: ICodeOptions
 }
 
@@ -156,83 +116,43 @@ export interface IBlueprint extends Omit<IOrigamOptions, 'blueprint'> {
 }
 
 export interface ICommonsComponentProps {
-    /*********************************************************
-     * id
-     *
-     * @description
-     * `id` attribute of the component.
-     ********************************************************/
+    /** `id` attribute of the component. */
     id?: string,
-    /*********************************************************
-     * class
-     *
-     * @description
-     * CSS classes added to the root element.
-     ********************************************************/
+    /** CSS classes added to the root element. */
     class?: string | Array<string> | object,
-    /*********************************************************
-     * style
-     *
-     * @description
-     * Inline styles added to the root element.
-     ********************************************************/
+    /** Inline styles added to the root element. */
     style?: string | Array<string> | object | StyleValue
 }
 
 /** Default v-model emit shape shared by every input-style component. */
 export interface ICommonsComponentEmits {
-    /*********************************************************
-     * update:modelValue
-     *
-     * @description
-     * The bound value changed.
-     ********************************************************/
+    /** The bound value changed. */
     (e: 'update:modelValue', value: any): void
 }
 
 /** Generic `click` emit — bubbles the native MouseEvent. */
 export interface IClickEmits {
-    /*********************************************************
-     * click
-     *
-     * @description
-     * The element was clicked.
-     ********************************************************/
+    /** The element was clicked. */
     (e: 'click', domEvent: MouseEvent): void
 }
 
 /** `click:close` emit — surface for dismissable surfaces (Alert, Snackbar, …). */
 export interface IClickCloseEmits {
-    /*********************************************************
-     * click:close
-     *
-     * @description
-     * The close button was clicked.
-     ********************************************************/
+    /** The close button was clicked. */
     (e: 'click:close', domEvent: MouseEvent): void
 }
 
 /** `click:label` emit — fires when the user clicks the associated <label>
  *  rather than the input chrome itself. Used by selection controls. */
 export interface IClickLabelEmits {
-    /*********************************************************
-     * click:label
-     *
-     * @description
-     * The label was clicked.
-     ********************************************************/
+    /** The label was clicked. */
     (e: 'click:label', domEvent: MouseEvent): void
 }
 
 /** `update:indeterminate` emit — companion to `update:modelValue` for
  *  three-state controls (Switch, Checkbox, …). */
 export interface IIndeterminateEmits {
-    /*********************************************************
-     * update:indeterminate
-     *
-     * @description
-     * The indeterminate state changed.
-     ********************************************************/
+    /** The indeterminate state changed. */
     (e: 'update:indeterminate', value: boolean): void
 }
 
@@ -267,12 +187,7 @@ export interface IFilterPropsOptions<PropsOptions extends {
 }, Props = ExtractPropTypes<PropsOptions>> {
     props: PropsOptions
 
-    /*********************************************************
-     * filterProps
-     *
-     * @description
-     * Keeps, from an object of props, those declared in `props`, without the excluded ones.
-     ********************************************************/
+    /** Keeps, from an object of props, those declared in `props`, without the excluded ones. */
     filterProps<
         T extends Partial<Props>,
         U extends Extract<keyof T, string>
@@ -297,12 +212,7 @@ export interface IConfigurableDocument {
  * type-checked — without pulling `@nuxt/schema` into the type graph.
  */
 export interface INuxtAwareApp {
-    /*********************************************************
-     * $nuxt
-     *
-     * @description
-     * Nuxt instance, present when the application runs under Nuxt.
-     ********************************************************/
+    /** Nuxt instance, present when the application runs under Nuxt. */
     $nuxt?: {
         hook: (name: string, callback: () => void) => void
     }

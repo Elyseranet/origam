@@ -12,11 +12,6 @@ import type { ITransitionTranslateScaleProps } from './transition.interface'
  * components), this one is specific to a single component.
  ********************************************************/
 export interface ITranslateScaleProps extends ITransitionTranslateScaleProps {
-    /*********************************************************
-     * target
-     *
-     * @description
-     * Element or `[x, y]` point the content animates from and back to.
-     ********************************************************/
+    /** Element or `[x, y]` point the content animates from and back to. */
     target?: HTMLElement | [x: number, y: number]
 }

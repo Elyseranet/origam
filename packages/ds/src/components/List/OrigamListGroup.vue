@@ -105,11 +105,12 @@
 	} = useStateEffect(props, isHover, undefined, hoverState, undefined)
 	const {filterProps} = useProps<IListGroupProps>(props)
 
-	// Push visual-token props down to every descendant `<origam-list-item>` as
-	// DEFAULTS — items that pass their own props still win.
-	// Forward ONLY what the consumer actually passed — see #263. `color` /
-	// `bgColor` are `TColor`, which includes `false`, so Vue coerces them to a
-	// concrete `false` when unset and `omitUndefined` alone cannot see it.
+	/*********************************************************
+	 * Defaults of the items
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed, as in `OrigamList` (#263).
+	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const slotDefaults = computed(() => ({
 		'origam-list-item': omitUndefined({
@@ -118,7 +119,6 @@
 		})
 	}))
 
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 	/*********************************************************
 	 * Composables
 	 ********************************************************/

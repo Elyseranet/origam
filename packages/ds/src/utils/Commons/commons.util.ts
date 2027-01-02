@@ -74,7 +74,6 @@ export function refElement (obj?: ComponentPublicInstance<any> | HTMLElement): H
         const el = obj.$el as HTMLElement
 
         if (el?.nodeType === Node.TEXT_NODE) {
-            // Multi-root component, use the first element
             return el.nextElementSibling as HTMLElement
         }
 
@@ -309,19 +308,16 @@ export function deepEqual (a: any, b: any): boolean {
         b instanceof Date &&
         a.getTime() !== b.getTime()
     ) {
-        // If the values are Date, compare them as timestamps
         return false
     }
 
     if (a !== Object(a) || b !== Object(b)) {
-        // If the values aren't objects, they were already checked for equality
         return false
     }
 
     const props = Object.keys(a)
 
     if (props.length !== Object.keys(b).length) {
-        // Different number of props, don't bother to check
         return false
     }
 
@@ -372,8 +368,8 @@ export function getObjectValueByPath (obj: any, path?: string | null, fallback?:
     if (obj == null || !path || typeof path !== 'string') return fallback
     if (obj[path] !== undefined) return obj[path]
 
-    path = path.replace(/\[(\w+)\]/g, '.$1') // convert indexes to properties
-    path = path.replace(/^\./, '') // strip a leading dot
+    path = path.replace(/\[(\w+)\]/g, '.$1')
+    path = path.replace(/^\./, '')
 
     return getNestedValue(obj, path.split('.'), fallback)
 }
@@ -791,8 +787,6 @@ export function mergeDeep (
         const sourceProperty = source[key]
         const targetProperty = target[key]
 
-        // Only continue deep merging if
-        // both properties are objects
         if (
             isObject(sourceProperty) &&
             isObject(targetProperty)
@@ -1028,9 +1022,7 @@ export function normalize (
     newScaleMin = 0,
     newScaleMax = 1
 ) {
-    // FIrst, normalize the value between 0 and 1.
     const standardNormalization = (number - currentScaleMin) / (currentScaleMax - currentScaleMin);
 
-    // Next, transpose that value to our desired scale.
     return ((newScaleMax - newScaleMin) * standardNormalization + newScaleMin)
 }

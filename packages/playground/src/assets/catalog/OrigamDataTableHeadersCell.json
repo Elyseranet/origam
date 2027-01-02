@@ -12,7 +12,7 @@
       "required": true,
       "hasFactoryDefault": false,
       "control": "json",
-      "description": "headers",
+      "description": "Header rows to render, each one a list of column definitions.",
       "source": "types"
     },
     {
@@ -23,7 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -67,7 +67,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -78,7 +78,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disableSort",
+      "description": "Disables sorting from the column headers.",
       "source": "types"
     },
     {
@@ -89,7 +89,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "headerProps",
+      "description": "Extra attributes bound on the header cells.",
       "source": "types"
     },
     {
@@ -100,7 +100,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "sticky",
+      "description": "Keeps the header cells visible while the table scrolls vertically.",
       "source": "types"
     },
     {
@@ -111,7 +111,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "multiSort",
+      "description": "Allows sorting by several columns at once and shows their sort order.",
       "source": "types"
     },
     {
@@ -127,7 +127,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "sortAscIcon",
+      "description": "Sort icon for an ascending column, also shown on unsorted sortable\ncolumns.",
       "source": "types"
     },
     {
@@ -143,7 +143,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "sortDescIcon",
+      "description": "Sort icon for a descending column.",
       "source": "types"
     }
   ],

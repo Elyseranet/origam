@@ -1,0 +1,235 @@
+{
+    "todo": {},
+    "kept": {
+        "breadcrumb-divider": [
+            "default"
+        ],
+        "breadcrumb-item": [
+            "default"
+        ],
+        "btn-group": [
+            "default",
+            "item"
+        ],
+        "btn-toggle": [
+            "default",
+            "item"
+        ],
+        "card-text": [
+            "default"
+        ],
+        "chart-box-plot": [
+            "legend-item",
+            "tooltip"
+        ],
+        "chart-bullet": [
+            "legend-item",
+            "tooltip"
+        ],
+        "chart-candlestick": [
+            "legend-item"
+        ],
+        "chart-cartesian": [
+            "legend-item"
+        ],
+        "chart-heatmap": [
+            "tooltip"
+        ],
+        "chart-honeycomb": [
+            "legend-item",
+            "tooltip"
+        ],
+        "chart-map": [
+            "tooltip"
+        ],
+        "chart-pareto": [
+            "tooltip"
+        ],
+        "chart-pictorial": [
+            "tooltip"
+        ],
+        "chart-polar": [
+            "legend-item",
+            "tooltip"
+        ],
+        "chart-polar-bar": [
+            "tooltip"
+        ],
+        "client-only": [
+            "default",
+            "fallback"
+        ],
+        "clipboard": [
+            "default",
+            "feedback"
+        ],
+        "code": [
+            "default"
+        ],
+        "col": [
+            "default"
+        ],
+        "container": [
+            "default"
+        ],
+        "counter": [
+            "default"
+        ],
+        "data-table": [
+            "append",
+            "body",
+            "bottom",
+            "colgroup",
+            "default",
+            "prepend",
+            "thead",
+            "top"
+        ],
+        "data-table-footer": [
+            "append",
+            "prepend"
+        ],
+        "data-table-headers": [
+            "default",
+            "mobile"
+        ],
+        "data-table-row": [
+            "item.data-table-expand",
+            "item.data-table-select"
+        ],
+        "data-table-rows": [
+            "expanded-row"
+        ],
+        "dialog": [
+            "activator"
+        ],
+        "empty-state": [
+            "default"
+        ],
+        "expansion-panels": [
+            "default",
+            "item"
+        ],
+        "grid": [
+            "default"
+        ],
+        "grid-item": [
+            "default"
+        ],
+        "img": [
+            "default"
+        ],
+        "item-group": [
+            "default"
+        ],
+        "kbd": [
+            "default"
+        ],
+        "list": [
+            "default",
+            "show-all"
+        ],
+        "masonry": [
+            "default"
+        ],
+        "media-controller": [
+            "configExtra",
+            "footer",
+            "header"
+        ],
+        "parallax-element": [
+            "default"
+        ],
+        "picker-title": [
+            "default"
+        ],
+        "responsive": [
+            "additional"
+        ],
+        "selection-control": [
+            "default",
+            "input"
+        ],
+        "selection-control-group": [
+            "default",
+            "item"
+        ],
+        "sheet": [
+            "default"
+        ],
+        "skeleton": [
+            "default"
+        ],
+        "spacer": [
+            "default"
+        ],
+        "stepper-item": [
+            "append",
+            "prepend"
+        ],
+        "switch-track": [
+            "overlay"
+        ],
+        "tab-panel": [
+            "default"
+        ],
+        "tab-panels": [
+            "default"
+        ],
+        "text-mask": [
+            "default"
+        ],
+        "theme-provider": [
+            "default"
+        ],
+        "title": [
+            "default"
+        ],
+        "tooltip": [
+            "activator"
+        ],
+        "transition": [
+            "default"
+        ],
+        "treeview": [
+            "node"
+        ],
+        "treeview-node": [
+            "node"
+        ],
+        "watermark": [
+            "default"
+        ],
+        "window": [
+            "additional"
+        ],
+        "window-item": [
+            "default"
+        ],
+        "card": [
+            "wrapper"
+        ],
+        "card-header": [
+            "wrapper"
+        ],
+        "carousel": [
+            "additional"
+        ],
+        "expansion-panel": [
+            "wrapper"
+        ],
+        "data-list": [
+            "default"
+        ],
+        "alert": [
+            "wrapper"
+        ],
+        "list-group": [
+            "default"
+        ],
+        "list-item": [
+            "wrapper"
+        ]
+    },
+    "multi": {}
+}

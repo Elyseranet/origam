@@ -360,8 +360,6 @@
 	 ********************************************************/
 	const formattedValue = computed(() => {
 		const n = geometry.value.clampedValue
-		// Round to integer when within tolerance, otherwise keep
-		// one decimal so 50.0 still reads "50".
 		const rounded = Math.round(n * 10) / 10
 		return Number.isInteger(rounded) ? String(Math.round(rounded)) : String(rounded)
 	})
@@ -388,9 +386,6 @@
 			out.aspectRatio = props.aspectRatio
 		}
 		Object.assign(out, chartAnimationStyle.value)
-		// Expose the arc fraction as a CSS variable so the entrance
-		// animation can transition `stroke-dashoffset` from full to
-		// the value-arc length on first paint.
 		out['--origam-chart-gauge---ratio'] = String(geometry.value.ratio)
 return [ out, props.style as StyleValue ]
 	})

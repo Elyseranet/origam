@@ -20,7 +20,14 @@ export type TOrigamSheet = InstanceType<typeof OrigamSheet>
  * `half`, `full` or your own.
  ********************************************************/
 
-export type TSheetSnapId = `${SHEET_SNAP_ID}` | TAnyString
+export type TSheetSnapId = `${SHEET_SNAP_ID}` |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Id of a custom snap point.
+     ********************************************************/
+    TAnyString
 
 /*********************************************************
  * TSheetSnapPoint

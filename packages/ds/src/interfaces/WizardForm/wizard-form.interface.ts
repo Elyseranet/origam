@@ -24,19 +24,9 @@ export interface IWizardFormProps extends
     Pick<ILoaderProps, 'loading'>,
     Pick<IStepperProps, 'items' | 'clickable' | 'orientation' | 'showConnectors' | 'color' | 'size' | 'density'>,
     Pick<IFormProps, 'disabled' | 'readonly' | 'validateOn' | 'fastFail'> {
-    /*********************************************************
-     * modelValue
-     *
-     * @description
-     * Values of all steps, merged into one object (`v-model`).
-     ********************************************************/
+    /** Values of all steps, merged into one object (`v-model`). */
     modelValue?: TWizardFormValues
-    /*********************************************************
-     * step
-     *
-     * @description
-     * Index of the active step, starting at 0.
-     ********************************************************/
+    /** Index of the active step, starting at 0. */
     step?: number
 }
 
@@ -47,26 +37,11 @@ export interface IWizardFormProps extends
  * `submit` fires once every step is valid.
  ********************************************************/
 export interface IWizardFormEmits {
-    /*********************************************************
-     * update:modelValue
-     *
-     * @description
-     * The bound value changed.
-     ********************************************************/
+    /** The bound value changed. */
     (e: 'update:modelValue', value: TWizardFormValues): void
-    /*********************************************************
-     * update:step
-     *
-     * @description
-     * The current step changed.
-     ********************************************************/
+    /** The current step changed. */
     (e: 'update:step', value: number): void
-    /*********************************************************
-     * submit
-     *
-     * @description
-     * The wizard was submitted; carries its values.
-     ********************************************************/
+    /** The wizard was submitted; carries its values. */
     (e: 'submit', value: TWizardFormValues): void
 }
 
@@ -77,26 +52,11 @@ export interface IWizardFormEmits {
  * Scope of a `step-{index}` slot.
  ********************************************************/
 export interface IWizardFormStepSlotProps {
-    /*********************************************************
-     * index
-     *
-     * @description
-     * Index of the step.
-     ********************************************************/
+    /** Index of the step. */
     index: number
-    /*********************************************************
-     * values
-     *
-     * @description
-     * Current values of all steps.
-     ********************************************************/
+    /** Current values of all steps. */
     values: TWizardFormValues
-    /*********************************************************
-     * update
-     *
-     * @description
-     * Merges a patch into the values.
-     ********************************************************/
+    /** Merges a patch into the values. */
     update: (patch: TWizardFormValues) => void
 }
 

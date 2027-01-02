@@ -21,56 +21,27 @@ import { deepEqual } from '../../utils/Commons/commons.util'
  * beyond the coincidental "Item" in both names.
  ********************************************************/
 export interface IItemProps {
-    /*********************************************************
-     * items
-     *
-     * @description
-     * Entries to render, as strings or objects.
-     ********************************************************/
+    /** Entries to render, as strings or objects. */
     items?: Array<any>
-    /*********************************************************
-     * itemTitle
-     *
-     * @description
+    /**
      * Property of an item used as its title: a key (dot notation allowed), a key path
      * or a function.
-     ********************************************************/
+     */
     itemTitle?: TSelectItemKey
-    /*********************************************************
-     * itemValue
-     *
-     * @description
-     * Property of an item used as its value. Falls back to the title.
-     ********************************************************/
+    /** Property of an item used as its value. Falls back to the title. */
     itemValue?: TSelectItemKey
-    /*********************************************************
-     * itemChildren
-     *
-     * @description
-     * Property of an item that holds its child items.
-     ********************************************************/
+    /** Property of an item that holds its child items. */
     itemChildren?: TSelectItemKey
-    /*********************************************************
-     * itemProps
-     *
-     * @description
+    /**
      * Property of an item holding extra props for its row, or `true` to pass the whole
      * item as props.
-     ********************************************************/
+     */
     itemProps?: TSelectItemKey
-    /*********************************************************
-     * returnObject
-     *
-     * @description
-     * Puts the whole item in the model instead of its value.
-     ********************************************************/
+    /** Puts the whole item in the model instead of its value. */
     returnObject?: boolean
-    /*********************************************************
-     * valueComparator
-     *
-     * @description
+    /**
      * Function that tells whether two values are the same. Defaults to a deep
      * comparison.
-     ********************************************************/
+     */
     valueComparator?: typeof deepEqual
 }

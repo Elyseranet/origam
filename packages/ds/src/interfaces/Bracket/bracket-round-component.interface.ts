@@ -40,44 +40,19 @@ export interface IBracketRoundProps extends ICommonsComponentProps, ITagProps, I
  *  `<OrigamBracketMatch>` renders (or from a custom `match` / `competitor`
  *  slot render that wires the same handlers back up). */
 export interface IBracketRoundEmits {
-    /*********************************************************
-     * match-click
-     *
-     * @description
-     * A match was clicked.
-     ********************************************************/
+    /** A match was clicked. */
     (e: 'match-click', match: IBracketMatch, domEvent: MouseEvent): void
-    /*********************************************************
-     * competitor-click
-     *
-     * @description
-     * A competitor was clicked.
-     ********************************************************/
+    /** A competitor was clicked. */
     (e: 'competitor-click', competitor: IBracketCompetitor, match: IBracketMatch, side: 'A' | 'B', domEvent: MouseEvent | KeyboardEvent): void
-    /*********************************************************
-     * winner-click
-     *
-     * @description
-     * The winner of a match was clicked.
-     ********************************************************/
+    /** The winner of a match was clicked. */
     (e: 'winner-click', competitor: IBracketCompetitor, match: IBracketMatch, domEvent: MouseEvent | KeyboardEvent): void
 }
 
 /** Scope for the `round-title` slot. */
 export interface IBracketRoundTitleSlot {
-    /*********************************************************
-     * round
-     *
-     * @description
-     * Round being titled.
-     ********************************************************/
+    /** Round being titled. */
     round: IBracketRound
-    /*********************************************************
-     * index
-     *
-     * @description
-     * Index of the round.
-     ********************************************************/
+    /** Index of the round. */
     index: number
 }
 
@@ -85,26 +60,11 @@ export interface IBracketRoundTitleSlot {
  *  `isFinal` is `true` only for the round's single match when it's also
  *  the bracket's last round (the championship match). */
 export interface IBracketRoundMatchSlot {
-    /*********************************************************
-     * match
-     *
-     * @description
-     * Match to render.
-     ********************************************************/
+    /** Match to render. */
     match: IBracketMatch
-    /*********************************************************
-     * round
-     *
-     * @description
-     * Round the match belongs to.
-     ********************************************************/
+    /** Round the match belongs to. */
     round: IBracketRound
-    /*********************************************************
-     * isFinal
-     *
-     * @description
-     * Whether this is the final round.
-     ********************************************************/
+    /** Whether this is the final round. */
     isFinal: boolean
 }
 
@@ -119,25 +79,10 @@ export interface IBracketRoundMatchSlot {
  * the default `OrigamBracketCompetitor` row render anyway.
  ********************************************************/
 export interface IBracketRoundSlots {
-    /*********************************************************
-     * round-title
-     *
-     * @description
-     * Replaces the title of the round.
-     ********************************************************/
+    /** Replaces the title of the round. */
     'round-title'?: (props: IBracketRoundTitleSlot) => any
-    /*********************************************************
-     * match
-     *
-     * @description
-     * Replaces one match of the round.
-     ********************************************************/
+    /** Replaces one match of the round. */
     match?: (props: IBracketRoundMatchSlot) => any
-    /*********************************************************
-     * competitor
-     *
-     * @description
-     * Replaces one competitor row, in the default match content.
-     ********************************************************/
+    /** Replaces one competitor row, in the default match content. */
     competitor?: (props: IBracketMatchCompetitorSlot) => any
 }

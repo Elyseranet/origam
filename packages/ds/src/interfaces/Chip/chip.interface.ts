@@ -48,13 +48,10 @@ export interface IChipProps extends ICommonsComponentProps, IAdjacentProps, ITag
     pill?: boolean
     text?: string
     modelValue?: boolean
-    /*********************************************************
-     * variant
-     *
-     * @description
+    /**
      * A props preset (`CHIP_VARIANT_PRESETS`): explicit props and theme
      * defaults win over it. Unset, the chip renders as without the prop.
-     ********************************************************/
+     */
     variant?: TChipVariant
 }
 
@@ -76,11 +73,6 @@ export interface IChipSlots extends IAdjacentSlots {
         value: unknown
         disabled: boolean | undefined
     }) => any
-    /*********************************************************
-     * close
-     *
-     * @description
-     * Replaces the close button. Receives `closeIcon`.
-     ********************************************************/
+    /** Replaces the close button. Receives `closeIcon`. */
     close?: (data: { closeIcon: TIcon | undefined }) => any
 }

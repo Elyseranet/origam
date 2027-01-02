@@ -1,4 +1,6 @@
 import OrigamDataTableRows from '../../components/DataTable/OrigamDataTableRows.vue'
+import { DATA_TABLE_ROWS_SLOT_NAMES } from '../../consts/DataTable/data-table-rows.const'
+import type { TDataTableRowSlotName } from './data-table-row.type'
 
 /*********************************************************
  * TOrigamDataTableRows
@@ -9,31 +11,19 @@ import OrigamDataTableRows from '../../components/DataTable/OrigamDataTableRows.
 export type TOrigamDataTableRows = InstanceType<typeof OrigamDataTableRows>
 
 /*********************************************************
- * TDataTableHeaderColumnSlotName
+ * TDataTableRowsSlotName
  *
  * @description
- * Name of the header slot of a column: `header.{key}`.
- *
- * @remarks
- * A dynamic slot name must stay a template literal type, never `string`, so
- * TypeScript can index the target slots interface (otherwise TS7053 on each
- * relay). These types are the output of `utils/DataTable/slot-name.util.ts`.
+ * Every slot name `<OrigamDataTable>` forwards to its rows: the fixed names
+ * plus the `header.{key}` and `item.{key}` slots of the columns.
+ * @value loading :: Slot shown while rows are loading.
+ * @value `header.${string}` :: Slot of one column header, named by its key.
+ * @value `item.${string}` :: Slot of one column cell, named by its key.
+ * @value item :: Slot that renders a whole row.
+ * @value no-data :: Slot shown when there is no row.
+ * @value group-header :: Slot of a group header row.
+ * @value expanded-row :: Slot of the content of an expanded row.
+ * @value data-table-group :: Slot of the group cell.
+ * @value data-table-select :: Slot of the selection cell.
  ********************************************************/
-export type TDataTableHeaderColumnSlotName = `header.${string}`
-
-/*********************************************************
- * TDataTableItemColumnSlotName
- *
- * @description
- * Name of the cell slot of a column: `item.{key}`.
- ********************************************************/
-export type TDataTableItemColumnSlotName = `item.${string}`
-
-/*********************************************************
- * TDataTableRowSlotName
- *
- * @description
- * Name of a column slot of the data table rows: `item.{key}` or
- * `header.{key}`.
- ********************************************************/
-export type TDataTableRowSlotName = TDataTableItemColumnSlotName | TDataTableHeaderColumnSlotName
+export type TDataTableRowsSlotName = typeof DATA_TABLE_ROWS_SLOT_NAMES[number] | TDataTableRowSlotName

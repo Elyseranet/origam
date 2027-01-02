@@ -3,7 +3,14 @@ import { FILE_FIELD_DISPLAY } from '../../enums/FileField/file-field.enum'
 
 export type TFileSize = boolean | 1000 | 1024
 
-export type TFile = Array<File> | File | null
+export type TFile =
+    /*********************************************************
+     * Array<File>
+     *
+     * @description
+     * Several selected files.
+     ********************************************************/
+    Array<File> | File | null
 
 /**
  * How a multi-file selection is rendered.

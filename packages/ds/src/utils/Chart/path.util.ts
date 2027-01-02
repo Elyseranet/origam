@@ -1,15 +1,10 @@
-/**
- * Pure SVG path-string helpers consumed by `useChart`. Each function
- * is intentionally **stateless** — given the same coordinates it
- * always returns the same string. Keeping them out of the composable
- * is what makes the chart render-safe on the server (no DOM
- * measurement, no `getBBox()`, no `window.*`).
+/*********************************************************
+ * SVG path helpers
  *
- * The helpers are intentionally low-level: they expect already-scaled
- * pixel coordinates and don't know about data ranges, padding, or
- * categorical axes — `useChart` handles the scale and feeds the
- * scaled points in.
- */
+ * @description
+ * Pure functions on coordinates already scaled by `useChart`. ⛔ No DOM
+ * measurement, so that charts render on the server.
+ ********************************************************/
 
 import type { TPathPoint } from '../../types/Chart/chart.type'
 
@@ -53,7 +48,6 @@ export const smoothPath = (points: Array<TPathPoint>): string => {
         const p2 = points[i + 1]
         const p3 = points[i + 2] ?? p2
 
-        // Catmull-Rom -> Bezier tangents (tension = 0.5)
         const cp1x = p1[0] + (p2[0] - p0[0]) / 6
         const cp1y = p1[1] + (p2[1] - p0[1]) / 6
         const cp2x = p2[0] - (p3[0] - p1[0]) / 6
@@ -83,30 +77,32 @@ export const monotonePath = (points: Array<TPathPoint>): string => {
     const dy: Array<number> = []
     const m: Array<number> = []
 
-    // Slopes between consecutive points.
     for (let i = 0; i < n - 1; i++) {
         dx.push(points[i + 1][0] - points[i][0])
         dy.push(points[i + 1][1] - points[i][1])
         m.push(dx[i] === 0 ? 0 : dy[i] / dx[i])
     }
 
-    // Tangents at interior points use Fritsch-Carlson averaging.
+    /*********************************************************
+     * Tangents
+     *
+     * @description
+     * Fritsch-Carlson averaging. A sign change or a zero slope gives a zero
+     * tangent, which keeps the curve monotone.
+     ********************************************************/
     const t: Array<number> = new Array(n)
     t[0] = m[0]
     t[n - 1] = m[n - 2]
     for (let i = 1; i < n - 1; i++) {
         if (m[i - 1] * m[i] <= 0) {
-            // Sign change or zero slope -> tangent is 0 (preserve monotonicity).
             t[i] = 0
         } else {
-            // Weighted harmonic mean keeps the tangent monotone.
             const w1 = 2 * dx[i] + dx[i - 1]
             const w2 = dx[i] + 2 * dx[i - 1]
             t[i] = (w1 + w2) / (w1 / m[i - 1] + w2 / m[i])
         }
     }
 
-    // Emit cubic Bezier segments using the tangents.
     let d = `M${formatNum(points[0][0])},${formatNum(points[0][1])}`
     for (let i = 0; i < n - 1; i++) {
         const cp1x = points[i][0] + dx[i] / 3
@@ -132,7 +128,6 @@ export const steppedPath = (points: Array<TPathPoint>): string => {
     let d = `M${formatNum(first[0])},${formatNum(first[1])}`
     let prevY = first[1]
     for (const [x, y] of rest) {
-        // Horizontal segment first (hold previous Y), then vertical to new Y.
         d += ` L${formatNum(x)},${formatNum(prevY)} L${formatNum(x)},${formatNum(y)}`
         prevY = y
     }
@@ -191,7 +186,13 @@ export const arcPath = (
     const sweep = endAngle - startAngle
     if (Math.abs(sweep) < 1e-6) return ''
 
-    // Math angle (0 at 3 o'clock, CCW) -> SVG angle (0 at noon, CW)
+    /*********************************************************
+     * Angles
+     *
+     * @description
+     * Charts put 0 at noon and turn clockwise, while the trigonometry starts
+     * at 3 o'clock.
+     ********************************************************/
     const toSvg = (a: number) => a - Math.PI / 2
 
     const sa = toSvg(startAngle)
@@ -205,11 +206,9 @@ export const arcPath = (
     const y2 = cy + outerR * Math.sin(ea)
 
     if (innerR <= 0) {
-        // Pie slice — closed wedge through the center.
         return `M${formatNum(cx)},${formatNum(cy)} L${formatNum(x1)},${formatNum(y1)} A${formatNum(outerR)},${formatNum(outerR)} 0 ${largeArc},${sweepFlag} ${formatNum(x2)},${formatNum(y2)} Z`
     }
 
-    // Donut slice — outer arc, inner arc reverse-swept.
     const ix1 = cx + innerR * Math.cos(sa)
     const iy1 = cy + innerR * Math.sin(sa)
     const ix2 = cx + innerR * Math.cos(ea)
@@ -292,17 +291,17 @@ export const polarToCartesian = (
     radius: number,
     angle: number
 ): TPathPoint => {
-    // Match `arcPath` — visually we want zero at noon, clockwise.
     const a = angle - Math.PI / 2
     return [cx + radius * Math.cos(a), cy + radius * Math.sin(a)]
 }
 
-/**
- * Trim a floating-point coordinate to 3 decimals — visually
- * indistinguishable from full precision but cuts the resulting
- * `d` attribute by ~40 % on dense charts (every char counts in
- * the SVG payload over the wire).
- */
+/*********************************************************
+ * formatNum
+ *
+ * @description
+ * Three decimals look the same as full precision and make the markup of a
+ * dense chart much lighter.
+ ********************************************************/
 const formatNum = (n: number): string => {
     if (!Number.isFinite(n)) return '0'
     const rounded = Math.round(n * 1000) / 1000

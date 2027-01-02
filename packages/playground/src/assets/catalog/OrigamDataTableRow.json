@@ -35,7 +35,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -75,7 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "mobileBreakpoint",
+      "description": "Width below which the component uses its mobile layout: a number of pixels or a\nbreakpoint name. Defaults to the application setting.",
       "source": "types"
     }
   ],
@@ -98,14 +98,14 @@
       "name": "item.data-table-select",
       "label": "item.data-table-select",
       "slotPropsType": "IDataTableItemKey<any>",
-      "description": "item.data-table-select",
+      "description": "Replaces the selection cell of the row.",
       "source": "types"
     },
     {
       "name": "item.data-table-expand",
       "label": "item.data-table-expand",
       "slotPropsType": "IDataTableItemKey<any>",
-      "description": "item.data-table-expand",
+      "description": "Replaces the expand cell of the row.",
       "source": "types"
     }
   ],

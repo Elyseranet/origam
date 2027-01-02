@@ -33,43 +33,22 @@ export interface ILocaleOptions {
  * shapes structurally.
  ********************************************************/
 export interface IVueI18nGlobalLike {
-    /*********************************************************
-     * locale
-     *
-     * @description
-     * Current locale.
-     ********************************************************/
+    /** Current locale. */
     locale: Ref<string>
-    // `fallbackLocale` et `messages` sont des unions larges cote vue-i18n
-    // (FallbackLocale, LocaleMessages<…>). On les prend en `unknown` : le DS
-    // les re-type par assertion au point d'usage, comme il le faisait deja.
     /*********************************************************
-     * fallbackLocale
+     * unknown
      *
      * @description
-     * Locale used when a key is missing.
+     * The vue-i18n types are wide unions: the DS narrows them where it reads
+     * them.
      ********************************************************/
+    /** Locale used when a key is missing. */
     fallbackLocale: unknown
-    /*********************************************************
-     * messages
-     *
-     * @description
-     * Translation messages by locale.
-     ********************************************************/
+    /** Translation messages by locale. */
     messages: unknown
-    /*********************************************************
-     * t
-     *
-     * @description
-     * Translates a key.
-     ********************************************************/
+    /** Translates a key. */
     t: (key: string, ...args: unknown[]) => string
-    /*********************************************************
-     * n
-     *
-     * @description
-     * Formats a number.
-     ********************************************************/
+    /** Formats a number. */
     n: (value: number, ...args: unknown[]) => string
 }
 
@@ -80,12 +59,7 @@ export interface IVueI18nGlobalLike {
  * A `vue-i18n` instance, as far as the DS is concerned.
  ********************************************************/
 export interface IVueI18nLike {
-    /*********************************************************
-     * global
-     *
-     * @description
-     * Global composer of the instance.
-     ********************************************************/
+    /** Global composer of the instance. */
     global: IVueI18nGlobalLike
 }
 

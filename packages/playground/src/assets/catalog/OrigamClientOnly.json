@@ -33,7 +33,7 @@
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Content rendered only in the browser, once mounted.",
       "source": "types"
     },
     {

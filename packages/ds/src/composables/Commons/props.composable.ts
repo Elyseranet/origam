@@ -69,10 +69,13 @@ const defaultExcludes = ['class', 'style', 'id']
 function pickDeclared (properties: object, declared: string[], excludes: string[]) {
     const propKeys = declared.filter(key => !excludes.includes(key)) as never[]
     const picked = pick(properties, propKeys) as Record<string, unknown>
-    // Strip `undefined` values — when this output feeds a `v-bind`,
-    // Vue 3's Boolean prop coercion turns `undefined` into `false`,
-    // silently overriding the child component's `withDefaults`. By
-    // dropping undefined keys we let the child's defaults stand.
+    /*********************************************************
+     * Undefined keys are dropped
+     *
+     * @description
+     * ⛔ In a `v-bind`, Vue coerces an `undefined` Boolean prop to `false`,
+     * which would silently override the `withDefaults` of the child.
+     ********************************************************/
     for (const key of Object.keys(picked)) {
         if (picked[key] === undefined) delete picked[key]
     }
