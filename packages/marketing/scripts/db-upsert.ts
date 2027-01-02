@@ -121,15 +121,18 @@ async function upsertEntry (manager, entry, mask, srcCols = ENTRY_SRC, borrowed?
 
 /**
  * Reconcile one child collection for an entry.
- * `relTypeScope` (relations only) restricts existing rows to one rel_type so a
- * re-sync that owns only `extends` edges never orphans curated used_by/related.
+ * `scope` (relations only) restricts the existing rows, so a re-sync that owns only
+ * `extends` edges never orphans curated used_by/related.
  */
-async function reconcile (manager, specName, entryId, rows, mask, relTypeScope, borrowed?: Set<string>) {
+async function reconcile (manager, specName, entryId, rows, mask, scope?: { rel_type: string, computed?: boolean }, borrowed?: Set<string>) {
     const spec = CHILD_SPECS[specName]
     const counts = blankCounts()
     const cols = [...spec.key, ...spec.src, ...spec.edit]
 
-    const where = relTypeScope ? { entry_id: entryId, rel_type: relTypeScope } : { entry_id: entryId }
+    // `computed` is NOT NULL and absent from most records.
+    if (specName === 'relations') rows = rows.map(r => ({ ...r, computed: r.computed === true }))
+
+    const where = { entry_id: entryId, ...scope }
     const existingRows = await manager.find(spec.entity, { where })
     const existingByKey = new Map(existingRows.map(r => [keyOf(r, spec.key), r]))
     const seen = new Set()
@@ -161,6 +164,8 @@ async function reconcile (manager, specName, entryId, rows, mask, relTypeScope, 
         const writable = (mask === 'src' || locked) ? spec.src : [...spec.src, ...spec.edit]
         const patch = diffPatch(row, ex, writable)
         Object.assign(patch, borrowDescription(ex, row.jsdoc, borrowed))
+        // A hand-written relation never becomes a computed one.
+        if (ex.computed === false) delete patch.computed
         if (spec.orphan && ex.orphaned_at !== null) patch.orphaned_at = null
         if (Object.keys(patch).length) {
             await manager.update(spec.entity, { id: ex.id }, patch)
@@ -247,6 +252,23 @@ export async function ingestFull (manager: EntityManager, record) {
 }
 
 /**
+ * #2125 — the computed `used_by` edges of a type or an enum. A hand-written edge for the same component and prop wins
+ * (its computed twin is orphaned), and a component the catalogue does not list gets no edge.
+ */
+async function syncPropConsumers (manager: EntityManager, entryId: string, relations) {
+    const manual = await manager.find(DocRelation, { where: { entry_id: entryId, rel_type: 'used_by', computed: false } })
+    const components = await manager.find(DocEntry, { where: { kind: 'component' } })
+    const catalogued = new Set(components.filter(c => c.orphaned_at === null).map(c => c.slug))
+    const edge = (r) => `${r.to_slug}#${r.prop_name}`
+    const written = new Set(manual.map(edge))
+    const first = Math.max(-1, ...manual.map(r => r.position)) + 1
+    const rows = relations
+        .filter(r => r.rel_type === 'used_by' && catalogued.has(r.to_slug) && !written.has(edge(r)))
+        .map((r, i) => ({ ...r, computed: true, position: first + i }))
+    return reconcile(manager, 'relations', entryId, rows, 'src', { rel_type: 'used_by', computed: true })
+}
+
+/**
  * Ingest structural facts only (re-sync): entry [SRC] + the [SRC] collections,
  * plus `extends` relation edges. Editorial collections are left untouched.
  *
@@ -268,6 +290,8 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
     examples?: boolean
     consumers?: boolean
     symbols?: boolean
+    /** `used_by` edges computed from the component props (#2125), reconciled apart from the hand-written ones. */
+    usedByProps?: boolean
     /** Fingerprints of the texts borrowed from the JSDoc; without it, no description is filled (#1687). */
     borrowed?: Set<string>
 } = {}) {
@@ -280,14 +304,15 @@ export async function ingestSrc (manager: EntityManager, record, opts: {
     }
     if (opts.relations ?? true) {
         const extendsRels = (record.relations ?? []).filter(r => r.rel_type === 'extends')
-        bump(total, await reconcile(manager, 'relations', id, extendsRels, 'src', 'extends'))
+        bump(total, await reconcile(manager, 'relations', id, extendsRels, 'src', { rel_type: 'extends' }))
     }
     if (opts.symbols) bump(total, await syncSymbols(manager, id, record.entry.kind_extra?.symbols))
     if (opts.consumers) {
         // Computed `used_by` edges (#602): scoped to that rel_type, so the curated `related` edges are never orphaned.
         const usedBy = (record.relations ?? []).filter(r => r.rel_type === 'used_by')
-        bump(total, await reconcile(manager, 'relations', id, usedBy, 'src', 'used_by'))
+        bump(total, await reconcile(manager, 'relations', id, usedBy, 'src', { rel_type: 'used_by' }))
     }
+    if (opts.usedByProps) bump(total, await syncPropConsumers(manager, id, record.relations ?? []))
     return total
 }
 

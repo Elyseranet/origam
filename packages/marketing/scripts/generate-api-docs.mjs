@@ -60,8 +60,9 @@ import path from 'node:path'
 import {
     listSourceFiles, extractFile, createProgram, repoRoot, toSlug,
 } from './extract.mjs'
-import { extractComponents, getRealComponents } from './extract-vue.mjs'
+import { buildDeclarationIndex, extractComponents, getRealComponents } from './extract-vue.mjs'
 import { computeComposableConsumers } from './composable-consumers.mjs'
+import { computePropTypeConsumers } from './type-consumers.mjs'
 import { DOMAINS, TS_DOMAINS } from '../src/consts/doc-extract.const.ts'
 import { mergers } from './merge.mjs'
 import { serialize } from './serialize.mjs'
@@ -182,6 +183,7 @@ function extractDomain (domainKey, program, checker) {
 async function runResync (manager) {
     const total = blank()
     const { program, checker } = createProgram()
+    let propConsumers
     const domains = domainArg ? [domainArg] : Object.keys(DOMAINS)
 
     for (const domainKey of domains) {
@@ -226,6 +228,7 @@ async function runResync (manager) {
                 components: getRealComponents().map(cmp => ({ file: cmp.file, slug: cmp.kebabName, name: `Origam${cmp.pascalName}` })),
             })
             : null
+        if (policy.usedByProps) propConsumers ??= computePropTypeConsumers(extractComponents(program, checker), buildDeclarationIndex(program))
 
         const c = blank()
         for (const src of symbols) {
@@ -253,6 +256,7 @@ async function runResync (manager) {
                     symbols: src.symbols?.map(x => ({ ...x, usedBy: consumersBySlug.get(`${fileSlug}#${x.name}`) ?? [] })),
                 }
             }
+            if (policy.usedByProps) doc = { ...doc, usedBy: propConsumers.get(src.name) ?? [] }
             const record = mapDoc(kind, doc)
             const r = await ingestSrc(manager, record, { ...opts, borrowed })
             add(c, r); add(total, r)

@@ -37,7 +37,7 @@ export const CHILD_SPECS = {
     examples: { entity: DocExample, key: ['position'], src: [], edit: ['title_key', 'title_fallback', 'code', 'lang'], orphan: true, keepEdited: true },
     directiveArgs: { entity: DocDirectiveArg, key: ['name'], src: ['type', 'required', 'position'], edit: ['description_key', 'description_fallback'], orphan: true },
     directiveModifiers: { entity: DocDirectiveModifier, key: ['name'], src: ['type', 'required', 'position'], edit: ['description_key', 'description_fallback'], orphan: true },
-    relations: { entity: DocRelation, key: ['rel_type', 'to_kind', 'to_slug', 'to_name', 'prop_name'], src: ['position'], edit: ['description_key', 'description_fallback'], orphan: true },
+    relations: { entity: DocRelation, key: ['rel_type', 'to_kind', 'to_slug', 'to_name', 'prop_name'], src: ['position', 'computed'], edit: ['description_key', 'description_fallback'], orphan: true },
 }
 
 /** All collections written by the first seed. */
