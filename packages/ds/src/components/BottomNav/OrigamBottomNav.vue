@@ -459,12 +459,15 @@
 				transform: var(--origam-bottom-nav__content---transform);
 			}
 
+			> :deep(.origam-btn--icon) {
+				--origam-btn---width: auto;
+			}
+
 			> :deep(.origam-btn) {
 				--origam-btn---font-size: 0.75rem;
 				--origam-btn---text-transform: none;
 
 				--origam-btn---height: 100%;
-				--origam-btn---width: auto;
 				--origam-btn---max-width: 168px;
 				--origam-btn---min-width: 80px;
 
