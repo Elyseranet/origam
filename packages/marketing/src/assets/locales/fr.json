@@ -1782,7 +1782,8 @@
                 "swatch": "<span> dont le background-color provient de la couleur résolue de la série. aria-hidden=\"true\".",
                 "figcaption": "Anatomie de <code>&lt;origam-chart-legend&gt;</code> — 4 parties internes. Un simple moteur de rendu : il reçoit des éléments déjà résolus et émet des événements de bascule.",
                 "svg_title": "Anatomie de OrigamChartLegend",
-                "svg_desc": "Schéma du composant ChartLegend avec 4 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChartLegend avec 5 parties internes numérotées.",
+                "legend_item_zone": "Une entrée de légende : pastille de couleur et libellé."
             }
         },
         "chart_map": {
@@ -2372,7 +2373,8 @@
                 "root": "Élément nav racine. Téléporté dans <code>#layout-id .origam-layout__wrapper</code> pour participer à la grille du layout. Affiché en ligne lorsqu'aucun ancêtre OrigamLayout n'existe.",
                 "figcaption": "Anatomie de <code>&lt;origam-drawer&gt;</code> — 4 parties : ① panneau racine (téléporté dans la grille du layout), ② zone prepend (en-tête fixe), ③ zone append (pied fixe), ④ contenu défilant (slot #default).",
                 "svg_title": "Anatomie de OrigamDrawer",
-                "svg_desc": "Schéma du composant Drawer montrant la disposition en trois zones : prepend, contenu, append."
+                "svg_desc": "Schéma du composant Drawer montrant la disposition en trois zones : prepend, contenu, append.",
+                "wrapper_zone": "Enveloppe du contenu du tiroir."
             }
         },
         "empty_state": {
@@ -2546,7 +2548,7 @@
                 "root": "Élément <form> racine avec novalidate (désactive la validation native du navigateur). Gère {'@'}submit et {'@'}reset nativement.",
                 "figcaption": "Anatomie de <code>&lt;origam-form&gt;</code> — 3 zones internes. La racine ① est un <code>&lt;form novalidate&gt;</code> natif. Le contenu ② contient les champs de saisie. Les détails ③ affichent les messages d'erreur/d'aide du formulaire via OrigamMessages.",
                 "svg_title": "Anatomie de OrigamForm",
-                "svg_desc": "Schéma du composant Form avec 3 parties internes numérotées."
+                "svg_desc": "Schéma du composant Form avec 4 parties internes numérotées."
             }
         },
         "grid": {
@@ -2653,7 +2655,8 @@
                 "root": "Élément racine. <code>role=\"listbox\"</code>. Gère la navigation au clavier (flèches, Début, Fin) et le suivi du focus.",
                 "figcaption": "Anatomie de <code>&lt;origam-list&gt;</code> — 5 zones structurelles : racine (①), ListItem (②), élément actif (③), activateur de ListGroup (④) et élément enfant imbriqué (⑤).",
                 "svg_title": "Anatomie de OrigamList",
-                "svg_desc": "Schéma du composant List avec sous-titre, éléments et groupe."
+                "svg_desc": "Schéma du composant List avec sous-titre, éléments et groupe.",
+                "item_zone": "Ligne enfant rendue en séparateur ou en sous-titre."
             }
         },
         "list_group": {
@@ -2663,7 +2666,7 @@
                 "root": "Élément racine. Porte les classes de modificateur : <code>--prepend</code>, <code>--append</code>, <code>--fluid</code>, <code>--open</code>. Utilise la directive <code>v-contrast</code> pour la correction automatique du contraste.",
                 "figcaption": "Anatomie de <code>&lt;origam-list-group&gt;</code> — 3 zones principales : racine ①, enveloppe de l'activateur ② et conteneur d'éléments repliable ③ avec une transition animée OrigamExpandY.",
                 "svg_title": "Anatomie de OrigamListGroup",
-                "svg_desc": "Schéma du composant ListGroup avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant ListGroup avec 3 parties internes numérotées."
             }
         },
         "list_item": {
@@ -3303,7 +3306,8 @@
                 "root": "Élément racine avec role=\"list\". Contient un div track-wrapper en mode horizontal.",
                 "figcaption": "Anatomie de <code>&lt;origam-timeline&gt;</code> — 4 parties internes : liste racine ①, point ②, connecteur ③ et zone de contenu ④ pour chaque élément.",
                 "svg_title": "Anatomie de OrigamTimeline",
-                "svg_desc": "Schéma du composant Timeline avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Timeline avec 5 parties internes numérotées.",
+                "track_wrapper_zone": "Enveloppe de la piste qui contient les éléments."
             }
         },
         "timeline_item": {
@@ -3337,7 +3341,8 @@
                 "title": "Zone du titre. Contient un <code>OrigamTitle</code> par défaut, ou le slot #title.",
                 "figcaption": "Anatomie de <code>&lt;origam-toolbar&gt;</code> — 5 parties internes. Le <code>__wrapper</code> dispose prepend, titre, contenu et append en rangée ; la ligne d'ombre optionnelle ① marque le bord inférieur.",
                 "svg_title": "Anatomie de OrigamToolbar",
-                "svg_desc": "Schéma du composant Toolbar avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant Toolbar avec 6 parties internes numérotées.",
+                "wrapper_zone": "Enveloppe de toute la ligne de la barre."
             }
         },
         "tooltip": {
@@ -3395,7 +3400,9 @@
                 "scrubber": "Curseur de la chronologie : input range stylé en CSS. Affiche la zone mise en mémoire tampon et la position de lecture.",
                 "figcaption": "Anatomie de <code>&lt;origam-video&gt;</code> — 5 parties internes. L'enveloppe ① positionne le <code>&lt;video&gt;</code> natif avec son affiche ② ; la barre de contrôle ③ recouvre le bord inférieur et contient le curseur ④ et les boutons d'action ⑤.",
                 "svg_title": "Anatomie de OrigamVideo",
-                "svg_desc": "Schéma du lecteur Video avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du lecteur Video avec 7 parties internes numérotées.",
+                "loading_zone": "Affiché pendant le chargement de la vidéo.",
+                "error_zone": "Affiché quand la lecture échoue."
             }
         },
         "virtual_scroll": {
@@ -3405,7 +3412,8 @@
                 "spacer_bottom": "Div d'espacement du bas. padding-bottom comble la hauteur de tous les éléments sous la fenêtre visible.",
                 "figcaption": "Anatomie de <code>&lt;origam-virtual-scroll&gt;</code> — le conteneur ① contient un espaceur du haut ② (padding-top), les VirtualScrollItems actuellement visibles et un espaceur du bas ③ (padding-bottom). Les éléments hors de la zone visible sont démontés.",
                 "svg_title": "Anatomie de OrigamVirtualScroll",
-                "svg_desc": "Schéma montrant le conteneur de défilement virtuel avec ses espaceurs et ses éléments visibles."
+                "svg_desc": "Schéma montrant le conteneur de défilement virtuel avec ses espaceurs et ses éléments visibles.",
+                "item_zone": "Une ligne rendue de la liste."
             }
         },
         "watermark": {
