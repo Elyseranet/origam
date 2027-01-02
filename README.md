@@ -245,6 +245,11 @@ export default defineNuxtConfig({
 })
 ```
 
+If your app has a composable with the same name as one of origam's
+(`useTheme`, …), keep the components and drop the composables with
+`origam: { autoImport: 'components' }`. Import the origam composables you
+need from `origam/composables`. `autoImport: false` registers nothing.
+
 ---
 
 ## Browser support
