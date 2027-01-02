@@ -127,7 +127,7 @@
 	import { KEYBOARD_VALUES } from '../../enums/Commons/hotkey.enum'
 
 	import type { IDatePickerMonthEmits, IDatePickerMonthProps, IDatePickerMonthSlots } from '../../interfaces/DatePicker/date-picker-month.interface'
-	import type { IDay } from '../../interfaces/DatePicker/date-picker-calendar.interface'
+	import type { IDay } from '../../interfaces/Commons/date-picker-calendar.interface'
 
 	import type { TOrigamBtn } from '../../types/Btn/btn.type'
 	import type { TTransitionProps } from '../../types/Transition/transition.type'

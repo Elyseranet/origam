@@ -1,5 +1,5 @@
 import { ref, shallowRef, watch } from 'vue'
-import { AUDIO_ANALYSER_FFT_SIZE } from '../../consts/Audio/audio.const'
+import { AUDIO_ANALYSER_FFT_SIZE } from '../../consts/Commons/audio.const'
 import { tryOnScopeDispose } from '../../utils/Commons/commons.util'
 import type { IUseAudioProps } from '../../interfaces/Commons/audio.interface'
 

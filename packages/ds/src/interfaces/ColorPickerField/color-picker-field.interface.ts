@@ -1,6 +1,6 @@
 import type { IAdjacentSlots } from '../Commons/adjacent.interface'
-import type { IFieldSlots } from '../Field/field.interface'
-import type { IMenuProps } from '../Menu/menu.interface'
+import type { IFieldSlots } from '../Commons/field.interface'
+import type { IMenuProps } from '../Commons/menu.interface'
 import type { ITextFieldProps } from '../TextField/text-field.interface'
 import type { ITransitionComponentProps } from '../Commons/transition-component.interface'
 

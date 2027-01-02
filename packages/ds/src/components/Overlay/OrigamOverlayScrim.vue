@@ -28,7 +28,7 @@
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useStyle } from '../../composables/Commons/style.composable'
-	import type { IOverlayScrimProps, IOverlayScrimEmits, IOverlayScrimSlots } from '../../interfaces/Overlay/overlay-scrim.interface'
+	import type { IOverlayScrimProps, IOverlayScrimEmits, IOverlayScrimSlots } from '../../interfaces/Commons/overlay-scrim.interface'
 
 	import type { TTransitionProps } from '../../types/Transition/transition.type'
 

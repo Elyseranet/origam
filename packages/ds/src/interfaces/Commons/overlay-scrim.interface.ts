@@ -2,8 +2,8 @@ import type {
     IClickEmits,
     ICommonsComponentProps,
     ITagProps
-} from '../Commons/commons.interface'
-import type { ITransitionHostProps } from '../Commons/transition-component.interface'
+} from './commons.interface'
+import type { ITransitionHostProps } from './transition-component.interface'
 
 /*********************************************************
  * IOverlayScrimProps

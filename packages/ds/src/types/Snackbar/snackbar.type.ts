@@ -1,4 +1,4 @@
-import type { IOverlayProps } from '../../interfaces/Overlay/overlay.interface'
+import type { IOverlayProps } from '../../interfaces/Commons/overlay.interface'
 import type { IActiveProps } from '../../interfaces/Commons/active.interface'
 import type { IHoverProps } from '../../interfaces/Commons/hover.interface'
 import OrigamSnackbar from '../../components/Snackbar/OrigamSnackbar.vue'

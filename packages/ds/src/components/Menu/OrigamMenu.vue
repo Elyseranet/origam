@@ -121,7 +121,7 @@
 		MENU_CHEVRON_RIGHT_ICON,
 		MENU_ROW_ONLY_KEYS,
 		ORIGAM_MENU_KEY
-	} from '../../consts/Menu/menu.const'
+	} from '../../consts/Commons/menu.const'
 
 	import { INLINE } from '../../enums/Commons/anchor.enum'
 	import { LIST_ITEM_TYPE } from '../../enums/List/list-item.enum'
@@ -131,7 +131,7 @@
 
 	import type { IItemProps } from '../../interfaces/Commons/item.interface'
 	import type { IListItemProps } from '../../interfaces/List/list-item.interface'
-	import type { IMenuProps, IMenuEmits, IMenuSlots } from '../../interfaces/Menu/menu.interface'
+	import type { IMenuProps, IMenuEmits, IMenuSlots } from '../../interfaces/Commons/menu.interface'
 
 
 	import type { TOrigamOverlay } from '../../types/Overlay/overlay.type'

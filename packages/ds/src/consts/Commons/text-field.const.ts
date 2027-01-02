@@ -1,6 +1,6 @@
 import type { IMaskOptions } from '../../interfaces/Commons/mask.interface'
-import { BUILT_IN_PATTERN, PATTERN_VALIDATOR, TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
-import type { TBuiltInPattern, TTextFieldType } from '../../types/TextField/text-field.type'
+import { BUILT_IN_PATTERN, PATTERN_VALIDATOR, TEXT_FIELD_TYPE } from '../../enums/Commons/text-field.enum'
+import type { TBuiltInPattern, TTextFieldType } from '../../types/Commons/text-field.type'
 
 
 export const ACTIVE_TEXT_FIELD_TYPE: Partial<Array<TTextFieldType>> = [

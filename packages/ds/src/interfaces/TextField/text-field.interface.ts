@@ -10,7 +10,7 @@ import type { IFocusEmits } from '../Commons/focus.interface'
 import type {
     IFieldProps,
     IFieldSlots
-} from '../Field/field.interface'
+} from '../Commons/field.interface'
 import type {
     IInputEmits,
     IInputProps,
@@ -26,7 +26,7 @@ import type {
     TTextFieldEnterKeyHint,
     TTextFieldInputMode,
     TTextFieldType
-} from '../../types/TextField/text-field.type'
+} from '../../types/Commons/text-field.type'
 
 export interface ITextFieldProps extends ICommonsComponentProps, IColorProps, IDensityProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps {
     /** Focuses the input when it enters the viewport. */

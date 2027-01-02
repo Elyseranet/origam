@@ -5,7 +5,7 @@ import {
     watch
 } from 'vue'
 
-import { WAVEFORM_DEFAULT_BINS } from '../../consts/Audio/audio.const'
+import { WAVEFORM_DEFAULT_BINS } from '../../consts/Commons/audio.const'
 
 import type { IUseWaveformOptions } from '../../interfaces/Audio/audio-player.interface'
 

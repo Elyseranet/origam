@@ -70,7 +70,7 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
-	import { ORIGAM_FORM_KEY } from '../../consts/Form/form.const'
+	import { ORIGAM_FORM_KEY } from '../../consts/Commons/form.const'
 
 	import type { IAddMoreEmits, IAddMoreProps, IAddMoreSlots } from '../../interfaces/AddMore/add-more.interface'
 

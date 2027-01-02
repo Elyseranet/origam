@@ -102,7 +102,7 @@
 
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
-	import { useClipboard } from '../../composables/Clipboard/clipboard.composable'
+	import { useClipboard } from '../../composables/Commons/clipboard.composable'
 	import { useCode } from '../../composables/Code/code.composable'
 	import { useDimension } from '../../composables/Commons/dimension.composable'
 	import { useElevation } from '../../composables/Commons/elevation.composable'
@@ -118,10 +118,10 @@
 		CODE_CHECK_ICON,
 		CODE_CONTENT_COPY_ICON,
 		CODE_DEFAULTS
-	} from '../../consts/Code/code.const'
-	import { CODE_LANG } from '../../enums/Code/code.enum'
+	} from '../../consts/Commons/code.const'
+	import { CODE_LANG } from '../../enums/Commons/code.enum'
 
-	import type { ICodeEmits, ICodeProps, ICodeSlots } from '../../interfaces/Code/code.interface'
+	import type { ICodeEmits, ICodeProps, ICodeSlots } from '../../interfaces/Commons/code.interface'
 
 	import { INTENT } from '../../enums/Commons/intent.enum'
 	import { intentFgExpr, surfaceBackgroundFor } from '../../utils/Commons/color.util'

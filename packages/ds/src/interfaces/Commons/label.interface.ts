@@ -1,17 +1,17 @@
-import type { IBorderProps } from '../Commons/border.interface'
+import type { IBorderProps } from './border.interface'
 import type {
     IBgColorProps,
     IColorProps
-} from '../Commons/color.interface'
+} from './color.interface'
 import type {
     ICommonsComponentProps,
     ICommonsComponentSlots,
     ITagProps
-} from '../Commons/commons.interface'
-import type { IMarginProps } from '../Commons/margin.interface'
-import type { IPaddingProps } from '../Commons/padding.interface'
-import type { IRoundedProps } from '../Commons/rounded.interface'
-import type { ITypographyProps } from '../Commons/typography.interface'
+} from './commons.interface'
+import type { IMarginProps } from './margin.interface'
+import type { IPaddingProps } from './padding.interface'
+import type { IRoundedProps } from './rounded.interface'
+import type { ITypographyProps } from './typography.interface'
 
 export interface ILabelProps extends ICommonsComponentProps, IMarginProps, IPaddingProps, IBorderProps, IRoundedProps, IColorProps, IBgColorProps, ITagProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
     /** Text of the label. */

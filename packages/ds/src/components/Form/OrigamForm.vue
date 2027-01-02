@@ -71,7 +71,7 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 	import { useValidation } from '../../composables/Commons/validation.composable'
 
-	import type { IFormProps, IFormSlots, ISubmitEventPromise, IFormEmits } from '../../interfaces/Form/form.interface'
+	import type { IFormProps, IFormSlots, ISubmitEventPromise, IFormEmits } from '../../interfaces/Commons/form.interface'
 
 
 	import { forwardRefs } from '../../utils/Commons/forwardRefs.util'

@@ -86,7 +86,7 @@
 	import { LOCATION_STRATEGIES } from '../../enums/Commons/location.enum'
 	import { SCROLL_STRATEGIES } from '../../enums/Commons/scroll.enum'
 
-	import type { IOverlayProps, IOverlayEmits, IOverlaySlots } from '../../interfaces/Overlay/overlay.interface'
+	import type { IOverlayProps, IOverlayEmits, IOverlaySlots } from '../../interfaces/Commons/overlay.interface'
 
 
 	import type { TOrigamOverlayScrim } from '../../types/Overlay/overlay-scrim.type'

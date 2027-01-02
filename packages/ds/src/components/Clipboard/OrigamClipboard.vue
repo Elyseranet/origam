@@ -47,7 +47,7 @@
 		lang="ts"
 		setup
 >
-	import { CLIPBOARD_CHECK_ICON, CLIPBOARD_CONTENT_COPY_ICON } from '../../consts/Clipboard/clipboard.const'
+	import { CLIPBOARD_CHECK_ICON, CLIPBOARD_CONTENT_COPY_ICON } from '../../consts/Commons/clipboard.const'
 	import {
 		computed,
 		toRef,
@@ -59,7 +59,7 @@
 
 	import { useBorder } from '../../composables/Commons/border.composable'
 	import { useBothColor } from '../../composables/Commons/bothColor.composable'
-	import { useClipboard } from '../../composables/Clipboard/clipboard.composable'
+	import { useClipboard } from '../../composables/Commons/clipboard.composable'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useMargin } from '../../composables/Commons/margin.composable'
 	import { usePadding } from '../../composables/Commons/padding.composable'
@@ -67,7 +67,7 @@
 	import { useTypography } from '../../composables/Commons/typography.composable'
 
 
-	import type { IClipboardProps, IClipboardEmits, IClipboardSlots } from '../../interfaces/Clipboard/clipboard.interface'
+	import type { IClipboardProps, IClipboardEmits, IClipboardSlots } from '../../interfaces/Commons/clipboard.interface'
 
 
 	/*********************************************************

@@ -9,7 +9,7 @@ import type {
     IRtlOptions
 } from './locale.interface'
 import type { IOrigamTheme } from './theme.interface'
-import type { ICodeOptions } from '../Code/code.interface'
+import type { ICodeOptions } from './code.interface'
 
 import { TIconOptions } from '../../types/Icon/icon.type'
 import { TOrigamPluginOptionsImport } from '../../types/Commons/commons.type'

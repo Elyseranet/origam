@@ -3,9 +3,9 @@ import type {
     ICommonsComponentEmits,
     ICommonsComponentProps,
     ICommonsComponentSlots
-} from '../Commons/commons.interface'
-import type { IContentProps } from '../Commons/content.interface'
-import type { ITypographyProps } from '../Commons/typography.interface'
+} from './commons.interface'
+import type { IContentProps } from './content.interface'
+import type { ITypographyProps } from './typography.interface'
 import type { TValidateOn } from '../../types/Commons/validation.type'
 
 export interface IFormProvide {

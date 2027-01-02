@@ -1,8 +1,8 @@
-import { MASK_TOKEN_KIND } from '../../enums/TextField/text-field.enum'
+import { MASK_TOKEN_KIND } from '../../enums/Commons/text-field.enum'
 
 import type { IMaskApplyResult, IMaskToken } from '../../interfaces/Commons/mask.interface'
 
-import type { TMaskTokenKind } from '../../types/TextField/text-field.type'
+import type { TMaskTokenKind } from '../../types/Commons/text-field.type'
 
 /*********************************************************
  * Applying a mask

@@ -12,7 +12,7 @@ import { createHighlighter } from 'shiki'
 import { createHighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 
-import type { TShikiHighlighter, TShikiHighlighterLoader } from './code.type'
+import type { TShikiHighlighter, TShikiHighlighterLoader } from '../Commons/code.type'
 
 export async function fullBundle (): Promise<TShikiHighlighter> {
     return await createHighlighter({ themes: ['github-light'], langs: ['ts'] })

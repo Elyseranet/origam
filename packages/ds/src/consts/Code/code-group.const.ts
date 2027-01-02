@@ -1,4 +1,4 @@
-import type { ICodeProps } from '../../interfaces/Code/code.interface'
+import type { ICodeProps } from '../../interfaces/Commons/code.interface'
 
 /*********************************************************
  * CODE_GROUP_EMBED_PROPS

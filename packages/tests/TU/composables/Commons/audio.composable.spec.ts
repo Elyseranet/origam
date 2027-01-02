@@ -13,7 +13,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { IUseAudioProps } from '@origam/interfaces'
-import { AUDIO_ANALYSER_FFT_SIZE } from '@origam/consts/Audio/audio.const'
+import { AUDIO_ANALYSER_FFT_SIZE } from '@origam/consts/Commons/audio.const'
 import { useAudio } from '@origam/composables/Commons/audio.composable'
 
 // ─── stubs ──────────────────────────────────────────────────────────────────

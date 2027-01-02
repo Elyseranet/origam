@@ -18,7 +18,7 @@ import type { ILayoutItemProps } from '../Commons/layout.interface'
 import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
-import type { IScrimProps } from '../Overlay/overlay-scrim.interface'
+import type { IScrimProps } from '../Commons/overlay-scrim.interface'
 import type { ITransitionComponentProps } from '../Commons/transition-component.interface'
 
 

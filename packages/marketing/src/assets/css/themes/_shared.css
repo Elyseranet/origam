@@ -92,7 +92,7 @@
        pill) at the live semantic vars so the code chrome follows each theme
        instead of a single hardcoded grey.
        #535 — background was `surface---sunken`: Shiki's fixed per-token
-       colours (packages/ds/src/consts/Code/code.const.ts) fail WCAG AA
+       colours (packages/ds/src/consts/Commons/code.const.ts) fail WCAG AA
        against several brands' `sunken` tone. `surface---raised` is the
        lightest surface every theme already defines and clears AA with
        margin (measured worst case 4.77:1 light / 6.77:1 dark, #535 PR). */

@@ -216,14 +216,14 @@
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import { BORDER_PROP_KEYS } from '../../consts/Commons/border.const'
-	import { ACTIVE_TEXT_FIELD_TYPE, INPUT_TEXT_FIELD_TYPE } from '../../consts/TextField/text-field.const'
+	import { ACTIVE_TEXT_FIELD_TYPE, INPUT_TEXT_FIELD_TYPE } from '../../consts/Commons/text-field.const'
 	import { CLOSE_CIRCLE_OUTLINE_ICON } from '../../consts/Commons/icon-path.const'
 
 	import vIntersect from '../../directives/Intersect/intersect.directive'
 
 	import { DENSITY } from '../../enums/Commons/density.enum'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
-	import { TEXT_FIELD_TYPE } from '../../enums/TextField/text-field.enum'
+	import { TEXT_FIELD_TYPE } from '../../enums/Commons/text-field.enum'
 
 	import type { ITextFieldProps, ITextFieldSlots, ITextFieldEmits } from '../../interfaces/TextField/text-field.interface'
 

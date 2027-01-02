@@ -1,4 +1,4 @@
-import type { IFieldProps } from '../../interfaces/Field/field.interface'
+import type { IFieldProps } from '../../interfaces/Commons/field.interface'
 import type { IInputProps } from '../../interfaces/Input/input.interface'
 import type { TEXTAREA_MODE, TEXTAREA_OUTPUT } from '../../enums/TextareaField/textarea-field.enum'
 import OrigamTextareaField from '../../components/TextareaField/OrigamTextareaField.vue'

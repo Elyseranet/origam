@@ -1,30 +1,30 @@
 import type {
     IActiveEmits,
     IActiveProps
-} from '../Commons/active.interface'
+} from './active.interface'
 import type {
     IAdjacentInnerEmits,
     IAdjacentInnerProps,
     IAdjacentInnerSlots
-} from '../Commons/adjacent.interface'
-import type { IBorderProps } from '../Commons/border.interface'
+} from './adjacent.interface'
+import type { IBorderProps } from './border.interface'
 import type {
     IBgColorProps,
     IColorProps
-} from '../Commons/color.interface'
-import type { ICommonsComponentProps } from '../Commons/commons.interface'
-import type { IDensityProps } from '../Commons/density.interface'
-import type { IElevationProps } from '../Commons/elevation.interface'
+} from './color.interface'
+import type { ICommonsComponentProps } from './commons.interface'
+import type { IDensityProps } from './density.interface'
+import type { IElevationProps } from './elevation.interface'
 import type {
     IFocusEmits,
     IFocusProps
-} from '../Commons/focus.interface'
-import type { ILabelProps } from '../Label/label.interface'
-import type { IControlLoaderProps } from '../Commons/loader.interface'
-import type { IRoundedProps } from '../Commons/rounded.interface'
-import type { ISizeProps } from '../Commons/size.interface'
-import type { ITypographyProps } from '../Commons/typography.interface'
-import type { IInputVariantProps } from '../Commons/variant.interface'
+} from './focus.interface'
+import type { ILabelProps } from './label.interface'
+import type { IControlLoaderProps } from './loader.interface'
+import type { IRoundedProps } from './rounded.interface'
+import type { ISizeProps } from './size.interface'
+import type { ITypographyProps } from './typography.interface'
+import type { IInputVariantProps } from './variant.interface'
 
 /*********************************************************
  * IFieldProps

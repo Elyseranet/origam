@@ -2,7 +2,7 @@ import { computed, effectScope, EffectScope, inject, nextTick, onScopeDispose, r
 import { useDelay } from './delay.composable'
 
 import { IN_BROWSER } from '../../consts/Commons/commons.const'
-import { ORIGAM_MENU_KEY } from '../../consts/Menu/menu.const'
+import { ORIGAM_MENU_KEY } from '../../consts/Commons/menu.const'
 
 import type { IActivatorProps } from '../../interfaces/Commons/activator.interface'
 

@@ -1,8 +1,8 @@
 import type { InjectionKey } from 'vue'
 
-import { CODE_LANG } from '../../enums/Code/code.enum'
+import { CODE_LANG } from '../../enums/Commons/code.enum'
 
-import type { ICodeOptions } from '../../interfaces/Code/code.interface'
+import type { ICodeOptions } from '../../interfaces/Commons/code.interface'
 
 /**
  * Languages bundled with the default shiki highlighter. Keep this list and

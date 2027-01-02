@@ -48,9 +48,9 @@ export * from './Chip/chip-group.interface'
 
 export * from './ClientOnly/client-only.interface'
 
-export * from './Clipboard/clipboard.interface'
+export * from './Commons/clipboard.interface'
 
-export * from './Code/code.interface'
+export * from './Commons/code.interface'
 export * from './Code/code-group.interface'
 
 export * from './ColorPicker/color-picker.interface'
@@ -159,7 +159,7 @@ export * from './DataTable/data-table-row.interface'
 export * from './DataTable/footer.interface'
 
 export * from './DatePicker/date-picker.interface'
-export * from './DatePicker/date-picker-calendar.interface'
+export * from './Commons/date-picker-calendar.interface'
 export * from './DatePicker/date-picker-controls.interface'
 export * from './DatePicker/date-picker-header.interface'
 export * from './DatePicker/date-picker-months.interface'
@@ -184,14 +184,14 @@ export * from './ExpansionPanel/expansion-panel.interface'
 export * from './ExpansionPanel/expansion-panel-header.interface'
 export * from './ExpansionPanel/expansion-panel-content.interface'
 
-export * from './Field/field.interface'
+export * from './Commons/field.interface'
 export * from './Figure/figure.interface'
 
 export * from './FileField/file-field.interface'
 export * from './FileField/file-field-dragndrop-item.interface'
 export * from './FileField/file-field-list-item.interface'
 
-export * from './Form/form.interface'
+export * from './Commons/form.interface'
 
 export * from './Grids/container.interface'
 export * from './Grids/row.interface'
@@ -224,7 +224,7 @@ export * from './NumberFormat/number-format.interface'
 
 export * from './Input/input.interface'
 
-export * from './Label/label.interface'
+export * from './Commons/label.interface'
 
 export * from './Layout/layout.interface'
 
@@ -241,7 +241,7 @@ export * from './Loader/loader.interface'
 
 export * from './Main/main.interface'
 
-export * from './Menu/menu.interface'
+export * from './Commons/menu.interface'
 
 export * from './Messages/messages.interface'
 
@@ -249,10 +249,10 @@ export * from './NumberField/number-field.interface'
 
 export * from './OtpInputField/otp-input-field.interface'
 
-export * from './Overlay/overlay.interface'
+export * from './Commons/overlay.interface'
 export * from './Page/page.interface'
 export * from './Section/section.interface'
-export * from './Overlay/overlay-scrim.interface'
+export * from './Commons/overlay-scrim.interface'
 
 export * from './Pagination/pagination.interface'
 
