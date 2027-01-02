@@ -16,6 +16,7 @@ npm install origam      # or: pnpm add origam, or: yarn add origam
 | Peer dependency | Required | Used by                       |
 |-----------------|----------|-------------------------------|
 | `vue`           | `^3.5`   | Always.                       |
+| `sass`          | `^1.70`  | Build — components ship SCSS. |
 | `vue-i18n`      | optional | Locale composable.            |
 | `vue-router`    | optional | Link components.              |
 | `shiki`         | optional | `OrigamCode` syntax highlight.|
