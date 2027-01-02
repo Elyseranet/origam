@@ -64,6 +64,10 @@ to use your own `mdi-*` names, add `css: ['@mdi/font/css/materialdesignicons.css
 (or pass SVG icons). Set
 `origam: { lite: false }` to get the full build back.
 
+`autoImport` (default `true`) registers components and composables as Nuxt
+auto-imports. Use `'components'` when your app has composables of its own
+under the same names (`useTheme`), or `false` to register nothing.
+
 ## Theming
 
 - **Multi-theme, two axes** — `data-theme` (brand) × `data-mode`

@@ -101,13 +101,13 @@ export interface IOrigamNuxtModuleOptions {
     cookieMaxAge?: number
 
     /**
-     * Register components and composables as Nuxt auto-imports. Disable if
-     * you want to opt-out and import everything explicitly (or namespace
-     * the imports to avoid conflicts with another design system).
+     * Register components and composables as Nuxt auto-imports. `'components'`
+     * registers the components only, for an app with composables of its own
+     * under the same names (`useTheme`). `false` registers nothing.
      *
      * @default true
      */
-    autoImport?: boolean
+    autoImport?: boolean | 'components'
 
     /**
      * Inject the generated utility classes stylesheet (`origam-utilities.css`).
