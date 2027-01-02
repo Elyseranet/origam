@@ -1,32 +1,5 @@
 {
-    "todo": {
-        "form": [
-            "actions"
-        ],
-        "img": [
-            "error"
-        ],
-        "list": [
-            "divider",
-            "subheader"
-        ],
-        "timeline": [
-            "default"
-        ],
-        "toolbar": [
-            "default"
-        ],
-        "video": [
-            "controls",
-            "error",
-            "loading",
-            "poster"
-        ],
-        "virtual-scroll": [
-            "item",
-            "item.renderless"
-        ]
-    },
+    "todo": {},
     "kept": {
         "breadcrumb-divider": [
             "default"
@@ -247,16 +220,8 @@
         ],
         "data-list": [
             "default"
-        ]
-    },
-    "multi": {
+        ],
         "alert": [
-            "wrapper"
-        ],
-        "chart-legend": [
-            "legend-item"
-        ],
-        "drawer": [
             "wrapper"
         ],
         "list-group": [
@@ -265,5 +230,6 @@
         "list-item": [
             "wrapper"
         ]
-    }
+    },
+    "multi": {}
 }
