@@ -165,7 +165,7 @@ async function reconcile (manager, specName, entryId, rows, mask, scope?: { rel_
         const patch = diffPatch(row, ex, writable)
         Object.assign(patch, borrowDescription(ex, row.jsdoc, borrowed))
         // A hand-written relation never becomes a computed one.
-        if (ex.computed === false) delete patch.computed
+        if ((ex as Partial<DocRelation>).computed === false) delete patch.computed
         if (spec.orphan && ex.orphaned_at !== null) patch.orphaned_at = null
         if (Object.keys(patch).length) {
             await manager.update(spec.entity, { id: ex.id }, patch)
@@ -255,14 +255,14 @@ export async function ingestFull (manager: EntityManager, record) {
  * #2125 — the computed `used_by` edges of a type or an enum. A hand-written edge to a component wins, whatever its prop
  * (no computed one is added), and a component the catalogue does not list gets no edge.
  */
-async function syncPropConsumers (manager: EntityManager, entryId: string, relations) {
+async function syncPropConsumers (manager: EntityManager, entryId: string, relations: Partial<DocRelation>[]) {
     const manual = await manager.find(DocRelation, { where: { entry_id: entryId, rel_type: 'used_by', computed: false } })
     const components = await manager.find(DocEntry, { where: { kind: 'component' } })
     const catalogued = new Set(components.filter(c => c.orphaned_at === null).map(c => c.slug))
     const written = new Set(manual.map(r => r.to_slug))
     const first = Math.max(-1, ...manual.map(r => r.position)) + 1
     const rows = relations
-        .filter(r => r.rel_type === 'used_by' && catalogued.has(r.to_slug) && !written.has(r.to_slug))
+        .filter(r => r.rel_type === 'used_by' && catalogued.has(r.to_slug!) && !written.has(r.to_slug!))
         .map((r, i) => ({ ...r, computed: true, position: first + i }))
     return reconcile(manager, 'relations', entryId, rows, 'src', { rel_type: 'used_by', computed: true })
 }
