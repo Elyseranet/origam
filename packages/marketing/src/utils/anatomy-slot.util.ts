@@ -50,8 +50,8 @@ export function anatomyMarkerNums (svg: string): Set<number> {
  * Déduit du snippet `anatomy.code` (le template annoté du composant), jamais
  * supposé : un `<slot name="x">` appartient au plus proche ancêtre dont la
  * classe BEM figure dans la légende. Un item de légende peut aussi déclarer
- * lui-même ses `slots` (snippet absent ou sans classe BEM) : les deux sources
- * s'additionnent. Un slot que ni l'une ni l'autre ne place n'a pas de zone.
+ * lui-même ses `slots` (snippet absent ou sans classe BEM) : la déclaration
+ * remplace alors la déduction, sinon le slot gardait aussi la zone racine. Un slot que ni l'une ni l'autre ne place n'a pas de zone.
  * Avec `markers`, une zone dont le schéma ne dessine pas la pastille est écartée :
  * on ne promet pas un surlignage que personne ne verrait.
  */
@@ -87,6 +87,8 @@ export function anatomySlotZones (code: string, legend: readonly IComponentAnato
 
         stack.push({ tag, num })
     }
+
+    for (const name of legend.flatMap(item => item.slots ?? [])) delete zones[name]
 
     for (const item of legend) {
         for (const name of item.slots ?? []) {

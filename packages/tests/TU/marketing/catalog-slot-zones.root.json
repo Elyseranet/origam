@@ -46,12 +46,6 @@
             "error",
             "placeholder"
         ],
-        "checkbox": [
-            "label"
-        ],
-        "checkbox-btn": [
-            "label"
-        ],
         "chip": [
             "append"
         ],
@@ -65,19 +59,6 @@
             "actions",
             "header",
             "title"
-        ],
-        "color-picker-field": [
-            "append",
-            "appendInner",
-            "clear",
-            "colorSelection",
-            "floatingLabel",
-            "label",
-            "loader",
-            "prefix",
-            "prepend",
-            "prependInner",
-            "suffix"
         ],
         "command-palette": [
             "item",
@@ -133,37 +114,6 @@
             "title",
             "wrapper"
         ],
-        "field": [
-            "appendInner",
-            "clear",
-            "default",
-            "floatingLabel",
-            "label",
-            "loader",
-            "prefix",
-            "prependInner",
-            "suffix"
-        ],
-        "file-field": [
-            "append",
-            "appendInner",
-            "chip",
-            "clear",
-            "details",
-            "floatingLabel",
-            "label",
-            "loader",
-            "message",
-            "messages",
-            "prefix",
-            "prepend",
-            "prependInner",
-            "selection",
-            "suffix"
-        ],
-        "file-field-list-item": [
-            "default"
-        ],
         "form": [
             "actions"
         ],
@@ -173,102 +123,6 @@
         "list": [
             "divider",
             "subheader"
-        ],
-        "number-field": [
-            "append",
-            "clear",
-            "details",
-            "floatingLabel",
-            "label",
-            "loader",
-            "message",
-            "messages",
-            "prefix",
-            "prepend",
-            "suffix"
-        ],
-        "password-field": [
-            "append",
-            "clear",
-            "floatingLabel",
-            "info",
-            "label",
-            "loader",
-            "message",
-            "messages",
-            "prefix",
-            "prepend",
-            "prependInner",
-            "suffix"
-        ],
-        "radio": [
-            "append",
-            "details",
-            "label",
-            "message",
-            "messages",
-            "prepend"
-        ],
-        "radio-btn": [
-            "label"
-        ],
-        "radio-group": [
-            "default",
-            "label"
-        ],
-        "rating-field": [
-            "append",
-            "details",
-            "message",
-            "messages",
-            "prepend"
-        ],
-        "rating-field-item": [
-            "item"
-        ],
-        "select": [
-            "append",
-            "chip",
-            "clear",
-            "floatingLabel",
-            "item",
-            "label",
-            "loader",
-            "message",
-            "messages",
-            "prefix",
-            "prepend",
-            "prependInner",
-            "selection",
-            "suffix"
-        ],
-        "slider-field": [
-            "append",
-            "details",
-            "item",
-            "label",
-            "message",
-            "messages",
-            "prepend"
-        ],
-        "slider-field-track": [
-            "item"
-        ],
-        "textarea-field": [
-            "append",
-            "appendInner",
-            "clear",
-            "details",
-            "floatingLabel",
-            "label",
-            "loader",
-            "message",
-            "messages",
-            "prefix",
-            "prepend",
-            "prependInner",
-            "suffix",
-            "toolbar"
         ],
         "timeline": [
             "default"
@@ -346,14 +200,6 @@
         "chart-polar-bar": [
             "tooltip"
         ],
-        "checkbox": [
-            "default",
-            "input"
-        ],
-        "checkbox-btn": [
-            "default",
-            "input"
-        ],
         "client-only": [
             "default",
             "fallback"
@@ -413,9 +259,6 @@
             "default",
             "item"
         ],
-        "file-field": [
-            "counter"
-        ],
         "grid": [
             "default"
         ],
@@ -443,36 +286,14 @@
             "footer",
             "header"
         ],
-        "number-field": [
-            "field"
-        ],
         "parallax-element": [
             "default"
-        ],
-        "password-field": [
-            "counter"
         ],
         "picker-title": [
             "default"
         ],
-        "radio": [
-            "default",
-            "input"
-        ],
-        "radio-btn": [
-            "default",
-            "input"
-        ],
-        "radio-group": [
-            "item"
-        ],
         "responsive": [
             "additional"
-        ],
-        "select": [
-            "items.append",
-            "items.prepend",
-            "noData"
         ],
         "selection-control": [
             "default",
@@ -504,11 +325,6 @@
         "tab-panels": [
             "default"
         ],
-        "textarea-field": [
-            "counter",
-            "field",
-            "toolbar-item"
-        ],
         "text-mask": [
             "default"
         ],
@@ -538,6 +354,29 @@
         ],
         "window-item": [
             "default"
+        ]
+    },
+    "multi": {
+        "alert": [
+            "wrapper"
+        ],
+        "carousel": [
+            "additional"
+        ],
+        "chart-legend": [
+            "legend-item"
+        ],
+        "data-list": [
+            "default"
+        ],
+        "drawer": [
+            "wrapper"
+        ],
+        "list-group": [
+            "default"
+        ],
+        "list-item": [
+            "wrapper"
         ]
     }
 }

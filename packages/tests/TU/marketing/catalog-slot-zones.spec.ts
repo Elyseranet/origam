@@ -53,4 +53,19 @@ describe('zones de slot de toutes les fiches', () => {
 
         expect(found).toEqual(listed)
     })
+
+    // #1738 : un slot va sur l'élément qui l'entoure, une seule fois. `multi` = les exceptions restantes.
+    it('aucun slot n’occupe deux repères', () => {
+        const found: Record<string, string[]> = {}
+
+        for (const { entry } of withAnatomy) {
+            const { svg, code, legend } = entry.kind_extra.anatomy
+            const zones = anatomySlotZones(code ?? '', legend ?? [], anatomyMarkerNums(svg))
+            const twice = Object.keys(zones).filter(name => zones[name]!.length > 1).sort()
+
+            if (twice.length) found[entry.slug] = twice
+        }
+
+        expect(found).toEqual(rootSlots.multi)
+    })
 })
