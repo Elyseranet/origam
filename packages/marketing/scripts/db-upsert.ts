@@ -252,18 +252,17 @@ export async function ingestFull (manager: EntityManager, record) {
 }
 
 /**
- * #2125 — the computed `used_by` edges of a type or an enum. A hand-written edge for the same component and prop wins
- * (its computed twin is orphaned), and a component the catalogue does not list gets no edge.
+ * #2125 — the computed `used_by` edges of a type or an enum. A hand-written edge to a component wins, whatever its prop
+ * (no computed one is added), and a component the catalogue does not list gets no edge.
  */
 async function syncPropConsumers (manager: EntityManager, entryId: string, relations) {
     const manual = await manager.find(DocRelation, { where: { entry_id: entryId, rel_type: 'used_by', computed: false } })
     const components = await manager.find(DocEntry, { where: { kind: 'component' } })
     const catalogued = new Set(components.filter(c => c.orphaned_at === null).map(c => c.slug))
-    const edge = (r) => `${r.to_slug}#${r.prop_name}`
-    const written = new Set(manual.map(edge))
+    const written = new Set(manual.map(r => r.to_slug))
     const first = Math.max(-1, ...manual.map(r => r.position)) + 1
     const rows = relations
-        .filter(r => r.rel_type === 'used_by' && catalogued.has(r.to_slug) && !written.has(edge(r)))
+        .filter(r => r.rel_type === 'used_by' && catalogued.has(r.to_slug) && !written.has(r.to_slug))
         .map((r, i) => ({ ...r, computed: true, position: first + i }))
     return reconcile(manager, 'relations', entryId, rows, 'src', { rel_type: 'used_by', computed: true })
 }

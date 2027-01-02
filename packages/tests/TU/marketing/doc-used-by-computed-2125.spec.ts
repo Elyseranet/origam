@@ -16,7 +16,7 @@ import { computePropTypeConsumers } from '../../../marketing/scripts/type-consum
 import { DocRelation } from '../../../marketing/src/server/db/entities'
 import { createDocSyncHarness, docRecord } from './doc-sync-harness'
 
-const edge = (slug: string, propName: string, over: Record<string, unknown> = {}) => ({
+const edge = (slug: string, propName: string | null, over: Record<string, unknown> = {}) => ({
     position: 0, rel_type: 'used_by', to_kind: 'component', to_slug: slug, to_name: slug, prop_name: propName,
     description_key: null, description_fallback: null, ...over,
 })
@@ -71,6 +71,31 @@ describe('#2125 computed used_by edges', () => {
         await db.manager.insert(DocRelation as never, { ...edge('btn', 'color', { to_name: 'OrigamBtn' }), entry_id: db.rows(DocRelation)[0].entry_id, computed: false } as never)
         await sync([edge('btn', 'color')])
         expect(live()).toEqual(['btn.color:false'])
+    })
+
+    it('keeps one computed edge per component when a second prop appears, then goes back', async () => {
+        const { db, sync, live } = await setup()
+        await sync([edge('btn', 'color')])
+        await sync([edge('btn', null)])
+        expect(live()).toEqual(['btn.null:true'])
+        await sync([edge('btn', 'color')])
+        expect(live()).toEqual(['btn.color:true'])
+        expect(db.rows(DocRelation)).toHaveLength(2)
+    })
+
+    it('adds nothing for a component a hand-written edge already links through another prop', async () => {
+        const { sync, live } = await setup([edge('btn', 'size')])
+        await sync([edge('btn', 'color')])
+        expect(live()).toEqual(['btn.size:false'])
+    })
+
+    it('names the prop only when a single one uses the type', () => {
+        const props = (names: string[]) => names.map(name => ({ name, type: { label: 'TSide' } }))
+        const found = computePropTypeConsumers([
+            { slug: 'btn', name: 'Btn', props: props(['a', 'b', 'c']) },
+            { slug: 'chip', name: 'Chip', props: props(['side']) },
+        ], new Map())
+        expect(found.get('TSide')).toEqual([{ slug: 'btn', name: 'Btn', propName: null }, { slug: 'chip', name: 'Chip', propName: 'side' }])
     })
 
     it('adds no edge to a component the catalogue does not list', async () => {

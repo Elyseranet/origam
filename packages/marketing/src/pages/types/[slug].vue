@@ -259,11 +259,12 @@ const catalogEntry = computed(() => displayDoc.value)
 /** §5.3 — une ligne par référence ; au-delà de 12, « 12 des N » + « Voir les N » (CatalogUsedBy). */
 const usedByEntries = computed(() =>
     (displayDoc.value?.usedBy ?? []).map(ref => ({
-        // One row per (component, prop): the slug alone repeats.
+        // A component can repeat (one hand-written row per prop): the slug alone is not unique.
         key: `${ref.slug}-${ref.propName}`,
         name: ref.name,
         to: localeHref(`/components/${ref.slug}`),
-        context: t('catalog_fiche.used_by_prop', 'prop'),
+        // No prop name when several props of the component use it.
+        context: ref.propName ? t('catalog_fiche.used_by_prop', 'prop') : undefined,
         contextCode: ref.propName,
     }))
 )

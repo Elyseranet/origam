@@ -88,9 +88,9 @@ export default defineEventHandler(async (event) => {
     // Convert camelCase → snake_case
     const dbPayload = toDbPayload(body, RELATION_POST_MAP)
 
-    // A hand-written edge replaces its computed twin (#2125): same component, same prop, listed once.
-    if (dbPayload.rel_type === 'used_by' && dbPayload.to_slug && dbPayload.prop_name) {
-        await relRepo.delete({ entry_id: entry.id, rel_type: 'used_by', to_slug: dbPayload.to_slug as string, prop_name: dbPayload.prop_name as string, computed: true })
+    // A hand-written edge replaces the computed one of the same component (#2125), listed once.
+    if (dbPayload.rel_type === 'used_by' && dbPayload.to_slug) {
+        await relRepo.delete({ entry_id: entry.id, rel_type: 'used_by', to_slug: dbPayload.to_slug as string, computed: true })
     }
 
     const relation = relRepo.create({

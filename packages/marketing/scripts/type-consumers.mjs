@@ -19,7 +19,8 @@ const namesIn = (text) => text
 /**
  * @param {{ slug: string, name: string, props: { name: string, type: { label: string } }[] }[]} components
  * @param {Map<string, import('typescript').Node>} declarations interfaces and type aliases by name
- * @returns {Map<string, { slug: string, name: string, propName: string }[]>} type or enum name → consumers
+ * @returns {Map<string, { slug: string, name: string, propName: string | null }[]>} type or enum name → one consumer per
+ * component, `propName` null when more than one of its props uses it.
  */
 export function computePropTypeConsumers (components, declarations) {
     const result = new Map()
@@ -34,7 +35,10 @@ export function computePropTypeConsumers (components, declarations) {
             }
             for (const name of names) {
                 if (!result.has(name)) result.set(name, [])
-                result.get(name).push({ slug: component.slug, name: component.name, propName: prop.name })
+                const found = result.get(name)
+                // Components are walked one at a time: this one can only be the last entry.
+                if (found.at(-1)?.slug === component.slug) found.at(-1).propName = null
+                else found.push({ slug: component.slug, name: component.name, propName: prop.name })
             }
         }
     }
