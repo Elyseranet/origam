@@ -72,7 +72,6 @@ export function useOptions ({
     watch(options, () => {
         if (deepEqual(oldOptions, options.value)) return
 
-        // Reset page when searching
         if (oldOptions && oldOptions.search !== options.value.search) {
             page.value = 1
         }

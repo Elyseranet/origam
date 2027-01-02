@@ -53,47 +53,17 @@ import type { TOtpInputFieldInputProps, TOtpInputFieldType } from '../../types/O
  * measured PRESENT in the same sweep.
  ********************************************************/
 export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'fontWeight' | 'lineHeight' | 'letterSpacing'>, TOtpInputFieldInputProps, IInputVariantProps, Pick<ITypographyProps, 'fontSize'> {
-    /*********************************************************
-     * autofocus
-     *
-     * @description
-     * Focuses the first cell on mount.
-     ********************************************************/
+    /** Focuses the first cell on mount. */
     autofocus?: boolean
-    /*********************************************************
-     * divider
-     *
-     * @description
-     * Text shown between two cells.
-     ********************************************************/
+    /** Text shown between two cells. */
     divider?: string
-    /*********************************************************
-     * focusAll
-     *
-     * @description
-     * Gives every cell the focused style while one has the focus.
-     ********************************************************/
+    /** Gives every cell the focused style while one has the focus. */
     focusAll?: boolean
-    /*********************************************************
-     * length
-     *
-     * @description
-     * Number of cells.
-     ********************************************************/
+    /** Number of cells. */
     length?: number | string
-    /*********************************************************
-     * modelValue
-     *
-     * @description
-     * Code entered (`v-model`).
-     ********************************************************/
+    /** Code entered (`v-model`). */
     modelValue?: number | string | null
-    /*********************************************************
-     * placeholder
-     *
-     * @description
-     * Placeholder of the cells.
-     ********************************************************/
+    /** Placeholder of the cells. */
     placeholder?: string
     /*********************************************************
      * role
@@ -107,12 +77,7 @@ export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'f
      * avec `'group'` pour défaut — la valeur qui était figée.
      ********************************************************/
     role?: string
-    /*********************************************************
-     * type
-     *
-     * @description
-     * Kind of characters accepted by the cells.
-     ********************************************************/
+    /** Kind of characters accepted by the cells. */
     type?: TOtpInputFieldType
 }
 
@@ -146,26 +111,11 @@ export interface IOtpInputFieldProps extends Omit<IFieldProps, 'fontFamily' | 'f
  * `OtpInputField:click:append,click:prepend`).
  ********************************************************/
 export interface IOtpInputFieldEmits extends ICommonsComponentEmits, IFocusEmits, IAdjacentInnerEmits {
-    /*********************************************************
-     * finish
-     *
-     * @description
-     * Fired when all cells are filled. Payload is the complete OTP string.
-     ********************************************************/
+    /** Fired when all cells are filled. Payload is the complete OTP string. */
     (e: 'finish', value: string): void
-    /*********************************************************
-     * click:control
-     *
-     * @description
-     * The field control was clicked.
-     ********************************************************/
+    /** The field control was clicked. */
     (e: 'click:control', domEvent: MouseEvent): void
-    /*********************************************************
-     * mousedown:control
-     *
-     * @description
-     * The mouse button was pressed on the field control.
-     ********************************************************/
+    /** The mouse button was pressed on the field control. */
     (e: 'mousedown:control', domEvent: MouseEvent): void
 }
 
@@ -178,11 +128,6 @@ export interface IOtpInputFieldEmits extends ICommonsComponentEmits, IFocusEmits
 export interface IOtpInputFieldSlots extends Omit<IFieldSlots, 'default'>, Omit<IInputSlots, 'default' | 'prepend' | 'append'> {
     /** Generic slot — no slot props. */
     default?: () => any
-    /*********************************************************
-     * field
-     *
-     * @description
-     * Replaces all the cells.
-     ********************************************************/
+    /** Replaces all the cells. */
     field?: (data: { id: string, isDisabled: boolean, isDirty: boolean, isValid: boolean | undefined, isReadonly: boolean }) => any
 }

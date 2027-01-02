@@ -110,25 +110,10 @@ export interface IChartSecondaryYAxis {
  * One X axis label with its index and whether it is shown or hidden to avoid overlap.
  ********************************************************/
 export interface IChartAxisLabelSlot {
-    /*********************************************************
-     * tick
-     *
-     * @description
-     * The tick to draw.
-     ********************************************************/
+    /** The tick to draw. */
     tick: IChartTick
-    /*********************************************************
-     * i
-     *
-     * @description
-     * Index of the tick.
-     ********************************************************/
+    /** Index of the tick. */
     i: number
-    /*********************************************************
-     * shown
-     *
-     * @description
-     * Whether the label is visible.
-     ********************************************************/
+    /** Whether the label is visible. */
     shown: boolean
 }

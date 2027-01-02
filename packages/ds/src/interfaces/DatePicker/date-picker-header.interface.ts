@@ -9,12 +9,7 @@ import type { IDensityProps } from '../Commons/density.interface'
 import type { TTransitionProps } from '../../types/Transition/transition.type'
 
 export interface IDatePickerHeaderProps extends ICommonsComponentProps, IColorProps, IAdjacentProps, IDensityProps {
-    /*********************************************************
-     * header
-     *
-     * @description
-     * Text of the header.
-     ********************************************************/
+    /** Text of the header. */
     header?: string
     transition?: TTransitionProps
 }
@@ -28,11 +23,6 @@ export type IDatePickerHeaderEmits = (e: 'click', domEvent?: MouseEvent) => void
  *  render with no scope (avatar/icon slots), same contract as
  *  `IAdjacentSlots`; `default` (the header text itself) also carries none. */
 export interface IDatePickerHeaderSlots extends IAdjacentSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Replaces the header text.
-     ********************************************************/
+    /** Replaces the header text. */
     default?: () => any
 }

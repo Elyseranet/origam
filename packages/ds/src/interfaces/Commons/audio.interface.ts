@@ -5,18 +5,8 @@
  * `IAudioProps` of `<OrigamAudio>` (`src/interfaces/Audio/`).
  */
 export interface IUseAudioProps {
-    /*********************************************************
-     * audio
-     *
-     * @description
-     * URL of the audio file.
-     ********************************************************/
+    /** URL of the audio file. */
     audio?: string
-    /*********************************************************
-     * playAudio
-     *
-     * @description
-     * Starts playback when `true`, stops it when `false`.
-     ********************************************************/
+    /** Starts playback when `true`, stops it when `false`. */
     playAudio?: boolean
 }

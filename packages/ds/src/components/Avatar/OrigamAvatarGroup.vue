@@ -90,20 +90,17 @@
 		direction: DIRECTION.HORIZONTAL
 	})
 
-	// Push visual-token props down to every descendant `<origam-avatar>` as
-	// DEFAULTS — children that pass their own props still win.
-	//
-	// A prop the CONSUMER never passed to `<origam-avatar-group>` must NOT be
-	// forwarded — else `mergeDeep` (used by `provideDefaults`
-	// to combine this map with an ancestor/theme `'origam-avatar'` defaults
-	// entry) copies it unconditionally and silently overwrites the theme
-	// default (e.g. `origam-avatar { border: true }`) — see #263.
-	//
-	// A plain `omitUndefined` is NOT enough: `border`/`rounded` are typed
-	// `boolean | …`, so Vue resolves an UNSET prop to the concrete value
-	// `false` (its boolean-prop coercion), never to `undefined` — there is
-	// no `undefined` left to filter. `usePassedProps` reads `vnode.props`
-	// directly, so it tells the truth regardless of Vue's coercion.
+	/*********************************************************
+	 * Defaults of the avatars
+	 *
+	 * @description
+	 * An avatar's own props still win.
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed: `mergeDeep` would otherwise
+	 * write over the theme's `origam-avatar` defaults (#263). `omitUndefined`
+	 * is not enough, Vue turns an unset boolean prop into `false`.
+	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const slotDefaults = computed(() => ({
 		'origam-avatar': omitUndefined({
@@ -179,18 +176,17 @@
 	const {classes: hoverClasses, config: hoverState, isOn: isHover, unset: onMouseleave, set: onMouseenter} = useStateFlag(props, {state: 'hover'})
 	const {classes: activeClasses, config: activeState, isOn: isActive, toggle: onActive} = useStateFlag(props, {state: 'active'})
 
-	// Avatars inherit the group's density / size / color / bgColor through the
-	// `<origam-defaults-provider :defaults="slotDefaults">` wrapper, so we must
-	// NOT re-derive them here by reading the children's own refs: doing so read
-	// `origamAvatarRef` during the parent render to build the children's props,
-	// which (because `filterProps` returns a fresh object every call) retriggered
-	// the render endlessly — "Maximum recursive updates in OrigamDefaultsProvider".
-	// Forward the group's hover / active STATE — not just a boolean — to every
-	// child avatar, so the group's interaction (or a forced hover / active
-	// prop) actually changes each avatar's surface. A configured state object
-	// (e.g. `{ bgColor: 'success' }`) is forwarded with `enabled` synced to the
-	// group's live hover / active, so it switches the avatars on group hover /
-	// click and reverts on leave; a bare boolean is forwarded as-is.
+	/*********************************************************
+	 * forwardState
+	 *
+	 * @description
+	 * Gives each avatar the group's hover or active state, with `enabled` kept
+	 * in sync when it is an object.
+	 *
+	 * @description
+	 * ⛔ Do not read the avatars' refs to build their props: `filterProps`
+	 * returns a new object each time and the render would loop.
+	 ********************************************************/
 	const forwardState = (state: unknown, isOn: boolean) => {
 		return state && typeof state === 'object'
 			? {...(state as Record<string, unknown>), enabled: isOn}
@@ -246,9 +242,6 @@
 		}
 	}
 
-	// Click-to-expand groups collapse when the pointer lands outside the group.
-	// `closeConditional` gates the handler so it only fires while expand-on-click
-	// is active AND the group is currently open.
 	const handleClickOutside = () => {
 		isExpanded.value = false
 

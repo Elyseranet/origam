@@ -1,14 +1,10 @@
-/**
- * mercator.util.ts
+/*********************************************************
+ * Web Mercator projection
  *
- * Web Mercator projection helpers for the OrigamChartMap component.
- *
- * Reference system: 1000 × 500 canvas, longitude [-180, 180], latitude [-85, 85].
- * The projection clips at ±85° latitude to avoid Mercator divergence at the poles.
- *
- * Verified reference point:
- *   Paris (lng=2.35, lat=48.85) → ~(506, 162) on a 1000×500 canvas.
- */
+ * @description
+ * On a 1000 by 500 canvas. ⛔ Latitudes are clipped at 85 degrees, because the
+ * projection diverges at the poles.
+ ********************************************************/
 
 const LNG_MIN = -180
 const LNG_MAX = 180

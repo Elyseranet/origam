@@ -94,7 +94,6 @@
 	 * Color, rounded, border, padding, margin composables.
 	 * isBooted gates the transition so messages don't animate on SSR.
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color
@@ -102,8 +101,6 @@
 
 	const {textColorClasses, textColorStyles} = useTextColor(toRef(props, 'color'))
 
-	// fontSize is read by the root .origam-messages rule; lineHeight is read by
-	// the .origam-messages__message child rule — each call targets its surface.
 	const {typographyStyles: rootTypographyStyles} = useTypography(props, 'messages')
 
 	/*********************************************************

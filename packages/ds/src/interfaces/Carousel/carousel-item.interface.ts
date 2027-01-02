@@ -10,26 +10,11 @@ export interface ICarouselItemProps extends IImgProps, IWindowItemProps {
 export interface ICarouselItemSlots {
     /** Overrides the whole `<OrigamImg>`. */
     default?: () => any
-    /*********************************************************
-     * content
-     *
-     * @description
-     * Content laid over the image.
-     ********************************************************/
+    /** Content laid over the image. */
     content?: () => any
-    /*********************************************************
-     * error
-     *
-     * @description
-     * Shown when the image fails to load.
-     ********************************************************/
+    /** Shown when the image fails to load. */
     error?: () => any
-    /*********************************************************
-     * placeholder
-     *
-     * @description
-     * Shown while the image loads.
-     ********************************************************/
+    /** Shown while the image loads. */
     placeholder?: () => any
 }
 

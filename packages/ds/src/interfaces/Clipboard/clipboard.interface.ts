@@ -59,23 +59,17 @@ export interface IClipboardProps extends ICommonsComponentProps, ITagProps, ICol
      * codebase.
      */
     successText?: string
-    /*********************************************************
-     * icon
-     *
-     * @description
+    /**
      * Icon of the built-in trigger button. Default `mdi-content-copy`.
      *
      * @default 'mdi:mdi-content-copy'
-     ********************************************************/
+     */
     icon?: TIcon
-    /*********************************************************
-     * copiedIcon
-     *
-     * @description
+    /**
      * Icon shown while the copy is being acknowledged. Default `mdi-check`.
      *
      * @default 'mdi:mdi-check'
-     ********************************************************/
+     */
     copiedIcon?: TIcon
     /**
      * Disables the copy action. The default trigger becomes

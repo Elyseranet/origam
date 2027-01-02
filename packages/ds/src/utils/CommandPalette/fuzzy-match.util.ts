@@ -1,57 +1,31 @@
-/**
- * Subsequence-based fuzzy matcher used by `OrigamCommandPalette`.
+/*********************************************************
+ * Subsequence matcher
  *
- * Why not `fuse.js` / `match-sorter`?
+ * @description
+ * A command matches when every character of the query appears in order in its
+ * label, keywords and description. The score rewards consecutive characters
+ * and a match early in the label; ties keep the registration order.
  *
- * The palette only ranks a small (~hundreds) list of registered commands
- * whose haystacks are short labels + a handful of keywords. A subsequence
- * matcher with a tiny scoring heuristic gives us:
- *
- *   - zero runtime dependency,
- *   - deterministic O(haystack-length) ranking,
- *   - predictable behaviour for unit tests.
- *
- * Algorithm — for each command:
- *
- *   1. Build the haystack as `label + ' ' + (keywords ?? []).join(' ') +
- *      ' ' + (description ?? '')`, all lowercased.
- *   2. Walk the lowercased query character-by-character against the
- *      haystack. If we cannot find every query character in order, the
- *      command does not match.
- *   3. Score = consecutive-run weight + label-position bonus + label-prefix
- *      bonus. Higher is better. Ties are broken by registration order
- *      (caller controlled).
- *
- * The function is pure — no side effects, no Vue reactivity. Safe to call
- * inside a `computed`.
- */
+ * @description
+ * Written by hand because the list is short, which avoids a dependency.
+ ********************************************************/
 
 import type { IFuzzyMatchResult } from '../../interfaces/CommandPalette/command.interface'
 
 export type { IFuzzyMatchResult } from '../../interfaces/CommandPalette/command.interface'
 
-/**
- * Bonus weights — tuned by hand against typical command-palette
- * haystacks. Keep them small integers so the score stays inspectable
- * in unit-test failures.
- */
 const SCORE_CONSECUTIVE = 4
 const SCORE_FIRST_LABEL_POS = 30
 const SCORE_LABEL_PREFIX = 50
 
-/**
- * Lowercase `value` once and memoise — the matcher hits the same
- * haystack for every query keystroke. We cache per-call to avoid
- * mutating module state (tests run in parallel and a singleton cache
- * would cause cross-spec contamination).
- */
 const lower = (value: string): string => value.toLowerCase()
 
-/**
- * Returns `true` if every character of `query` appears, in order, in
- * `haystack`. Both inputs MUST be lowercased — the function does not
- * apply `toLowerCase()` itself for performance reasons.
- */
+/*********************************************************
+ * isSubsequence
+ *
+ * @description
+ * ⛔ Both strings must already be lowercase.
+ ********************************************************/
 const isSubsequence = (query: string, haystack: string): boolean => {
     if (query.length === 0) return true
     if (haystack.length === 0) return false
@@ -69,12 +43,6 @@ const isSubsequence = (query: string, haystack: string): boolean => {
     return false
 }
 
-/**
- * Score a single (query, haystack, label) triple. `haystack` is the
- * combined search space; `label` is used independently for the
- * prefix / first-position bonuses (we want "Settings" to outrank
- * "Reset password" for query "set" even though both subseqs match).
- */
 const longestConsecutiveRun = (query: string, haystack: string): number => {
     let qi = 0
     let consecutive = 0
@@ -106,7 +74,6 @@ const labelBonus = (query: string, label: string): number => {
 
     if (firstLabelHit === -1) return 0
 
-    // Higher reward for first-char match early in the label.
     let bonus = Math.max(0, SCORE_FIRST_LABEL_POS - firstLabelHit)
 
     if (label.startsWith(query)) {

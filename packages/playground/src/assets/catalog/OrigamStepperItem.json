@@ -84,7 +84,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -130,14 +130,14 @@
       "name": "prepend",
       "label": "prepend",
       "slotPropsType": "IStepperItemSlotProps",
-      "description": "prepend",
+      "description": "Content before the step indicator.",
       "source": "types"
     },
     {
       "name": "append",
       "label": "append",
       "slotPropsType": "IStepperItemSlotProps",
-      "description": "append",
+      "description": "Content after the step label.",
       "source": "types"
     }
   ],

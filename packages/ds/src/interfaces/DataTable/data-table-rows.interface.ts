@@ -75,54 +75,19 @@ export interface IDataTableRowsProps extends Omit<ILoaderProps, 'class' | 'style
  * to `OrigamDataTableRow`.
  ********************************************************/
 export interface IDataTableRowsSlots<T = any> {
-    /*****************************************************
-     * loading
-     *
-     * @description
-     * Replaces the loading row.
-     ****************************************************/
+    /** Replaces the loading row. */
     loading?: () => any
-    /*********************************************************
-     * no-data
-     *
-     * @description
-     * Content shown when there is no row.
-     ********************************************************/
+    /** Content shown when there is no row. */
     'no-data'?: () => any
-    /*********************************************************
-     * group-header
-     *
-     * @description
-     * Replaces the header row of a group.
-     ********************************************************/
+    /** Replaces the header row of a group. */
     'group-header'?: (props: IDataTableGroupHeaderSlot) => any
-    /*****************************************************
-     * item
-     *
-     * @description
-     * Replaces a whole data row; the content must be a `<tr>`.
-     ****************************************************/
+    /** Replaces a whole data row; the content must be a `<tr>`. */
     item?: (props: IDataTableItemSlot<T>) => any
-    /*********************************************************
-     * expanded-row
-     *
-     * @description
-     * Content of an expanded row.
-     ********************************************************/
+    /** Content of an expanded row. */
     'expanded-row'?: (props: IDataTableItemBaseSlot<T>) => any
-    /*****************************************************
-     * data-table-group
-     *
-     * @description
-     * Replaces the expand toggle of a group header row.
-     ****************************************************/
+    /** Replaces the expand toggle of a group header row. */
     'data-table-group'?: (props: IDataTableGroupHeaderRowGroupSlot) => any
-    /*****************************************************
-     * data-table-select
-     *
-     * @description
-     * Replaces the select-all checkbox of a group header row.
-     ****************************************************/
+    /** Replaces the select-all checkbox of a group header row. */
     'data-table-select'?: (props: IDataTableGroupHeaderRowSelectSlot) => any
     [key: `item.${string}`]: ((props: IDataTableItemKey) => any) | undefined
     [key: `header.${string}`]: ((props: IDataTableHeaderCellColumnSlot) => any) | undefined
@@ -141,18 +106,8 @@ export interface IDataTableRowsSlots<T = any> {
  * `expand` / `select` are row events only this component can carry up.
  ********************************************************/
 export interface IDataTableRowsEmits {
-    /*********************************************************
-     * expand
-     *
-     * @description
-     * A row was expanded or collapsed.
-     ********************************************************/
+    /** A row was expanded or collapsed. */
     (e: 'expand', payload?: { item: IDataTableItem, value: boolean }): void
-    /*********************************************************
-     * select
-     *
-     * @description
-     * A row was selected or unselected.
-     ********************************************************/
+    /** A row was selected or unselected. */
     (e: 'select', payload?: { item: IDataTableItem, value: boolean }): void
 }

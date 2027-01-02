@@ -135,61 +135,21 @@ export interface IResolvedCalendarOptions {
  * action or a websocket without unwrapping refs.
  */
 export interface ICalendarEmits {
-    /*********************************************************
-     * update:view
-     *
-     * @description
-     * Fired when the user switches view (month/week/day/agenda). Supports v-model:view.
-     ********************************************************/
+    /** Fired when the user switches view (month/week/day/agenda). Supports v-model:view. */
     (e: 'update:view', view: TCalendarView): void
-    /*********************************************************
-     * update:currentDate
-     *
-     * @description
-     * Fired when the anchor date changes via navigation. Supports v-model:currentDate.
-     ********************************************************/
+    /** Fired when the anchor date changes via navigation. Supports v-model:currentDate. */
     (e: 'update:currentDate', date: Date): void
-    /*********************************************************
-     * event-click
-     *
-     * @description
-     * Fired when the user clicks an event chip or block. Payload: the event object + DOM event.
-     ********************************************************/
+    /** Fired when the user clicks an event chip or block. Payload: the event object + DOM event. */
     (e: 'event-click', calendarEvent: IEvent, originalDOMEvent: MouseEvent): void
-    /*********************************************************
-     * date-click
-     *
-     * @description
-     * Fired when the user clicks an empty day cell.
-     ********************************************************/
+    /** Fired when the user clicks an empty day cell. */
     (e: 'date-click', date: Date): void
-    /*********************************************************
-     * range-select
-     *
-     * @description
-     * Fired when the user finishes a drag-select. Payload: start and end Date of the selection.
-     ********************************************************/
+    /** Fired when the user finishes a drag-select. Payload: start and end Date of the selection. */
     (e: 'range-select', start: Date, end: Date): void
-    /*********************************************************
-     * create-event-request
-     *
-     * @description
-     * Fires alongside range-select as a semantic alias for "user wants to create an event here".
-     ********************************************************/
+    /** Fires alongside range-select as a semantic alias for "user wants to create an event here". */
     (e: 'create-event-request', start: Date, end: Date): void
-    /*********************************************************
-     * view-change
-     *
-     * @description
-     * Alias of update:view for consumers not using v-model.
-     ********************************************************/
+    /** Alias of update:view for consumers not using v-model. */
     (e: 'view-change', view: TCalendarView): void
-    /*********************************************************
-     * navigate
-     *
-     * @description
-     * Fired when the user clicks prev / next / today. Payload: "prev", "next" or "today".
-     ********************************************************/
+    /** Fired when the user clicks prev / next / today. Payload: "prev", "next" or "today". */
     (e: 'navigate', direction: TCalendarNavigate): void
 }
 
@@ -272,18 +232,8 @@ export interface ICalendarTimeSlot {
  * fires when *no* event is in range.
  */
 export interface ICalendarAgendaEntry {
-    /*********************************************************
-     * date
-     *
-     * @description
-     * Day of the agenda entry.
-     ********************************************************/
+    /** Day of the agenda entry. */
     date: Date
-    /*********************************************************
-     * events
-     *
-     * @description
-     * Events of that day.
-     ********************************************************/
+    /** Events of that day. */
     events: Array<IEvent>
 }

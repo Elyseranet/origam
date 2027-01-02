@@ -45,26 +45,11 @@ export interface IExpansionPanelProps extends ITagProps, ICommonsComponentProps,
  * generated naming scheme breaks as soon as either gets an `id` prop.
  ********************************************************/
 export interface IExpansionPanelGroupItemProvide extends IGroupItemProvide {
-    /*****************************************************
-     * headerId
-     *
-     * @description
-     * DOM id of the header, referenced by the content.
-     ****************************************************/
+    /** DOM id of the header, referenced by the content. */
     headerId: Ref<string | undefined>
-    /*****************************************************
-     * contentId
-     *
-     * @description
-     * DOM id of the content, referenced by the header.
-     ****************************************************/
+    /** DOM id of the content, referenced by the header. */
     contentId: Ref<string | undefined>
-    /*****************************************************
-     * uid
-     *
-     * @description
-     * Unique id of the panel.
-     ****************************************************/
+    /** Unique id of the panel. */
     uid: string
 }
 
@@ -77,53 +62,18 @@ export interface IExpansionPanelEmits extends IGroupEmits {}
  *  `prepend` / `title` / `append` receive that header's own slot scope
  *  (they're forwarded straight through to it). */
 export interface IExpansionPanelSlots {
-    /*****************************************************
-     * loader
-     *
-     * @description
-     * Replaces the loading indicator.
-     ****************************************************/
+    /** Replaces the loading indicator. */
     loader?: () => any
-    /*****************************************************
-     * header
-     *
-     * @description
-     * Replaces the panel header; receives its props.
-     ****************************************************/
+    /** Replaces the panel header; receives its props. */
     header?: (props: Partial<IExpansionPanelHeaderProps>) => any
-    /*****************************************************
-     * prepend
-     *
-     * @description
-     * Content before the header title.
-     ****************************************************/
+    /** Content before the header title. */
     prepend?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * title
-     *
-     * @description
-     * Replaces the header title.
-     ****************************************************/
+    /** Replaces the header title. */
     title?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * append
-     *
-     * @description
-     * Content after the header title.
-     ****************************************************/
+    /** Content after the header title. */
     append?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * wrapper
-     *
-     * @description
-     * Replaces the panel content block; receives its props.
-     ****************************************************/
+    /** Replaces the panel content block; receives its props. */
     wrapper?: (props: Partial<IExpansionPanelContentProps>) => any
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Body of the panel.
-     ****************************************************/
+    /** Body of the panel. */
     default?: () => any
 }

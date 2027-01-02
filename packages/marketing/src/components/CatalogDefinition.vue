@@ -4,7 +4,7 @@
       class="catalog-definition__summary"
       :class="{ 'catalog-definition__summary--undocumented': !summary }"
     >
-      {{ summary || t('reference.row_list.undocumented', 'Not documented yet') }}
+      <inline-code-text :text="summary || t('reference.row_list.undocumented', 'Not documented yet')" />
     </p>
 
     <origam-data-list

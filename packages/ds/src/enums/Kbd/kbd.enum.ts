@@ -9,7 +9,10 @@
  * supports these three treatments only.
  ********************************************************/
 export enum KBD_VARIANT {
+    /** Filled background. */
     FILLED = 'filled',
+    /** Border without fill. */
     OUTLINED = 'outlined',
+    /** Light tint. */
     TONAL = 'tonal'
 }

@@ -10,13 +10,10 @@ import type { TSize } from '../../types/Commons/size.type'
 
 export interface IDialogProps extends ICommonsComponentProps, IOverlayProps, ICardProps, IStatusProps {
     fullscreen?: boolean
-    /*****************************************************
-     * retainFocus
-     *
-     * @description
+    /**
      * Keeps keyboard focus inside the dialog while it covers the viewport
      * (default `true`); no effect with `contained`.
-     ****************************************************/
+     */
     retainFocus?: boolean
     /*********************************************************
      * ⛔ `scrollable` a été RETIRÉ (#419) — ne pas le réintroduire.
@@ -49,13 +46,10 @@ export interface IDialogProps extends ICommonsComponentProps, IOverlayProps, ICa
      * (`overflow: visible`) qui la laisse déborder hors écran.
      ********************************************************/
     size?: TSize
-    /*****************************************************
-     * closeLabel
-     *
-     * @description
+    /**
      * Accessible label of the header close button, as a locale key or plain
      * text. Defaults to `origam.close`.
-     ****************************************************/
+     */
     closeLabel?: string
 }
 
@@ -64,13 +58,10 @@ export interface IDialogProps extends ICommonsComponentProps, IOverlayProps, ICa
  *  time the dialog body becomes visible (used for the "mark as read"
  *  pattern on terms-of-service / consent dialogs). */
 export interface IDialogEmits extends ICommonsComponentEmits, IClickOutsideEmits {
-    /*********************************************************
-     * isRead
-     *
-     * @description
+    /**
      * Fired the first time the bottom of the dialog content intersects the viewport (scroll-to-read
      * pattern for ToS / consent dialogs). Payload is always true.
-     ********************************************************/
+     */
     (e: 'isRead', value: boolean): void
 }
 
@@ -87,95 +78,30 @@ export interface IDialogEmits extends ICommonsComponentEmits, IClickOutsideEmits
  * `isActive`, as the template does.
  ********************************************************/
 export interface IDialogSlots {
-    /*****************************************************
-     * activator
-     *
-     * @description
-     * Element that opens the dialog; bind the received `props` on it.
-     ****************************************************/
+    /** Element that opens the dialog; bind the received `props` on it. */
     activator?: (data: { props: Record<string, unknown> }) => any
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Replaces the whole dialog content; receives `isActive`.
-     ****************************************************/
+    /** Replaces the whole dialog content; receives `isActive`. */
     default?: (data: { isActive: boolean }) => any
-    /*****************************************************
-     * loader
-     *
-     * @description
-     * Replaces the loading indicator.
-     ****************************************************/
+    /** Replaces the loading indicator. */
     loader?: () => any
-    /*****************************************************
-     * header
-     *
-     * @description
-     * Replaces the card header.
-     ****************************************************/
+    /** Replaces the card header. */
     header?: () => any
-    /*********************************************************
-     * header-append
-     *
-     * @description
-     * Content after the header text.
-     ********************************************************/
+    /** Content after the header text. */
     'header-append'?: () => any
-    /*********************************************************
-     * header-prepend
-     *
-     * @description
-     * Content before the header text.
-     ********************************************************/
+    /** Content before the header text. */
     'header-prepend'?: () => any
-    /*********************************************************
-     * header-title
-     *
-     * @description
-     * Title of the header; receives the id that labels the dialog.
-     ********************************************************/
+    /** Title of the header; receives the id that labels the dialog. */
     'header-title'?: (data: { titleId: string }) => any
-    /*********************************************************
-     * header-subtitle
-     *
-     * @description
-     * Subtitle of the header.
-     ********************************************************/
+    /** Subtitle of the header. */
     'header-subtitle'?: () => any
-    /*********************************************************
-     * header-content
-     *
-     * @description
-     * Replaces the text block of the header.
-     ********************************************************/
+    /** Replaces the text block of the header. */
     'header-content'?: () => any
-    /*****************************************************
-     * asset
-     *
-     * @description
-     * Media area of the card.
-     ****************************************************/
+    /** Media area of the card. */
     asset?: () => any
-    /*****************************************************
-     * text
-     *
-     * @description
-     * Text section of the card.
-     ****************************************************/
+    /** Text section of the card. */
     text?: () => any
-    /*****************************************************
-     * content
-     *
-     * @description
-     * Main content of the card.
-     ****************************************************/
+    /** Main content of the card. */
     content?: () => any
-    /*****************************************************
-     * footer
-     *
-     * @description
-     * Footer of the card.
-     ****************************************************/
+    /** Footer of the card. */
     footer?: () => any
 }

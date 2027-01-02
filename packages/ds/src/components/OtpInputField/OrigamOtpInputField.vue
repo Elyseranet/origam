@@ -446,8 +446,13 @@
 	const handleInput = () => {
 		if (!current.value) return
 
-		// The maxlength attribute doesn't work for the number type input, so the text type is used.
-		// The following logic simulates the behavior of a number input.
+		/*********************************************************
+		 * Digits only
+		 *
+		 * @description
+		 * `maxlength` does not work on a number input, so the field is a text
+		 * input that filters its value.
+		 ********************************************************/
 		if (isInvalidValue(current.value.value)) {
 			current.value.value = ''
 			return

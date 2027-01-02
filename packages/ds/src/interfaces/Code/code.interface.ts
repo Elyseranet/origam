@@ -27,15 +27,12 @@ import type { TCodeLangOpen, TShikiHighlighterLoader } from '../../types/Code/co
  * (plain-text, no line numbers, copy button visible).
  */
 export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderProps, IRoundedProps, IElevationProps, IPaddingProps, IMarginProps, IDimensionProps, IColorProps, IBgColorProps, Pick<ITypographyProps, 'fontFamily' | 'fontSize' | 'lineHeight'> {
-    /*********************************************************
-     * headerBgColor
-     *
-     * @description
+    /**
      * Background of the header bar only: an intent name or a CSS colour.
      *
      * @remarks
      * Unset, the component token keeps painting the header.
-     ********************************************************/
+     */
     headerBgColor?: TColor
     /**
      * The code to highlight. When omitted, the default slot is used as the
@@ -107,29 +104,20 @@ export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderPr
      * Most useful paired with `compact` for an install-command pill.
      */
     prompt?: string
-    /*********************************************************
-     * hideHeader
-     *
-     * @description
+    /**
      * Removes the header bar, whatever `filename`, `copyable` or the `header` slot
      * say.
-     ********************************************************/
+     */
     hideHeader?: boolean
-    /*********************************************************
-     * flat
-     *
-     * @description
+    /**
      * Removes the border, radius, elevation and outer margin of the block, so that its
      * container draws the surface.
-     ********************************************************/
+     */
     flat?: boolean
-    /*********************************************************
-     * scrollerAriaLabel
-     *
-     * @description
+    /**
      * Accessible name of the scrollable code region. Defaults to one built from
      * `filename`, then `lang`.
-     ********************************************************/
+     */
     scrollerAriaLabel?: string
 }
 
@@ -167,41 +155,28 @@ export interface ICodeProps extends ICommonsComponentProps, ITagProps, IBorderPr
  * code block to mount decides for the whole page.
  ********************************************************/
 export interface ICodeOptions {
-    /*********************************************************
-     * highlighter
-     *
-     * @description
+    /**
      * Loader of a shiki-compatible module used instead of the default `shiki` import,
      * for example `shiki/core` with the JavaScript regex engine to reduce bundle size.
-     ********************************************************/
+     */
     highlighter?: TShikiHighlighterLoader
-    /*********************************************************
-     * langs
-     *
-     * @description
+    /**
      * Grammars handed to `createHighlighter({ langs })`. Default:
      * `SUPPORTED_LANGS` (the 14 bundled ones). Replaces the default list when
      * set — include `plaintext` if you rely on it.
      *
-     * @description
      * With the built-in highlighter, a `lang` listed here is accepted instead
      * of being folded onto `plaintext`; with a custom `highlighter`, `lang` is
      * never filtered, and this only controls what is loaded up front.
      *
-     * @description
      * Like `highlighter`, read once (first `<OrigamCode>` to mount wins).
-     ********************************************************/
+     */
     langs?: ReadonlyArray<string>
 }
 
 /** Emits fired by `<OrigamCode>` — copy-to-clipboard confirmation. */
 export interface ICodeEmits {
-    /*********************************************************
-     * copy
-     *
-     * @description
-     * The code was copied to the clipboard; carries the copied text.
-     ********************************************************/
+    /** The code was copied to the clipboard; carries the copied text. */
     (e: 'copy', code: string): void
 }
 
@@ -210,12 +185,7 @@ export interface ICodeSlots {
     /** Custom header content — receives the copy-button wiring so a
      *  consumer can rebuild the default filename/lang badge + copy button. */
     header?: (data: { filename: string | undefined, langName: TCodeLangOpen | undefined, copy: () => Promise<void>, copied: boolean }) => any
-    /*********************************************************
-     * footer
-     *
-     * @description
-     * Content placed below the code.
-     ********************************************************/
+    /** Content placed below the code. */
     footer?: () => any
     /** Source for the highlighted code when the `code` prop is omitted. */
     default?: () => any

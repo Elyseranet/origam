@@ -255,10 +255,6 @@
     emits('click:label', e)
   }
   const handleTrackClick = (_e: MouseEvent) => {
-    // `OrigamSwitchTrack` already calls `stopPropagation` /
-    // `preventDefault` on the native event before emitting — we just
-    // need to forward the click to the hidden `<input>` so the
-    // SelectionControl picks it up and toggles `model`.
     ;(origamSelectionControlRef.value as any)?.inputRef?.click()
   }
 
@@ -299,14 +295,13 @@
     return pickPassed(filterPropsOf(OrigamSelectionControl, props, [ 'modelValue', 'type', 'disabled', 'readonly', 'class', 'style', 'id' ]), wasPropPassed, OrigamSelectionControl)
   })
 
-  // Props-first (lot 4 theming fix) — `border`/`rounded`/`elevation` are
-  // declared on `ISwitchProps` (Commons interfaces) AND now on
-  // `ISwitchTrackProps`; `filterProps` auto-forwards only the prop names
-  // the track actually declares, so this stays in sync automatically as
-  // the track's surface grows. Everything already bound explicitly above
-  // (`bgColor`, `disabled`, `readonly`, `error`, `inset`, `isValid`,
-  // `modelValue`) is excluded here so this generic forward can never
-  // clobber those computed (`isDisabled`/`isReadonly`) values.
+  /*********************************************************
+   * trackProps
+   *
+   * @description
+   * The props bound by hand in the template are excluded, so that this does
+   * not write over `isDisabled` and `isReadonly`.
+   ********************************************************/
   const trackProps = computed(() => {
     return pickPassed(filterPropsOf(OrigamSwitchTrack, props, [ 'modelValue', 'disabled', 'readonly', 'error', 'inset', 'isValid', 'bgColor', 'color', 'class', 'style', 'id' ]), wasPropPassed, OrigamSwitchTrack)
   })
@@ -318,23 +313,16 @@
    * Derived flags combining slot and prop loading states.
    ********************************************************/
 
-  /**
-   * True when the active loader kind is `'line'` — a thin linear
-   * progress that overlays the track at the switch's full width
-   * (52 × 32 footprint). The value and the label always stay
-   * rendered — a save in flight never replaces the control:
-   *   - `'circular'`  → spinning circle INSIDE the thumb (default).
-   *   - `'line'`      → indeterminate line ACROSS the track.
-   */
+  /*********************************************************
+   * isLineLoading
+   *
+   * @description
+   * `line` runs across the track, any other loader turns inside the thumb.
+   ********************************************************/
   const isLineLoading = computed(() => {
     return loaderConfig.value.isActive && loaderConfig.value.kind === 'line'
   })
 
-  /**
-   * True when the thumb itself should host the spinner — i.e. any
-   * active loader EXCEPT the line variant (which lives on the
-   * track).
-   */
   const hasCircularLoading = computed(() => {
     if (slots.loader) return true
     const cfg = loaderConfig.value
@@ -354,22 +342,13 @@
     ] as StyleValue
   })
 
-  // The thumb follows the SAME `rounded` config as the track (lot 4
-  // fix) — a themed switch with a low-rounded track (e.g. geek's
-  // `rounded: 'sm'`) previously kept a perfect circle thumb regardless,
-  // reading as visually inconsistent ("track is square-ish, thumb is
-  // still a dot"). Reuses `useRounded` directly against `props` (the
-  // exact same source value forwarded to the track via `trackProps`),
-  // so track and thumb can never drift out of sync. Emits an inline
-  // `border-radius` declaration only when `rounded` is actually set —
-  // unset/default falls through to the existing CSS fallback
-  // (`var(--origam-switch__thumb---border-radius, 50%)`, a full
-  // circle), so this is additive and changes nothing for switches that
-  // don't configure `rounded`. Bound on the thumb's OWN `:style`, not
-  // the wrapper's — the documented Switch-thumb v2.0→v2.1 regression
-  // was about `[style*="color:"]` on `.origam-selection-control__wrapper`
-  // specifically, unaffected by an unrelated attribute on a different
-  // element.
+  /*********************************************************
+   * Thumb radius
+   *
+   * @description
+   * Same source as the track, so that both keep the same shape. Unset, the
+   * stylesheet keeps the thumb round.
+   ********************************************************/
   const { roundedStyles: thumbRoundedStyles } = useRounded(props, 'origam-switch__thumb')
   const switchThumbStyles = computed(() => {
     return [

@@ -78,8 +78,6 @@ export function useDatePickerCalendar (props: ICalendarProps) {
 
         const days = weeks.flat()
 
-        // Make sure there's always 6 weeks in month (6 * 7 days)
-        // if weeksInMonth is 'static'
         const daysInMonth = 6 * 7
 
         if (props.weeksInMonth === 'static' && days.length < daysInMonth) {

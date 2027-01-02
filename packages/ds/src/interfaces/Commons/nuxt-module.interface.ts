@@ -32,30 +32,24 @@ export interface IOrigamNuxtModuleOptions {
      */
     themes?: IOrigamTheme[]
 
-    /*********************************************************
-     * locale
-     *
-     * @description
+    /**
      * Locale of Origam's built-in strings (aria-labels, button labels, …), forwarded to `createOrigam({ locale })` by BOTH plugins (client and server) so the SSR markup and the hydration render agree.
-     * @description
+     *
      * Must stay serialisable — it travels through `runtimeConfig`. `messages` is MERGED over the built-in `en` / `fr` catalogues: a site can supply a complete `ja`, or override a few `fr` keys. Origam does NOT follow `<html lang>`.
-     * @description
+     *
      * The key list to translate is `origam/assets/locales/en.json`.
      *
      * @example
      * origam: { locale: { locale: 'ja', fallbackLocale: 'en', messages: { ja } } }
-     ********************************************************/
+     */
     locale?: ILocaleOptions
 
-    /*********************************************************
-     * icons
-     *
-     * @description
+    /**
      * `defaultSet` and `aliases` of `createOrigam({ icons })`, forwarded by BOTH plugins. Serialisable subset only (it travels through `runtimeConfig`): aliases are strings or path arrays, never components. `sets` (render functions) is NOT relayed — keep a manual plugin for custom icon sets.
      *
      * @example
      * origam: { icons: { aliases: { info: 'mdi-information-outline' } } }
-     ********************************************************/
+     */
     icons?: TNuxtIconOptions
 
     /**
@@ -123,10 +117,7 @@ export interface IOrigamNuxtModuleOptions {
      */
     includeUtilities?: boolean
 
-    /*********************************************************
-     * lite
-     *
-     * @description
+    /**
      * Builds the app with `createOrigamCore` (default `true`): only the components the
      * templates use are bundled, and each one brings its own tokens. Icons that components set
      * themselves are embedded SVG; to use your own `mdi-*` names, add the MDI stylesheet to `css`. App CSS that reads the
@@ -135,7 +126,7 @@ export interface IOrigamNuxtModuleOptions {
      * every component and directive and load the MDI stylesheet.
      *
      * @default true
-     ********************************************************/
+     */
     lite?: boolean | IOrigamLiteOptions
 
     /*********************************************************
@@ -171,63 +162,27 @@ export interface IOrigamNuxtRuntimeConfig {
      * from this payload.
      */
     themes: IOrigamTheme[]
-    /*********************************************************
-     * defaultTheme
-     *
-     * @description
+    /**
      * Theme applied when no theme cookie is set; `'auto'` renders no `data-theme`
      * attribute.
-     ********************************************************/
+     */
     defaultTheme: string
-    /*********************************************************
-     * modes
-     *
-     * @description
-     * Colour modes accepted when resolving the active mode.
-     ********************************************************/
+    /** Colour modes accepted when resolving the active mode. */
     modes: string[]
-    /*********************************************************
-     * defaultMode
-     *
-     * @description
+    /**
      * Colour mode applied when no mode cookie is set; `'auto'` follows the system
      * preference.
-     ********************************************************/
+     */
     defaultMode: string
-    /*********************************************************
-     * cookieName
-     *
-     * @description
-     * Name of the cookie that stores the chosen theme.
-     ********************************************************/
+    /** Name of the cookie that stores the chosen theme. */
     cookieName: string
-    /*********************************************************
-     * modeCookieName
-     *
-     * @description
-     * Name of the cookie that stores the chosen colour mode.
-     ********************************************************/
+    /** Name of the cookie that stores the chosen colour mode. */
     modeCookieName: string
-    /*********************************************************
-     * cookieMaxAge
-     *
-     * @description
-     * Lifetime of both cookies, in seconds.
-     ********************************************************/
+    /** Lifetime of both cookies, in seconds. */
     cookieMaxAge: number
-    /*********************************************************
-     * locale
-     *
-     * @description
-     * Locale options passed to `createOrigam` by the plugins.
-     ********************************************************/
+    /** Locale options passed to `createOrigam` by the plugins. */
     locale?: ILocaleOptions
-    /*********************************************************
-     * icons
-     *
-     * @description
-     * Icon options passed to `createOrigam` by the plugins.
-     ********************************************************/
+    /** Icon options passed to `createOrigam` by the plugins. */
     icons?: TNuxtIconOptions
     /*********************************************************
      * lite (#1911)
@@ -246,19 +201,9 @@ export interface IOrigamNuxtRuntimeConfig {
  * colour mode is pinned.
  ********************************************************/
 export interface IOrigamNuxtProvide {
-    /*********************************************************
-     * theme
-     *
-     * @description
-     * Active theme.
-     ********************************************************/
+    /** Active theme. */
     theme: TTheme
-    /*********************************************************
-     * mode
-     *
-     * @description
-     * Active colour mode, or `'auto'`.
-     ********************************************************/
+    /** Active colour mode, or `'auto'`. */
     mode: TMode
 }
 
@@ -271,12 +216,9 @@ export interface IOrigamNuxtProvide {
  * `includeTokens`: component token families (the prefix after `--origam-`: `'card'`, `'btn-group'`) kept in the entry stylesheet even when no rendered component reads them. An unknown family fails the build and lists the valid names.
  ********************************************************/
 export interface IOrigamLiteOptions {
-    /*********************************************************
-     * includeTokens
-     *
-     * @description
+    /**
      * Component token families, such as `'card'` or `'btn-group'`, kept in the entry
      * stylesheet. An unknown name fails the build.
-     ********************************************************/
+     */
     includeTokens?: string[]
 }

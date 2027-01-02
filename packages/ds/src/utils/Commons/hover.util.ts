@@ -73,17 +73,19 @@ export function hoverShow (e: THoverEvent) {
 
     if (!element?._hover || element._hover.touched || e[ORIGAM_HOVER_STOP_KEY]) return
 
-    // Don't allow the event to trigger ripples on any other elements
     e[ORIGAM_HOVER_STOP_KEY] = true
 
     if (isTouchEvent(e)) {
         element._hover.touched = true
         element._hover.isTouch = true
     } else if (element._hover.isTouch) {
-        // It's possible for touch events to fire
-        // as mouse events on Android/iOS, this
-        // will skip the event call if it has
-        // already been registered as touch
+        /*********************************************************
+         * Touch then mouse
+         *
+         * @description
+         * ⛔ On mobile, a touch also fires mouse events. They are skipped once
+         * the touch is recorded.
+         ********************************************************/
         return
     }
 

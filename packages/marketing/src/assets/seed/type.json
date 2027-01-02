@@ -1,7 +1,7 @@
 {
   "kind": "type",
-  "exportedAt": "2027-01-01T21:56:40.909Z",
-  "sourceCommit": "3b917da1e",
+  "exportedAt": "2027-01-01T21:59:46.924Z",
+  "sourceCommit": "6346f53e7",
   "entryCount": 557,
   "entries": [
     {
@@ -14,7 +14,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Element an overlay is attached to; coordinates `[x, y]` are also accepted when the generic type is an array.",
-        "definition": "export type TActivatorTarget<T> = HTMLElement | undefined | (T extends any[] ? [x: number, y: number] : never)",
+        "definition": "export type TActivatorTarget<T> =\n    HTMLElement | undefined | (T extends any[] ? [x: number, y: number] : never)",
         "signature": null,
         "tag": null,
         "value": null,
@@ -38,13 +38,13 @@
           "value": "HTMLElement",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The element the overlay is attached to."
         },
         {
           "value": "T extends any[] ? [x: number, y: number] : never",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A point on screen as `[x, y]`, when the type parameter is an array."
         }
       ],
       "params": [],
@@ -129,31 +129,31 @@
           "value": "center",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Center items on the cross axis."
         },
         {
           "value": "stretch",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Stretch items to fill the cross axis."
         },
         {
           "value": "end",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Align items to the end of the cross axis."
         },
         {
           "value": "start",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Align items to the start of the cross axis."
         },
         {
           "value": "baseline",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Align items along their text baseline."
         }
       ],
       "params": [],
@@ -276,109 +276,109 @@
           "value": "center",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchored at the center."
         },
         {
           "value": "top",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position at the top of the block axis."
         },
         {
           "value": "bottom",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position at the bottom of the block axis."
         },
         {
           "value": "left",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position element to the left."
         },
         {
           "value": "right",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position element to the right."
         },
         {
           "value": "center center",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Centered on both axes."
         },
         {
           "value": "top center",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top side, centred."
         },
         {
           "value": "top left",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top side, aligned on the left."
         },
         {
           "value": "top right",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Top side, aligned on the right."
         },
         {
           "value": "bottom center",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom side, centred."
         },
         {
           "value": "bottom left",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom side, aligned on the left."
         },
         {
           "value": "bottom right",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bottom side, aligned on the right."
         },
         {
           "value": "left center",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Left side, centred."
         },
         {
           "value": "left top",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Left side, aligned on the top."
         },
         {
           "value": "left bottom",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Left side, aligned on the bottom."
         },
         {
           "value": "right center",
           "position": 15,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Right side, centred."
         },
         {
           "value": "right top",
           "position": 16,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Right side, aligned on the top."
         },
         {
           "value": "right bottom",
           "position": 17,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Right side, aligned on the bottom."
         }
       ],
       "params": [],
@@ -743,19 +743,19 @@
           "value": "x",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Constrained to the horizontal axis only."
         },
         {
           "value": "y",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Constrained to the vertical axis only."
         },
         {
           "value": "both",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Unconstrained — movement allowed on both X and Y axes."
         }
       ],
       "params": [],
@@ -816,7 +816,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the `backdropBlur` prop: a step name (`xs` to `xl`), `true` for `md`, a number of pixels or a CSS length. `false`, `null` or nothing apply no filter.",
-        "definition": "export type TBackdropBlur = boolean | number | string",
+        "definition": "export type TBackdropBlur =\n    boolean |\n    number |\n    string",
         "signature": null,
         "tag": null,
         "value": null,
@@ -840,25 +840,25 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A blur step name (xs to xl) or a CSS length."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Blur radius in pixels."
         },
         {
           "value": "false",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true applies the md blur; false applies none."
         },
         {
           "value": "true",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true applies the md blur; false applies none."
         }
       ],
       "params": [],
@@ -904,19 +904,19 @@
           "value": "active",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pressed or selected element."
         },
         {
           "value": "default",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Resting state."
         },
         {
           "value": "hover",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pointer over the element."
         }
       ],
       "params": [],
@@ -962,13 +962,13 @@
           "value": "top",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position at the top of the block axis."
         },
         {
           "value": "bottom",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position at the bottom of the block axis."
         }
       ],
       "params": [],
@@ -1298,25 +1298,25 @@
           "value": "top",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position at the top of the block axis."
         },
         {
           "value": "bottom",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position at the bottom of the block axis."
         },
         {
           "value": "end",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical end — maps to right in LTR and left in RTL."
         },
         {
           "value": "start",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical start — maps to left in LTR and right in RTL."
         }
       ],
       "params": [],
@@ -1362,13 +1362,13 @@
           "value": "block",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Block axis: both `border-block` sides."
         },
         {
           "value": "inline",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline axis: both `border-inline` sides."
         }
       ],
       "params": [],
@@ -1414,61 +1414,61 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No border is drawn."
         },
         {
           "value": "hidden",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Border hidden — same as none but takes precedence in table border-collapse."
         },
         {
           "value": "dashed",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A series of short dashes."
         },
         {
           "value": "dotted",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A series of rounded dots."
         },
         {
           "value": "double",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Two parallel solid lines."
         },
         {
           "value": "groove",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A carved-in grooved effect."
         },
         {
           "value": "inset",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Makes the element appear embedded in the page."
         },
         {
           "value": "outset",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Makes the element appear to protrude from the page."
         },
         {
           "value": "ridge",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A raised ridge effect — opposite of groove."
         },
         {
           "value": "solid",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A single solid line."
         }
       ],
       "params": [],
@@ -1490,7 +1490,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Named border widths: `none`, `thin` or `thick`.",
-        "definition": "export type TBorderWidthKeyword = 'none' | 'thin' | 'thick'",
+        "definition": "export type TBorderWidthKeyword =\n    'none' |\n    'thin' |\n    'thick'",
         "signature": null,
         "tag": null,
         "value": null,
@@ -1514,19 +1514,19 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No border width."
         },
         {
           "value": "thick",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Thick border."
         },
         {
           "value": "thin",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Thin border."
         }
       ],
       "params": [],
@@ -1625,7 +1625,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of a per-corner or per-side box prop: a number, a string or a boolean.",
-        "definition": "export type TBoxValue = boolean | number | string",
+        "definition": "export type TBoxValue =\n    boolean |\n    number |\n    string",
         "signature": null,
         "tag": null,
         "value": null,
@@ -1649,25 +1649,25 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A named size or CSS value."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A numeric value."
         },
         {
           "value": "false",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns the property on or off."
         },
         {
           "value": "true",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns the property on or off."
         }
       ],
       "params": [],
@@ -1713,25 +1713,25 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A border shorthand or keyword."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A border width in pixels."
         },
         {
           "value": "false",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No border."
         },
         {
           "value": "true",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default border."
         }
       ],
       "params": [],
@@ -1855,13 +1855,13 @@
           "value": "horizontal",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Movement or layout flows along the X axis."
         },
         {
           "value": "vertical",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Movement or layout flows along the Y axis."
         }
       ],
       "params": [],
@@ -1946,25 +1946,25 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A shadow step name or CSS box-shadow value."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An elevation level from 0 to 24."
         },
         {
           "value": "false",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No elevation."
         },
         {
           "value": "true",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default `md` elevation."
         }
       ],
       "params": [],
@@ -2010,25 +2010,25 @@
           "value": "pending",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Match has not started yet."
         },
         {
           "value": "live",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Match is currently in progress."
         },
         {
           "value": "completed",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Match has finished with a determined result."
         },
         {
           "value": "forfeited",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Match was forfeited — one or both participants did not compete."
         }
       ],
       "params": [],
@@ -2074,25 +2074,25 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A radius step name or a CSS radius."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A corner radius as a number."
         },
         {
           "value": "false",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Square corners."
         },
         {
           "value": "true",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Default rounded corners."
         }
       ],
       "params": [],
@@ -2138,19 +2138,19 @@
           "value": "winner",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Round of the winners tree."
         },
         {
           "value": "loser",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Round of the losers tree."
         },
         {
           "value": "grand-final",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Grand final round."
         }
       ],
       "params": [],
@@ -2249,7 +2249,7 @@
         "icon": null,
         "description_key": "types.catalog.breadcrumb_item.description",
         "description_fallback": "Shape of an item in the Breadcrumb items array — either a plain string label or a partial props object for full control.",
-        "definition": "export type TBreadcrumbItem = string | Partial<IBreadcrumbItemProps> | never",
+        "definition": "export type TBreadcrumbItem =\n    string |\n    Partial<IBreadcrumbItemProps> | never",
         "signature": null,
         "tag": null,
         "value": null,
@@ -2273,13 +2273,13 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The item text."
         },
         {
           "value": "Partial<IBreadcrumbItemProps>",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Props of the breadcrumb item."
         }
       ],
       "params": [],
@@ -2351,37 +2351,37 @@
           "value": "md",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Medium — targets medium viewports (typically >= 960px)."
         },
         {
           "value": "xs",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra small — targets viewports below the sm threshold."
         },
         {
           "value": "sm",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Small — targets small viewports (typically >= 600px)."
         },
         {
           "value": "lg",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Large — targets large viewports (typically >= 1280px)."
         },
         {
           "value": "xl",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra large — targets extra-large viewports (typically >= 1920px)."
         },
         {
           "value": "xxl",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Double extra large — targets the widest viewports (typically >= 2560px)."
         }
       ],
       "params": [],
@@ -2427,79 +2427,79 @@
           "value": "time",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Time mask."
         },
         {
           "value": "phone:fr",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French phone number mask."
         },
         {
           "value": "phone:us",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US phone number mask."
         },
         {
           "value": "phone:international",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "International phone number mask."
         },
         {
           "value": "iban",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "IBAN mask, checked with mod-97."
         },
         {
           "value": "siret",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "SIRET number mask."
         },
         {
           "value": "creditcard",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Card number mask."
         },
         {
           "value": "date:iso",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "ISO date mask, year first."
         },
         {
           "value": "date:fr",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French date mask, day first."
         },
         {
           "value": "date:us",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US date mask, month first."
         },
         {
           "value": "time:12h",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "12-hour time mask."
         },
         {
           "value": "postcode:fr",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French postcode mask."
         },
         {
           "value": "postcode:us",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US ZIP code mask."
         }
       ],
       "params": [],
@@ -2622,13 +2622,13 @@
           "value": "static",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Static — the calendar is permanently visible inline, not in an overlay."
         },
         {
           "value": "dynamic",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Dynamic — the calendar renders on demand inside a floating overlay."
         }
       ],
       "params": [],
@@ -2828,25 +2828,25 @@
           "value": "block",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`display: block`."
         },
         {
           "value": "contents",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`display: contents`."
         },
         {
           "value": "flex",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`display: flex`."
         },
         {
           "value": "grid",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`display: grid`."
         }
       ],
       "params": [],
@@ -3003,13 +3003,13 @@
           "value": "heatmap",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Cell color encodes a continuous intensity value via a gradient scale."
         },
         {
           "value": "categorical",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Each series gets a distinct categorical color."
         }
       ],
       "params": [],
@@ -3055,13 +3055,13 @@
           "value": "pointy-top",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hexagons are oriented with a vertex pointing upward."
         },
         {
           "value": "flat-top",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hexagons are oriented with a flat edge at the top."
         }
       ],
       "params": [],
@@ -3083,7 +3083,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Loose item shape accepted by chart data arrays — either a raw primitive (string label / number value) or a `{ value }` object for richer descriptors. Consumers normalise via `IChartSeries.data` / `useChart`.",
-        "definition": "export type TChartItem = string | number | { value: number }",
+        "definition": "export type TChartItem =\n    string |\n    number |\n    { value: number }",
         "signature": null,
         "tag": null,
         "value": null,
@@ -3107,19 +3107,19 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A raw label."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A raw value."
         },
         {
           "value": "{ value: number; }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A descriptor object holding the value."
         }
       ],
       "params": [],
@@ -3268,13 +3268,13 @@
           "value": "choropleth",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Geographic regions are colored based on a data value."
         },
         {
           "value": "flight-routes",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Arcs connect origin and destination points on the map."
         }
       ],
       "params": [],
@@ -3320,13 +3320,13 @@
           "value": "fill",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A single symbol instance is clipped proportionally to the value."
         },
         {
           "value": "stack",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Multiple symbol instances are stacked to represent the value."
         }
       ],
       "params": [],
@@ -3372,13 +3372,13 @@
           "value": "pie",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Full pie chart — segments fill the entire circle."
         },
         {
           "value": "donut",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Donut chart — segments form a ring around a hollow center."
         }
       ],
       "params": [],
@@ -3424,13 +3424,13 @@
           "value": "pyramid",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Classic pyramid shape, widest segment at the base."
         },
         {
           "value": "funnel",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Funnel shape, widest segment at the top narrowing downward."
         }
       ],
       "params": [],
@@ -3452,7 +3452,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Keyboard movement inside a chart: previous or next point, previous or next series, first or last point.",
-        "definition": "export type TChartRovingAction = 'next' | 'previous' | 'nextSeries' | 'previousSeries' | 'first' | 'last'",
+        "definition": "export type TChartRovingAction =\n    'next' |\n    'previous' |\n    'nextSeries' |\n    'previousSeries' |\n    'first' |\n    'last'",
         "signature": null,
         "tag": null,
         "value": null,
@@ -3476,37 +3476,37 @@
           "value": "next",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move to the next data point."
         },
         {
           "value": "first",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move to the first data point."
         },
         {
           "value": "last",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move to the last data point."
         },
         {
           "value": "previous",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move to the previous data point."
         },
         {
           "value": "nextSeries",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move to the next series."
         },
         {
           "value": "previousSeries",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move to the previous series."
         }
       ],
       "params": [],
@@ -3688,25 +3688,25 @@
           "value": "area",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline sparkline rendered as a filled area."
         },
         {
           "value": "line",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline sparkline rendered as a line."
         },
         {
           "value": "bar",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline sparkline rendered as horizontal bars."
         },
         {
           "value": "column",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inline sparkline rendered as vertical columns."
         }
       ],
       "params": [],
@@ -3833,25 +3833,25 @@
           "value": "wiggle",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Minimises the sum of squared slopes; produces the classic stream shape."
         },
         {
           "value": "silhouette",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Centers the stream around zero, giving a symmetric silhouette."
         },
         {
           "value": "expand",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Normalises values so the total at each point fills the full height (0–1)."
         },
         {
           "value": "zero",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "All streams are stacked from a fixed zero baseline."
         }
       ],
       "params": [],
@@ -3897,19 +3897,19 @@
           "value": "inline",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Label inside its arc."
         },
         {
           "value": "rotated",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Label rotated to follow its arc."
         },
         {
           "value": "leader",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Label outside, joined to the arc by a leader line."
         }
       ],
       "params": [],
@@ -3955,13 +3955,13 @@
           "value": "squarified",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Recursively partitions space to produce rectangles with aspect ratios as close to 1 as possible."
         },
         {
           "value": "slice-dice",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Alternates horizontal and vertical splits at each depth level."
         }
       ],
       "params": [],
@@ -4279,19 +4279,19 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "All words are rendered horizontally (0°)."
         },
         {
           "value": "random",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Words are rotated at random angles."
         },
         {
           "value": "orthogonal",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Words are rendered at either 0° or 90°."
         }
       ],
       "params": [],
@@ -4415,31 +4415,31 @@
           "value": "text",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text only, without fill or border."
         },
         {
           "value": "flat",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Filled chip."
         },
         {
           "value": "tonal",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light tint of the colour."
         },
         {
           "value": "outlined",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Border without fill."
         },
         {
           "value": "status",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Typography preset for a status label."
         }
       ],
       "params": [],
@@ -4485,13 +4485,13 @@
           "value": "clientY",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Vertical axis — maps to the clientY property of a pointer event."
         },
         {
           "value": "clientX",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Horizontal axis — maps to the clientX property of a pointer event."
         }
       ],
       "params": [],
@@ -4656,7 +4656,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the `lang` prop of `<OrigamCode>`: one of the 14 bundled grammars, or any other name served by your own highlighter.",
-        "definition": "export type TCodeLangOpen = TCodeLang | TAnyString",
+        "definition": "export type TCodeLangOpen = TCodeLang |\n    TAnyString",
         "signature": null,
         "tag": null,
         "value": null,
@@ -4680,91 +4680,91 @@
           "value": "html",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "HTML."
         },
         {
           "value": "plaintext",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No syntax highlighting — raw plain text."
         },
         {
           "value": "vue",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Vue SFC syntax (template, script, style blocks)."
         },
         {
           "value": "ts",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "TypeScript."
         },
         {
           "value": "js",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "JavaScript."
         },
         {
           "value": "tsx",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "TypeScript with JSX."
         },
         {
           "value": "jsx",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "JavaScript with JSX."
         },
         {
           "value": "scss",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "SCSS (Sass)."
         },
         {
           "value": "css",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS."
         },
         {
           "value": "json",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "JSON."
         },
         {
           "value": "bash",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Bash / shell script."
         },
         {
           "value": "xml",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "XML."
         },
         {
           "value": "yaml",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "YAML."
         },
         {
           "value": "md",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Markdown."
         },
         {
           "value": "TAnyString",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any other language name."
         }
       ],
       "params": [],
@@ -4810,19 +4810,19 @@
           "value": "auto",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Follows the closest ancestor, then the system preference."
         },
         {
           "value": "dark",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Dark mode."
         },
         {
           "value": "light",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light mode."
         }
       ],
       "params": [],
@@ -4844,7 +4844,7 @@
         "icon": null,
         "description_key": "types.catalog.color.description",
         "description_fallback": "Accepted value for color/bgColor/textColor props — intent name, raw CSS color, gradient string or structured gradient object.",
-        "definition": "export type TColor = string | IGradient | false | null | undefined",
+        "definition": "export type TColor =\n    string |\n    IGradient |\n    false | null | undefined",
         "signature": null,
         "tag": null,
         "value": null,
@@ -4868,19 +4868,19 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An intent, CSS color or gradient string."
         },
         {
           "value": "false",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No color is applied."
         },
         {
           "value": "IGradient",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A structured gradient."
         }
       ],
       "params": [],
@@ -5002,37 +5002,37 @@
           "value": "rgb",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Red / Green / Blue (no alpha)."
         },
         {
           "value": "rgba",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Red / Green / Blue / Alpha."
         },
         {
           "value": "hsl",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hue / Saturation / Lightness (no alpha)."
         },
         {
           "value": "hsla",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hue / Saturation / Lightness / Alpha."
         },
         {
           "value": "hex",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hexadecimal (6-digit, no alpha)."
         },
         {
           "value": "hexa",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hexadecimal with alpha channel (8-digit)."
         }
       ],
       "params": [],
@@ -5112,7 +5112,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Any colour input accepted by the colour utilities: a string, a number or an HSVA, RGBA or HSLA object.",
-        "definition": "export type TColorType = string | number | THSVA | TRGBA | THSLA",
+        "definition": "export type TColorType =\n    string |\n    number |\n    THSVA |\n    TRGBA |\n    THSLA",
         "signature": null,
         "tag": null,
         "value": null,
@@ -5136,31 +5136,31 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A hex, rgb() or hsl() color string."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A hex color as a number, such as 0xff0000."
         },
         {
           "value": "THSVA",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A hue, saturation, value and alpha object."
         },
         {
           "value": "TRGBA",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A red, green, blue and alpha object."
         },
         {
           "value": "THSLA",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A hue, saturation, lightness and alpha object."
         }
       ],
       "params": [],
@@ -5375,7 +5375,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the `filter` prop: `true` for the built-in fuzzy match, `false` to show `commands` as provided, or your own filter function.",
-        "definition": "export type TCommandPaletteFilter = boolean | TCommandPaletteFilterFn",
+        "definition": "export type TCommandPaletteFilter =\n    boolean |\n    TCommandPaletteFilterFn",
         "signature": null,
         "tag": null,
         "value": null,
@@ -5399,19 +5399,19 @@
           "value": "false",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true uses the built-in fuzzy filter; false shows the commands as given."
         },
         {
           "value": "true",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true uses the built-in fuzzy filter; false shows the commands as given."
         },
         {
           "value": "TCommandPaletteFilterFn",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Custom function that returns the commands to show."
         }
       ],
       "params": [],
@@ -5511,7 +5511,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Component families of the DS: core, nav, overlay, feedback, form, data, media and chart.",
-        "definition": "export type TComponentModule = 'core' | 'nav' | 'overlay' | 'feedback' | 'form' | 'data' | 'media' | 'chart'",
+        "definition": "export type TComponentModule =\n    'core' |\n    'nav' |\n    'overlay' |\n    'feedback' |\n    'form' |\n    'data' |\n    'media' |\n    'chart'",
         "signature": null,
         "tag": null,
         "value": null,
@@ -5535,49 +5535,49 @@
           "value": "data",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Data module."
         },
         {
           "value": "form",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Form module."
         },
         {
           "value": "nav",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Navigation module."
         },
         {
           "value": "overlay",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Overlay module."
         },
         {
           "value": "core",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Core module."
         },
         {
           "value": "feedback",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Feedback module."
         },
         {
           "value": "media",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Media module."
         },
         {
           "value": "chart",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Chart module."
         }
       ],
       "params": [],
@@ -5623,13 +5623,13 @@
           "value": "{ type: \"line\"; } & Partial<IProgressLinearProps>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Linear progress bar, with its props."
         },
         {
           "value": "{ type: \"circular\"; } & Partial<IProgressCircularProps>",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circular spinner, with its props."
         }
       ],
       "params": [],
@@ -5651,7 +5651,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the `loading` prop of a control: a boolean, a progress number or a loader configuration.",
-        "definition": "export type TControlLoadingValue = boolean | number | TControlLoaderConfig",
+        "definition": "export type TControlLoadingValue =\n    boolean |\n    number | TControlLoaderConfig",
         "signature": null,
         "tag": null,
         "value": null,
@@ -5675,31 +5675,31 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A numeric loading value."
         },
         {
           "value": "false",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns the loading state on or off."
         },
         {
           "value": "true",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns the loading state on or off."
         },
         {
           "value": "{ type: \"line\"; } & Partial<IProgressLinearProps>",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Linear progress bar, with its props."
         },
         {
           "value": "{ type: \"circular\"; } & Partial<IProgressCircularProps>",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circular spinner, with its props."
         }
       ],
       "params": [],
@@ -5745,19 +5745,19 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No controls."
         },
         {
           "value": "custom",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Origam controls."
         },
         {
           "value": "native",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Browser controls."
         }
       ],
       "params": [],
@@ -5971,133 +5971,133 @@
           "value": "has",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `:has()` selector."
         },
         {
           "value": "grid",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS grid layout."
         },
         {
           "value": "subgrid",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Subgrid tracks."
         },
         {
           "value": "flexGap",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`gap` in a flex container."
         },
         {
           "value": "containerQueries",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Container queries."
         },
         {
           "value": "aspectRatio",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `aspect-ratio` property."
         },
         {
           "value": "colorMix",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `color-mix()` function."
         },
         {
           "value": "accentColor",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `accent-color` property."
         },
         {
           "value": "minMaxClamp",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`min()`, `max()` and `clamp()`."
         },
         {
           "value": "mathFunctions",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "CSS math functions."
         },
         {
           "value": "anchorPositioning",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor positioning."
         },
         {
           "value": "scrollDrivenAnims",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Scroll-driven animations."
         },
         {
           "value": "viewTransitions",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "View transitions."
         },
         {
           "value": "nestedSelectors",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Nested selectors."
         },
         {
           "value": "individualTransforms",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Individual transform properties."
         },
         {
           "value": "logicalProperties",
           "position": 15,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical properties."
         },
         {
           "value": "backdropFilter",
           "position": 16,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `backdrop-filter` property."
         },
         {
           "value": "fieldSizing",
           "position": 17,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `field-sizing` property."
         },
         {
           "value": "textWrapBalance",
           "position": 18,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`text-wrap: balance`."
         },
         {
           "value": "contentVisibility",
           "position": 19,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `content-visibility` property."
         },
         {
           "value": "masonry",
           "position": 20,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Native masonry layout."
         },
         {
           "value": "startingStyle",
           "position": 21,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The `@starting-style` rule."
         }
       ],
       "params": [],
@@ -6182,13 +6182,13 @@
           "value": "DateTimeFormatOptions",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Options of Intl.DateTimeFormat."
         },
         {
           "value": "(date: Date, formatString: string, locale: string) => string",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Function that formats the date itself."
         }
       ],
       "params": [],
@@ -6234,13 +6234,13 @@
           "value": "avatar",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Title above text rows."
         },
         {
           "value": "kv",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Table with the key on the left and the value on the right."
         }
       ],
       "params": [],
@@ -6286,13 +6286,13 @@
           "value": "Record<string, any>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes applied to each cell."
         },
         {
           "value": "(data: Pick<IDataTableItemKey<T>, \"value\" | \"column\" | \"index\" | \"item\" | \"internalItem\">) => Record<string, any>",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Function returning the attributes of each cell."
         }
       ],
       "params": [],
@@ -6377,13 +6377,13 @@
           "value": "Record<string, any>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes applied to each header cell."
         },
         {
           "value": "(data: Pick<IDataTableItemKey<any>, \"value\" | \"index\" | \"item\" | \"internalItem\">) => Record<string, any>",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Function returning the attributes of each header cell."
         }
       ],
       "params": [],
@@ -6546,13 +6546,13 @@
           "value": "Record<string, any>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Attributes applied to each row."
         },
         {
           "value": "(data: Pick<IDataTableItemKey<T>, \"index\" | \"item\" | \"internalItem\">) => Record<string, any>",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Function returning the attributes of each row."
         }
       ],
       "params": [],
@@ -6598,13 +6598,13 @@
           "value": "`header.${string}`",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot of one column header, named by its key."
         },
         {
           "value": "`item.${string}`",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot of one column cell, named by its key."
         }
       ],
       "params": [],
@@ -6650,55 +6650,55 @@
           "value": "item",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot that renders a whole row."
         },
         {
           "value": "loading",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot shown while rows are loading."
         },
         {
           "value": "`header.${string}`",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot of one column header, named by its key."
         },
         {
           "value": "`item.${string}`",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot of one column cell, named by its key."
         },
         {
           "value": "no-data",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot shown when there is no row."
         },
         {
           "value": "group-header",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot of a group header row."
         },
         {
           "value": "expanded-row",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot of the content of an expanded row."
         },
         {
           "value": "data-table-group",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot of the group cell."
         },
         {
           "value": "data-table-select",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Slot of the selection cell."
         }
       ],
       "params": [],
@@ -6744,19 +6744,19 @@
           "value": "all",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The header checkbox toggles all rows across every page."
         },
         {
           "value": "page",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The header checkbox toggles all rows on the current page."
         },
         {
           "value": "single",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Only one row can be selected at a time."
         }
       ],
       "params": [],
@@ -7055,37 +7055,37 @@
           "value": "height",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Maps to the height CSS property."
         },
         {
           "value": "width",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Maps to the width CSS property."
         },
         {
           "value": "maxHeight",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Maps to max-height."
         },
         {
           "value": "maxWidth",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Maps to max-width."
         },
         {
           "value": "minHeight",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Maps to min-height."
         },
         {
           "value": "minWidth",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Maps to min-width."
         }
       ],
       "params": [],
@@ -7222,25 +7222,25 @@
           "value": "top",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position at the top of the block axis."
         },
         {
           "value": "bottom",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position at the bottom of the block axis."
         },
         {
           "value": "left",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position element to the left."
         },
         {
           "value": "right",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position element to the right."
         }
       ],
       "params": [],
@@ -7340,7 +7340,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the `elevation` prop: a shadow step (`none`, `xs` to `3xl`), a number from 0 to 24 mapped onto those steps, or any CSS `box-shadow` value.",
-        "definition": "export type TElevation = number | string",
+        "definition": "export type TElevation =\n    number |\n    string",
         "signature": null,
         "tag": null,
         "value": null,
@@ -7364,13 +7364,13 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A shadow step name or CSS box-shadow value."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An elevation level from 0 to 24."
         }
       ],
       "params": [],
@@ -7650,7 +7650,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Element rendered for the title of `<OrigamEmptyState>`. `div` is the default and keeps the historical (non-heading) markup. `h1`..`h6` render a real heading, so the empty state keeps its place in the document outline. `h1` is for a page that is nothing but an empty state (#2097): the component never picks it on its own.",
-        "definition": "export type TEmptyStateTitleTag = 'div' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
+        "definition": "export type TEmptyStateTitleTag =\n    'div' |\n    'h1' |\n    'h2' |\n    'h3' |\n    'h4' |\n    'h5' |\n    'h6'",
         "signature": null,
         "tag": null,
         "value": null,
@@ -7674,43 +7674,43 @@
           "value": "div",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a div."
         },
         {
           "value": "h1",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 1 heading."
         },
         {
           "value": "h2",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 2 heading."
         },
         {
           "value": "h3",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 3 heading."
         },
         {
           "value": "h4",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 4 heading."
         },
         {
           "value": "h5",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 5 heading."
         },
         {
           "value": "h6",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 6 heading."
         }
       ],
       "params": [],
@@ -7771,7 +7771,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Target of `useEventListener`: an event target, a ref to one, or a getter returning one.",
-        "definition": "export type TEventListenerTarget = MaybeRefOrGetter<EventTarget | null | undefined>",
+        "definition": "export type TEventListenerTarget = MaybeRefOrGetter<\n    EventTarget | null | undefined>",
         "signature": null,
         "tag": null,
         "value": null,
@@ -7795,37 +7795,37 @@
           "value": "EventTarget",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The target to listen on, given directly, as a ref or as a getter."
         },
         {
           "value": "Ref<EventTarget, EventTarget>",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ref holding the target."
         },
         {
           "value": "ShallowRef<EventTarget, EventTarget>",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Shallow ref holding the target."
         },
         {
           "value": "WritableComputedRef<EventTarget, EventTarget>",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Writable computed returning the target."
         },
         {
           "value": "ComputedRef<EventTarget>",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Computed returning the target."
         },
         {
           "value": "() => EventTarget",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Getter returning the target."
         }
       ],
       "params": [],
@@ -7910,19 +7910,19 @@
           "value": "auto",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The browser decides."
         },
         {
           "value": "high",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fetched with a high priority."
         },
         {
           "value": "low",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fetched with a low priority."
         }
       ],
       "params": [],
@@ -7944,7 +7944,7 @@
         "icon": null,
         "description_key": "types.catalog.file.description",
         "description_fallback": "Model-value type for <OrigamFileField>. Accepts a single File object, an array of File objects, or null when no file is selected.",
-        "definition": "export type TFile = Array<File> | File | null",
+        "definition": "export type TFile =\n    Array<File> | File | null",
         "signature": null,
         "tag": null,
         "value": null,
@@ -7974,7 +7974,7 @@
           "value": "File[]",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Several selected files."
         }
       ],
       "params": [],
@@ -8281,7 +8281,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Item key or keys the filter searches.",
-        "definition": "export type TFilterKeys = string | string[]",
+        "definition": "export type TFilterKeys =\n    string |\n    string[]",
         "signature": null,
         "tag": null,
         "value": null,
@@ -8305,13 +8305,13 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "One item key to search."
         },
         {
           "value": "string[]",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Several item keys to search."
         }
       ],
       "params": [],
@@ -8333,7 +8333,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Result of a filter: no match (`false` or `-1`), a boolean, a match position, or one or several `[start, end]` ranges.",
-        "definition": "export type TFilterMatch = boolean | number | [number, number] | [number, number][]",
+        "definition": "export type TFilterMatch =\n    boolean |\n    number |\n    [number, number] |\n    [number, number][]",
         "signature": null,
         "tag": null,
         "value": null,
@@ -8357,31 +8357,31 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Position of the match, or -1 for none."
         },
         {
           "value": "false",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Whether the item matches."
         },
         {
           "value": "true",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Whether the item matches."
         },
         {
           "value": "[number, number]",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Start and end of the matched range."
         },
         {
           "value": "[number, number][]",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Several matched ranges."
         }
       ],
       "params": [],
@@ -8427,25 +8427,25 @@
           "value": "every",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An item passes only if it satisfies every active filter."
         },
         {
           "value": "some",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An item passes if it satisfies at least one active filter."
         },
         {
           "value": "union",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Returns the union of all per-filter result sets."
         },
         {
           "value": "intersection",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Returns only items present in every per-filter result set."
         }
       ],
       "params": [],
@@ -8596,7 +8596,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Which element to focus: next, previous, first, last, or an index.",
-        "definition": "export type TFocusLocation = `${FOCUS_LOCATION}` | number\n\n// Where FOCUS_LOCATION is:\nexport enum FOCUS_LOCATION {\n    NEXT = 'next',\n    PREV = 'prev',\n    FIRST = 'first',\n    LAST = 'last'\n}",
+        "definition": "export type TFocusLocation = `${FOCUS_LOCATION}` |\n    number\n\n// Where FOCUS_LOCATION is:\nexport enum FOCUS_LOCATION {\n    NEXT = 'next',\n    PREV = 'prev',\n    FIRST = 'first',\n    LAST = 'last'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -8620,31 +8620,31 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Index of the element to focus."
         },
         {
           "value": "prev",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move focus to the previous focusable item."
         },
         {
           "value": "next",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move focus to the next focusable item."
         },
         {
           "value": "first",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move focus to the first focusable item."
         },
         {
           "value": "last",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Move focus to the last focusable item."
         }
       ],
       "params": [],
@@ -8690,25 +8690,25 @@
           "value": "display",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Display stack, for headings."
         },
         {
           "value": "serif",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Serif stack."
         },
         {
           "value": "sans",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sans-serif stack."
         },
         {
           "value": "mono",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Monospace stack."
         }
       ],
       "params": [],
@@ -8730,7 +8730,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "A font-family token key or any CSS value such as `var(--x)`.",
-        "definition": "export type TFontFamilyValue = TFontFamily | TAnyString",
+        "definition": "export type TFontFamilyValue = TFontFamily |\n    TAnyString",
         "signature": null,
         "tag": null,
         "value": null,
@@ -8754,31 +8754,31 @@
           "value": "TAnyString",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any other CSS font family value."
         },
         {
           "value": "display",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Display stack, for headings."
         },
         {
           "value": "serif",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Serif stack."
         },
         {
           "value": "sans",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sans-serif stack."
         },
         {
           "value": "mono",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Monospace stack."
         }
       ],
       "params": [],
@@ -8824,55 +8824,55 @@
           "value": "md",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.875rem."
         },
         {
           "value": "xs",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.625rem."
         },
         {
           "value": "sm",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.75rem."
         },
         {
           "value": "lg",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1rem."
         },
         {
           "value": "xl",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.125rem."
         },
         {
           "value": "2xl",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.25rem."
         },
         {
           "value": "3xl",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.5rem."
         },
         {
           "value": "4xl",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.875rem."
         },
         {
           "value": "5xl",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "2.25rem."
         }
       ],
       "params": [],
@@ -8894,7 +8894,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "A font-size token key or any CSS length such as `15px`.",
-        "definition": "export type TFontSizeValue = TFontSize | TAnyString",
+        "definition": "export type TFontSizeValue = TFontSize |\n    TAnyString",
         "signature": null,
         "tag": null,
         "value": null,
@@ -8918,61 +8918,61 @@
           "value": "md",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.875rem."
         },
         {
           "value": "TAnyString",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any other CSS font size value."
         },
         {
           "value": "xs",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.625rem."
         },
         {
           "value": "sm",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.75rem."
         },
         {
           "value": "lg",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1rem."
         },
         {
           "value": "xl",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.125rem."
         },
         {
           "value": "2xl",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.25rem."
         },
         {
           "value": "3xl",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.5rem."
         },
         {
           "value": "4xl",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "1.875rem."
         },
         {
           "value": "5xl",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "2.25rem."
         }
       ],
       "params": [],
@@ -9018,37 +9018,37 @@
           "value": "black",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 900."
         },
         {
           "value": "bold",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 700."
         },
         {
           "value": "medium",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 500."
         },
         {
           "value": "regular",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 400."
         },
         {
           "value": "semibold",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 600."
         },
         {
           "value": "extrabold",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 800."
         }
       ],
       "params": [],
@@ -9070,7 +9070,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "A font-weight token key or any CSS value such as `var(--x)`.",
-        "definition": "export type TFontWeightValue = TFontWeight | TAnyString",
+        "definition": "export type TFontWeightValue = TFontWeight |\n    TAnyString",
         "signature": null,
         "tag": null,
         "value": null,
@@ -9094,43 +9094,43 @@
           "value": "black",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 900."
         },
         {
           "value": "TAnyString",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any other CSS font weight value."
         },
         {
           "value": "bold",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 700."
         },
         {
           "value": "medium",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 500."
         },
         {
           "value": "regular",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 400."
         },
         {
           "value": "semibold",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 600."
         },
         {
           "value": "extrabold",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weight 800."
         }
       ],
       "params": [],
@@ -9235,7 +9235,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "A gap: a size token, any CSS length string, or a number of pixels.",
-        "definition": "export type TGridGap = TGridGapSize | TAnyString | number",
+        "definition": "export type TGridGap = TGridGapSize |\n    TAnyString |\n    number",
         "signature": null,
         "tag": null,
         "value": null,
@@ -9259,43 +9259,43 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The gap in pixels."
         },
         {
           "value": "md",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Medium radius."
         },
         {
           "value": "TAnyString",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any CSS length for the gap."
         },
         {
           "value": "xs",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra small radius."
         },
         {
           "value": "sm",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Small radius."
         },
         {
           "value": "lg",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Large radius."
         },
         {
           "value": "xl",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra large radius."
         }
       ],
       "params": [],
@@ -9752,7 +9752,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Mouse or touch event that can be marked to stop the hover effect from propagating.",
-        "definition": "export type THoverEvent = (MouseEvent | TouchEvent) & { [ORIGAM_HOVER_STOP_KEY]?: boolean }",
+        "definition": "export type THoverEvent = (\n    MouseEvent |\n    TouchEvent) & { [ORIGAM_HOVER_STOP_KEY]?: boolean }",
         "signature": null,
         "tag": null,
         "value": null,
@@ -9776,13 +9776,13 @@
           "value": "MouseEvent & { [ORIGAM_HOVER_STOP_KEY]?: boolean; }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Mouse event; setting the stop key on it keeps parent elements from reacting."
         },
         {
           "value": "TouchEvent & { [ORIGAM_HOVER_STOP_KEY]?: boolean; }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Touch event; setting the stop key on it keeps parent elements from reacting."
         }
       ],
       "params": [],
@@ -9962,31 +9962,31 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "An icon name, alias or SVG path."
         },
         {
           "value": "(string | [path: string, opacity: number])[]",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Several SVG paths, each with an optional opacity."
         },
         {
           "value": "ComponentOptions<any, any, any, ComputedOptions, MethodOptions, any, any, any, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A component that renders the icon."
         },
         {
           "value": "FunctionalComponent<any, {}, any, {}>",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A component that renders the icon."
         },
         {
           "value": "ComponentPublicInstanceConstructor<any, any, any, any, ComputedOptions, MethodOptions>",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A component that renders the icon."
         }
       ],
       "params": [],
@@ -10115,19 +10115,19 @@
           "value": "ComponentOptions<IIconProps, any, any, ComputedOptions, MethodOptions, any, any, any, string, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component declared with options."
         },
         {
           "value": "FunctionalComponent<IIconProps, {}, any, {}>",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Functional component."
         },
         {
           "value": "ComponentPublicInstanceConstructor<IIconProps, any, any, any, ComputedOptions, MethodOptions>",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Component class or `defineComponent` result."
         }
       ],
       "params": [],
@@ -10290,25 +10290,25 @@
           "value": "idle",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Image has not yet started loading."
         },
         {
           "value": "error",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Image failed to load."
         },
         {
           "value": "loading",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Image is currently being fetched."
         },
         {
           "value": "loaded",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Image loaded successfully."
         }
       ],
       "params": [],
@@ -10393,13 +10393,13 @@
           "value": "manual",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Load more items only when the user clicks the load-more button."
         },
         {
           "value": "intersect",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Load more items automatically when the sentinel enters the viewport."
         }
       ],
       "params": [],
@@ -10529,25 +10529,25 @@
           "value": "error",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The last fetch failed."
         },
         {
           "value": "loading",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A fetch is currently in progress."
         },
         {
           "value": "ok",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Data was loaded successfully; more items may be available."
         },
         {
           "value": "empty",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No more items to load."
         }
       ],
       "params": [],
@@ -10593,13 +10593,13 @@
           "value": "left",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position element to the left."
         },
         {
           "value": "right",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position element to the right."
         }
       ],
       "params": [],
@@ -10621,7 +10621,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Native HTML input types accepted by `<OrigamInlineEdit>` when not in multiline mode. Intentionally a closed set — `password`, `file`, `checkbox`, … don't fit the edit-in-place pattern and would require a different UX surface.",
-        "definition": "export type TInlineEditInputType = Extract<TTextFieldType, 'text' | 'number' | 'email' | 'tel'>",
+        "definition": "export type TInlineEditInputType = Extract<TTextFieldType,\n    'text' |\n    'number' |\n    'email' |\n    'tel'>",
         "signature": null,
         "tag": null,
         "value": null,
@@ -10645,25 +10645,25 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Numeric input with optional stepper controls."
         },
         {
           "value": "text",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Single-line plain text input."
         },
         {
           "value": "email",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Email address input — browser validates basic format."
         },
         {
           "value": "tel",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Telephone number input — shows numeric keyboard on mobile."
         }
       ],
       "params": [],
@@ -10709,25 +10709,25 @@
           "value": "left",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position element to the left."
         },
         {
           "value": "right",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor or position element to the right."
         },
         {
           "value": "end",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical end — maps to right in LTR and left in RTL."
         },
         {
           "value": "start",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical start — maps to left in LTR and right in RTL."
         }
       ],
       "params": [],
@@ -10869,7 +10869,7 @@
           "value": "accent",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Accent colour."
         },
         {
           "value": "ghost",
@@ -11043,37 +11043,37 @@
           "value": "center",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Center items along the axis."
         },
         {
           "value": "space-around",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Distribute items with equal space around each."
         },
         {
           "value": "space-between",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Distribute items with equal space between them."
         },
         {
           "value": "space-evenly",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Distribute items so all gaps are equal."
         },
         {
           "value": "end",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pack items toward the end of the axis."
         },
         {
           "value": "start",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pack items toward the start of the axis."
         }
       ],
       "params": [],
@@ -11196,31 +11196,31 @@
           "value": "meta",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The Meta key (Windows key on PC, Command on macOS)."
         },
         {
           "value": "shift",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The Shift modifier key."
         },
         {
           "value": "ctrl",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The Control (Ctrl) modifier key."
         },
         {
           "value": "alt",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The Alt (Option on macOS) modifier key."
         },
         {
           "value": "cmd",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Alias for the Command (Cmd) key on macOS."
         }
       ],
       "params": [],
@@ -11305,31 +11305,31 @@
           "value": "normal",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0em."
         },
         {
           "value": "tight",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "-0.025em."
         },
         {
           "value": "wide",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0094em."
         },
         {
           "value": "wider",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0125em."
         },
         {
           "value": "widest",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0893em."
         }
       ],
       "params": [],
@@ -11351,7 +11351,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "A letter-spacing token key or any CSS value such as `var(--x)`.",
-        "definition": "export type TLetterSpacingValue = TLetterSpacing | TAnyString",
+        "definition": "export type TLetterSpacingValue = TLetterSpacing |\n    TAnyString",
         "signature": null,
         "tag": null,
         "value": null,
@@ -11375,37 +11375,37 @@
           "value": "normal",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0em."
         },
         {
           "value": "TAnyString",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any other CSS letter spacing value."
         },
         {
           "value": "tight",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "-0.025em."
         },
         {
           "value": "wide",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0094em."
         },
         {
           "value": "wider",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0125em."
         },
         {
           "value": "widest",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "0.0893em."
         }
       ],
       "params": [],
@@ -11451,37 +11451,37 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1."
         },
         {
           "value": "normal",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.5."
         },
         {
           "value": "loose",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 2."
         },
         {
           "value": "tight",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.25."
         },
         {
           "value": "snug",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.375."
         },
         {
           "value": "relaxed",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.625."
         }
       ],
       "params": [],
@@ -11503,7 +11503,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "A line-height token key or any CSS value such as `var(--x)`.",
-        "definition": "export type TLineHeightValue = TLineHeight | TAnyString",
+        "definition": "export type TLineHeightValue = TLineHeight |\n    TAnyString",
         "signature": null,
         "tag": null,
         "value": null,
@@ -11527,43 +11527,43 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1."
         },
         {
           "value": "normal",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.5."
         },
         {
           "value": "TAnyString",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any other CSS line height value."
         },
         {
           "value": "loose",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 2."
         },
         {
           "value": "tight",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.25."
         },
         {
           "value": "snug",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.375."
         },
         {
           "value": "relaxed",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Line height 1.625."
         }
       ],
       "params": [],
@@ -11696,19 +11696,19 @@
           "value": "option",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Row of a listbox."
         },
         {
           "value": "menuitem",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Row of a menu."
         },
         {
           "value": "listitem",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Row of a plain list."
         }
       ],
       "params": [],
@@ -11793,19 +11793,19 @@
           "value": "item",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A standard interactive or display list item."
         },
         {
           "value": "subheader",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A non-interactive label that groups items beneath it."
         },
         {
           "value": "divider",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A visual separator between list sections."
         }
       ],
       "params": [],
@@ -11851,19 +11851,19 @@
           "value": "listbox",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Selection list."
         },
         {
           "value": "group",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Group of related rows."
         },
         {
           "value": "list",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Plain list."
         }
       ],
       "params": [],
@@ -11909,19 +11909,19 @@
           "value": "{ type: \"line\"; } & Partial<IProgressLinearProps>",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Linear progress bar, with its props."
         },
         {
           "value": "{ type: \"circular\"; } & Partial<IProgressCircularProps>",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circular spinner, with its props."
         },
         {
           "value": "{ type: \"skeleton\"; } & Partial<ISkeletonProps>",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Skeleton placeholder, with its props."
         }
       ],
       "params": [],
@@ -11967,19 +11967,19 @@
           "value": "line",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Linear progress bar."
         },
         {
           "value": "circular",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circular spinner."
         },
         {
           "value": "skeleton",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Skeleton placeholder."
         }
       ],
       "params": [],
@@ -12001,7 +12001,7 @@
         "icon": null,
         "description_key": "types.catalog.loading_value.description",
         "description_fallback": "Loading prop value — boolean (on/off), number (percentage), or structured loader config object.",
-        "definition": "export type TLoadingValue = boolean | number | TLoaderConfig",
+        "definition": "export type TLoadingValue =\n    boolean |\n    number | TLoaderConfig",
         "signature": null,
         "tag": null,
         "value": null,
@@ -12025,37 +12025,37 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A numeric loading value."
         },
         {
           "value": "false",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns the loading state on or off."
         },
         {
           "value": "true",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns the loading state on or off."
         },
         {
           "value": "{ type: \"line\"; } & Partial<IProgressLinearProps>",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Linear progress bar, with its props."
         },
         {
           "value": "{ type: \"circular\"; } & Partial<IProgressCircularProps>",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circular spinner, with its props."
         },
         {
           "value": "{ type: \"skeleton\"; } & Partial<ISkeletonProps>",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Skeleton placeholder, with its props."
         }
       ],
       "params": [],
@@ -12164,13 +12164,13 @@
           "value": "static",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The overlay stays in the document flow without anchoring."
         },
         {
           "value": "connected",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The overlay is positioned relative to its activator element."
         }
       ],
       "params": [],
@@ -12255,25 +12255,25 @@
           "value": "start-start",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Corner at block start and inline start."
         },
         {
           "value": "start-end",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Corner at block start and inline end."
         },
         {
           "value": "end-start",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Corner at block end and inline start."
         },
         {
           "value": "end-end",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Corner at block end and inline end."
         }
       ],
       "params": [],
@@ -12319,25 +12319,25 @@
           "value": "inline-end",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "End side on the inline axis."
         },
         {
           "value": "inline-start",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Start side on the inline axis."
         },
         {
           "value": "block-end",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "End side on the block axis."
         },
         {
           "value": "block-start",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Start side on the block axis."
         }
       ],
       "params": [],
@@ -12359,7 +12359,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the `mask` prop: a preset name, a pattern (`#` digit, `A` letter, `*` any), an options object or `null`.",
-        "definition": "export type TMask = TBuiltInPattern | TAnyString | IMaskOptions | null",
+        "definition": "export type TMask = TBuiltInPattern |\n    TAnyString |\n    IMaskOptions | null",
         "signature": null,
         "tag": null,
         "value": null,
@@ -12383,91 +12383,91 @@
           "value": "time",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Time mask."
         },
         {
           "value": "TAnyString",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A custom pattern: # is a digit, A a letter, * any character."
         },
         {
           "value": "phone:fr",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French phone number mask."
         },
         {
           "value": "phone:us",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US phone number mask."
         },
         {
           "value": "phone:international",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "International phone number mask."
         },
         {
           "value": "iban",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "IBAN mask, checked with mod-97."
         },
         {
           "value": "siret",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "SIRET number mask."
         },
         {
           "value": "creditcard",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Card number mask."
         },
         {
           "value": "date:iso",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "ISO date mask, year first."
         },
         {
           "value": "date:fr",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French date mask, day first."
         },
         {
           "value": "date:us",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US date mask, month first."
         },
         {
           "value": "time:12h",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "12-hour time mask."
         },
         {
           "value": "postcode:fr",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "French postcode mask."
         },
         {
           "value": "postcode:us",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "US ZIP code mask."
         },
         {
           "value": "IMaskOptions",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A mask described by an options object."
         }
       ],
       "params": [],
@@ -12513,25 +12513,25 @@
           "value": "digit",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`#`: consumes one digit."
         },
         {
           "value": "letter",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`A`: consumes one letter."
         },
         {
           "value": "any",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`*`: consumes any character."
         },
         {
           "value": "literal",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Character written as is."
         }
       ],
       "params": [],
@@ -12687,13 +12687,13 @@
           "value": "horizontal",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Movement or layout flows along the X axis."
         },
         {
           "value": "vertical",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Movement or layout flows along the Y axis."
         }
       ],
       "params": [],
@@ -12895,19 +12895,19 @@
           "value": "auto",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Follows the closest ancestor, then the system preference."
         },
         {
           "value": "dark",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Dark mode."
         },
         {
           "value": "light",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light mode."
         }
       ],
       "params": [],
@@ -12972,13 +12972,13 @@
           "value": "dark",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Dark mode."
         },
         {
           "value": "light",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light mode."
         }
       ],
       "params": [],
@@ -13024,19 +13024,19 @@
           "value": "shift",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Shift mode — translates content diagonally or based on pointer delta."
         },
         {
           "value": "horizontal",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Operate along the horizontal axis."
         },
         {
           "value": "vertical",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Operate along the vertical axis."
         }
       ],
       "params": [],
@@ -13160,13 +13160,13 @@
           "value": "long",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Full word, such as 1.2 thousand."
         },
         {
           "value": "short",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Short suffix, such as 1.2K."
         }
       ],
       "params": [],
@@ -13212,25 +13212,25 @@
           "value": "symbol",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Localised symbol, such as €."
         },
         {
           "value": "code",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "ISO currency code."
         },
         {
           "value": "name",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Currency name."
         },
         {
           "value": "narrowSymbol",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Narrow symbol, such as $ instead of US$."
         }
       ],
       "params": [],
@@ -13276,43 +13276,43 @@
           "value": "percent",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Percentage."
         },
         {
           "value": "compact",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Compact notation, such as 1.2K."
         },
         {
           "value": "decimal",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Plain number."
         },
         {
           "value": "currency",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Amount with a currency."
         },
         {
           "value": "unit",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Number with a unit."
         },
         {
           "value": "scientific",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Scientific notation."
         },
         {
           "value": "engineering",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Engineering notation."
         }
       ],
       "params": [],
@@ -13334,7 +13334,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the `locale` prop: a BCP-47 tag or list of tags, passed to `Intl.NumberFormat`. `'auto'` uses the page language, then the browser language, then `en-US`.",
-        "definition": "export type TNumberFormatLocale = string | string[]",
+        "definition": "export type TNumberFormatLocale =\n    string |\n    string[]",
         "signature": null,
         "tag": null,
         "value": null,
@@ -13358,13 +13358,13 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A locale tag, such as fr-FR."
         },
         {
           "value": "string[]",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Locale tags in order of preference."
         }
       ],
       "params": [],
@@ -13410,25 +13410,25 @@
           "value": "standard",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Plain notation."
         },
         {
           "value": "compact",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Compact notation."
         },
         {
           "value": "scientific",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Scientific notation."
         },
         {
           "value": "engineering",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Engineering notation."
         }
       ],
       "params": [],
@@ -13474,31 +13474,31 @@
           "value": "auto",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sign on negative numbers only."
         },
         {
           "value": "always",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sign on every number."
         },
         {
           "value": "never",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Never a sign."
         },
         {
           "value": "except-zero",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sign on every number but zero."
         },
         {
           "value": "negative",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Sign on negative numbers, without negative zero."
         }
       ],
       "params": [],
@@ -13544,19 +13544,19 @@
           "value": "narrow",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Narrowest unit, such as 16l."
         },
         {
           "value": "long",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Full unit, such as 16 litres."
         },
         {
           "value": "short",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Short unit, such as 16 l."
         }
       ],
       "params": [],
@@ -13578,7 +13578,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Thousands-separator strategy: a boolean, `always`, `auto` or `min2`.",
-        "definition": "export type TNumberFormatUseGrouping = boolean | `${NUMBER_FORMAT_USE_GROUPING}`\n\n// Where NUMBER_FORMAT_USE_GROUPING is:\nexport enum NUMBER_FORMAT_USE_GROUPING {\n    ALWAYS = 'always',\n    AUTO = 'auto',\n    MIN_2 = 'min2'\n}",
+        "definition": "export type TNumberFormatUseGrouping =\n    boolean | `${NUMBER_FORMAT_USE_GROUPING}`\n\n// Where NUMBER_FORMAT_USE_GROUPING is:\nexport enum NUMBER_FORMAT_USE_GROUPING {\n    ALWAYS = 'always',\n    AUTO = 'auto',\n    MIN_2 = 'min2'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -13602,31 +13602,31 @@
           "value": "false",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns digit grouping on or off."
         },
         {
           "value": "true",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns digit grouping on or off."
         },
         {
           "value": "auto",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The locale decides."
         },
         {
           "value": "always",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Always groups thousands."
         },
         {
           "value": "min2",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Groups when the leading group has at least two digits."
         }
       ],
       "params": [],
@@ -13843,7 +13843,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the `opacity` prop: a number up to 1 is a CSS fraction, above 1 it is a percentage (`70`), and a string such as `'50%'` is used as is.",
-        "definition": "export type TOpacity = number | string",
+        "definition": "export type TOpacity =\n    number |\n    string",
         "signature": null,
         "tag": null,
         "value": null,
@@ -13867,13 +13867,13 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A CSS opacity or percentage string."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A fraction up to 1, or a percentage above 1."
         }
       ],
       "params": [],
@@ -13958,19 +13958,19 @@
           "value": "multiple",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any number of nodes can be open simultaneously."
         },
         {
           "value": "single",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Only one node can be open at a time — opening a new one closes the previous."
         },
         {
           "value": "list",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "List mode — nodes open as a flat sequential list."
         }
       ],
       "params": [],
@@ -20217,19 +20217,19 @@
           "value": "false",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns automatic import on or off."
         },
         {
           "value": "true",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Turns automatic import on or off."
         },
         {
           "value": "IOrigamPluginOptionsObject",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Automatic import with options."
         }
       ],
       "params": [],
@@ -22966,19 +22966,19 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Numeric input — triggers a numeric keyboard on mobile devices."
         },
         {
           "value": "text",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Plain text input — characters are visible as the user types."
         },
         {
           "value": "password",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Password input — characters are masked for security."
         }
       ],
       "params": [],
@@ -23063,19 +23063,19 @@
           "value": "both",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Effect applies along both X and Y axes simultaneously."
         },
         {
           "value": "horizontal",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Effect applies along the horizontal (X) axis only."
         },
         {
           "value": "vertical",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Effect applies along the vertical (Y) axis only."
         }
       ],
       "params": [],
@@ -23121,19 +23121,19 @@
           "value": "linear",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No easing — the element moves at a constant rate relative to scroll."
         },
         {
           "value": "ease-out",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Deceleration easing — the element slows down as it reaches its target position."
         },
         {
           "value": "spring",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Spring physics — the element overshoots slightly and settles with a natural bounce."
         }
       ],
       "params": [],
@@ -23179,49 +23179,49 @@
           "value": "scale",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Applies a uniform scale transform on both axes."
         },
         {
           "value": "scaleX",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Applies a horizontal scale transform (scaleX)."
         },
         {
           "value": "scaleY",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Applies a vertical scale transform (scaleY)."
         },
         {
           "value": "translate",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Applies a translate transform — moves the element along the scroll axis."
         },
         {
           "value": "rotate",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Applies a rotation transform driven by scroll/motion progress."
         },
         {
           "value": "depth",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Simulates depth — combines translateZ and scale to produce a 3-D perspective shift."
         },
         {
           "value": "depth_inv",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inverted depth — element appears to recede as the user scrolls forward."
         },
         {
           "value": "custom",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Custom transform — consumer provides a transform function via the element config."
         }
       ],
       "params": [],
@@ -23267,19 +23267,19 @@
           "value": "scroll",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Effect is driven by the scroll event — element moves with page scroll progress."
         },
         {
           "value": "move",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Effect is driven by the mousemove event — element tracks the pointer position."
         },
         {
           "value": "orientation",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Effect is driven by the deviceorientation event — element reacts to gyroscope tilt (mobile)."
         }
       ],
       "params": [],
@@ -23325,13 +23325,13 @@
           "value": "viewport",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Progress measured from the viewport."
         },
         {
           "value": "page-top",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Progress measured from the top of the page."
         }
       ],
       "params": [],
@@ -23377,19 +23377,19 @@
           "value": "{ side: \"center\"; align: \"center\"; }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Centered on both axes."
         },
         {
           "value": "{ side: \"top\" | \"bottom\"; align: \"center\" | \"left\" | \"right\"; }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor on the top or bottom side, with its horizontal alignment."
         },
         {
           "value": "{ side: \"left\" | \"right\"; align: \"center\" | \"top\" | \"bottom\"; }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Anchor on the left or right side, with its vertical alignment."
         }
       ],
       "params": [],
@@ -23513,25 +23513,25 @@
           "value": "strong",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Strong password."
         },
         {
           "value": "weak",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Weak password."
         },
         {
           "value": "fair",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fair password."
         },
         {
           "value": "good",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Good password."
         }
       ],
       "params": [],
@@ -23553,7 +23553,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Password strength score from 0 to 4: the number of filled segments of the strength bar.",
-        "definition": "export type TPasswordStrengthScore = 0 | 1 | 2 | 3 | 4",
+        "definition": "export type TPasswordStrengthScore =\n    0 |\n    1 |\n    2 |\n    3 |\n    4",
         "signature": null,
         "tag": null,
         "value": null,
@@ -23577,31 +23577,31 @@
           "value": "0",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Score 0, rated weak."
         },
         {
           "value": "1",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Score 1, rated weak."
         },
         {
           "value": "2",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Score 2, rated fair."
         },
         {
           "value": "3",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Score 3, rated good."
         },
         {
           "value": "4",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Score 4, rated strong."
         }
       ],
       "params": [],
@@ -23662,7 +23662,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Validator of a masked value: a built-in name or a function.",
-        "definition": "export type TPatternValidator = TPatternValidatorName | TPatternValidatorFn",
+        "definition": "export type TPatternValidator = TPatternValidatorName |\n    TPatternValidatorFn",
         "signature": null,
         "tag": null,
         "value": null,
@@ -23686,37 +23686,37 @@
           "value": "iban",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "IBAN mod-97 checksum."
         },
         {
           "value": "date:iso",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Real calendar date, year first."
         },
         {
           "value": "date:fr",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Real calendar date, day first."
         },
         {
           "value": "date:us",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Real calendar date, month first."
         },
         {
           "value": "luhn",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Luhn checksum."
         },
         {
           "value": "TPatternValidatorFn",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Your own function checking the unmasked value."
         }
       ],
       "params": [],
@@ -23801,31 +23801,31 @@
           "value": "iban",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "IBAN mod-97 checksum."
         },
         {
           "value": "date:iso",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Real calendar date, year first."
         },
         {
           "value": "date:fr",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Real calendar date, day first."
         },
         {
           "value": "date:us",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Real calendar date, month first."
         },
         {
           "value": "luhn",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Luhn checksum."
         }
       ],
       "params": [],
@@ -24095,13 +24095,13 @@
           "value": "linear",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders a horizontal bar filling left-to-right for percentage progress."
         },
         {
           "value": "circular",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders a spinning ring (spinner) for indeterminate or percentage progress."
         }
       ],
       "params": [],
@@ -24147,25 +24147,25 @@
           "value": "M",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Medium error correction."
         },
         {
           "value": "L",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Low error correction."
         },
         {
           "value": "Q",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Quartile error correction."
         },
         {
           "value": "H",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "High error correction."
         }
       ],
       "params": [],
@@ -24489,7 +24489,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Mouse, touch or keyboard event that can be marked to stop the ripple from propagating.",
-        "definition": "export type TRippleEvent = (MouseEvent | TouchEvent | KeyboardEvent) & { [ORIGAM_RIPPLE_STOP_KEY]?: boolean }",
+        "definition": "export type TRippleEvent = (\n    MouseEvent |\n    TouchEvent |\n    KeyboardEvent) & { [ORIGAM_RIPPLE_STOP_KEY]?: boolean }",
         "signature": null,
         "tag": null,
         "value": null,
@@ -24513,19 +24513,19 @@
           "value": "KeyboardEvent & { [ORIGAM_RIPPLE_STOP_KEY]?: boolean; }",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Keyboard event; setting the stop key on it keeps parent elements from reacting."
         },
         {
           "value": "MouseEvent & { [ORIGAM_RIPPLE_STOP_KEY]?: boolean; }",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Mouse event; setting the stop key on it keeps parent elements from reacting."
         },
         {
           "value": "TouchEvent & { [ORIGAM_RIPPLE_STOP_KEY]?: boolean; }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Touch event; setting the stop key on it keeps parent elements from reacting."
         }
       ],
       "params": [],
@@ -24577,13 +24577,13 @@
           "value": "none",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No radius."
         },
         {
           "value": "md",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Medium radius."
         },
         {
           "value": "default",
@@ -24595,25 +24595,25 @@
           "value": "xs",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra small radius."
         },
         {
           "value": "sm",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Small radius."
         },
         {
           "value": "lg",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Large radius."
         },
         {
           "value": "xl",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra large radius."
         },
         {
           "value": "medium",
@@ -24643,13 +24643,13 @@
           "value": "full",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circle or pill."
         },
         {
           "value": "2xl",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`2xl` radius, above `xl`."
         },
         {
           "value": "shaped",
@@ -24766,49 +24766,49 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No radius."
         },
         {
           "value": "md",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Medium radius."
         },
         {
           "value": "xs",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra small radius."
         },
         {
           "value": "sm",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Small radius."
         },
         {
           "value": "lg",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Large radius."
         },
         {
           "value": "xl",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Extra large radius."
         },
         {
           "value": "full",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Circle or pill."
         },
         {
           "value": "2xl",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "`2xl` radius, above `xl`."
         }
       ],
       "params": [],
@@ -24830,7 +24830,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Gutter of a row: a named step, a number of pixels or any CSS length.",
-        "definition": "export type TRowGutter = TRowGutterRung | TAnyString | number",
+        "definition": "export type TRowGutter = TRowGutterRung |\n    TAnyString |\n    number",
         "signature": null,
         "tag": null,
         "value": null,
@@ -24854,37 +24854,37 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The gutter in pixels."
         },
         {
           "value": "none",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No gutter at all - columns touch, and the row adds no negative margin."
         },
         {
           "value": "TAnyString",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any CSS length for the gutter."
         },
         {
           "value": "default",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A 16px gutter: 8px of padding per column side, -8px on the row."
         },
         {
           "value": "dense",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A tight 8px gutter: 4px of padding per column side, -4px on the row."
         },
         {
           "value": "comfortable",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A roomy 24px gutter: 12px of padding per column side, -12px on the row. This is the default."
         }
       ],
       "params": [],
@@ -24930,25 +24930,25 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No gutter at all - columns touch, and the row adds no negative margin."
         },
         {
           "value": "default",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A 16px gutter: 8px of padding per column side, -8px on the row."
         },
         {
           "value": "dense",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A tight 8px gutter: 4px of padding per column side, -4px on the row."
         },
         {
           "value": "comfortable",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A roomy 24px gutter: 12px of padding per column side, -12px on the row. This is the default."
         }
       ],
       "params": [],
@@ -24994,31 +24994,31 @@
           "value": "active",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Toolbar enters an active/highlighted state when the page is scrolled."
         },
         {
           "value": "collapse",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Toolbar shrinks (collapses) its height as the user scrolls down."
         },
         {
           "value": "hide",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Toolbar slides out of view when the user scrolls down and reappears on scroll up."
         },
         {
           "value": "inverted",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Inverted hide — toolbar shows when scrolling down and hides when scrolling up."
         },
         {
           "value": "elevate",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Toolbar gains an elevation shadow when the page is scrolled away from the top."
         }
       ],
       "params": [],
@@ -25223,25 +25223,25 @@
           "value": "split",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Two columns."
         },
         {
           "value": "hero",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hero section."
         },
         {
           "value": "centered",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Centred content."
         },
         {
           "value": "full-bleed",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content across the full width."
         }
       ],
       "params": [],
@@ -25287,43 +25287,43 @@
           "value": "div",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a div."
         },
         {
           "value": "h1",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 1 heading."
         },
         {
           "value": "h2",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 2 heading."
         },
         {
           "value": "h3",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 3 heading."
         },
         {
           "value": "h4",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 4 heading."
         },
         {
           "value": "h5",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 5 heading."
         },
         {
           "value": "h6",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Renders the title as a level 6 heading."
         }
       ],
       "params": [],
@@ -25369,31 +25369,31 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Property key of the item; dot notation reaches nested objects."
         },
         {
           "value": "false",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true returns the item itself; false returns the fallback."
         },
         {
           "value": "true",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true returns the item itself; false returns the fallback."
         },
         {
           "value": "readonly (string | number)[]",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Path of keys followed through the item."
         },
         {
           "value": "(item: T, fallback?: any) => any",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Function that reads the value from the item."
         }
       ],
       "params": [],
@@ -25485,31 +25485,31 @@
           "value": "single-leaf",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Only one leaf node can be selected at a time; parent nodes are not selectable."
         },
         {
           "value": "leaf",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Any number of leaf nodes can be selected; parent nodes are not selectable."
         },
         {
           "value": "independent",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Each node is selected independently — selecting a parent does not affect its children."
         },
         {
           "value": "single-independent",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Only one node can be selected at a time, regardless of type (leaf or branch)."
         },
         {
           "value": "classic",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Classic cascading selection — selecting a parent automatically selects or deselects all its children."
         }
       ],
       "params": [],
@@ -25648,7 +25648,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of a semantic theme token: any CSS value, as a string or a number.",
-        "definition": "export type TSemanticLeaf = string | number",
+        "definition": "export type TSemanticLeaf =\n    string |\n    number",
         "signature": null,
         "tag": null,
         "value": null,
@@ -25672,13 +25672,13 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A text value of a theme token."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A numeric value of a theme token."
         }
       ],
       "params": [],
@@ -25700,7 +25700,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Identifier of a snap point of a swipeable bottom sheet: `closed`, `peek`, `half`, `full` or your own.",
-        "definition": "export type TSheetSnapId = `${SHEET_SNAP_ID}` | TAnyString\n\n// Where SHEET_SNAP_ID is:\nexport enum SHEET_SNAP_ID {\n    CLOSED = 'closed',\n    PEEK = 'peek',\n    HALF = 'half',\n    FULL = 'full'\n}",
+        "definition": "export type TSheetSnapId = `${SHEET_SNAP_ID}` |\n    TAnyString\n\n// Where SHEET_SNAP_ID is:\nexport enum SHEET_SNAP_ID {\n    CLOSED = 'closed',\n    PEEK = 'peek',\n    HALF = 'half',\n    FULL = 'full'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -25724,31 +25724,31 @@
           "value": "TAnyString",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Id of a custom snap point."
         },
         {
           "value": "closed",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Closed sheet, height 0."
         },
         {
           "value": "peek",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Preview height, 120px by default."
         },
         {
           "value": "half",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Half height, 50vh by default."
         },
         {
           "value": "full",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Full height, 90vh by default."
         }
       ],
       "params": [],
@@ -26079,19 +26079,19 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Static placeholder."
         },
         {
           "value": "pulse",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Calm opacity breath."
         },
         {
           "value": "wave",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Shimmer sweeping across the block."
         }
       ],
       "params": [],
@@ -26235,7 +26235,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Raw numeric prop as received (`min` / `max` / `step`): a number, a numeric string, or nothing.",
-        "definition": "export type TSliderFieldNumeric = string | number | null | undefined",
+        "definition": "export type TSliderFieldNumeric =\n    string |\n    number | null | undefined",
         "signature": null,
         "tag": null,
         "value": null,
@@ -26259,13 +26259,13 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A number written as a string."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A number."
         }
       ],
       "params": [],
@@ -26378,7 +26378,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of a slider: one value, or an array of values for a range.",
-        "definition": "export type TSliderFieldValue = number | string | Array<number> | Array<string>",
+        "definition": "export type TSliderFieldValue =\n    number |\n    string |\n    Array<number> |\n    Array<string>",
         "signature": null,
         "tag": null,
         "value": null,
@@ -26402,25 +26402,25 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A single value as a string."
         },
         {
           "value": "number",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "A single value."
         },
         {
           "value": "number[]",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Several values."
         },
         {
           "value": "string[]",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Several values as strings."
         }
       ],
       "params": [],
@@ -26761,13 +26761,13 @@
           "value": "desc",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Descending order — largest/latest/alphabetically last values appear at the top."
         },
         {
           "value": "asc",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Ascending order — smallest/earliest/alphabetically first values appear at the top."
         }
       ],
       "params": [],
@@ -26789,7 +26789,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Server-side rendering option: `true`, or the client width and height to assume on the server.",
-        "definition": "export type TSSROptions = boolean | {\n    clientWidth: number\n    clientHeight?: number\n}",
+        "definition": "export type TSSROptions =\n    boolean |\n    {\n    clientWidth: number\n    clientHeight?: number\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -26813,19 +26813,19 @@
           "value": "false",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true marks a server-side render, where the viewport size is 0."
         },
         {
           "value": "true",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true marks a server-side render, where the viewport size is 0."
         },
         {
           "value": "{ clientWidth: number; clientHeight?: number; }",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Viewport size to assume during server-side rendering."
         }
       ],
       "params": [],
@@ -26871,13 +26871,13 @@
           "value": "end",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical end — maps to right in LTR and left in RTL."
         },
         {
           "value": "start",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Logical start — maps to left in LTR and right in RTL."
         }
       ],
       "params": [],
@@ -26938,7 +26938,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "State handled by `useStateFlag`: hover, active or focus.",
-        "definition": "export type TStateName = 'hover' | 'active' | 'focus'",
+        "definition": "export type TStateName =\n    'hover' |\n    'active' |\n    'focus'",
         "signature": null,
         "tag": null,
         "value": null,
@@ -26962,19 +26962,19 @@
           "value": "active",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Active state."
         },
         {
           "value": "hover",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hover state."
         },
         {
           "value": "focus",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Focus state."
         }
       ],
       "params": [],
@@ -27123,25 +27123,25 @@
           "value": "prepend",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Status icon placed before the content (default)."
         },
         {
           "value": "append",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Status icon placed after the content."
         },
         {
           "value": "replace",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Status icon replaces the main slot icon entirely."
         },
         {
           "value": "both",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Status icon appears both before and after the content."
         }
       ],
       "params": [],
@@ -27270,13 +27270,13 @@
           "value": "horizontal",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Movement or layout flows along the X axis."
         },
         {
           "value": "vertical",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Movement or layout flows along the Y axis."
         }
       ],
       "params": [],
@@ -27478,19 +27478,19 @@
           "value": "default",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Standard tab appearance — active tab uses the primary surface treatment."
         },
         {
           "value": "underline",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Minimalist style — active tab is indicated by an underline border only."
         },
         {
           "value": "pills",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Pill-shaped tabs — each tab is a rounded chip, active tab fills with the primary colour."
         }
       ],
       "params": [],
@@ -27575,19 +27575,19 @@
           "value": "center",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Centred."
         },
         {
           "value": "left",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Left aligned."
         },
         {
           "value": "right",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Right aligned."
         }
       ],
       "params": [],
@@ -28004,7 +28004,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the native `autocapitalize` attribute, passed to the input as is.",
-        "definition": "export type TTextFieldAutocapitalize = 'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters'",
+        "definition": "export type TTextFieldAutocapitalize =\n    'off' |\n    'none' |\n    'on' |\n    'sentences' |\n    'words' |\n    'characters'",
         "signature": null,
         "tag": null,
         "value": null,
@@ -28028,37 +28028,37 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No automatic capitalization."
         },
         {
           "value": "on",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Capitalizes the first letter of sentences."
         },
         {
           "value": "off",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No automatic capitalization."
         },
         {
           "value": "sentences",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Capitalizes the first letter of each sentence."
         },
         {
           "value": "words",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Capitalizes the first letter of each word."
         },
         {
           "value": "characters",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Capitalizes every letter."
         }
       ],
       "params": [],
@@ -28080,7 +28080,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the native `enterkeyhint` attribute, which labels the Enter key of the virtual keyboard.",
-        "definition": "export type TTextFieldEnterKeyHint = 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'",
+        "definition": "export type TTextFieldEnterKeyHint =\n    'enter' |\n    'done' |\n    'go' |\n    'next' |\n    'previous' |\n    'search' |\n    'send'",
         "signature": null,
         "tag": null,
         "value": null,
@@ -28104,43 +28104,43 @@
           "value": "search",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Enter key shown as search."
         },
         {
           "value": "done",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Enter key shown as done."
         },
         {
           "value": "next",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Enter key shown as next."
         },
         {
           "value": "previous",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Enter key shown as previous."
         },
         {
           "value": "enter",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Enter key shown as a new line."
         },
         {
           "value": "go",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Enter key shown as go."
         },
         {
           "value": "send",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Enter key shown as send."
         }
       ],
       "params": [],
@@ -28162,7 +28162,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Value of the native `inputmode` attribute, which picks the virtual keyboard.",
-        "definition": "export type TTextFieldInputMode = 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'",
+        "definition": "export type TTextFieldInputMode =\n    'none' |\n    'text' |\n    'decimal' |\n    'numeric' |\n    'tel' |\n    'search' |\n    'email' |\n    'url'",
         "signature": null,
         "tag": null,
         "value": null,
@@ -28186,49 +28186,49 @@
           "value": "search",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Keyboard suited to search."
         },
         {
           "value": "text",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Standard text keyboard."
         },
         {
           "value": "none",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "No virtual keyboard."
         },
         {
           "value": "email",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Keyboard suited to email addresses."
         },
         {
           "value": "tel",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Telephone keypad."
         },
         {
           "value": "url",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Keyboard suited to URLs."
         },
         {
           "value": "decimal",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Keypad with a decimal separator."
         },
         {
           "value": "numeric",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Digit keypad."
         }
       ],
       "params": [],
@@ -28274,133 +28274,133 @@
           "value": "number",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Numeric input with optional stepper controls."
         },
         {
           "value": "button",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Generic button (no default behaviour)."
         },
         {
           "value": "search",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Search input — may display a clear button in some browsers."
         },
         {
           "value": "time",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Time input (HH:MM)."
         },
         {
           "value": "image",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Image submit button."
         },
         {
           "value": "text",
           "position": 5,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Single-line plain text input."
         },
         {
           "value": "date",
           "position": 6,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Date input (YYYY-MM-DD)."
         },
         {
           "value": "month",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Month and year input."
         },
         {
           "value": "week",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "ISO week number input."
         },
         {
           "value": "color",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Colour picker input."
         },
         {
           "value": "checkbox",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Checkbox toggle input."
         },
         {
           "value": "radio",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Radio button input."
         },
         {
           "value": "hidden",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Hidden input — not rendered visually, used for form data."
         },
         {
           "value": "reset",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Form reset button — clears all fields to their default values."
         },
         {
           "value": "range",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Range slider input."
         },
         {
           "value": "submit",
           "position": 15,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Form submit button."
         },
         {
           "value": "email",
           "position": 16,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Email address input — browser validates basic format."
         },
         {
           "value": "password",
           "position": 17,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Password input — characters are masked."
         },
         {
           "value": "tel",
           "position": 18,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Telephone number input — shows numeric keyboard on mobile."
         },
         {
           "value": "url",
           "position": 19,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "URL input — browser may validate format."
         },
         {
           "value": "file",
           "position": 20,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "File picker input."
         },
         {
           "value": "datetime-local",
           "position": 21,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Date-and-time input (datetime-local)."
         }
       ],
       "params": [],
@@ -28529,25 +28529,25 @@
           "value": "none",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text as written."
         },
         {
           "value": "capitalize",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "First letter of each word in capitals."
         },
         {
           "value": "lowercase",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "All lowercase."
         },
         {
           "value": "uppercase",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "All capitals."
         }
       ],
       "params": [],
@@ -28569,7 +28569,7 @@
         "icon": null,
         "description_key": "types.catalog.theme.description",
         "description_fallback": "Runtime brand name applied to the <html data-theme=\"…\"> attribute or to a sub-tree via OrigamThemeProvider. Orthogonal to the light/dark mode axis.",
-        "definition": "export type TTheme = `${COLOR_MODE}` | TAnyString\n\n// Where COLOR_MODE is:\nexport enum COLOR_MODE {\n    AUTO = 'auto',\n    LIGHT = 'light',\n    DARK = 'dark'\n}",
+        "definition": "export type TTheme = `${COLOR_MODE}` |\n    TAnyString\n\n// Where COLOR_MODE is:\nexport enum COLOR_MODE {\n    AUTO = 'auto',\n    LIGHT = 'light',\n    DARK = 'dark'\n}",
         "signature": null,
         "tag": null,
         "value": null,
@@ -28599,7 +28599,7 @@
           "value": "TAnyString",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Name of a custom theme."
         },
         {
           "value": "dark",
@@ -28676,19 +28676,19 @@
           "value": "TAnyString",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Name of a custom theme."
         },
         {
           "value": "dark",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Dark mode."
         },
         {
           "value": "light",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Light mode."
         }
       ],
       "params": [],
@@ -28893,19 +28893,19 @@
           "value": "end",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content on the end side of the track."
         },
         {
           "value": "start",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content on the start side of the track."
         },
         {
           "value": "alternating",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Alternates by item index: even at the start, odd at the end."
         }
       ],
       "params": [],
@@ -49037,19 +49037,19 @@
           "value": "touchstart",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fires when one or more touch points are placed on the touch surface."
         },
         {
           "value": "touchend",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fires when one or more touch points are removed from the touch surface."
         },
         {
           "value": "touchmove",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Fires when one or more touch points are moved along the touch surface."
         }
       ],
       "params": [],
@@ -49606,25 +49606,25 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The rule fails with this message."
         },
         {
           "value": "false",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true passes; false fails without a message."
         },
         {
           "value": "true",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true passes; false fails without a message."
         },
         {
           "value": "(value: any) => TValidationRuleResult | Promise<TValidationRuleResult>",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Function that checks the value, synchronous or asynchronous."
         }
       ],
       "params": [],
@@ -49646,7 +49646,7 @@
         "icon": null,
         "description_key": null,
         "description_fallback": "Result of a validation rule: `true` passes, `false` fails without a message, a string fails with that message.",
-        "definition": "export type TValidationRuleResult = boolean | string",
+        "definition": "export type TValidationRuleResult =\n    boolean |\n    string",
         "signature": null,
         "tag": null,
         "value": null,
@@ -49670,19 +49670,19 @@
           "value": "string",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "The rule fails with this message."
         },
         {
           "value": "false",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true passes; false fails without a message."
         },
         {
           "value": "true",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "true passes; false fails without a message."
         }
       ],
       "params": [],
@@ -49908,31 +49908,31 @@
           "value": "filled",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Input has a filled background with a bottom border — Material filled style."
         },
         {
           "value": "outlined",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Input with a full surrounding border — the most common accessible style."
         },
         {
           "value": "plain",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Borderless, backgroundless input — minimal chrome for inline editing."
         },
         {
           "value": "underlined",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Input has a bottom border only — classic Material Design style."
         },
         {
           "value": "solo",
           "position": 4,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Elevated card-like input with no visible border at rest."
         }
       ],
       "params": [],
@@ -50172,25 +50172,25 @@
           "value": "captions",
           "position": 0,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Captions: dialogue and sounds."
         },
         {
           "value": "subtitles",
           "position": 1,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Subtitles, usually a translation."
         },
         {
           "value": "descriptions",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Text description of the picture."
         },
         {
           "value": "chapters",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Chapter titles, for navigation."
         }
       ],
       "params": [],

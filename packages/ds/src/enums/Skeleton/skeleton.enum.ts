@@ -7,9 +7,13 @@
  * its own anatomy, inside an `<OrigamSkeletonGroup>`.
  ********************************************************/
 export enum SKELETON_SHAPE {
+    /** Line of text. */
     TEXT = 'text',
+    /** Rectangle. */
     RECTANGULAR = 'rectangular',
+    /** Circle. */
     CIRCULAR = 'circular',
+    /** Pill. */
     PILL = 'pill'
 }
 
@@ -26,7 +30,10 @@ export enum SKELETON_SHAPE {
  * which is `<OrigamLoader>`'s job.
  ********************************************************/
 export enum SKELETON_ANIMATION {
+    /** Calm opacity breath. */
     PULSE = 'pulse',
+    /** Shimmer sweeping across the block. */
     WAVE = 'wave',
+    /** Static placeholder. */
     NONE = 'none'
 }

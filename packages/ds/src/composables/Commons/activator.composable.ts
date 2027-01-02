@@ -71,8 +71,6 @@ export function useActivator (props: IActivatorProps, {isActive, isTop}: {
 
     const {runOpenDelay, runCloseDelay} = useDelay(props, delayCallback)
 
-    // EVENTS
-
     const cursorTarget = ref<[x: number, y: number]>()
 
     const handleClick = (e: MouseEvent) => {
@@ -247,8 +245,6 @@ export function useActivator (props: IActivatorProps, {isActive, isTop}: {
         }
     })
 
-    // ACTIVATOR TARGET
-
     const activatorRef = ref<HTMLElement>()
 
     watchEffect(() => {
@@ -271,7 +267,13 @@ export function useActivator (props: IActivatorProps, {isActive, isTop}: {
             : target.value
     })
 
-    // SCOPE
+    /*********************************************************
+     * Scope
+     *
+     * @description
+     * Listeners set on an external activator live in their own effect scope,
+     * so they can be stopped when that activator changes.
+     ********************************************************/
 
     let scope: EffectScope
 

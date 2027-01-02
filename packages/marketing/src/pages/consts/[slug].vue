@@ -68,7 +68,7 @@
           v-if="constDescKey || constDescFallback"
           #intro
         >
-          {{ t(constDescKey, constDescFallback) }}
+          <inline-code-text :text="t(constDescKey, constDescFallback)" />
         </template>
 
         <template #default>

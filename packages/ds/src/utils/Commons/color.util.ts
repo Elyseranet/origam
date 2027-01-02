@@ -7,13 +7,13 @@ import type { TBgFgRole, TColor, TColorType, THex, THSLA, THSVA, TLAB, TRGBA, TX
 import type { ITonalTokens } from '../../interfaces/Commons/tonal.interface'
 import type { TIntent } from '../../types/Commons/intent.type'
 
-// Direct imports from sibling util files (NOT the barrel) to avoid a
-// circular `utils/index → color.util → utils/index` chain. The barrel
-// cycle worked for the pre-existing exports thanks to ES module live
-// bindings, but vitest's module loader (vite-node) returns `undefined`
-// for late-added exports under that cycle — caught when the newly-added
-// `isIntent` / `isUtilityIntent` helpers landed in this file. Sidestep
-// the cycle entirely by importing from the source files directly.
+/*********************************************************
+ * Direct imports
+ *
+ * @description
+ * ⛔ Not through the barrel: `utils/index` imports this file, and under that
+ * cycle Vitest returns `undefined` for some exports.
+ ********************************************************/
 import { chunk, clamp, has, int, padEnd } from './commons.util'
 import { consoleWarn } from './console.util'
 
@@ -133,7 +133,7 @@ export function isCompleteCssColor (color: string): boolean {
  ********************************************************/
 export function parseColor (color: TColorType): TRGBA {
     if (typeof color === 'number') {
-        if (isNaN(color) || color < 0 || color > 0xFFFFFF) { // int can't have opacity
+        if (isNaN(color) || color < 0 || color > 0xFFFFFF) {
             consoleWarn(`'${color}' is not a valid hex color`)
         }
 
@@ -229,7 +229,6 @@ export function getForeground (color: TColorType) {
     const blackContrast = Math.abs(APCAcontrast(parseColor(0), parseColor(color)))
     const whiteContrast = Math.abs(APCAcontrast(parseColor(0xffffff), parseColor(color)))
 
-    // Prefer white text if both have an acceptable contrast ratio
     return whiteContrast > Math.min(blackContrast, 50) ? '#fff' : '#000'
 }
 
@@ -620,9 +619,7 @@ export function XyzToRgb (xyz: TXYZ): TRGBA {
     const transform = SRGB_FORWARD_TRANSFORM
     const matrix = SRGB_FORWARD_MATRIX
 
-    // Matrix transform, then gamma adjustment
     for (let i = 0; i < 3; ++i) {
-        // Rescale back to [0, 255]
         rgb[i] = Math.round(clamp(transform(
             matrix[i][0] * xyz[0] +
             matrix[i][1] * xyz[1] +
@@ -650,12 +647,10 @@ export function RgbtoXyz ({r, g, b}: TRGBA): TXYZ {
     const transform = SRGB_REVERSE_TRANSFORM
     const matrix = SRGB_REVERSE_MATRIX
 
-    // Rescale from [0, 255] to [0, 1] then adjust sRGB gamma to linear RGB
     const rLinear = transform(r / 255)
     const gLinear = transform(g / 255)
     const bLinear = transform(b / 255)
 
-    // Matrix color space transform
     for (let i = 0; i < 3; ++i) {
         xyz[i] = matrix[i][0] * rLinear + matrix[i][1] * gLinear + matrix[i][2] * bLinear
     }
@@ -715,7 +710,6 @@ export function LabtoXyz (lab: TLAB): TXYZ {
  * @param background …
  ********************************************************/
 export function APCAcontrast (text: TRGBA, background: TRGBA) {
-    // Linearize sRGB
     const Rtxt = (text.r / 255) ** MAIN_TRC
     const Gtxt = (text.g / 255) ** MAIN_TRC
     const Btxt = (text.b / 255) ** MAIN_TRC
@@ -724,39 +718,30 @@ export function APCAcontrast (text: TRGBA, background: TRGBA) {
     const Gbg = (background.g / 255) ** MAIN_TRC
     const Bbg = (background.b / 255) ** MAIN_TRC
 
-    // Apply the standard coefficients and sum to Y
     let Ytxt = (Rtxt * RCO) + (Gtxt * GCO) + (Btxt * BCO)
     let Ybg = (Rbg * RCO) + (Gbg * GCO) + (Bbg * BCO)
 
-    // Soft clamp Y when near black.
-    // Now clamping all colors to prevent crossover errors
+    /*********************************************************
+     * APCA constants
+     *
+     * @description
+     * The soft clamp near black applies to every colour, to prevent crossover
+     * errors. The low-contrast steps below prevent a polarity reversal. Light
+     * text on dark always gives a negative value.
+     ********************************************************/
     if (Ytxt <= BLK_THRS) Ytxt += (BLK_THRS - Ytxt) ** BLK_CLMP
     if (Ybg <= BLK_THRS) Ybg += (BLK_THRS - Ybg) ** BLK_CLMP
 
-    // Return 0 Early for extremely low ∆Y (lint trap #1)
     if (Math.abs(Ybg - Ytxt) < COLOR_DELTA_Y_MIN) return 0.0
 
-    // SAPC CONTRAST
-
-    let outputContrast: number // For weighted final values
+    let outputContrast: number
     if (Ybg > Ytxt) {
-        // For normal polarity, black text on white
-        // Calculate the SAPC contrast value and scale
-
         const SAPC = ((Ybg ** NORM_BG) - (Ytxt ** NORM_TXT)) * SCALE_B_O_W
 
-        // NEW! SAPC SmoothScale™
-        // Low Contrast Smooth Scale Rollout to prevent polarity reversal
-        // and also a low clip for very low contrasts (lint trap #2)
-        // much of this is for very low contrasts, less than 10
-        // therefore for most reversing needs, only LO_CON_OFFSET is important
         if (SAPC < LO_CLIP) outputContrast = 0.0
         else if (SAPC < LO_CON_THRESH) outputContrast = SAPC - SAPC * LO_CON_FACTOR * LO_CON_OFFSET
         else outputContrast = SAPC - LO_CON_OFFSET
     } else {
-        // For reverse polarity, light text on dark
-        // WoB should always return negative value.
-
         const SAPC = ((Ybg ** REV_BG) - (Ytxt ** REV_TXT)) * SCALE_W_O_B
 
         if (SAPC > -LO_CLIP) outputContrast = 0.0
@@ -766,13 +751,6 @@ export function APCAcontrast (text: TRGBA, background: TRGBA) {
 
     return outputContrast * 100
 }
-
-// ════════════════════════════════════════════════════════════════════════════
-// Intent / token-cascade helpers (consumed by useColor & useColorEffect)
-// ════════════════════════════════════════════════════════════════════════════
-// Pure helpers that translate a semantic intent ('primary', 'danger', …) into
-// the right CSS token reference. Kept in this util file (NOT inline in the
-// composable) per project rule: composables hold ONLY `use*` functions.
 
 /*********************************************************
  * isIntent
@@ -823,7 +801,6 @@ export function intentTokenBase (intent: TIntent): string {
     if (intent === 'success' || intent === 'warning' || intent === 'danger' || intent === 'info') {
         return `feedback--${intent}`
     }
-    // primary / secondary / accent / ghost
     return `action--${intent}`
 }
 
@@ -980,17 +957,26 @@ export function surfaceBackgroundFor (value?: string | null): string | undefined
  ********************************************************/
 export function tokenForegroundForIntent (intent: TIntent): string {
     if (intent === 'neutral' || intent === 'secondary') {
-        // No fgSubtle — `fg` is already a dark neutral text colour.
+        /*********************************************************
+         * Secondary
+         *
+         * @description
+         * Has no `fgSubtle`: its `fg` is already a dark neutral.
+         ********************************************************/
         return 'var(--origam-color__action--secondary---fg)'
     }
     if (intent === 'ghost') {
-        // ghost.fg is already primary.600 — the intent's own colour.
+        /*********************************************************
+         * Ghost
+         *
+         * @description
+         * Its `fg` is already the intent's own colour.
+         ********************************************************/
         return 'var(--origam-color__action--ghost---fg)'
     }
     if (intent === 'success' || intent === 'warning' || intent === 'danger' || intent === 'info') {
         return `var(--origam-color__feedback--${intent}---fgSubtle)`
     }
-    // primary / accent → action.{intent}.fgSubtle (the intent's own hue, dark enough for text)
     return `var(--origam-color__action--${intent}---fgSubtle)`
 }
 
@@ -1011,10 +997,12 @@ export function tonalTokensForIntent (intent: TIntent): ITonalTokens | null {
     return TONAL_TOKENS[intent] ?? null
 }
 
-// ── Legacy raw-color deprecation warning ────────────────────────────────────
-// Tracks once-per-(prop, value) so the noisy warning doesn't spam the console.
-// Module-scope state is acceptable here because the cache is purely
-// runtime book-keeping, not a re-configurable constant.
+/*********************************************************
+ * _warnedColorKeys
+ *
+ * @description
+ * One warning per prop and value.
+ ********************************************************/
 
 const _warnedColorKeys = new Set<string>()
 
@@ -1050,13 +1038,6 @@ export function warnLegacyColor (
     )
 }
 
-// ── Deprecated prop-name alias warning ──────────────────────────────────────
-// Same once-per-key cache strategy as `warnLegacyColor` above, but for a
-// prop that got RENAMED (not a raw-value deprecation). First user: the
-// `bgColor` → `accentColor` migration on accent-only components (see
-// the Origam roadmap (Obsidian vault) — "Renommer `bgColor` → `accentColor`"). Reused by any future
-// prop rename that needs a non-breaking, warn-once alias.
-
 const _warnedDeprecatedPropKeys = new Set<string>()
 
 /*********************************************************
@@ -1090,20 +1071,14 @@ export function warnDeprecatedProp (
     )
 }
 
-// ── Unsupported-prop warning (dev-only) ─────────────────────────────────────
-// Same once-per-key cache strategy as `warnLegacyColor` / `warnDeprecatedProp`
-// above, but for a prop that IS part of a component's public surface (it's
-// declared on the interface, usually inherited from a shared base like
-// `IChartBaseProps`) yet has no rendering effect on that particular
-// component — the prop is neither wired to a fake behaviour (nothing to
-// invent) nor removed (would break existing consumers). First use case:
-// `colorScheme` (a rotating discrete palette) on chart types whose colour
-// model is binary or a continuous gradient (`OrigamChartBullet`,
-// `OrigamChartCandlestick`, `OrigamChartHeatmap`, `OrigamChartMap` — #426).
-//
-// Gated on `import.meta.env.DEV` (mirrors `useIconAccessibility`'s dev-time
-// a11y warning) — unlike the two warnings above, this one must stay silent
-// in production builds per the #426 decision.
+/*********************************************************
+ * _warnedUnsupportedPropKeys
+ *
+ * @description
+ * For a prop that is declared, often through a shared interface, but has no
+ * effect on this component: `colorScheme` on a heatmap, for example (#426).
+ * Dev only.
+ ********************************************************/
 
 const _warnedUnsupportedPropKeys = new Set<string>()
 

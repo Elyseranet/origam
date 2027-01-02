@@ -15,47 +15,17 @@ import type { TIcon } from '../../types/Icon/icon.type'
  * same contract as the existing `closeLabel` on Alert / Chip / Dialog.
  ********************************************************/
 export interface IAdjacentProps {
-    /*********************************************************
-     * appendAvatar
-     *
-     * @description
-     * Image of an avatar shown after the content.
-     ********************************************************/
+    /** Image of an avatar shown after the content. */
     appendAvatar?: string
-    /*********************************************************
-     * appendIcon
-     *
-     * @description
-     * Icon shown after the content.
-     ********************************************************/
+    /** Icon shown after the content. */
     appendIcon?: TIcon
-    /*********************************************************
-     * prependAvatar
-     *
-     * @description
-     * Image of an avatar shown before the content.
-     ********************************************************/
+    /** Image of an avatar shown before the content. */
     prependAvatar?: string
-    /*********************************************************
-     * prependIcon
-     *
-     * @description
-     * Icon shown before the content.
-     ********************************************************/
+    /** Icon shown before the content. */
     prependIcon?: TIcon
-    /*********************************************************
-     * prependAriaLabel
-     *
-     * @description
-     * Accessible name of the prepended icon or avatar.
-     ********************************************************/
+    /** Accessible name of the prepended icon or avatar. */
     prependAriaLabel?: string
-    /*********************************************************
-     * appendAriaLabel
-     *
-     * @description
-     * Accessible name of the appended icon or avatar.
-     ********************************************************/
+    /** Accessible name of the appended icon or avatar. */
     appendAriaLabel?: string
 }
 
@@ -71,85 +41,37 @@ export interface IAdjacentProps {
  * accessible name, under exactly the contract described on `IAdjacentProps`.
  ********************************************************/
 export interface IAdjacentInnerProps {
-    /*********************************************************
-     * appendInnerAvatar
-     *
-     * @description
-     * Image of an avatar shown at the end, inside the field.
-     ********************************************************/
+    /** Image of an avatar shown at the end, inside the field. */
     appendInnerAvatar?: string
-    /*********************************************************
-     * appendInnerIcon
-     *
-     * @description
-     * Icon shown at the end, inside the field.
-     ********************************************************/
+    /** Icon shown at the end, inside the field. */
     appendInnerIcon?: TIcon
-    /*********************************************************
-     * prependInnerAvatar
-     *
-     * @description
-     * Image of an avatar shown at the start, inside the field.
-     ********************************************************/
+    /** Image of an avatar shown at the start, inside the field. */
     prependInnerAvatar?: string
-    /*********************************************************
-     * prependInnerIcon
-     *
-     * @description
-     * Icon shown at the start, inside the field.
-     ********************************************************/
+    /** Icon shown at the start, inside the field. */
     prependInnerIcon?: TIcon
-    /*********************************************************
-     * clearIcon
-     *
-     * @description
-     * Icon of the clear button.
-     ********************************************************/
+    /** Icon of the clear button. */
     clearIcon?: TIcon
-    /*********************************************************
-     * clearable
-     *
-     * @description
-     * Shows a button that empties the value.
-     ********************************************************/
+    /** Shows a button that empties the value. */
     clearable?: boolean
-    /*********************************************************
-     * prependInnerAriaLabel
-     *
-     * @description
-     * Accessible name of the icon or avatar at the start of the field.
-     ********************************************************/
+    /** Accessible name of the icon or avatar at the start of the field. */
     prependInnerAriaLabel?: string
-    /*********************************************************
-     * appendInnerAriaLabel
-     *
-     * @description
-     * Accessible name of the icon or avatar at the end of the field.
-     ********************************************************/
+    /** Accessible name of the icon or avatar at the end of the field. */
     appendInnerAriaLabel?: string
 }
 
 /** Click events emitted when the user clicks the prepend/append slots. */
 export interface IAdjacentEmits {
-    /*********************************************************
-     * click:append
-     *
-     * @description
-     * The appended icon or avatar was clicked.
-     ********************************************************/
+    /** The appended icon or avatar was clicked. */
     (e: 'click:append', domEvent: MouseEvent): void
-    /*********************************************************
-     * click:prepend
-     *
-     * @description
-     * The prepended icon or avatar was clicked.
-     ********************************************************/
+    /** The prepended icon or avatar was clicked. */
     (e: 'click:prepend', domEvent: MouseEvent): void
 }
 
 /** Slot signatures for adjacent prepend/append content. */
 export interface IAdjacentSlots {
+    /** Content before the component. */
     prepend?: () => any
+    /** Content after the component. */
     append?: () => any
 }
 
@@ -159,32 +81,20 @@ export interface IAdjacentSlots {
  * rather than from the outer prepend/append slots.
  */
 export interface IAdjacentInnerEmits {
-    /*********************************************************
-     * click:appendInner
-     *
-     * @description
-     * The appended icon or avatar inside the field was clicked.
-     ********************************************************/
+    /** The appended icon or avatar inside the field was clicked. */
     (e: 'click:appendInner', domEvent: MouseEvent): void
-    /*********************************************************
-     * click:prependInner
-     *
-     * @description
-     * The prepended icon or avatar inside the field was clicked.
-     ********************************************************/
+    /** The prepended icon or avatar inside the field was clicked. */
     (e: 'click:prependInner', domEvent: MouseEvent): void
-    /*********************************************************
-     * click:clear
-     *
-     * @description
-     * The clear button was clicked.
-     ********************************************************/
+    /** The clear button was clicked. */
     (e: 'click:clear', domEvent: MouseEvent): void
 }
 
 /** Slot signatures for inner adjacent content (renders inside the input). */
 export interface IAdjacentInnerSlots {
+    /** Content inside the field, before the value. */
     prependInner?: () => any
+    /** Content inside the field, after the value. */
     appendInner?: () => any
+    /** Content of the control that clears the value. */
     clear?: () => any
 }

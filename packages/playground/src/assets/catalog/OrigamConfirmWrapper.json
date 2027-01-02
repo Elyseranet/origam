@@ -184,7 +184,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -224,7 +224,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendAvatar",
+      "description": "Image of an avatar shown after the content.",
       "source": "types"
     },
     {
@@ -240,7 +240,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendIcon",
+      "description": "Icon shown after the content.",
       "source": "types"
     },
     {
@@ -251,7 +251,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependAvatar",
+      "description": "Image of an avatar shown before the content.",
       "source": "types"
     },
     {
@@ -267,7 +267,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependIcon",
+      "description": "Icon shown before the content.",
       "source": "types"
     },
     {
@@ -278,7 +278,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "prependAriaLabel",
+      "description": "Accessible name of the prepended icon or avatar.",
       "source": "types"
     },
     {
@@ -289,7 +289,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "appendAriaLabel",
+      "description": "Accessible name of the appended icon or avatar.",
       "source": "types"
     },
     {
@@ -305,7 +305,7 @@
         "vertical"
       ],
       "control": "select",
-      "description": "direction",
+      "description": "Layout direction: `horizontal` or `vertical`.",
       "source": "types"
     },
     {
@@ -320,7 +320,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -337,7 +337,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     },
     {
@@ -427,7 +427,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartStart",
+      "description": "Radius of the block-start, inline-start corner: top left in left-to-right text.\nThe name reads block then inline. Overrides `rounded`; `roundedTopLeft`\noverrides it.",
       "source": "types"
     },
     {
@@ -442,7 +442,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedStartEnd",
+      "description": "Radius of the block-start, inline-end corner: top right in left-to-right text.\nOverrides `rounded`; `roundedTopRight` overrides it.",
       "source": "types"
     },
     {
@@ -457,7 +457,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndStart",
+      "description": "Radius of the block-end, inline-start corner: bottom left in left-to-right text.\nOverrides `rounded`; `roundedBottomLeft` overrides it.",
       "source": "types"
     },
     {
@@ -472,7 +472,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "roundedEndEnd",
+      "description": "Radius of the block-end, inline-end corner: bottom right in left-to-right text.\nOverrides `rounded`; `roundedBottomRight` overrides it.",
       "source": "types"
     },
     {
@@ -486,7 +486,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "elevation",
+      "description": "Shadow depth: a shadow step, a number or a CSS `box-shadow` value.",
       "source": "types"
     },
     {
@@ -504,7 +504,7 @@
         "plain"
       ],
       "control": "select",
-      "description": "variant",
+      "description": "Field style: `underlined`, `filled`, `solo`, `outlined` or `plain`.",
       "source": "types"
     },
     {
@@ -515,7 +515,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "focused",
+      "description": "Forces the focused state.",
       "source": "types"
     }
   ],
@@ -592,12 +592,14 @@
       "name": "prepend",
       "label": "prepend",
       "slotPropsType": "any",
+      "description": "Content before the component.",
       "source": "types"
     },
     {
       "name": "append",
       "label": "append",
       "slotPropsType": "any",
+      "description": "Content after the component.",
       "source": "types"
     }
   ],

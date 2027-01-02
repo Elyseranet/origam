@@ -28,13 +28,6 @@ export interface IDialogConfirmationProps extends IDialogProps {
     validateTextKey?: string
 }
 
-/* `handleValidate` / `handleCancel` referment le dialogue en écrivant
- * `isActive.value = false`, où `isActive = useVModel(props, 'modelValue')`.
- * L'émission `update:modelValue` partait donc sans être déclarée (seuls
- * `validate` et `cancel` l'étaient) : Vue avertissait à chaque
- * confirmation ou annulation, et `onUpdate:modelValue` restait dans
- * `$attrs`. Même défaut que `IFormEmits` (commit 5b8ef33f). Prouvé au
- * runtime dans `packages/tests/TU/origam/relay-emits-declaration.spec.ts`. */
 /*********************************************************
  * IDialogConfirmationEmits
  *
@@ -42,20 +35,12 @@ export interface IDialogConfirmationProps extends IDialogProps {
  * Emits fired by `<OrigamDialogConfirmation>` — confirm/cancel buttons.
  ********************************************************/
 export interface IDialogConfirmationEmits extends ICommonsComponentEmits {
-    /*********************************************************
-     * validate
-     *
-     * @description
+    /**
      * Fired when the user clicks the Validate button (only possible after isRead=true). The dialog closes
      * automatically.
-     ********************************************************/
+     */
     (e: 'validate', domEvent?: MouseEvent): void
-    /*********************************************************
-     * cancel
-     *
-     * @description
-     * The confirmation was cancelled.
-     ********************************************************/
+    /** The confirmation was cancelled. */
     (e: 'cancel', domEvent?: MouseEvent): void
 }
 
@@ -72,18 +57,8 @@ export interface IDialogConfirmationEmits extends ICommonsComponentEmits {
  * d'`<OrigamDialog>`.
  ********************************************************/
 export interface IDialogConfirmationSlots extends Omit<IDialogSlots, 'default' | 'header-title'> {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Body of the dialog.
-     ********************************************************/
+    /** Body of the dialog. */
     default?: () => any
-    /*********************************************************
-     * header-title
-     *
-     * @description
-     * Title of the dialog header.
-     ********************************************************/
+    /** Title of the dialog header. */
     'header-title'?: () => any
 }

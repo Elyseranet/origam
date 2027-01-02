@@ -497,14 +497,6 @@
 
 	const emit = defineEmits<IChartEmits>()
 
-	/*
-	 * `IChartSlots` carries a deliberate index signature — see the
-	 * interface's own doc comment in `chart.interface.ts`.
-	 * `<OrigamChart>` is a transparent passthrough
-	 * (`v-for="(_, name) in $slots"`), so a narrower / empty shape
-	 * would both misdescribe the component and fail to compile
-	 * (TS7053 on the dynamic `#[name]` binding).
-	 */
 	defineSlots<IChartSlots>()
 
 	/*********************************************************
@@ -1035,48 +1027,16 @@
 		emit('legend-click', series, index)
 	}
 
-	/*
-	 * Legend toggle policy:
+	/*********************************************************
+	 * hiddenSeries
 	 *
-	 *   - The legend must show ALL series at all times (struck-through
-	 *     when hidden) so the user can re-enable a previously hidden
-	 *     series — filtering them out of the legend would trap the
-	 *     consumer in a dead-end.
-	 *
-	 *   - The chart paths, however, must STOP rendering the hidden
-	 *     series. `useChart` already gates path generation on
-	 *     `series[i].visible !== false`; we just need to surface the
-	 *     hidden state on each series via a cloned array.
-	 *
-	 * `hiddenSeries: Set<string>` is the source of truth. We rebuild
-	 * `seriesWithVisibility` on every toggle — each series gets a
-	 * fresh shallow clone with `visible` set so neither the consumer
-	 * fixture nor the chart engine has to deal with deep mutation
-	 * (which Vue 3 silently drops on plain module-level consts).
-	 */
+	 * @description
+	 * The legend keeps every series so that a hidden one can be shown again;
+	 * the chart stops drawing it. Each toggle clones the series with
+	 * `visible`, the consumer's data is never changed.
+	 ********************************************************/
 	const hiddenSeries = ref<Set<string>>(new Set())
 
-	/*
-	 * For pie / donut, the consumer typically supplies the SAME data
-	 * shape as a line / bar chart: an array of series with N data
-	 * points keyed against `categories`. Naively passing that to the
-	 * polar engine gives a single series with N slices but a legend
-	 * full of SERIES names (e.g. "Sales 2025") — which is useless
-	 * because the slices represent CATEGORIES (Jan / Feb / Mar / …).
-	 *
-	 * We synthesise a series-per-category here so:
-	 *   - the legend exposes one item per slice (categorical label),
-	 *   - clicking a legend item toggles THAT slice's visibility,
-	 *   - the polar engine receives a multi-series input it can
-	 *     iterate as a flat slice list.
-	 *
-	 * When the consumer already passes the "pie shape" (single series,
-	 * data = slice values), we leave it untouched — the polar engine
-	 * detects this via the "single series with >1 data points" branch.
-	 *
-	 * Visibility is keyed by the synthesised series name (= category
-	 * label), so the `hiddenSeries` Set works uniformly across families.
-	 */
 	const seriesWithVisibility = computed<Array<IChartSeries>>(() =>
 		props.series.map((s) => ({
 			...s,

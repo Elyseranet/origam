@@ -12,13 +12,22 @@
  * `--origam-{component}--{intent}---{prop}`.
  ********************************************************/
 export enum INTENT {
+    /** Neutral colours, without a particular meaning. */
     NEUTRAL = 'neutral',
+    /** Primary action colour. */
     PRIMARY = 'primary',
+    /** Secondary action colour. */
     SECONDARY = 'secondary',
+    /** Accent colour. */
     ACCENT = 'accent',
+    /** Ghost action colour. */
     GHOST = 'ghost',
+    /** Success feedback. */
     SUCCESS = 'success',
+    /** Warning feedback. */
     WARNING = 'warning',
+    /** Error or destructive action. */
     DANGER = 'danger',
+    /** Information feedback. */
     INFO = 'info'
 }

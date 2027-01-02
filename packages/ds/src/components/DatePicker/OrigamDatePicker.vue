@@ -456,11 +456,6 @@
 		return pickPassed(filterPropsOf(OrigamPicker, props, ['class', 'style', 'title', 'id']), wasPropPassed, OrigamPicker)
 	})
 	const datePickerControlsProps = computed(() => {
-		// Cast: `props` is IDatePickerProps ⊃ IDatePickerControlsProps.
-		// filterProps is typed against the child's T=IDatePickerControlsProps and
-		// its <U extends Partial<ExtractPropTypes<T>>> constraint rejects the wider
-		// type. The cast is safe — every key of IDatePickerControlsProps is present
-		// in IDatePickerProps.
 		return pickPassed(filterPropsOf(OrigamDatePickerControls,
 			props as unknown as IDatePickerControlsProps,
 			['class', 'style', 'id', 'text', 'yearText', 'viewMode', 'disabled']

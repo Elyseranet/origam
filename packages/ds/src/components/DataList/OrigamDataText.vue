@@ -118,12 +118,6 @@
 		hasPrepend
 	} = useAdjacent(props, toRef(props, 'prependIcon'), toRef(props, 'appendIcon'))
 
-	// `hoverColor` / `hoverBgColor` (flat props) were removed — this
-	// component never wired an `isHover` state to them (no `useStateFlag`,
-	// no `@mouseenter`), so the override was dead code: `color`/`bgColor`
-	// always resolved to `props.color`/`props.bgColor`. Reading the base
-	// props directly is behaviourally identical, not a regression.
-
 	/*********************************************************
 	 * Color
 	 ********************************************************/

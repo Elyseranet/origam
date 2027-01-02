@@ -499,9 +499,12 @@
 		const wrapped = ((nextIndex % total) + total) % total
 		if (wrapped === safeTrackIndex.value) return
 
-		// Snapshot the playback intent BEFORE we mutate the index —
-		// the src swap is reactive and pauses playback before we get
-		// another chance to read `state.playing`.
+		/*********************************************************
+		 * Resume after the change of track
+		 *
+		 * @description
+		 * Read before the index changes: the new `src` pauses the playback.
+		 ********************************************************/
 		if (state.playing.value) pendingResumeOnLoad.value = true
 
 		internalTrackIndex.value = wrapped
@@ -567,9 +570,12 @@
 	 * — comfortably after `beforeCreate`), not at `setup()` time.
 	 ********************************************************/
 	const internalLoopMode = ref<TAudioLoopMode | typeof UNSEEDED>(UNSEEDED)
-	// `withDefaults` resolves `loopMode` to `'none'` by default, so we
-	// only fall through to the legacy `loop` flag when `loopMode` was
-	// left at its default — never overriding an explicit non-'none' value.
+	/*********************************************************
+	 * loop
+	 *
+	 * @description
+	 * The older flag only counts when `loopMode` is left at `'none'`.
+	 ********************************************************/
 	const seedLoopMode = (): TAudioLoopMode => {
 		if (props.loopMode && props.loopMode !== 'none') return props.loopMode
 
@@ -578,10 +584,6 @@
 	watch(() => props.loopMode, (next) => {
 		if (next && next !== internalLoopMode.value) internalLoopMode.value = next
 	})
-	// Legacy `loop: boolean` flag — mirror runtime changes into the
-	// tri-state mode so toggling `:loop="true"` from a parent checks
-	// the loop button. Only fires when `loopMode` was not explicitly
-	// set by the consumer (otherwise loopMode wins).
 	watch(() => props.loop, (next) => {
 		if (props.loopMode && props.loopMode !== 'none') return
 		internalLoopMode.value = next ? 'one' : 'none'
@@ -1080,10 +1082,13 @@
 	const hasColorProp = computed(() => !!props.color)
 	const hasBgColorProp = computed(() => !!props.bgColor)
 	const scrubberColorStyle = computed<Record<string, string>>(() => {
-		// When the consumer sets `color` (or `bgColor`, which auto-pairs
-		// its fg via `useColorEffect`), the scrubber adopts the resulting
-		// `currentColor`. With NO color prop, the scrubber stays neutral
-		// grey so it doesn't compete with the play-button accent.
+		/*********************************************************
+		 * Colour of the scrubber
+		 *
+		 * @description
+		 * Neutral unless a colour is asked for, so that it does not compete
+		 * with the play button.
+		 ********************************************************/
 		if (hasColorProp.value || hasBgColorProp.value) {
 			return {'--origam-media-controller__scrubber---color': 'currentColor'}
 		}

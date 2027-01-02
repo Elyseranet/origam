@@ -31,51 +31,23 @@ export interface IRadioEmits extends ICommonsComponentEmits, IFocusEmits, IClick
  *  `prepend` / `append`) and the nested `<OrigamRadioBtn>`'s own
  *  `input` / `label` slots, forwarded straight through. */
 export interface IRadioSlots extends IAdjacentSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
+    /**
      * Content of the control. At input level it receives the id and state of the
      * input; inside the button it receives nothing.
      *
      * @remarks
      * The same slot is forwarded unscoped into `<OrigamRadioBtn>`, hence
      * the optional parameter.
-     ********************************************************/
+     */
     default?: (data?: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
-    /*********************************************************
-     * input
-     *
-     * @description
-     * Replaces the radio input; receives its model, icon and props.
-     ********************************************************/
+    /** Replaces the radio input; receives its model, icon and props. */
     input?: (data: { props: any, icon?: TIcon, model: any }) => any
-    /*********************************************************
-     * label
-     *
-     * @description
-     * Replaces the label.
-     ********************************************************/
+    /** Replaces the label. */
     label?: ISelectionControlSlots['label']
-    /*********************************************************
-     * details
-     *
-     * @description
-     * Replaces the details area under the control.
-     ********************************************************/
+    /** Replaces the details area under the control. */
     details?: (props: any) => any
-    /*********************************************************
-     * messages
-     *
-     * @description
-     * Replaces the list of validation and hint messages.
-     ********************************************************/
+    /** Replaces the list of validation and hint messages. */
     messages?: (data: { hasMessages: boolean, messages: Array<string> | Record<string, string> }) => any
-    /*********************************************************
-     * message
-     *
-     * @description
-     * Replaces the rendering of each message.
-     ********************************************************/
+    /** Replaces the rendering of each message. */
     message?: (data: { message: any }) => any
 }

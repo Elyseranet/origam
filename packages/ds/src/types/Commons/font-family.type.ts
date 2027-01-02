@@ -23,4 +23,11 @@ export type TFontFamily = `${FONT_FAMILY}`
  * @remarks
  * `TAnyString` keeps key autocompletion (Sonar S4335).
  ********************************************************/
-export type TFontFamilyValue = TFontFamily | TAnyString
+export type TFontFamilyValue = TFontFamily |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Any other CSS font family value.
+     ********************************************************/
+    TAnyString

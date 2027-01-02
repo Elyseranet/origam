@@ -24,11 +24,6 @@ export interface IProgressLinearEmits extends ICommonsComponentEmits {}
 
 /** Slot signatures for `<OrigamProgressLinear>`. */
 export interface IProgressLinearSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content drawn over the bar; receives `value` and `buffer`.
-     ********************************************************/
+    /** Content drawn over the bar; receives `value` and `buffer`. */
     default?: (data: { value: number, buffer: number }) => any
 }

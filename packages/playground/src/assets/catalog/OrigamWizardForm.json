@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "json",
-      "description": "modelValue",
+      "description": "Values of all steps, merged into one object (`v-model`).",
       "source": "types"
     },
     {
@@ -23,7 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "number",
-      "description": "step",
+      "description": "Index of the active step, starting at 0.",
       "source": "types"
     },
     {
@@ -34,7 +34,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -78,7 +78,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "loading",
+      "description": "Shows a loading state: `true` for an indeterminate one, a number from 0 to 100\nfor progress, or an object choosing the `type` (line, circular or skeleton) and\nits props.",
       "source": "types"
     },
     {
@@ -89,7 +89,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "json",
-      "description": "items",
+      "description": "Steps to render, when not composing them in the default slot.",
       "source": "types"
     },
     {
@@ -101,7 +101,7 @@
       "defaultValue": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "clickable",
+      "description": "Lets the user select a step by clicking it.",
       "source": "types"
     },
     {
@@ -117,7 +117,7 @@
         "vertical"
       ],
       "control": "select",
-      "description": "orientation",
+      "description": "Lays the steps out in a row (default) or a column.",
       "source": "types"
     },
     {
@@ -129,7 +129,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "showConnectors",
+      "description": "Draws connector lines between the steps.",
       "source": "types"
     },
     {
@@ -144,7 +144,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -155,7 +155,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "size",
+      "description": "Size of the component: `x-small`, `small`, `default`, `large`, `x-large`, or a\nnumber of pixels.",
       "source": "types"
     },
     {
@@ -171,7 +171,7 @@
         "comfortable"
       ],
       "control": "select",
-      "description": "density",
+      "description": "Vertical spacing of the component: `default`, `comfortable` or `compact`.",
       "source": "types"
     },
     {
@@ -182,7 +182,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Disables every field of the form.",
       "source": "types"
     },
     {
@@ -193,7 +193,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "readonly",
+      "description": "Makes every field of the form read-only.",
       "source": "types"
     },
     {
@@ -216,7 +216,7 @@
         "lazy"
       ],
       "control": "select",
-      "description": "validateOn",
+      "description": "When fields validate, unless a field sets its own value; defaults to\n`input`.",
       "source": "types"
     },
     {
@@ -227,7 +227,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "fastFail",
+      "description": "Stops validation at the first invalid field.",
       "source": "types"
     }
   ],

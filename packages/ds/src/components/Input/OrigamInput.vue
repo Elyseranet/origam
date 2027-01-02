@@ -233,11 +233,6 @@
 	 ********************************************************/
 	const {densityClasses} = useDensity(props)
 	const {dimensionStyles} = useDimension(props)
-	// Phase 3 (Vague A) — class-first companion alongside inline styles.
-	// When `color`/`bgColor` resolve to a tokenisable intent, `colorClasses`
-	// hits `.origam--bg-{intent}` / `.origam--color-{intent}` and
-	// `colorStyles` returns `[]` (no visible inline). For raw / legacy
-	// hex, `colorClasses=[]` and `colorStyles` keeps the inline fallback.
 
 	/*********************************************************
 	 * Color

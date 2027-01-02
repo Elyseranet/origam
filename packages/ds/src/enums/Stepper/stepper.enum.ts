@@ -4,8 +4,12 @@
  * `origam-stepper-item--{status}` modifier class.
  */
 export enum STEPPER_ITEM_STATUS {
+    /** Step not reached yet. */
     PENDING = 'pending',
+    /** Current step. */
     ACTIVE = 'active',
+    /** Completed step. */
     DONE = 'done',
+    /** Step in error. */
     ERROR = 'error'
 }

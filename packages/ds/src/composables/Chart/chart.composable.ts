@@ -92,53 +92,31 @@ import {
 
 import { intentIndicatorExpr, isChartRawColor, isIntent, tokenForegroundForIntent } from '../../utils/Commons/color.util'
 
-// Every literal this engine used to inline lives in `src/consts/Chart/chart.const.ts`.
-
-/**
- * Resolve a colour string to a usable CSS value.
+/*********************************************************
+ * resolveColor
  *
- * - Raw CSS strings (hex, `rgb()`, `rgba()`, `hsl()`, `hsla()`,
- *   `var(…)`, `currentColor`, `transparent`, gradients) pass through
- *   untouched.
- * - DS intent names (`primary`, `secondary`, `ghost`, `neutral`,
- *   `success`, `warning`, `danger`, `info`) route through
- *   `intentBgExpr()` so the chart picks up the proper token namespace
- *   (`action--*` for action intents, `feedback--*` for feedback
- *   intents). Pre-fix the chart hard-coded `action--{name}---bg`,
- *   which only exists for `primary / secondary / ghost`; every other
- *   intent fell through to the `currentColor` fallback and rendered
- *   as black on light theme.
- * - Anything else (an unknown string) falls back to `currentColor`.
- */
+ * @description
+ * Raw CSS values pass through untouched. Intent names go through the shared
+ * helper, which knows that some live under `action--*` and others under
+ * `feedback--*`. Any other string falls back to `currentColor`.
+ ********************************************************/
 const resolveColor = (raw: TIntent | string | undefined): string => {
     if (!raw) return CHART_COLOR_FALLBACK
-    // Raw CSS values — hex, rgb, hsl, named keywords, gradients, var().
     if (isChartRawColor(raw)) {
         return raw
     }
-    // DS intent → route through the canonical helper so feedback
-    // intents (success / warning / danger / info) resolve to their
-    // `feedback--*---bg` tokens rather than the non-existent
-    // `action--success---bg`.
     if (isIntent(raw)) {
         return intentIndicatorExpr(raw)
     }
     return CHART_COLOR_FALLBACK
 }
 
-/**
- * Resolve a dash pattern to an SVG `stroke-dasharray` value.
- */
 const dashArray = (dash: IChartPlotLine['dash']): string => {
     if (dash === 'dotted') return CHART_DASH_ARRAY_DOTTED
     if (dash === 'solid') return CHART_DASH_ARRAY_SOLID
     return CHART_DASH_ARRAY_DASHED
 }
 
-/**
- * Resolve a categorical X value (string label or numeric index) to
- * a pixel position using the category list.
- */
 const resolveCategoryX = (
     value: number | string,
     categories: Array<string>,
@@ -319,12 +297,6 @@ export const computePlotLineGeometry = (
     }
 }
 
-/**
- * Arrowhead polygon string. Returns an SVG `polygon` `points`
- * attribute value for a filled triangle at `(hx, hy)` pointing in
- * the direction from `(tx, ty)` toward `(hx, hy)`. Size is `size`
- * SVG units.
- */
 const arrowheadPoints = (tx: number, ty: number, hx: number, hy: number, size: number): string => {
     const angle = Math.atan2(hy - ty, hx - tx)
     const spread = CHART_ANNOTATION_ARROWHEAD_SPREAD
@@ -424,12 +396,14 @@ export const computeAnnotationGeometry = (
     return base
 }
 
-/**
- * Normalise a series' data array into pure `[x, y]` pairs, where
- * `x` is either the numeric value (object form) or the data index
- * (number form). Categorical `x` strings are mapped to their
- * `categories` index later by the X scale.
- */
+/*********************************************************
+ * toPoints
+ *
+ * @description
+ * Normalises the data of a series into `[x, y]` pairs. `x` is the numeric
+ * value (object form) or the data index (number form). Category strings are
+ * mapped to their index later, by the X scale.
+ ********************************************************/
 const toPoints = (series: IChartSeries): Array<IChartNormalisedPoint> => {
     if (!series.data?.length) return []
     return series.data.map((entry, i) => {
@@ -440,15 +414,18 @@ const toPoints = (series: IChartSeries): Array<IChartNormalisedPoint> => {
     })
 }
 
-/**
- * Aggregate min / max across every visible series. Stacked charts
- * sum the per-index Y values instead of taking the per-series max
- * — otherwise the top of the stack falls off the plot.
+/*********************************************************
+ * computeYRange
  *
- * In `'percent'` stacking mode the Y range is fixed at `0 → 100`;
- * yMin / yMax overrides are intentionally ignored so the axis
- * stays canonical.
- */
+ * @description
+ * Min and max across the visible series. Stacked charts sum the values of each
+ * index instead of taking the maximum per series, otherwise the top of the
+ * stack leaves the plot.
+ *
+ * @description
+ * In `percent` stacking the range is fixed at 0 to 100, and the `yMin` and
+ * `yMax` overrides are ignored on purpose.
+ ********************************************************/
 const computeYRange = (
     series: Array<IChartSeries>,
     stacked: boolean,
@@ -468,16 +445,16 @@ const computeYRange = (
         : plainYRange(visible, yMinOverride, yMaxOverride)
 }
 
-/**
- * Y value of one data entry — a bare number, or the `y` of the object form.
- */
 const entryValue = (entry: number | { y: number } | undefined): number =>
     typeof entry === 'number' ? entry : entry?.y ?? 0
 
-/**
- * Stacked range: positive and negative values accumulate separately per
- * data index, the range spans the tallest stack either way.
- */
+/*********************************************************
+ * stackedYRange
+ *
+ * @description
+ * Positive and negative values accumulate separately per data index, and the
+ * range spans the tallest stack on each side.
+ ********************************************************/
 const stackedYRange = (
     visible: Array<IChartSeries>,
     yMinOverride?: number,
@@ -503,9 +480,6 @@ const stackedYRange = (
     }
 }
 
-/**
- * Min / max of every raw Y value across the given series.
- */
 const dataYExtent = (visible: Array<IChartSeries>): IChartYRange => {
     let min = Number.POSITIVE_INFINITY
     let max = Number.NEGATIVE_INFINITY
@@ -519,10 +493,6 @@ const dataYExtent = (visible: Array<IChartSeries>): IChartYRange => {
     return { min, max }
 }
 
-/**
- * Non-stacked range: data extent (anchored on 0 at the bottom), padded when
- * degenerate so the line doesn't sit on the axis.
- */
 const plainYRange = (
     visible: Array<IChartSeries>,
     yMinOverride?: number,
@@ -532,7 +502,6 @@ const plainYRange = (
     if (!Number.isFinite(min)) min = 0
     if (!Number.isFinite(max)) max = 1
     if (min === max) {
-        // Degenerate range — pad so the line doesn't sit on the axis.
         max = min + 1
     }
     return {
@@ -549,7 +518,6 @@ const indexVisibleSeries = (series: Array<IChartSeries>): Array<IChartIndexedSer
 const maxDataLength = (visible: Array<IChartIndexedSeries>): number =>
     Math.max(...visible.map(({ s }) => s.data.length), 0)
 
-/** Sum of the strictly positive values of one data index. */
 const positiveColumnTotal = (visible: Array<IChartIndexedSeries>, dataIdx: number): number => {
     let total = 0
     for (const { s } of visible) {
@@ -564,7 +532,6 @@ const setSeriesSlot = (map: Map<number, Array<number>>, seriesIdx: number, dataI
     map.get(seriesIdx)![dataIdx] = value
 }
 
-/** Stack offsets in percentage points (0–100) of the column total. */
 const fillPercentStackOffsets = (
     offsets: Map<number, Array<number>>,
     visible: Array<IChartIndexedSeries>
@@ -581,7 +548,6 @@ const fillPercentStackOffsets = (
     }
 }
 
-/** Stack offsets in raw data units, positive and negative stacks apart. */
 const fillSignedStackOffsets = (
     offsets: Map<number, Array<number>>,
     visible: Array<IChartIndexedSeries>
@@ -605,12 +571,13 @@ const isLineFamily = (kind: TChartType): boolean =>
     || kind === CHART_TYPE.SPLINE
     || kind === CHART_TYPE.STEPPED_LINE
 
-/**
- * Resolve the stroke `d` and the matching area mode per topology.
- * `spline` defaults to monotone smoothing unless the consumer explicitly
- * picks another mode. `stepped-line` is its own topology (no smoothing
- * applies).
- */
+/*********************************************************
+ * lineGeometry
+ *
+ * @description
+ * The stroke and the matching area mode per topology. `spline` is monotone
+ * unless the consumer picks another smoothing; `stepped-line` takes none.
+ ********************************************************/
 const lineGeometry = (kind: TChartType, smoothing: TChartSmoothing, pts: Array<TPathPoint>): IChartLineGeometry => {
     if (kind === CHART_TYPE.STEPPED_LINE) return { dLine: steppedPath(pts), areaMode: 'stepped' }
 
@@ -624,19 +591,18 @@ const lineGeometry = (kind: TChartType, smoothing: TChartSmoothing, pts: Array<T
     return { dLine: linePath(pts), areaMode: false }
 }
 
-/** line / area / spline / stepped-line: stroke, optional fill, point markers. */
 const pushLinePaths = (out: Array<IChartPath>, frame: IChartLinePathFrame): void => {
     const { series, seriesIdx, color, kind, pts, smoothing, baseline } = frame
     const { dLine, areaMode } = lineGeometry(kind, smoothing, pts)
 
-    /*
-     * Length policy per topology. The animation reveals the
-     * stroke via `stroke-dasharray: length; dashoffset: length`
-     * → 0, so under-counting the length truncates the visible
-     * portion of the stroke (the stepped-line tail-cut bug).
-     * `stepped-line` uses the Manhattan helper because its
-     * `d` includes both horizontal AND vertical legs.
-     */
+    /*********************************************************
+     * Stroke length
+     *
+     * @description
+     * ⛔ The reveal animation runs on `stroke-dasharray: length`, so a length
+     * that is too short cuts the end of the stroke. `stepped-line` uses the
+     * Manhattan length, because its path has horizontal and vertical legs.
+     ********************************************************/
     const length = kind === CHART_TYPE.STEPPED_LINE
         ? steppedPathLength(pts)
         : computePathLength(pts)
@@ -663,7 +629,6 @@ const pushLinePaths = (out: Array<IChartPath>, frame: IChartLinePathFrame): void
         variant: kind === CHART_TYPE.AREA ? 'stroke' : undefined
     })
 
-    // One descriptor per data point — `<circle>` markers and the hover hit zones.
     for (let dataIdx = 0; dataIdx < pts.length; dataIdx++) {
         out.push({
             seriesIndex: seriesIdx,
@@ -680,7 +645,6 @@ const pushLinePaths = (out: Array<IChartPath>, frame: IChartLinePathFrame): void
     }
 }
 
-/** Linear projection of a value onto the plot's X span, clamped to the plot. */
 const projectToPlotX = (v: number, min: number, span: number, x0: number, x1: number): number => {
     const ratio = (v - min) / span
     const px = x0 + ratio * (x1 - x0)
@@ -689,25 +653,24 @@ const projectToPlotX = (v: number, min: number, span: number, x0: number, x1: nu
     return px
 }
 
-/** Thickness of one bar inside its slot (shared by the series of a group unless stacked). */
 const barThickness = (frame: IChartBarPathFrame, slotPx: number): number =>
     frame.stacked
         ? slotPx * CHART_BAR_SLOT_FILL_RATIO
         : (slotPx * CHART_BAR_SLOT_FILL_RATIO) / Math.max(1, frame.visibleCount)
 
-/** Start of the bar along the categorical axis, given the slot centre. */
 const barBandStart = (frame: IChartBarPathFrame, slotCenter: number, slotPx: number, thickness: number): number =>
     frame.stacked
         ? slotCenter - thickness / 2
         : slotCenter - (slotPx * CHART_BAR_SLOT_FILL_RATIO) / 2 + frame.visibleIdxInGroup * thickness
 
-/*
- * Column slots use the "band" scale (each slot occupies `slotPx` of the
- * plot, centred on its midpoint), NOT the edge-to-edge `idx / (slots-1)`
- * mapping used by `scales.x` for line / scatter / spline. Without this the
- * first column for `dataIdx=0` would be centred on `x0` (the Y-axis) and
- * half of it would overflow to the LEFT of the axis.
- */
+/*********************************************************
+ * columnRect
+ *
+ * @description
+ * ⛔ Columns use a band scale, centred in their slot, and not the edge-to-edge
+ * mapping of `scales.x`. The first column would otherwise be centred on the Y
+ * axis and half of it would overflow to the left.
+ ********************************************************/
 const columnRect = (frame: IChartBarPathFrame, dataIdx: number, slotPx: number, renderY: number, offset: number) => {
     const centerX = frame.plot.x0 + (dataIdx + 0.5) * slotPx
     const barWidth = barThickness(frame, slotPx)
@@ -721,10 +684,6 @@ const columnRect = (frame: IChartBarPathFrame, dataIdx: number, slotPx: number, 
     }
 }
 
-/*
- * Horizontal bar — categorical axis runs along Y (top-to-bottom), value
- * axis runs along X. Same "band" centring as column.
- */
 const horizontalBarRect = (
     frame: IChartBarPathFrame,
     dataIdx: number,
@@ -749,19 +708,14 @@ const horizontalBarRect = (
     }
 }
 
-/** bar / column: one `<rect>` per data point. */
 const pushBarPaths = (out: Array<IChartPath>, frame: IChartBarPathFrame): void => {
     const { plot, kind, groupCount, series, seriesIdx, color, normalised, stacked, isPercent } = frame
     const slotPx = kind === CHART_TYPE.COLUMN
         ? (plot.x1 - plot.x0) / Math.max(1, groupCount)
         : (plot.y1 - plot.y0) / Math.max(1, groupCount)
-    // `yRange` already absorbs `yMin`/`yMax` overrides + stacked accumulation.
     const horizSpan = Math.max(CHART_EPSILON, frame.yRange.max - frame.yRange.min)
 
     for (let dataIdx = 0; dataIdx < normalised.length; dataIdx++) {
-        // In percent mode, convert the raw data value to its percentage
-        // share of the column total at this data index, since the stack
-        // offsets are stored in percent units too.
         const renderY = isPercent
             ? (frame.percentShares?.[dataIdx] ?? 0)
             : normalised[dataIdx].y
@@ -790,7 +744,12 @@ const scatterX = (entry: TScatterEntry): number => {
 const scatterZ = (entry: TScatterEntry): number | undefined =>
     typeof entry !== 'number' && typeof entry.z === 'number' && Number.isFinite(entry.z) ? entry.z : undefined
 
-/** NaN-safe min / max (a NaN value never replaces the running bound). */
+/*********************************************************
+ * boundsOf
+ *
+ * @description
+ * Min and max where a `NaN` never replaces the running bound.
+ ********************************************************/
 const boundsOf = (values: Array<number>) => {
     let min = Infinity
     let max = -Infinity
@@ -801,7 +760,6 @@ const boundsOf = (values: Array<number>) => {
     return { min, max }
 }
 
-/** X and Z extents across every scatter series (cohorts share the axes). */
 const scatterExtent = (scatterSeries: Array<IChartSeries>) => {
     const entries: Array<TScatterEntry> = scatterSeries.flatMap(sp => [ ...sp.data ])
     const { min: xMin, max: xMax } = boundsOf(entries.map(scatterX))
@@ -810,20 +768,18 @@ const scatterExtent = (scatterSeries: Array<IChartSeries>) => {
     return { xMin, xMax, zMin, zMax, hasZ: zs.length > 0 }
 }
 
-/*
- * Scatter — (x, y) dots with optional `z` third dimension that drives the
- * dot RADIUS (bubble-style variant of the standard scatter plot).
+/*********************************************************
+ * pushScatterPaths
  *
- *   - X scale: linear projection of the data's X range onto the plot.
- *     `scales.x` treats numeric values as "0..count-1 indices into the slot
- *     grid", and scatter X values can exceed the data count freely, so the
- *     range is scoped to the actual data span across ALL visible scatter
- *     series.
+ * @description
+ * ⛔ The X scale is computed from the data of every visible scatter series.
+ * `scales.x` reads a number as an index into the slots, while a scatter X can
+ * exceed the number of points.
  *
- *   - Radius: if a point carries `z`, scale it linearly into
- *     `[MIN_R..MAX_R]` from the global Z range. When no point in the chart
- *     has `z`, all dots keep the default fixed radius.
- */
+ * @description
+ * A point that carries `z` gets a radius scaled on the global Z range. Without
+ * any `z` in the chart, every dot keeps the fixed radius.
+ ********************************************************/
 const pushScatterPaths = (out: Array<IChartPath>, frame: IChartScatterPathFrame): void => {
     const { plot, series, seriesIdx, color, normalised, yFn } = frame
     const { xMin, xMax, zMin, zMax, hasZ } = scatterExtent(frame.scatterSeries)
@@ -853,7 +809,6 @@ const pushScatterPaths = (out: Array<IChartPath>, frame: IChartScatterPathFrame)
     }
 }
 
-/** radar: one polygon plus a marker per axis. */
 const pushRadarPaths = (out: Array<IChartPath>, frame: IChartRadarPathFrame): void => {
     const { plot, axes, series, seriesIdx, color, normalised, yRange } = frame
     if (!axes) return
@@ -874,7 +829,6 @@ const pushRadarPaths = (out: Array<IChartPath>, frame: IChartRadarPathFrame): vo
         color,
         series
     })
-    // Point markers on each axis.
     for (let i = 0; i < pts.length; i++) {
         out.push({
             seriesIndex: seriesIdx,
@@ -887,29 +841,35 @@ const pushRadarPaths = (out: Array<IChartPath>, frame: IChartRadarPathFrame): vo
     }
 }
 
-/** Slice label: the category, else the point's `x`, else "Slice N". */
 const pieSliceLabel = (cats: Array<string>, i: number, entry: number | { x: number | string, y: number } | undefined): string => {
     if (cats[i] != null) return String(cats[i])
     if (entry != null && typeof entry === 'object') return String(entry.x)
     return `${ CHART_SLICE_LABEL_PREFIX } ${ i + 1 }`
 }
 
-/*
- * Single source of truth for category colours — categories across rings
- * share the colour so the user instantly sees which slice corresponds to
- * which category at every depth.
- */
+/*********************************************************
+ * pieSliceColor
+ *
+ * @description
+ * Categories keep the same colour across rings, so a slice can be recognised
+ * at every depth.
+ ********************************************************/
 const pieSliceColor = (scheme: Array<TIntent | TAnyString>, dataIdx: number, series: IChartSeries): string => {
     if (series.color) return resolveColor(series.color)
     return resolveColor(scheme[dataIdx % scheme.length])
 }
 
-/**
- * Drawable slices of one ring (finite, strictly positive values). Per-label
- * hidden slices are skipped only in the single-ring mode, where the legend
- * addresses slices by category name; in multi-ring mode it addresses whole
- * rings (`series.visible`).
- */
+/*********************************************************
+ * pieRingSlices
+ *
+ * @description
+ * The slices of one ring that can be drawn: finite, strictly positive values.
+ *
+ * @description
+ * Slices hidden by label are skipped only with a single ring, where the legend
+ * names slices. With several rings it names whole rings, through
+ * `series.visible`.
+ ********************************************************/
 const pieRingSlices = (
     data: Array<number | { x: number | string, y: number }>,
     isSingleRing: boolean,
@@ -926,24 +886,22 @@ const pieRingSlices = (
     return slices
 }
 
-/*
- * Pie / donut path generator. Two rendering modes:
+/*********************************************************
+ * buildPiePaths
  *
- *   1. **Single series → classic pie / donut** — one series with N data
- *      points produces N slices, one per data point. Categories drive the
- *      slice colours so the legend can address each slice by its X label.
+ * @description
+ * With one series, a classic pie or donut: one slice per data point, coloured
+ * by category so the legend can name each slice.
  *
- *   2. **Multi-series → concentric rings** — each series becomes its own
- *      ring, stacked from the centre out: series[0] = innermost band,
- *      series[N-1] = outermost. Inside each ring, the same `categories`
- *      drive the angular partitioning so a given category occupies the SAME
- *      colour across all rings. Each ring's angular sweep is proportional to
- *      its OWN series total.
+ * @description
+ * With several series, concentric rings: the first series is the innermost
+ * band and the last one the outermost. Each ring's sweep is proportional to
+ * its own total, and a category keeps its colour across rings.
  *
- * For donut, the global `innerR = outerR * donutHoleSize` is preserved
- * (central hole). The remaining annulus `[innerR..outerR]` is divided into N
- * equal bands.
- */
+ * @description
+ * A donut keeps its central hole (`outerR * donutHoleSize`), and what remains
+ * is split into equal bands.
+ ********************************************************/
 const buildPiePaths = (frame: IChartPieFrame): Array<IChartPath> => {
     const out: Array<IChartPath> = []
     const { plot, series, scheme, hidden } = frame
@@ -989,11 +947,13 @@ const buildPiePaths = (frame: IChartPieFrame): Array<IChartPath> => {
     return out
 }
 
-/**
- * Round a numeric range so the ticks land on whole / decimal /
- * power-of-ten increments instead of arbitrary floats. Classic
- * D3-style "nice" algorithm distilled to ~20 lines.
- */
+/*********************************************************
+ * niceStep
+ *
+ * @description
+ * Rounds a range so that ticks land on whole, decimal or power-of-ten steps.
+ * Same idea as the "nice" scales of D3.
+ ********************************************************/
 const niceStep = (range: number, count: number): number => {
     if (range <= 0 || count <= 0) return 1
     const rough = range / count
@@ -1085,18 +1045,10 @@ export const useChart = (options: IUseChartOptions) => {
     const width = computed(() => options.width())
     const height = computed(() => options.height())
 
-    /**
-     * `viewBox` attribute. The chart always paints into `0 0 W H`
-     * so the consumer can resize via CSS without redrawing.
-     */
     const viewBox: ComputedRef<string> = computed(
         () => `0 0 ${width.value} ${height.value}`
     )
 
-    /**
-     * Pixel coordinates of the plotting area's four corners. The
-     * chart paddings let labels breathe outside the plot.
-     */
     const plot = computed(() => {
         const pad = padding.value
         return {
@@ -1109,12 +1061,13 @@ export const useChart = (options: IUseChartOptions) => {
         }
     })
 
-    /**
-     * Effective stacking mode. `'percent'` is only active when
-     * both `stacked=true` AND `stacking='percent'` are set. The
-     * `stacking` option is optional on `IUseChartOptions` (backward
-     * compatibility) so we default to `'normal'`.
-     */
+    /*********************************************************
+     * effectiveStacking
+     *
+     * @description
+     * `percent` only applies when `stacked` is set too. The `stacking` option
+     * may be absent, hence the default.
+     ********************************************************/
     const effectiveStacking = computed<TChartStacking>(() =>
         options.stacking?.() ?? CHART_STACKING.NORMAL
     )
@@ -1129,12 +1082,13 @@ export const useChart = (options: IUseChartOptions) => {
         )
     )
 
-    /**
-     * Y range for the secondary (right-hand) axis. Aggregates only
-     * series with `yAxis === 1`. Falls back to `{ min: 0, max: 1 }`
-     * when no such series exists or when no `secondaryYAxis` option
-     * is provided.
-     */
+    /*********************************************************
+     * secondaryYRange
+     *
+     * @description
+     * Y range of the right-hand axis, over the series with `yAxis === 1`.
+     * Falls back to 0 to 1 when there is none, or no `secondaryYAxis` option.
+     ********************************************************/
     const secondaryYRange = computed((): { min: number, max: number } => {
         const secondary = options.secondaryYAxis?.()
         const axis1Series = options.series().filter((s) => (s.yAxis ?? 0) === 1 && s.visible !== false)
@@ -1150,11 +1104,6 @@ export const useChart = (options: IUseChartOptions) => {
 
     const categories = computed(() => options.categories())
 
-    /**
-     * Pixel-mapping helpers. Both functions clamp the inputs to the
-     * plot bounds — a value outside the data range can't escape the
-     * chart frame.
-     */
     const scales: ComputedRef<IChartScales> = computed(() => {
         const { x0, x1, y0, y1 } = plot.value
         const { min, max } = yRange.value
@@ -1162,13 +1111,11 @@ export const useChart = (options: IUseChartOptions) => {
         const yPxPerUnit = (y1 - y0) / Math.max(CHART_EPSILON, max - min)
 
         const x = (value: number | string, dataIndex?: number, categoryCount?: number): number => {
-            // 1. Numeric x — linear scale 0..count-1.
             if (typeof value === 'number' && !cats.length) {
                 const count = categoryCount ?? Math.max(1, dataIndex ?? 0)
                 if (count <= 1) return x0
                 return x0 + (value / (count - 1)) * (x1 - x0)
             }
-            // 2. Categorical x — index lookup.
             const idx = typeof value === 'string'
                 ? cats.indexOf(value)
                 : dataIndex ?? 0
@@ -1179,7 +1126,6 @@ export const useChart = (options: IUseChartOptions) => {
 
         const y = (value: number): number => {
             const px = y1 - (value - min) * yPxPerUnit
-            // Clamp so out-of-range values stay inside the frame.
             if (px < y0) return y0
             if (px > y1) return y1
             return px
@@ -1188,11 +1134,13 @@ export const useChart = (options: IUseChartOptions) => {
         return { x, y }
     })
 
-    /**
-     * Secondary (right-hand) Y pixel mapper. Returns the same
-     * signature as `scales.value.y` but projects against
-     * `secondaryYRange` instead of `yRange`.
-     */
+    /*********************************************************
+     * scaleY1
+     *
+     * @description
+     * Pixel mapping of the right-hand axis: same signature as
+     * `scales.value.y`, projected on `secondaryYRange`.
+     ********************************************************/
     const scaleY1 = computed(() => {
         const { y0, y1 } = plot.value
         const { min, max } = secondaryYRange.value
@@ -1205,22 +1153,17 @@ export const useChart = (options: IUseChartOptions) => {
         }
     })
 
-    /**
-     * Y / X gridline + label descriptors.
+    /*********************************************************
+     * ticks
      *
-     * The bar (horizontal) chart swaps the role of each axis:
-     *   - categorical axis (Jan, Feb, …) runs along Y (one entry per
-     *     data slot, top-to-bottom)
-     *   - value axis (0, 10, 20, …) runs along X (`niceStep`-rounded)
+     * @description
+     * Gridlines and labels of both axes.
      *
-     * Every other cartesian / radar / polar topology uses the standard
-     * orientation (categories along X, values along Y).
-     *
-     * We detect the bar mode by looking at the chart-level type AND
-     * any per-series override — a single bar series anywhere in the
-     * input is enough to flip the orientation (mix-charts with bar
-     * are rare but legal).
-     */
+     * @description
+     * A horizontal bar chart swaps the roles: categories run along Y and
+     * values along X. A single bar series is enough to flip the chart, so both
+     * the chart type and the series overrides are checked.
+     ********************************************************/
     const ticks: ComputedRef<{ x: Array<IChartTick>, y: Array<IChartTick> }> = computed(() => {
         const isPercentMode = options.stacked() && effectiveStacking.value === CHART_STACKING.PERCENT
 
@@ -1243,9 +1186,6 @@ export const useChart = (options: IUseChartOptions) => {
         const allSeries = options.series()
         const isBarMode = options.type() === CHART_TYPE.BAR || allSeries.some((s) => s.type === CHART_TYPE.BAR)
 
-        // Value-axis tick descriptors — position depends on orientation:
-        //   bar (horizontal) → along X using `scales.x` interpolated value mapping
-        //   everything else  → along Y using `scales.y`
         const valueTicks: Array<IChartTick> = []
         for (let v = niceMin; v <= niceMax + CHART_EPSILON; v += step) {
             const label = isPercentMode
@@ -1265,9 +1205,6 @@ export const useChart = (options: IUseChartOptions) => {
             })
         }
 
-        // Categorical tick descriptors — same role flip:
-        //   bar (horizontal) → along Y, slot-centred (band scale)
-        //   everything else  → along X, edge-to-edge mapping via scales.x
         const categoryTicks: Array<IChartTick> = cats.length
             ? cats.map((cat, i) => ({
                 value: cat,
@@ -1287,13 +1224,14 @@ export const useChart = (options: IUseChartOptions) => {
             : { x: categoryTicks, y: valueTicks }
     })
 
-    /**
-     * Tick descriptors for the secondary (right-hand) Y axis. Only
-     * populated when `secondaryYAxis` is configured OR at least one
-     * visible series carries `yAxis === 1`. Bar mode is excluded —
-     * the horizontal bar family flips the axes so a secondary Y axis
-     * doesn't make sense in that orientation.
-     */
+    /*********************************************************
+     * secondaryTicks
+     *
+     * @description
+     * Filled when `secondaryYAxis` is set or a visible series has `yAxis ===
+     * 1`. Horizontal bars are excluded: they flip the axes, so a second Y axis
+     * has no meaning there.
+     ********************************************************/
     const secondaryTicks: ComputedRef<Array<IChartTick>> = computed(() => {
         const secondary = options.secondaryYAxis?.()
         const axis1Series = options.series().filter((s) => (s.yAxis ?? 0) === 1 && s.visible !== false)
@@ -1318,10 +1256,6 @@ export const useChart = (options: IUseChartOptions) => {
         return out
     })
 
-    /**
-     * Resolves the per-series colour: explicit `color` wins,
-     * otherwise cycle through the configured palette.
-     */
     const colorFor = (series: IChartSeries, index: number): string => {
         if (series.color) return resolveColor(series.color)
         const scheme = options.colorScheme()
@@ -1329,24 +1263,17 @@ export const useChart = (options: IUseChartOptions) => {
         return resolveColor(palette[index % palette.length])
     }
 
-    /**
-     * Pre-resolved legend entries. Two shapes:
+    /*********************************************************
+     * legend
      *
-     *   1. **Single pie / donut series** → one legend entry per slice
-     *      (category). Each entry's `series` reference points to the
-     *      ONE pie series so the consumer still has the original data
-     *      handle; the `name` displayed comes from `categories[i]`
-     *      (legend renderer reads `series.name`). Each slice gets its
-     *      colour from the palette, matching the ring's category
-     *      partitioning.
+     * @description
+     * A single pie or donut series gives one entry per slice, named after its
+     * category and coloured like it. Anything else gives one entry per series.
      *
-     *   2. **Anything else** (multi-pie-series → concentric rings,
-     *      cartesian, radar, gauge) → one legend entry per SERIES,
-     *      coloured from the per-series `colorFor()` resolver.
-     *
-     * Toggling either shape flips a `visible` flag the parent shell
-     * tracks via `hiddenSeries: Set<string>` (keyed by display name).
-     */
+     * @description
+     * The parent shell keeps the hidden entries by display name, in
+     * `hiddenSeries`.
+     ********************************************************/
     const legend: ComputedRef<Array<IChartLegendItem>> = computed(() => {
         const allSeries = options.series()
         const pieSeriesList = allSeries.filter((s) => effectiveType(s) === CHART_TYPE.PIE || effectiveType(s) === CHART_TYPE.DONUT)
@@ -1354,11 +1281,14 @@ export const useChart = (options: IUseChartOptions) => {
         const scheme = options.colorScheme().length ? options.colorScheme() : CHART_DEFAULT_PALETTE
         const hidden = options.hiddenLabels?.() ?? new Set<string>()
 
-        // Single-series pie / donut → expose each slice as a legend
-        // entry so the consumer can address slices by category name.
-        // The synthetic series wrapper carries the slice label as
-        // `name` so the legend renderer + the shell's hidden-set
-        // lookup work uniformly across all chart families.
+        /*********************************************************
+         * Single pie or donut
+         *
+         * @description
+         * Each slice is wrapped in a synthetic series that carries its label
+         * as `name`, so the legend and the hidden set work the same way for
+         * every chart.
+         ********************************************************/
         if (pieSeriesList.length === 1 && pieSeriesList[0].data.length > 1) {
             const s = pieSeriesList[0]
             const data = s.data as Array<number | { x: number | string, y: number }>
@@ -1380,7 +1310,6 @@ export const useChart = (options: IUseChartOptions) => {
             })
         }
 
-        // Default: one entry per series.
         return allSeries.map((series, index) => ({
             series,
             index,
@@ -1389,10 +1318,6 @@ export const useChart = (options: IUseChartOptions) => {
         }))
     })
 
-    /**
-     * Number of categories — used by the per-series effective type
-     * helper to compute the bar slot width.
-     */
     const slotCount = computed(() => {
         const cats = categories.value
         if (cats.length) return cats.length
@@ -1403,22 +1328,20 @@ export const useChart = (options: IUseChartOptions) => {
         return Math.max(1, max)
     })
 
-    /**
-     * Per-series "effective type" lookup — falls back to the
-     * global `options.type()` when the series omits its own.
-     */
     const effectiveType = (series: IChartSeries): TChartType =>
         series.type ?? options.type()
 
-    /**
-     * Per-series, per-data-index stacked offset. Bar / column
-     * charts use this when `stacked = true` to slide the rect up
-     * by the cumulative height of the previous visible series.
+    /*********************************************************
+     * stackOffsets
      *
-     * In `'percent'` mode offsets and rendered values are expressed
-     * as percentage points (0–100) rather than raw data units, so
-     * each column fills the full plot height (0 → 100 %).
-     */
+     * @description
+     * Offset per series and data index: the cumulated height of the visible
+     * series below, in bar and column charts.
+     *
+     * @description
+     * In `percent` mode, offsets and values are percentage points, so each
+     * column fills the plot.
+     ********************************************************/
     const stackOffsets = computed<Map<number, Array<number>>>(() => {
         const offsets = new Map<number, Array<number>>()
         if (!options.stacked()) return offsets
@@ -1433,11 +1356,13 @@ export const useChart = (options: IUseChartOptions) => {
         return offsets
     })
 
-    /**
-     * Per-series, per-data-index percentage of the column total.
-     * Populated only when `stacking='percent'`. Used by the tooltip
-     * to show the share alongside the raw value.
-     */
+    /*********************************************************
+     * percentValues
+     *
+     * @description
+     * Share of the column total, per series and data index. Filled only in
+     * `percent` mode, for the tooltip.
+     ********************************************************/
     const percentValues = computed<Map<number, Array<number>>>(() => {
         const pctMap = new Map<number, Array<number>>()
         if (!options.stacked() || effectiveStacking.value !== CHART_STACKING.PERCENT) return pctMap
@@ -1454,9 +1379,6 @@ export const useChart = (options: IUseChartOptions) => {
         return pctMap
     })
 
-    /**
-     * Dispatch one series to its per-type path generator.
-     */
     const pushSeriesPaths = (
         out: Array<IChartPath>,
         series: Array<IChartSeries>,
@@ -1471,8 +1393,6 @@ export const useChart = (options: IUseChartOptions) => {
         const kind = effectiveType(s)
         const normalised = toPoints(s)
 
-        // Series assigned to axis 1 use the secondary right-hand scale;
-        // all others project against the primary left scale.
         const onSecondaryAxis = (s.yAxis ?? 0) === 1
         const yFn = onSecondaryAxis ? scaleY1.value : scales.value.y
         const seriesRange = onSecondaryAxis ? secondaryYRange.value : yRange.value
@@ -1540,11 +1460,6 @@ export const useChart = (options: IUseChartOptions) => {
         }
     }
 
-    /**
-     * Heart of the engine. One render descriptor per visible
-     * series (or per data point for charts that emit one shape
-     * per value).
-     */
     const paths: ComputedRef<Array<IChartPath>> = computed(() => {
         const series = options.series()
         const cats = categories.value
@@ -1566,7 +1481,6 @@ export const useChart = (options: IUseChartOptions) => {
             })
         }
 
-        // Cartesian / radar generators.
         const out: Array<IChartPath> = []
         for (let seriesIdx = 0; seriesIdx < series.length; seriesIdx++) {
             pushSeriesPaths(out, series, seriesIdx, cats, smoothing)
@@ -1575,11 +1489,6 @@ export const useChart = (options: IUseChartOptions) => {
         return out
     })
 
-    /**
-     * Bridge between the rendered shape and the tooltip / event
-     * pipeline. Components call this when a point gains hover or
-     * focus; pass `null` on leave.
-     */
     const onPointHover = (point: IChartPoint | null): void => {
         hover.value = point
     }

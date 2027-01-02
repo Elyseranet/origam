@@ -50,19 +50,9 @@ export interface IListItemProps extends IBorderProps, ICommonsComponentProps, ID
     nav?: boolean
     slim?: boolean
     subtitle?: string | number
-    /*****************************************************
-     * title
-     *
-     * @description
-     * Main text of the row.
-     ****************************************************/
+    /** Main text of the row. */
     title?: string | number
-    /*****************************************************
-     * value
-     *
-     * @description
-     * Identifies the item for selection and activation inside a list.
-     ****************************************************/
+    /** Identifies the item for selection and activation inside a list. */
     value?: any
 }
 
@@ -75,39 +65,14 @@ export interface IListItemEmits extends IClickEmits, IAdjacentEmits {}
 export interface IListItemSlots {
     /** Overrides the whole prepend/content/append layout. */
     wrapper?: () => any
-    /*****************************************************
-     * prepend
-     *
-     * @description
-     * Content before the text.
-     ****************************************************/
+    /** Content before the text. */
     prepend?: (data: TListItemSlot) => any
-    /*****************************************************
-     * title
-     *
-     * @description
-     * Replaces the title.
-     ****************************************************/
+    /** Replaces the title. */
     title?: (data: { title?: string | number }) => any
-    /*****************************************************
-     * subtitle
-     *
-     * @description
-     * Replaces the subtitle.
-     ****************************************************/
+    /** Replaces the subtitle. */
     subtitle?: (data: { subtitle?: string | number }) => any
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Extra content of the row.
-     ****************************************************/
+    /** Extra content of the row. */
     default?: (data: TListItemSlot) => any
-    /*****************************************************
-     * append
-     *
-     * @description
-     * Content after the text.
-     ****************************************************/
+    /** Content after the text. */
     append?: (data: TListItemSlot) => any
 }

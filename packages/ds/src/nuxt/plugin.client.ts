@@ -38,51 +38,45 @@ export default defineNuxtPlugin({
 
         const themeFromDom = (typeof document !== 'undefined' && document.documentElement.dataset.theme) || null
 
-        // The brand axis keeps its intent (`auto` removes the attribute, the DS
-        // default sheet's `:root` takes over). The mode axis is different: the
-        // composable holds the user *intent* (which may be `auto`), but the
-        // `data-mode` attribute MUST always stay concrete because the token
-        // matrix has no mode-less fallback. So we drive `mode` from the stored
-        // intent (cookie / configured default) and write the *resolved* value
-        // to the DOM via the `resolvedMode` watcher below.
+        /*********************************************************
+         * Brand and mode
+         *
+         * @description
+         * The brand may stay `auto`, which removes its attribute. ⛔
+         * `data-mode` must always be concrete: the token matrix has no rule
+         * without a mode. The stored intent is kept, and the resolved value
+         * goes to the DOM.
+         ********************************************************/
         const initialTheme = (knownBrand(themeFromDom, config.themes) ?? knownBrand(themeCookie.value, config.themes) ?? config.defaultTheme) as TTheme
         const initialMode = (modeCookie.value ?? config.defaultMode) as TMode
 
-        // Install the configured theme OBJECTS (ADR-004 — no preset-name
-        // resolution; the objects travel in the runtime config). createOrigam
-        // injects each one's name×mode scoped `<style>` block and provides the
-        // installed-themes list for `useInstalledThemes()`.
-        // `ssr: true` is REQUIRED for hydration safety. Without it, the client
-        // seeds `useDisplay().mobile` from the real `window.innerWidth` during
-        // the FIRST (hydration) render, while the server seeded it from width 0
-        // (SSR has no window) → `mobile` differs → components keyed on it
-        // (OrigamSlideGroup/OrigamChipGroup emit `--mobile`, breakpoint-aware
-        // layouts, …) produce a hydration mismatch. With `ssr: true`, the client
-        // ALSO starts at width 0 (matching the server markup) and `createOrigam`
-        // defers `display.update()` to `app:suspense:resolve` (post-hydration),
-        // flipping to real viewport metrics only once the DOM is stable.
+        /*********************************************************
+         * ssr: true
+         *
+         * @description
+         * ⛔ Required for hydration. Without it, the first client render reads
+         * the real window width while the server used 0, and every component
+         * that depends on `mobile` mismatches. The real width is applied after
+         * hydration.
+         ********************************************************/
         const themes = config.themes ?? []
         const code = { highlighter: () => import('#origam-shiki') }
         if (config.lite) keepThemeStylesLast(document)
         const origam = createOrigam({ themes, ssr: true, code, ...nuxtLocaleOptions(config), ...nuxtIconsOptions(config) })
         nuxtApp.vueApp.use(origam)
 
-        // `useTheme()` owns the DOM contract: its internal watchers apply
-        // `data-theme` (raw brand) and a CONCRETE `data-mode` (resolved) on
-        // every change, immediately — including upgrading a stored/system
-        // `auto` to the real `prefers-color-scheme` here on the client,
-        // replacing the server's safe-default `data-mode`. The plugin only
-        // seeds the intent and persists it to the cookies.
         const themeApi = useTheme()
         themeApi.setTheme(initialTheme)
         themeApi.setMode(initialMode)
 
-        // Per-component DEFAULT PROPS follow the ACTIVE brand×mode. On every
-        // theme/mode change we REASSIGN `defaultsRef.value` to a NEW object
-        // (recomputed from the install list) so the `useDefaults` computeds in
-        // components re-run. `immediate: true` syncs the client to the live
-        // intent right after install (the server seeded the SSR paint). `auto`
-        // brand maps to '' (the DS `:root` default — no brand component map).
+        /*********************************************************
+         * Default props of the active theme
+         *
+         * @description
+         * ⛔ `defaultsRef.value` is replaced by a new object on each change,
+         * never mutated, so that the computeds run again. The `auto` brand
+         * maps to an empty name.
+         ********************************************************/
         /*********************************************************
          * Hydration-safe defaults (#1103)
          *

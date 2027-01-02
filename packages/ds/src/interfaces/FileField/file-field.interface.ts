@@ -30,45 +30,22 @@ import type {
 export interface IFileFieldProps extends ICommonsComponentProps, IColorProps, IDensityProps, IFieldProps, IInputProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps {
     chips?: boolean
     counter?: boolean
-    /*****************************************************
-     * counterSizeString
-     *
-     * @description
+    /**
      * Locale key of the counter used when `showSize` is set; receives the file
      * count and total size.
-     ****************************************************/
+     */
     counterSizeString?: string
-    /*****************************************************
-     * counterString
-     *
-     * @description
-     * Locale key of the file counter; receives the file count.
-     ****************************************************/
+    /** Locale key of the file counter; receives the file count. */
     counterString?: string
     placeholder?: string
-    /*****************************************************
-     * persistentPlaceholder
-     *
-     * @description
-     * Keeps the field active so the placeholder stays visible without focus.
-     ****************************************************/
+    /** Keeps the field active so the placeholder stays visible without focus. */
     persistentPlaceholder?: boolean
-    /*****************************************************
-     * persistentCounter
-     *
-     * @description
-     * Keeps the counter visible when the field is not focused.
-     ****************************************************/
+    /** Keeps the counter visible when the field is not focused. */
     persistentCounter?: boolean
     multiple?: boolean
     showSize?: TFileSize
     modelValue?: TFile
-    /*****************************************************
-     * chipProps
-     *
-     * @description
-     * Extra props for the file chips.
-     ****************************************************/
+    /** Extra props for the file chips. */
     chipProps?: IChipProps
     maxFileSize?: number
     dragndrop?: boolean
@@ -117,48 +94,20 @@ export interface IFileFieldProps extends ICommonsComponentProps, IColorProps, ID
  * (issue: guard `unemitted-declarations`, `FileField:update:active`).
  ********************************************************/
 export interface IFileFieldEmits extends IFocusEmits, IAdjacentInnerEmits, IInputEmits {
-    /*********************************************************
-     * click:control
-     *
-     * @description
-     * The field control was clicked.
-     ********************************************************/
+    /** The field control was clicked. */
     (e: 'click:control', value: MouseEvent): void
-    /*********************************************************
-     * mousedown:control
-     *
-     * @description
-     * The mouse button was pressed on the field control.
-     ********************************************************/
+    /** The mouse button was pressed on the field control. */
     (e: 'mousedown:control', value: MouseEvent): void
-    /*********************************************************
-     * click:remove
-     *
-     * @description
-     * The remove button of a file was clicked.
-     ********************************************************/
+    /** The remove button of a file was clicked. */
     (e: 'click:remove', value: { file: File, index: number }): void
-    /*********************************************************
-     * click:download
-     *
-     * @description
-     * The download button of a file was clicked.
-     ********************************************************/
+    /** The download button of a file was clicked. */
     (e: 'click:download', value: { file: File, index: number }): void
-    /*********************************************************
-     * drop
-     *
-     * @description
-     * Fired when files are dropped onto the dropzone. Includes the raw DragEvent.
-     ********************************************************/
+    /** Fired when files are dropped onto the dropzone. Includes the raw DragEvent. */
     (e: 'drop', value: { files: Array<File>, event: DragEvent }): void
-    /*********************************************************
-     * error:max-size
-     *
-     * @description
+    /**
      * Fired when one or more dropped/selected files exceed maxFileSize. Includes the list of rejected
      * files and generated error messages.
-     ********************************************************/
+     */
     (e: 'error:max-size', value: { files: Array<File>, maxFileSize: number, message: Array<string> }): void
 }
 

@@ -67,8 +67,6 @@
 	 * Border, rounded, elevation, padding and margin composables mirror
 	 * the IParallaxElementProps interface extensions.
 	 ********************************************************/
-	// Chrome composables — mirror the IParallaxElementProps interface
-	// (IBorderProps / IPaddingProps / IMarginProps / IRoundedProps / IElevationProps).
 
 	/*********************************************************
 	 * Composables

@@ -8,9 +8,14 @@
  * not stylistic uniformity with the rest of the enums folder.
  */
 export enum EMPTY_STATE_PRESET {
+    /** No items exist yet — prompts the user to create the first one. */
     NO_DATA = 'no-data',
+    /** A search or filter returned zero matches. */
     NO_RESULTS = 'no-results',
+    /** Data loading failed — shows an error state with a retry affordance. */
     ERROR = 'error',
+    /** No network connection — asks the user to check their connection. */
     OFFLINE = 'offline',
+    /** Content is gated behind a plan or permission. */
     LOCKED = 'locked'
 }

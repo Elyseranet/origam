@@ -38,7 +38,7 @@
         >{{ row.literal }}</code>
       </dd>
       <dd class="customize-list__dd">
-        <template v-if="description(row)">{{ description(row) }}</template>
+        <template v-if="description(row)"><inline-code-text :text="description(row)" /></template>
         <span
           v-else
           class="customize-list__undocumented"

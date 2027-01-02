@@ -7,20 +7,17 @@ import { convertToUnit } from '../../utils/Commons/commons.util'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 import { computed, isRef } from 'vue'
 
-/**
- * Mapping from the legacy `SIZES` enum (`x-small | small | default |
- * large | x-large`) onto the modern utility taxonomy
- * (`xs | sm | md | lg | xl`) emitted by the Phase 1 manifest.
+/*********************************************************
+ * LEGACY_SIZE_TO_UTILITY
  *
- * NOTE — `useSize` historically drives `width` / `height`, NOT
- * `font-size`. The Phase 1 utility classes drive `font-size`. The
- * companion class is therefore **only useful for components whose
- * `size` prop also implies a typographic scale** (e.g. Btn, Chip).
- * Components that interpret `size` purely as a box dimension should
- * NOT consume `sizeClasses` from this composable in their
- * `:class` binding — the inline `width`/`height` styles from
- * `sizeStyles` remain authoritative.
- */
+ * @description
+ * Maps the `SIZES` names onto the rungs of the typographic utilities.
+ *
+ * @description
+ * ⛔ `useSize` drives `width` and `height`, while these utilities drive
+ * `font-size`. The class only suits components whose `size` also implies a
+ * text scale; the others must not bind `sizeClasses`.
+ ********************************************************/
 const LEGACY_SIZE_TO_UTILITY: Readonly<Record<string, string>> = {
     'x-small': 'xs',
     'small': 'sm',
@@ -82,8 +79,6 @@ export function useSize (props: ISizeProps, name = getCurrentInstanceName(), typ
         if (typeof size === 'string' && SIZES_ARRAY.includes(size as TSize)) {
             classes.push(`${name}--size-${size}`)
 
-            // Classes-first companion: bridge the legacy enum onto the
-            // typographic utility for components that opt in.
             const utilityRung = LEGACY_SIZE_TO_UTILITY[size]
             if (typography && utilityRung) {
                 classes.push(`origam--text-${utilityRung}`)
@@ -97,9 +92,6 @@ export function useSize (props: ISizeProps, name = getCurrentInstanceName(), typ
         const styles = []
 
         if (props.size && !SIZES_ARRAY.includes(props.size as TSize)) {
-            // Note: previous version emitted `width': …` (stray apostrophe)
-            // which Vue silently dropped — leading to 0×0 components when a
-            // numeric/custom size was passed.
             styles.push(`width: ${convertToUnit(props.size)}`)
             styles.push(`height: ${convertToUnit(props.size)}`)
         }

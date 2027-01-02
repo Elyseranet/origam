@@ -149,7 +149,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -189,7 +189,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "fontSize",
+      "description": "Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the\ncomponent keeps its theme and density size.",
       "source": "types"
     }
   ],
@@ -212,35 +212,35 @@
       "name": "prepend",
       "label": "prepend",
       "slotPropsType": "any",
-      "description": "prepend",
+      "description": "Replaces the leading icon.",
       "source": "types"
     },
     {
       "name": "title",
       "label": "title",
       "slotPropsType": "any",
-      "description": "title",
+      "description": "Replaces the title.",
       "source": "types"
     },
     {
       "name": "message",
       "label": "message",
       "slotPropsType": "any",
-      "description": "message",
+      "description": "Replaces the body text.",
       "source": "types"
     },
     {
       "name": "default",
       "label": "default",
       "slotPropsType": "any",
-      "description": "default",
+      "description": "Custom content of the notification.",
       "source": "types"
     },
     {
       "name": "actions",
       "label": "actions",
       "slotPropsType": "any",
-      "description": "actions",
+      "description": "Replaces the action buttons.",
       "source": "types"
     }
   ],

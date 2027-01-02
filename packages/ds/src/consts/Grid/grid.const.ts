@@ -76,11 +76,47 @@ export const GRID_GAP_SIZE_VAR: Readonly<Record<TGridGapSize, string>> = {
  * own wrappers without re-importing the component.
  */
 export const GRID_DEFAULTS = {
+    /*********************************************************
+     * columns
+     *
+     * @description
+     * Default column template: auto.
+     ********************************************************/
     columns: 'auto' as string,
+    /*********************************************************
+     * rows
+     *
+     * @description
+     * Default row template: auto.
+     ********************************************************/
     rows: 'auto' as string,
+    /*********************************************************
+     * gap
+     *
+     * @description
+     * Default gap size: md.
+     ********************************************************/
     gap: 'md' as TGridGapSize,
+    /*********************************************************
+     * autoFlow
+     *
+     * @description
+     * Default auto placement direction: row.
+     ********************************************************/
     autoFlow: 'row' as TGridAutoFlow,
+    /*********************************************************
+     * alignItems
+     *
+     * @description
+     * Items are stretched on the block axis by default.
+     ********************************************************/
     alignItems: 'stretch' as TGridPlaceItems,
+    /*********************************************************
+     * justifyItems
+     *
+     * @description
+     * Items are stretched on the inline axis by default.
+     ********************************************************/
     justifyItems: 'stretch' as TGridPlaceItems,
     inline: false,
     tag: 'div'

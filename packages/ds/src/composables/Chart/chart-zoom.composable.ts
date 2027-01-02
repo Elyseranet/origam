@@ -103,10 +103,6 @@ export function useChartZoom(options: { dataLength: () => number }) {
             : Math.max(0, len - 1)
     })
 
-    /**
-     * Clamp a proposed `[start, end]` pair so it satisfies all
-     * invariants, then apply it to the reactive refs.
-     */
     const applyZoom = (start: number, end: number): void => {
         const len = options.dataLength()
         if (len <= 0) return
@@ -121,30 +117,26 @@ export function useChartZoom(options: { dataLength: () => number }) {
         zoomEnd.value = Math.round(e)
     }
 
-    /**
-     * Zoom to an explicit `[start, end]` category-index range.
-     */
     const zoomTo = (start: number, end: number): void => {
         applyZoom(start, end)
     }
 
-    /**
-     * Restore the full data range.
-     */
     const zoomReset = (): void => {
         zoomStart.value = 0
         zoomEnd.value = Infinity
     }
 
-    /**
-     * Zoom in / out by `deltaFraction` of the current visible window,
-     * anchored at `anchorFraction` (0 = left edge, 1 = right edge,
-     * 0.5 = centre). Positive delta → zoom IN (narrower window).
+    /*********************************************************
+     * zoomBy
      *
-     * Guards against:
-     *  - Infinite loops when the window is already at MIN width.
-     *  - `NaN` / out-of-range values from floating-point arithmetic.
-     */
+     * @description
+     * Zooms by a fraction of the visible window, around `anchorFraction` (0 is
+     * the left edge, 1 the right edge). A positive delta narrows the window.
+     *
+     * @description
+     * ⛔ Guards against a window already at its minimum width, and against
+     * `NaN` or out-of-range values from floating-point arithmetic.
+     ********************************************************/
     const zoomBy = (deltaFraction: number, anchorFraction: number): void => {
         const len = options.dataLength()
         if (len <= 0) return
@@ -158,11 +150,6 @@ export function useChartZoom(options: { dataLength: () => number }) {
         applyZoom(newStart, newEnd)
     }
 
-    /**
-     * Shift the visible window by `deltaCategories` (positive = right).
-     * The window size is preserved; the call is a no-op when it would
-     * push the window out of bounds.
-     */
     const panBy = (deltaCategories: number): void => {
         const len = options.dataLength()
         if (len <= 0) return
@@ -172,13 +159,6 @@ export function useChartZoom(options: { dataLength: () => number }) {
         applyZoom(newStart, newStart + windowSize)
     }
 
-    /**
-     * Convert a pixel X offset within the SVG plot area to a
-     * fractional category index. `plotX0` and `plotX1` are the
-     * left / right pixel edges of the plot (in SVG coordinate space).
-     *
-     * The result is a float in `[0, dataLength - 1]`.
-     */
     const pxToCategoryIndex = (
         svgX: number,
         plotX0: number,
@@ -191,12 +171,6 @@ export function useChartZoom(options: { dataLength: () => number }) {
         return zoomStart.value + ratio * (cur - zoomStart.value)
     }
 
-    /**
-     * Convert a pixel X offset to an SVG-space X coordinate relative
-     * to the plot area. Used to position the drag-selection overlay.
-     *
-     * Returns the SVG X pixel that corresponds to `categoryIndex`.
-     */
     const categoryIndexToPx = (
         categoryIndex: number,
         plotX0: number,

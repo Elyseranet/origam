@@ -80,13 +80,14 @@
 	 * Track background color resolution and slot props.
 	 ********************************************************/
 
-	// Strict channel separation — `bgColor` ONLY paints the rail. The
-	// `color` prop is exposed for slot consumers but is NOT applied here:
-	// the foreground (thumb / label) is handled by the surrounding
-	// SelectionControl wrapper via `currentColor`.
+	/*********************************************************
+	 * trackBgColor
+	 *
+	 * @description
+	 * `bgColor` only paints the rail; `color` is for the thumb and the label.
+	 * Disabled and error keep the colours of the stylesheet.
+	 ********************************************************/
 	const trackBgColor = computed(() => {
-		// Disabled / error are token-driven (see SCSS) — return undefined
-		// so the consumer's `bgColor` doesn't override them.
 		if (props.disabled || props.error) return undefined
 
 		return props.bgColor
@@ -98,10 +99,6 @@
 
 	const {backgroundColorStyles} = useBackgroundColor(trackBgColor)
 
-	// Props-first (lot 4 theming fix) — the track owns the visual surface,
-	// so `border`/`rounded`/`elevation` (declared on `ISwitchTrackProps`,
-	// forwarded from `OrigamSwitch` via `filterProps`) are consumed here,
-	// not on the outer `OrigamSwitch`/`OrigamSelectionControl` wrapper.
 	const {borderClasses, borderStyles} = useBorder(props)
 	const {roundedClasses, roundedStyles} = useRounded(props)
 	const {elevationClasses, elevationStyles} = useElevation(props)
@@ -138,13 +135,13 @@
 	const handleClick = (e: MouseEvent) => {
 		if (props.disabled || props.readonly) return
 
-		// Stop the click from bubbling to the underlying SelectionControl
-		// AND prevent the default browser behaviour — the consumer is
-		// expected to forward the click manually to the hidden `<input>`
-		// via this emit (see OrigamSwitch). Pre-fix the click bubbled and
-		// the input toggled twice (once from the bubble, once from the
-		// emit-driven `.click()`), which silently swallowed every other
-		// click.
+		/*********************************************************
+		 * Click
+		 *
+		 * @description
+		 * ⛔ Stopped here, and `OrigamSwitch` passes it on to the hidden input:
+		 * if it bubbled as well, the input would toggle twice.
+		 ********************************************************/
 		e.stopPropagation()
 		e.preventDefault()
 		emits('click', e)

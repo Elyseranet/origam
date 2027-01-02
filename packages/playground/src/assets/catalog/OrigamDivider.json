@@ -48,7 +48,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -92,7 +92,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "color",
+      "description": "Color of the component: an intent or a CSS colour.",
       "source": "types"
     },
     {
@@ -227,7 +227,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "Logical per-side margin — rung 3 (issue #1013)",
+      "description": "One WRITING-MODE-RELATIVE edge each, emitted as the native logical\nlonghands (`margin-inline-start`, …) so the browser flips them under\nRTL and in vertical writing modes.\n`marginInlineStart` — left in LTR, **right in RTL**.\n`marginInlineEnd` — right in LTR, **left in RTL**.\n`marginBlockStart` — top in horizontal-tb.\n`marginBlockEnd` — bottom in horizontal-tb.\nSame vocabulary as `margin`, the `auto` keyword included — and that\nis their best argument: `marginInlineStart=\"auto\"` pushes an element\nto the far end of its line in BOTH reading directions, where\n`marginLeft=\"auto\"` pushes it the wrong way under RTL.\nEach overrides `margin` and its axis prop for the one edge it\ntargets, and is beaten by the matching PHYSICAL prop.",
       "source": "types"
     },
     {
@@ -242,7 +242,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginInlineEnd",
+      "description": "Margin of the inline-end side: right in left-to-right text, left in\nright-to-left. Overrides `margin` and `marginInline`; `marginRight` overrides\nit.",
       "source": "types"
     },
     {
@@ -257,7 +257,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginBlockStart",
+      "description": "Margin of the block-start side (top in horizontal writing). Overrides `margin`\nand `marginBlock`; `marginTop` overrides it.",
       "source": "types"
     },
     {
@@ -272,7 +272,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "marginBlockEnd",
+      "description": "Margin of the block-end side (bottom in horizontal writing). Overrides `margin`\nand `marginBlock`; `marginBottom` overrides it.",
       "source": "types"
     },
     {
@@ -288,7 +288,7 @@
         "vertical"
       ],
       "control": "select",
-      "description": "direction",
+      "description": "Layout direction: `horizontal` or `vertical`.",
       "source": "types"
     }
   ],

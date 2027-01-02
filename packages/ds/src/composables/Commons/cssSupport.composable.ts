@@ -6,50 +6,24 @@ import type { IUseCssSupport } from '../../interfaces/Commons/css-support.interf
 import type { TCssFeatureName, TCssSupportMap } from '../../types/Commons/css-support.type'
 import { rawSupports, resetSupportsCache } from '../../utils/Commons/css-support.util'
 
-// ────────────────────────────────────────────────────────────────────────────
-// CSS feature detection — `useCssSupport`
-// ────────────────────────────────────────────────────────────────────────────
-//
-// PRINCIPLE — CSS-first, JS-only-when-needed
-//
-// Modern CSS is powerful: `grid-template-areas`, `min()/max()/clamp()`,
-// container queries, `:has()`, `aspect-ratio`, `color-mix()`, `subgrid`,
-// flex `gap`, anchor positioning, etc. Origam systematically prefers a
-// pure CSS solution and only falls back to a JS implementation when the
-// browser cannot honour the modern feature.
-//
-// `useCssSupport()` is the single feature-detection layer. Every component
-// that needs a fallback should consult it at the boundary, never use
-// `CSS.supports()` directly. Centralising the calls:
-//   - keeps the matrix of supported features in one auditable place,
-//   - lets us cache the answers (browser support doesn't change at runtime),
-//   - keeps SSR safe by deferring DOM access until the first browser tick.
-//
-// Usage
-// ─────
-//   const { css, supports, supportsAny } = useCssSupport()
-//
-//   // Reactive flags — re-evaluated once on hydration, then frozen.
-//   if (css.value.containerQueries) { /* CSS-only path */ }
-//   else { /* JS resize-observer path */ }
-//
-//   // Free-form query (cached after first call).
-//   if (supports('display: subgrid')) { … }
-//
-//   // Logical combinators.
-//   if (supportsAny('display: grid', 'display: -ms-grid')) { … }
-//
-// SSR safety
-// ──────────
-// During SSR (no `window`/`CSS`), every flag returns `false` — the JS
-// fallback is taken. On client hydration we run the detection once and
-// flip the flags. Components that gate behaviour on these flags should
-// therefore NOT prerender hydration-sensitive markup; use `<ClientOnly>`
-// or guard with `onMounted`.
-//
-// The `rawSupports` cached primitive is shared with `useCssSupportClient`
-// (its hydration-safe sibling, in its own file) — it lives in
-// `utils/Commons/css-support.util.ts` so neither hook duplicates it.
+/*********************************************************
+ * CSS first, JS only when needed
+ *
+ * @description
+ * Components prefer a pure CSS solution and fall back to JS only when the
+ * browser lacks the feature. They always ask `useCssSupport()`, never
+ * `CSS.supports()`: the list of features stays in one place and the answers
+ * are cached.
+ *
+ * @description
+ *   if (css.value.containerQueries) { … }     named flag
+ *   if (supports('display: subgrid')) { … }   free-form query
+ *
+ * @description
+ * ⛔ During SSR every flag is `false`, then they flip on the client. Markup
+ * that depends on a flag must use `useCssSupportClient`, `<ClientOnly>` or
+ * `onMounted`, otherwise hydration mismatches.
+ ********************************************************/
 
 let _initialized = false
 
@@ -68,8 +42,6 @@ let _initialized = false
 export type { TCssFeatureName, TCssSupportMap } from '../../types/Commons/css-support.type'
 export type { IUseCssSupport, IUseCssSupportClientOptions } from '../../interfaces/Commons/css-support.interface'
 
-// Reactive flag map — stays at all-false during SSR, hydrates at first
-// browser-side `useCssSupport()` call.
 const _flags = ref<TCssSupportMap>(emptyMap())
 
 function emptyMap (): TCssSupportMap {
@@ -90,14 +62,10 @@ function detectAll (): TCssSupportMap {
 
 function ensureInitialized () {
     if (_initialized) return
-    if (typeof window === 'undefined') return  // SSR — keep all-false
+    if (typeof window === 'undefined') return
     _flags.value = detectAll()
     _initialized = true
 }
-
-// ────────────────────────────────────────────────────────────────────────────
-// Public API
-// ────────────────────────────────────────────────────────────────────────────
 
 /*********************************************************
  * useCssSupport

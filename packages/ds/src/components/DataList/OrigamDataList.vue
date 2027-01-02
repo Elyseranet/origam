@@ -196,10 +196,6 @@
 	import type { IDataListKVItem } from '../../interfaces/DataList/data-list-kv-item.interface'
 	import type { IDataListKVItemValueComponent } from '../../interfaces/DataList/data-list-kv-item-value-component.interface'
 	import type { IDataTextProps } from '../../interfaces/DataList/data-text.interface'
-	// `isDataListKVItemValueComponent` is a type-guard FUNCTION — it
-	// belongs in `src/utils/`, not `src/interfaces/`, per the global
-	// CLAUDE.md rule that interface directories must contain interface
-	// declarations only.
 	import vContrast from '../../directives/Contrast/contrast.directive'
 	import { isDataListKVItemValueComponent } from '../../utils/DataList/data-list-kv-item-value-component.util'
 
@@ -246,11 +242,6 @@
 		return !isEmpty(props.items)
 	})
 
-	// In avatar mode we normalise to an `Array<IDataItem>` so that the
-	// v-for in the template always iterates a typed array (not an
-	// `Array | object` union that TypeScript widens to `unknown`).
-	// Object inputs are flattened to their values; the iteration order
-	// follows `Object.values` insertion order, consistent with JSON.
 	const avatarItems = computed<Array<IDataItem>>(() => {
 		if (isKvMode.value || !props.items) return []
 		return Array.isArray(props.items)
@@ -258,9 +249,6 @@
 			: (Object.values(props.items) as Array<IDataItem>)
 	})
 
-	// KV mode normalizes to an array — we need a deterministic order
-	// AND a kebab-cased data-cy per row keyed off `item.key`, so an
-	// object input is flattened to its values.
 	const kvItems = computed<Array<IDataListKVItem>>(() => {
 		if (!isKvMode.value || !props.items) return []
 		return Array.isArray(props.items)
@@ -269,8 +257,6 @@
 	})
 
 	function isComponentValue (v: IDataListKVItem["value"]): v is IDataListKVItemValueComponent {
-		// VNodes are objects too — disambiguate with the type-guard so
-		// `<component :is>` only fires on the structured-descriptor shape.
 		if (isVNode(v as VNode)) return false
 		return isDataListKVItemValueComponent(v)
 	}
@@ -279,14 +265,6 @@
 		return isVNode(v as VNode)
 	}
 
-	// Template helpers — kept thin to avoid TS-cast gymnastics inside
-	// the `<template>` block (Volar tolerates `as` casts but they
-	// muddy the SFC IR; explicit functions read better in the markup).
-
-	// Normalises `IDataItem.text` (which can be an array or a keyed
-	// object) to a plain `Array<IDataTextProps>` so the v-for in the
-	// template always iterates a typed array and the spread `{...data}`
-	// never receives an `unknown` element.
 	function getTextItems (item: IDataItem): Array<IDataTextProps> {
 		if (!item.text) return []
 		return Array.isArray(item.text)
@@ -303,8 +281,6 @@
 	function getComponentChildren (v: IDataListKVItem["value"]): string | number | undefined {
 		return (v as IDataListKVItemValueComponent).children
 	}
-
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color

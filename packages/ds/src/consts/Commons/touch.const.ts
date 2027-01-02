@@ -61,8 +61,32 @@ export const TOUCH_SETTLE_PROGRESS = 0.5
  * returns (`'left' | 'right' | 'up' | 'down'`).
  ********************************************************/
 export const TOUCH_OPEN_DIRECTION_BY_POSITION = {
+    /*********************************************************
+     * left
+     *
+     * @description
+     * An element on the left edge opens with a fling to the right.
+     ********************************************************/
     left: 'right',
+    /*********************************************************
+     * right
+     *
+     * @description
+     * An element on the right edge opens with a fling to the left.
+     ********************************************************/
     right: 'left',
+    /*********************************************************
+     * top
+     *
+     * @description
+     * An element on the top edge opens with a downward fling.
+     ********************************************************/
     top: 'down',
+    /*********************************************************
+     * bottom
+     *
+     * @description
+     * An element on the bottom edge opens with an upward fling.
+     ********************************************************/
     bottom: 'up'
 } as const

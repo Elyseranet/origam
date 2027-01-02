@@ -1,5 +1,3 @@
-// Utilities
-// Types
 import type { Ref } from 'vue'
 import { onBeforeUpdate, ref } from 'vue'
 

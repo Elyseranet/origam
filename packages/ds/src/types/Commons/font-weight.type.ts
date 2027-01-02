@@ -22,4 +22,11 @@ export type TFontWeight = `${FONT_WEIGHT}`
  * @remarks
  * `TAnyString` keeps key autocompletion (Sonar S4335).
  ********************************************************/
-export type TFontWeightValue = TFontWeight | TAnyString
+export type TFontWeightValue = TFontWeight |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * Any other CSS font weight value.
+     ********************************************************/
+    TAnyString

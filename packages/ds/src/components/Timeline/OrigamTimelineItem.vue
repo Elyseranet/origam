@@ -70,7 +70,6 @@
 		description: undefined
 	})
 
-	// Inject parent context if nested in OrigamTimeline
 	const timelineCtx = inject(TIMELINE_CONTEXT_KEY, null)
 
 	const { filterProps } = useProps<ITimelineItemProps>(props)
@@ -105,7 +104,6 @@
 		return true
 	})
 
-	// Resolve which intent to use for the dot
 	const resolvedIntent = computed(() => props.intent ?? timelineCtx?.color ?? 'primary')
 
 	const dotStyles = computed(() => {
@@ -119,10 +117,6 @@
 	})
 
 	const connectorStyles = computed(() => {
-		// In horizontal layout the connector is a horizontal bar — its
-		// "thickness" becomes the height, and the width fills the
-		// available space. In vertical layout (legacy default) it's a
-		// thin vertical bar.
 		const isH = effectiveOrientation.value === DIRECTION.HORIZONTAL
 		return {
 			'background-color': 'var(--origam-timeline---connector-color, var(--origam-color__border---subtle))',

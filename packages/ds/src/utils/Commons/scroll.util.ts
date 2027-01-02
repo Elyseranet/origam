@@ -207,10 +207,13 @@ export function repositionScrollStrategy (data: IScrollStrategyData, _props: ISc
         })
     }
 
-    // If the position calculation is slow,
-    // defer updates until scrolling is finished.
-    // Browsers usually fire one scroll event per frame so
-    // we just wait until we've got two frames without an event
+    /*********************************************************
+     * deferUpdate
+     *
+     * @description
+     * When the position is slow to compute, the update waits for the end of
+     * the scroll, that is two frames without an event.
+     ********************************************************/
     const deferUpdate = (e: Event) => {
         cancelAnimationFrame(raf)
         raf = requestAnimationFrame(() => {

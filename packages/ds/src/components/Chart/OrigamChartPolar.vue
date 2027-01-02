@@ -337,13 +337,6 @@
 	/*********************************************************
 	 * Engine
 	 ********************************************************/
-	/*
-	 * Local hidden-labels set drives the per-slice (single ring) /
-	 * per-ring (multi-ring) visibility toggle. Keyed by display name
-	 * (category for single-ring, series name for multi-ring). The
-	 * shell uses the same pattern but with its own ref — this family
-	 * stays usable standalone.
-	 */
 	const hiddenLabels = ref<Set<string>>(new Set())
 
 	const seriesWithVisibility = computed<Array<IChartSeries>>(() =>

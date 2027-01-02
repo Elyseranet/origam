@@ -6,19 +6,9 @@ import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 
 export interface IResponsiveProps extends IDimensionProps, ICommonsComponentProps, ITagProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps {
-    /*********************************************************
-     * aspectRatio
-     *
-     * @description
-     * Width to height ratio the box keeps, as a number or a string.
-     ********************************************************/
+    /** Width to height ratio the box keeps, as a number or a string. */
     aspectRatio?: string | number
-    /*********************************************************
-     * contentClass
-     *
-     * @description
-     * Extra class of the element wrapping the default slot.
-     ********************************************************/
+    /** Extra class of the element wrapping the default slot. */
     contentClass?: string
 }
 
@@ -32,18 +22,8 @@ export interface IResponsiveEmits {}
 
 /** Slot signatures for `<OrigamResponsive>`. */
 export interface IResponsiveSlots {
-    /*********************************************************
-     * additional
-     *
-     * @description
-     * Content placed before the wrapper, outside it.
-     ********************************************************/
+    /** Content placed before the wrapper, outside it. */
     additional?: () => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content, wrapped in an element of the `tag` type.
-     ********************************************************/
+    /** Content, wrapped in an element of the `tag` type. */
     default?: () => any
 }

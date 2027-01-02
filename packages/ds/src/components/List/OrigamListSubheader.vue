@@ -50,7 +50,6 @@
 
 	const {filterProps} = useProps<IListSubheader>(props)
 
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 	/*********************************************************
 	 * Composables
 	 ********************************************************/

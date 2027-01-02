@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2027-01-01T21:56:40.687Z",
-  "sourceCommit": "3b917da1e",
+  "exportedAt": "2027-01-01T21:59:46.648Z",
+  "sourceCommit": "6346f53e7",
   "entryCount": 220,
   "entries": [
     {
@@ -88193,7 +88193,7 @@
           "slot_props": "—",
           "position": 2,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         },
         {
           "slot": "prependInner",
@@ -92022,14 +92022,14 @@
           "slot_props": "—",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content before the component."
         },
         {
           "slot": "append",
           "slot_props": "—",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content after the component."
         }
       ],
       "examples": [
@@ -129852,7 +129852,7 @@
           "slot_props": "—",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         }
       ],
       "examples": [
@@ -133672,21 +133672,21 @@
           "slot_props": "—",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content inside the field, before the value."
         },
         {
           "slot": "appendInner",
           "slot_props": "—",
           "position": 13,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content inside the field, after the value."
         },
         {
           "slot": "clear",
           "slot_props": "—",
           "position": 14,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         },
         {
           "slot": "details",
@@ -133700,14 +133700,14 @@
           "slot_props": "—",
           "position": 16,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content before the component."
         },
         {
           "slot": "append",
           "slot_props": "—",
           "position": 17,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content after the component."
         },
         {
           "slot": "messages",
@@ -164921,14 +164921,14 @@
           "slot_props": "—",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content inside the field, after the value."
         },
         {
           "slot": "clear",
           "slot_props": "—",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         },
         {
           "slot": "details",
@@ -167254,7 +167254,7 @@
           "slot_props": "—",
           "position": 3,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         },
         {
           "slot": "prependInner",
@@ -176189,14 +176189,14 @@
           "slot_props": "—",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content inside the field, after the value."
         },
         {
           "slot": "clear",
           "slot_props": "—",
           "position": 11,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         },
         {
           "slot": "details",
@@ -197665,7 +197665,7 @@
           "slot_props": "—",
           "position": 7,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         },
         {
           "slot": "prependInner",
@@ -222312,7 +222312,7 @@
           "slot_props": "—",
           "position": 12,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         },
         {
           "slot": "details",
@@ -224724,21 +224724,21 @@
           "slot_props": "—",
           "position": 8,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content inside the field, before the value."
         },
         {
           "slot": "appendInner",
           "slot_props": "—",
           "position": 9,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content inside the field, after the value."
         },
         {
           "slot": "clear",
           "slot_props": "—",
           "position": 10,
           "description_key": null,
-          "description_fallback": null
+          "description_fallback": "Content of the control that clears the value."
         },
         {
           "slot": "details",

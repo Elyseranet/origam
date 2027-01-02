@@ -106,7 +106,6 @@ export function useTextareaRich(options: IUseTextareaRichOptions) {
         hostRef.value.innerHTML = sanitizeHtml(options.value())
 
         selectionListener = () => {
-            // Only update when the selection actually lives inside our host.
             const sel = document.getSelection()
             if (!sel || sel.rangeCount === 0) return
             const node = sel.anchorNode
@@ -137,9 +136,13 @@ export function useTextareaRich(options: IUseTextareaRichOptions) {
             active.listBullet = document.queryCommandState('insertUnorderedList')
             active.listOrdered = document.queryCommandState('insertOrderedList')
         } catch {
-            // Safari sporadically throws on queryCommandState when the
-            // selection is outside any editable container — silently fall
-            // back to "not active".
+            /*********************************************************
+             * Safari
+             *
+             * @description
+             * `queryCommandState` can throw when the selection is outside an
+             * editable element. The command then counts as not active.
+             ********************************************************/
         }
 
         active.code = isInsideTag('code')
@@ -247,14 +250,16 @@ export function useTextareaRich(options: IUseTextareaRichOptions) {
 
     function toggleInlineCode(): void {
         if (active.code) {
-            // execCommand has no "remove inline code" — fall back to
-            // removeFormat which strips inline wrappers around the
-            // selection.
+            /*********************************************************
+             * Removing inline code
+             *
+             * @description
+             * `execCommand` has no such command, so `removeFormat` strips the
+             * inline wrappers.
+             ********************************************************/
             document.execCommand('removeFormat')
             return
         }
-        // `insertHTML` keeps the user's actual selected text wrapped in
-        // a <code> tag and is supported across evergreen browsers.
         const sel = document.getSelection()
         if (!sel || sel.rangeCount === 0) return
         const text = sel.toString()
@@ -325,9 +330,13 @@ export function useTextareaRich(options: IUseTextareaRichOptions) {
                 format(TEXTAREA_TOOLBAR_COMMAND.CODE_INLINE)
                 return
             case 'k':
-                // The host component owns the link popover UI — surface
-                // the keydown via the format emit with no value so it
-                // can open the prompt.
+                /*********************************************************
+                 * Link shortcut
+                 *
+                 * @description
+                 * The host component owns the link popover: the event without
+                 * a value asks it to open.
+                 ********************************************************/
                 event.preventDefault()
                 options.onFormat(TEXTAREA_TOOLBAR_COMMAND.LINK)
                 return

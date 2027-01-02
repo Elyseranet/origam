@@ -65,12 +65,7 @@ export interface IConfirmWrapperProps extends ICommonsComponentProps,
  ********************************************************/
 export interface IConfirmWrapperEmits extends ICommonsComponentEmits,
     IAdjacentEmits {
-    /*********************************************************
-     * update:confirm
-     *
-     * @description
-     * Fired when the confirmation input value changes.
-     ********************************************************/
+    /** Fired when the confirmation input value changes. */
     (e: 'update:confirm', value: any): void
 }
 

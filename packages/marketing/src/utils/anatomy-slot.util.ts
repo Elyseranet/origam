@@ -110,3 +110,4 @@ export function anatomySlotZones (code: string, legend: readonly IComponentAnato
 export const sanitizeAnatomyHtml = (html: string) => html
     .replaceAll('<', '&lt;')
     .replace(/&lt;code>((?:(?!&lt;code>).)*?)&lt;\/code>/gis, '<code>$1</code>')
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>')

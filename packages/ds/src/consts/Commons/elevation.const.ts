@@ -52,7 +52,19 @@ export const UTILITY_SHADOW_RUNGS: ReadonlySet<string> = new Set([
  * once the tokens exist. Adding real rungs is a design decision.
  ********************************************************/
 export const SHADOW_RUNG_FALLBACK: Readonly<Record<string, string>> = {
+    /*********************************************************
+     * '2xl'
+     *
+     * @description
+     * Shadow used for 2xl when no 2xl token exists: xl.
+     ********************************************************/
     '2xl': 'var(--origam-shadow---xl)',
+    /*********************************************************
+     * '3xl'
+     *
+     * @description
+     * Shadow used for 3xl when no 3xl token exists: xl.
+     ********************************************************/
     '3xl': 'var(--origam-shadow---xl)'
 }
 
@@ -68,10 +80,40 @@ export const SHADOW_RUNG_FALLBACK: Readonly<Record<string, string>> = {
  * Chip.
  ********************************************************/
 export const MATERIAL_ELEVATION_LADDER: ReadonlyArray<{ maxLevel: number, rung: string }> = [
+    /*********************************************************
+     * {maxLevel: 0, rung: 'none'}
+     *
+     * @description
+     * Elevation level 0 maps to no shadow.
+     ********************************************************/
     {maxLevel: 0, rung: 'none'},
+    /*********************************************************
+     * {maxLevel: 1, rung: 'xs'}
+     *
+     * @description
+     * Elevation level 1 maps to the xs shadow.
+     ********************************************************/
     {maxLevel: 1, rung: 'xs'},
+    /*********************************************************
+     * {maxLevel: 3, rung: 'sm'}
+     *
+     * @description
+     * Elevation levels up to 3 map to the sm shadow.
+     ********************************************************/
     {maxLevel: 3, rung: 'sm'},
+    /*********************************************************
+     * {maxLevel: 8, rung: 'md'}
+     *
+     * @description
+     * Elevation levels up to 8 map to the md shadow.
+     ********************************************************/
     {maxLevel: 8, rung: 'md'},
+    /*********************************************************
+     * {maxLevel: 16, rung: 'lg'}
+     *
+     * @description
+     * Elevation levels up to 16 map to the lg shadow.
+     ********************************************************/
     {maxLevel: 16, rung: 'lg'}
 ]
 

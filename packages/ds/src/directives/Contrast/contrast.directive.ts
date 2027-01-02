@@ -2,11 +2,13 @@ import type { Directive, DirectiveBinding } from 'vue'
 
 import type { IContrastBatch, IContrastOptions, IContrastScheduled } from '../../interfaces/Commons/commons.interface'
 
-/**
- * Module-level contrast config, set once by `createOrigam({ contrast })`.
- * The directive reads it synchronously (directives run outside `setup`, so
- * they can't `inject`). Defaults to enabled at the WCAG AA 4.5:1 ratio.
- */
+/*********************************************************
+ * config
+ *
+ * @description
+ * Set once by `createOrigam({ contrast })`. ⛔ Module-level because a directive
+ * runs outside `setup` and cannot `inject`.
+ ********************************************************/
 let config: Required<IContrastOptions> = {
     enabled: true,
     threshold: 4.5
@@ -26,12 +28,13 @@ export function setContrastConfig (value: boolean | IContrastOptions | undefined
 
 let normCtx: CanvasRenderingContext2D | null | undefined
 
-/**
- * Convert the modern `color(srgb r g b [/ a])` function (0–1 channels) to a
- * legacy `rgb()/rgba()` string. Chromium keeps `color(srgb …)` verbatim even
- * through a canvas round-trip, and `getContrast`/`parseColor` can't read it —
- * design tokens resolve to exactly this form in several themes.
- */
+/*********************************************************
+ * srgbToRgb
+ *
+ * @description
+ * Chromium keeps `color(srgb …)` verbatim, even through a canvas, and
+ * `parseColor` cannot read it. Several themes resolve to exactly this form.
+ ********************************************************/
 function srgbToRgb (color: string): string | null {
     const m = /color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)/i.exec(color)
     if (!m) return null
@@ -172,7 +175,6 @@ function rgbaParts (rgb: string | null): TRgba | null {
     return { r: p[0], g: p[1], b: p[2], a: p[3] == null || Number.isNaN(p[3]) ? 1 : p[3] }
 }
 
-/** Alpha-composite `top` over an opaque `bottom` (source-over). */
 function over (top: TRgba, bottom: TRgba): TRgba {
     const a = top.a
     return {
@@ -183,20 +185,18 @@ function over (top: TRgba, bottom: TRgba): TRgba {
     }
 }
 
-/**
- * Resolve the EFFECTIVE background a text element sits on. Walks up
- * collecting every painted layer (skipping fully transparent ones) until
- * it reaches an opaque base, then alpha-composites the translucent layers
- * back down. This makes a translucent state tint (e.g. a hover / selected
- * overlay at 8 % alpha) measure against the real surface beneath it instead
- * of being mistaken for an opaque colour — the bug that forced white text
- * onto a light fill. Returns a normalised opaque rgb string, or null when a
- * background IMAGE (gradient, picture) is met first: it paints above the
- * colour and cannot be measured, so the directive abstains. It abstains the
- * same way on a `background-color` it cannot convert to sRGB (#1131): skipping
- * that layer would measure the one beneath it and force black / white against
- * the wrong surface.
- */
+/*********************************************************
+ * Painted background
+ *
+ * @description
+ * Every painted layer is collected up to an opaque base, then the translucent
+ * ones are composited back down. ⛔ A hover tint at 8 % read as opaque would
+ * force white text onto a light fill.
+ *
+ * @description
+ * Returns null, and the directive abstains, when a layer cannot be measured:
+ * an image, or a colour it cannot convert to sRGB (#1131).
+ ********************************************************/
 /*********************************************************
  * mustAbstain
  *
@@ -271,12 +271,13 @@ function channelsOf (rgb: string | null): [number, number, number] | null {
     return p.length >= 3 && p.slice(0, 3).every(n => !Number.isNaN(n)) ? [p[0], p[1], p[2]] : null
 }
 
-/**
- * Gamma-corrected sRGB relative luminance (WCAG 2.x). The project's
- * `getLuma` is APCA-flavoured and over-rates mid-tones, which made the
- * directive force WHITE onto light intents (danger / warning / success)
- * where it still failed AA — so the maths lives here, exact to the spec.
- */
+/*********************************************************
+ * relativeLuminance
+ *
+ * @description
+ * WCAG 2 formula. ⛔ Not `getLuma`, which over-rates mid-tones and would force
+ * white onto light intents.
+ ********************************************************/
 function relativeLuminance ([r, g, b]: [number, number, number]): number {
     const channel = (c: number): number => {
         const s = c / 255
@@ -312,8 +313,6 @@ function write (apply: () => void, batch?: IContrastBatch): void {
 }
 
 function enforceContrast (el: HTMLElement, enabled: boolean, batch?: IContrastBatch): void {
-    // The directive's own per-binding override flag prevents the `updated`
-    // hook from re-processing the colour we just forced.
     const wasFixed = el.dataset.origamContrastFixed === 'true'
     write(() => { delete el.dataset.origamContrastFixed }, batch)
 
@@ -328,17 +327,23 @@ function enforceContrast (el: HTMLElement, enabled: boolean, batch?: IContrastBa
         return
     }
 
-    // The consumer EXPLICITLY chose a foreground colour (`color="danger"`,
-    // etc.) — respect it. Auto-contrast must never override an intentional
-    // colour, only fix legibility when no colour was asked for. Components
-    // with a controllable `color` prop set `data-origam-color-locked` when it
-    // is provided.
+    /*********************************************************
+     * Explicit colour
+     *
+     * @description
+     * ⛔ Never overridden: auto-contrast only helps when no colour was asked
+     * for. Components set `data-origam-color-locked` when their `color` prop
+     * is given.
+     ********************************************************/
     if (el.dataset.origamColorLocked === 'true') return
 
-    // NOTE: we do NOT clear our previous override here. Vue re-applies the
-    // consumer's colour via `el.style.color = …` on every patch (which strips
-    // our `!important`), so by the time this runs in rAF the element already
-    // reflects the real, current colour — we just re-measure and re-fix.
+    /*********************************************************
+     * No clean-up of the previous override
+     *
+     * @description
+     * Vue writes the consumer's colour again on every patch, so the element
+     * already shows the current one when this runs.
+     ********************************************************/
 
     const bg = channelsOf(resolvePaintedBackground(el, batch))
     if (!bg) return
@@ -349,8 +354,6 @@ function enforceContrast (el: HTMLElement, enabled: boolean, batch?: IContrastBa
     const ratio = wcagRatio(fg, bg)
     if (ratio >= config.threshold) return
 
-    // Force the black / white that maximises the WCAG ratio against the
-    // surface — white only wins on dark fills, black wins on light ones.
     const better = el.classList.contains(ACCENT_FILL_CLASS)
         ? 'var(--origam-color__action--accent---fg)'
         : wcagRatio(WHITE, bg) >= wcagRatio(BLACK, bg) ? '#fff' : '#000'
@@ -603,16 +606,18 @@ function schedule (el: HTMLElement, enabled: boolean): void {
     el._contrastTimers = pending
 }
 
-/**
- * `v-contrast` — guards an element's text legibility at runtime.
+/*********************************************************
+ * v-contrast
  *
- * After the browser has resolved the design-token CSS variables, it measures
- * the element's text colour against its painted background. When the WCAG
- * ratio falls below the configured threshold it forces the better of
- * black / white text (in every build) and, in dev only, logs a one-line warning explaining the swap. Toggle
- * globally via `createOrigam({ contrast: false })`, or per-element with
- * `v-contrast="false"`.
- */
+ * @description
+ * Once the tokens are resolved, measures the text colour against the painted
+ * background. Below the configured ratio, forces the better of black and
+ * white, and explains it in the console in dev only.
+ *
+ * @description
+ * Turned off globally with `createOrigam({ contrast: false })`, or on one
+ * element with `v-contrast="false"`.
+ ********************************************************/
 const vContrast: Directive<HTMLElement, boolean | undefined> = {
     mounted (el: HTMLElement, binding: DirectiveBinding<boolean | undefined>) {
         schedule(el, config.enabled && binding.value !== false)

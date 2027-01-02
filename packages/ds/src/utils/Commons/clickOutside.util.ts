@@ -15,15 +15,22 @@ function defaultConditional (): boolean {
  * @returns …
  */
 export function checkEvent (e: MouseEvent, el: HTMLElement, binding: IClickOutsideDirectiveBinding): boolean {
-    // The include element callbacks below can be expensive
-    // so we should avoid calling them when we're not active.
-    // Explicitly check for false to allow fallback compatibility
-    // with non-toggleable components
+    /*********************************************************
+     * Inactive first
+     *
+     * @description
+     * `include` can be expensive, so it is not called when inactive. ⛔ Only
+     * `false` counts: components that do not toggle return nothing.
+     ********************************************************/
     if (!e || checkIsActive(e, binding) === false) return false
 
-    // If we're clicking inside the shadowroot, then the app root doesn't get the same
-    // level of introspection as to _what_ we're clicking. We want to check to see if
-    // our target is the shadowroot parent container, and if it is, ignore.
+    /*********************************************************
+     * Shadow root
+     *
+     * @description
+     * From the outside, a click inside a shadow root targets its host: it is
+     * ignored.
+     ********************************************************/
     const root = attachedRoot(el)
     if (
         typeof ShadowRoot !== 'undefined' &&
@@ -31,17 +38,15 @@ export function checkEvent (e: MouseEvent, el: HTMLElement, binding: IClickOutsi
         root.host === e.target
     ) return false
 
-    // Check if additional elements were passed to be included in check
-    // (click must be outside all included elements, if any)
     const elements = (typeof binding.value === 'object' && binding.value.include) ? binding.value.include() : []
-    // Add the root element for the component this directive was defined on
     elements.push(el)
 
-    // Check if it's a click outside our elements, and then if our callback returns true.
-    // Non-toggleable components should take action in their callback and return falsy.
-    // Toggleable can return true if it wants to deactivate.
-    // Note that, because we're in the capture phase, this callback will occur before
-    // the bubbling click event on any outside elements.
+    /*********************************************************
+     * Capture phase
+     *
+     * @description
+     * This runs before the click reaches the elements outside.
+     ********************************************************/
     return !elements.some(el => el?.contains(e.target as Node))
 }
 

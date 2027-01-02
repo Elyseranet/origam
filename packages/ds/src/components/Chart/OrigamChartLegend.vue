@@ -100,14 +100,12 @@
 		[`origam-chart__legend--${ props.position }`]: true
 	}))
 
-	/*
-	 * Defensive guard — when the legend is mounted with an undefined
-	 * or partially-populated `items` prop (e.g. by VitePress's SSR
-	 * pass which sometimes instantiates components without runtime
-	 * data), filter out entries that are missing the `series` ref.
-	 * The runtime data path always supplies a series, so this guard
-	 * only affects the SSR + empty-prop edge case.
-	 */
+	/*********************************************************
+	 * safeItems
+	 *
+	 * @description
+	 * Server rendering can mount the legend without data.
+	 ********************************************************/
 	const safeItems = computed(() =>
 		(props.items ?? []).filter((e) => e && e.series)
 	)
@@ -131,16 +129,6 @@
 	 * because Vue marks every nested prop value as readonly when
 	 * the child receives it.
 	 ********************************************************/
-	/*
-	 * Each legend entry carries its own `visible` flag (resolved from
-	 * the parent's series state by `useChart`). Clicking emits the
-	 * inverted visibility upward — the parent owns the actual state
-	 * and re-derives `items` with the new `visible` value, which
-	 * flows back through props and updates the `--hidden` modifier.
-	 *
-	 * The item REMAINS clickable while hidden so the user can
-	 * re-enable a previously hidden series.
-	 */
 	const isHidden = (entry: IChartLegendItem): boolean => entry.visible === false
 
 	/*********************************************************

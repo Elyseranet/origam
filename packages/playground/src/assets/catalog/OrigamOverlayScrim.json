@@ -12,7 +12,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "active",
+      "description": "Whether the scrim is shown.",
       "source": "types"
     },
     {
@@ -23,7 +23,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {
@@ -64,7 +64,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -75,7 +75,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "switch",
-      "description": "disabled",
+      "description": "Turns the transition off.",
       "source": "types"
     },
     {
@@ -90,7 +90,7 @@
       "required": false,
       "hasFactoryDefault": true,
       "control": "text",
-      "description": "transition",
+      "description": "Transition of the component: `false` disables it, a string names a CSS\ntransition, an object picks a component and its props.",
       "source": "types"
     },
     {
@@ -105,7 +105,7 @@
       "defaultValue": true,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "scrim",
+      "description": "Backdrop behind the content: `true`, `false` or a color.",
       "source": "types"
     }
   ],

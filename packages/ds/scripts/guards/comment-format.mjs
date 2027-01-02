@@ -9,6 +9,10 @@
  * du code et dans les interfaces.
  *
  * @description
+ * SEULE EXCEPTION, tranchée par le mainteneur : `/** … *​/` est permis sur un
+ * membre et sur un symbole exporté, où l'éditeur et le site le lisent.
+ *
+ * @description
  * CE N'EST PAS UNE PRÉFÉRENCE D'ÉCRITURE. Un format unique rend les
  * commentaires grepables — même raisonnement que les clés i18n en
  * `snake_case` : réserver une forme à un usage permet à une recherche
@@ -71,7 +75,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { isToolDirective, scanComments, scriptOf } from './lib/comment-scan.mjs'
+import { findOffenders, scriptOf } from './lib/comment-scan.mjs'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..')
 const SRC = resolve(REPO, 'packages/ds/src')
@@ -91,9 +95,7 @@ function walk (dir, out = []) {
 const current = {}
 
 for (const file of walk(SRC)) {
-    const comments = scanComments(scriptOf(file, readFileSync(file, 'utf8')))
-    const offenders = comments.filter((c) => (c.kind === 'jsdoc' || c.kind === 'block')
-        || (c.kind === 'line' && !isToolDirective(c.text)))
+    const offenders = findOffenders(scriptOf(file, readFileSync(file, 'utf8')))
 
     if (offenders.length) current[relative(REPO, file)] = offenders.length
 }
@@ -181,6 +183,7 @@ console.log('   *')
 console.log('   * @description')
 console.log('   * Une idée par ligne @description.')
 console.log('   ********************************************************/')
+console.log('\nSur un membre ou un symbole exporté, /** … */ est permis.')
 console.log('\nUne directive d\'outil (eslint-disable, @ts-expect-error, /// <reference>)')
 console.log('reste en // et n\'est pas comptée — elle doit rester lisible par l\'outil.')
 console.log(line)

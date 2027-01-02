@@ -12,14 +12,7 @@ import type { ISheetSwipeOptions } from '../../interfaces/Sheet/sheet-swipe-opti
 import type { ISheetSwipeReturn } from '../../interfaces/Sheet/sheet-swipe-return.interface'
 import type { TSheetSnapId, TSheetSnapPoint } from '../../types/Sheet/sheet.type'
 
-// Re-export so existing `import { DEFAULT_SHEET_SNAP_POINTS } from
-// '@/composables'` callsites continue to resolve. The const itself
-// lives in `src/consts/Sheet/sheet.const.ts` per the
-// global CLAUDE.md "Constants ONLY in src/consts/" rule.
 export { DEFAULT_SHEET_SNAP_POINTS } from '../../consts/Sheet/sheet.const'
-
-// `FAST_FLICK_THRESHOLD` lives in `src/consts/Sheet/sheet.const.ts`
-// (exported there as `SHEET_FAST_FLICK_THRESHOLD`).
 
 /**
  * Resolve a height token (number → px, string → CSS length) to absolute
@@ -47,7 +40,6 @@ export function resolveHeightPx (height: number | string): number {
     if (typeof window === 'undefined') return 0
 
     const value = String(height).trim()
-    // Numeric string with optional unit
     const match = /^([\d.]+)(px|vh|vw|%|rem|em)?$/i.exec(value)
     if (!match) return 0
     const num = parseFloat(match[1])
@@ -55,11 +47,14 @@ export function resolveHeightPx (height: number | string): number {
 
     switch (unit) {
         case 'px': return num
-        // For a bottom-sheet, `vh`, `%` and `vw` all map to viewport
-        // height — `%` is the conventional shorthand designers reach for
-        // even though strictly speaking a percentage on `height` resolves
-        // against the parent. We expose `vh` as the canonical unit and
-        // treat % the same way; documented in the prop's TSDoc.
+        /*********************************************************
+         * Percent
+         *
+         * @description
+         * Treated like `vh`, on the height of the viewport: it is the usual
+         * shorthand, even though a CSS percentage would resolve against the
+         * parent.
+         ********************************************************/
         case 'vh':
         case '%':
             return (window.innerHeight * num) / 100
@@ -75,26 +70,22 @@ export function resolveHeightPx (height: number | string): number {
     }
 }
 
-/**
- * Bottom-sheet swipe gesture composable.
+/*********************************************************
+ * Contract of the gesture
  *
- * Encapsulates pointerdown → pointermove → pointerup tracking, exposes
- * a reactive `currentSnap` plus live drag offset, and snaps to the
- * nearest point on release using either velocity (fast flick) or
- * absolute distance (slow drag). Pointer events cover both mouse and
- * touch, so the same code path drives the desktop story and the mobile
- * device.
+ * @description
+ * Only the handle receives the pointer events, so the rest of the sheet still
+ * scrolls and clicks. Pointer events cover mouse and touch with the same code.
  *
- * Contract:
- * - Only the **handle** receives pointer events. The rest of the sheet
- *   stays interactive (lists scroll, buttons click) — exactly like the
- *   Material 3 / iOS sheet patterns.
- * - During a drag we set `transition: none` via the `isDragging` flag so
- *   the user sees 1:1 finger tracking. On release we restore the
- *   transition and animate to the resolved snap.
- * - `persistent` blocks the `closed` snap; the gesture falls back to
- *   the next-lowest snap point.
- */
+ * @description
+ * While dragging, `isDragging` turns the transition off and the sheet follows
+ * the finger. On release, the transition comes back and runs to the chosen
+ * snap.
+ *
+ * @description
+ * With `persistent`, the `closed` snap is refused and the next lowest one is
+ * taken.
+ ********************************************************/
 
 /*********************************************************
  * useSheetSwipe
@@ -185,9 +176,6 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
         persistent
     } = options
 
-    // Resolve effective snap-points list — sort by height ASC so
-    // index lookups (`snaps[i+1]`, `snaps[i-1]`) map to neighbours in
-    // monotonic visual order.
     const sortedSnaps = computed<Array<TSheetSnapPoint>>(() => {
         const src = snapPoints?.value ?? DEFAULT_SHEET_SNAP_POINTS
         return [...src].sort((a, b) => resolveHeightPx(a.height) - resolveHeightPx(b.height))
@@ -204,41 +192,36 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
     const dragOffset = shallowRef(0)
     const isDragging = shallowRef(false)
 
-    // Keep currentSnap in sync with an external defaultSnap binding —
-    // useful when the host swaps the v-model binding programmatically.
     watch(() => defaultSnap?.value, (next) => {
         if (next && next !== currentSnap.value) currentSnap.value = next
     })
 
-    /** Internal pointer state. */
     let startY = 0
     let startTime = 0
     let baselineHeight = 0
     let activePointer: number | null = null
 
-    /**
-     * Snap-resolution algorithm.
+    /*********************************************************
+     * resolveSnap
      *
-     * Inputs:
-     *   - `releaseY`     last pointermove clientY
-     *   - `releaseTime`  performance.now() at release
-     *   - `delta`        net Δ in px since pointerdown (positive = drag up)
-     *   - `velocity`     px/ms (positive = upward motion)
+     * @description
+     * Above `FAST_FLICK_THRESHOLD`, moves one step in the direction of the
+     * flick. Below it, picks the snap closest to the height where the sheet
+     * was released.
      *
-     * Strategy: above `FAST_FLICK_THRESHOLD`, hop one step in the flick
-     * direction; otherwise pick the snap whose pixel height is closest
-     * to the projected height (baseline + delta).
-     */
+     * @description
+     * `delta` is in pixels and `velocity` in pixels per millisecond, both
+     * positive upwards.
+     ********************************************************/
     function resolveSnap (delta: number, velocity: number): TSheetSnapId {
         const snaps = sortedSnaps.value
         if (snaps.length === 0) return currentSnap.value
 
         const currentIdx = Math.max(0, snaps.findIndex(s => s.id === currentSnap.value))
-        const goingUp = velocity > 0   // pointer moving up = sheet expanding
+        const goingUp = velocity > 0
         const goingDown = velocity < 0
         const speed = Math.abs(velocity)
 
-        // Fast flick → step one snap in the gesture direction.
         if (speed >= FAST_FLICK_THRESHOLD) {
             let nextIdx = currentIdx
             if (goingUp) nextIdx = Math.min(snaps.length - 1, currentIdx + 1)
@@ -247,7 +230,6 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
             return enforcePersistent(candidate.id, snaps)
         }
 
-        // Slow release → nearest snap by absolute height.
         const projectedHeight = baselineHeight + delta
         let bestId = snaps[0].id
         let bestDist = Number.POSITIVE_INFINITY
@@ -261,11 +243,13 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
         return enforcePersistent(bestId, snaps)
     }
 
-    /**
-     * `persistent` blocks `closed` — fall back to the next non-closed
-     * snap (the closest non-zero one, which is `peek` in the default
-     * preset).
-     */
+    /*********************************************************
+     * enforcePersistent
+     *
+     * @description
+     * `persistent` refuses `closed` and takes the closest snap that is not
+     * zero.
+     ********************************************************/
     function enforcePersistent (candidate: TSheetSnapId, snaps: Array<TSheetSnapPoint>): TSheetSnapId {
         if (!persistent?.value) return candidate
         if (candidate !== 'closed') return candidate
@@ -304,21 +288,32 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
         try {
             target.setPointerCapture(e.pointerId)
         } catch {
-            // setPointerCapture is best-effort; harmless if the runtime
-            // refuses (synthetic event in jsdom, detached element, …).
+            /*********************************************************
+             * Capture refused
+             *
+             * @description
+             * Best effort: harmless on a detached element or in jsdom.
+             ********************************************************/
         }
-        // We want to suppress the page's vertical scroll while the user
-        // grips the handle. preventDefault on touchstart-equivalent
-        // pointerdown is a no-op on most browsers, but the pointermove
-        // handler explicitly suppresses native scroll via touch-action.
+        /*********************************************************
+         * Page scroll
+         *
+         * @description
+         * `touch-action` prevents it while the handle is held.
+         ********************************************************/
     }
 
     function onPointerMove (e: PointerEvent) {
         if (!isDragging.value || activePointer !== e.pointerId) return
         if (e.cancelable) e.preventDefault()
 
-        // Sheet grows when the finger moves UP the screen (clientY ↓).
-        // Translate to a "delta" expressed in *sheet-height pixels*.
+        /*********************************************************
+         * Direction
+         *
+         * @description
+         * The sheet grows when the finger moves up, that is when `clientY`
+         * decreases.
+         ********************************************************/
         const delta = startY - e.clientY
         dragOffset.value = delta
     }
@@ -326,13 +321,18 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
     function onPointerUp (e: PointerEvent) {
         if (!isDragging.value || activePointer !== e.pointerId) return
         const delta = startY - e.clientY
-        const dt = Math.max(1, e.timeStamp - startTime)  // guard ÷0
-        const velocity = delta / dt                       // px / ms, +up
+        const dt = Math.max(1, e.timeStamp - startTime)
+        const velocity = delta / dt
 
         try {
             handle.value?.releasePointerCapture(e.pointerId)
         } catch {
-            // Ignore — pointer was never captured (jsdom synthesis case).
+            /*********************************************************
+             * Never captured
+             *
+             * @description
+             * Nothing to release.
+             ********************************************************/
         }
 
         const next = resolveSnap(delta, velocity)
@@ -343,8 +343,13 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
     }
 
     function onPointerCancel () {
-        // Treat cancel as "settle back to current snap" — never dismiss
-        // unintentionally on an OS-level interruption.
+        /*********************************************************
+         * Cancelled gesture
+         *
+         * @description
+         * Goes back to the current snap. ⛔ An interruption by the system must
+         * never dismiss the sheet.
+         ********************************************************/
         dragOffset.value = 0
         isDragging.value = false
         activePointer = null
@@ -377,8 +382,6 @@ export function useSheetSwipe (options: ISheetSwipeOptions): ISheetSwipeReturn {
         bind()
     })
 
-    // Re-bind when the handle ref changes (handle conditionally rendered,
-    // re-mount after `<keep-alive>`, …).
     watch(handle, (next, prev) => {
         if (prev) {
             prev.removeEventListener('pointerdown', onPointerDown)

@@ -28,7 +28,6 @@ import { registerSsrStyleCollector } from './utils/Commons/ssr-styles.util'
 
 import { App, ComponentPublicInstance, defineComponent, effectScope, InjectionKey, nextTick, reactive } from 'vue'
 
-// Re-measures the display once the app is hydrated (Nuxt hook) or mounted (plain Vue).
 function scheduleDisplayUpdate (app: App & INuxtAwareApp, display: IDisplayInstance): void {
     const nuxt = app.$nuxt
 
@@ -46,7 +45,6 @@ function scheduleDisplayUpdate (app: App & INuxtAwareApp, display: IDisplayInsta
     }
 }
 
-// Options-API `$origam` accessor (display, icons, locale, date).
 function origamAccessor (this: ComponentPublicInstance) {
     return reactive({
         display: inject.call(this, ORIGAM_DISPLAY_KEY),
@@ -84,19 +82,15 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
         directives = {}
     } = options
 
-    // Collect singular `theme` + plural `themes` into one install list. The
-    // installed-brand summary is computed eagerly (pure, SSR-safe) so it can be
-    // provided to the app context on both server and client.
-    //
-    // ⛔ #360 (v3.0.0 harvest) — `createOrigam()` no longer prefixes this list
-    // with the DS's own `origamTheme` baseline. A bare `app.use(createOrigam())`
-    // installs NO theme: no `vars` CSS is injected, and no per-component
-    // `components` prop default (ADR-005) is resolved — components fall back to
-    // their own hardcoded `withDefaults()` values only. The baseline identity
-    // (`origamTheme`, ROOT-scoped: light at `:root`, dark at `[data-mode="dark"]`)
-    // is still shipped — `import { origamTheme } from 'origam/themes'` — but a
-    // consumer now opts in explicitly: `createOrigam({ themes: origamTheme })`.
-    // See CHANGELOG.md [Unreleased] for the before/after migration snippet.
+    /*********************************************************
+     * Installed themes
+     *
+     * @description
+     * ⛔ The list only holds what the consumer passed (#360). A bare
+     * `createOrigam()` installs no theme: no CSS variables and no default
+     * props. The neutral one is opt-in, with `createOrigam({ themes:
+     * origamTheme })`.
+     ********************************************************/
     const suppliedThemes = [
         ...(options.theme ? [options.theme] : []),
         ...(options.themes ?? [])
@@ -104,22 +98,24 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
     const allThemes: IOrigamTheme[] = [...suppliedThemes]
     const installedThemes = installedThemesFromList(allThemes)
 
-    // Seed the per-component DEFAULT PROPS provider. The active brand×mode
-    // themes' `component` maps are collapsed into one `IDefault` and provided
-    // under `ORIGAM_DEFAULTS_KEY`, so `useDefaults(props)` in components resolves
-    // a missing prop against the theme before falling back to `withDefaults`.
-    // The Nuxt plugins reassign `defaultsRef.value` (a NEW object) whenever the
-    // brand / mode changes — never mutate in place, or the `useDefaults`
-    // computeds won't re-evaluate.
+    /*********************************************************
+     * defaultsRef
+     *
+     * @description
+     * Default props of the active brand and mode, read by the props resolver.
+     * ⛔ Replace `.value` with a new object, never mutate it: the computeds
+     * would not run again.
+     ********************************************************/
     const defaultsRef = createDefaults({})
     defaultsRef.value = activeDefaultsFor(allThemes, allThemes[0]?.name ?? '')
 
-    // ADR-005 — the union of every prop key ANY registered theme names (not
-    // only the brand×mode active at mount, see `themedPropKeysUnion`'s own
-    // doc comment for why that scoping matters), used to decide which props
-    // `installThemePropsResolver` intercepts on `instance.props`. Computed
-    // once, eagerly, from the same install list `activeDefaultsFor` reads —
-    // pure, SSR-safe.
+    /*********************************************************
+     * themedKeysUnion
+     *
+     * @description
+     * Every prop named by any installed theme, not only the active one, see
+     * `themedPropKeysUnion`. It decides which props the resolver intercepts.
+     ********************************************************/
     const themedKeysUnion = themedPropKeysUnion(
         allThemes.map((theme) => theme.components).filter((components): components is IDefault => !!components)
     )
@@ -153,10 +149,6 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
         setContrastConfig(options.contrast)
 
         const install = (app: App) => {
-            // Runtime theme injection. SSR-safe: `applyThemes` is a no-op when
-            // `document` is unavailable, so the server render is untouched and
-            // the variables land on the first client install instead. Each
-            // theme gets its own name×mode scoped `<style>` block.
             if (allThemes.length) {
                 applyThemes(allThemes)
             }
@@ -212,16 +204,22 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
             if (!IN_BROWSER) {
                 app.provide(ORIGAM_SSR_STYLES_KEY, registerSsrStyleCollector(app))
             }
-            // ADR-005 — resolves `theme.components` into EVERY component's
-            // props, not just the 39 that opt in via `useDefaults()`. See
-            // `theme-props-resolver.composable.ts` for the full mechanism;
-            // this is invisible machinery, read that file before assuming a
-            // resolved prop value came from `withDefaults()`.
+            /*********************************************************
+             * Theme props
+             *
+             * @description
+             * ⛔ Invisible machinery: a resolved prop may come from the theme
+             * and not from `withDefaults()`. See
+             * `theme-props-resolver.composable.ts`.
+             ********************************************************/
             installThemePropsResolver(app, themedKeysUnion, VARIANT_PRESETS, variantPresetKeys)
-            // Resolver over the full install list so `<OrigamThemeProvider>` can
-            // re-apply a named brand's default props to its sub-tree, mirroring
-            // the document-root defaults collapse. Static (install-time) — no
-            // reassignment on theme switch needed.
+            /*********************************************************
+             * Themes of a sub-tree
+             *
+             * @description
+             * Lets `<origam-theme-provider>` apply the default props of a
+             * brand to its content.
+             ********************************************************/
             app.provide(ORIGAM_THEME_DEFAULTS_KEY, (brand: string, mode?: TModeResolved) =>
                 activeDefaultsFor(allThemes, brand, mode))
 
@@ -264,13 +262,7 @@ export function createOrigamCore (origam: IOrigamOptions = {}) {
             date,
             goTo,
             themes: installedThemes,
-            // Reactive per-component DEFAULT PROPS map (provided under
-            // ORIGAM_DEFAULTS_KEY). The Nuxt plugins reassign `.value` (a NEW
-            // object) whenever the active brand / mode changes so `useDefaults`
-            // computeds re-run. NEVER mutate it in place.
             _defaultsRef: defaultsRef,
-            // Re-export the collapse helper so the plugins can recompute the
-            // active defaults from the same install list on a theme switch.
             _activeDefaultsFor: (brand: string, mode?: TModeResolved): IDefault =>
                 activeDefaultsFor(allThemes, brand, mode)
         }
@@ -298,8 +290,13 @@ export function activeDefaultsFor (
 ): IDefault {
     let merged: IDefault = {}
     for (const theme of themes) {
-        // A name-less theme is the ROOT baseline (`origam`) — its component
-        // defaults ALWAYS apply; the active brand is layered on top.
+        /*********************************************************
+         * Theme without a name
+         *
+         * @description
+         * It is the baseline: its default props always apply, under those of
+         * the active brand.
+         ********************************************************/
         const brandMatches = !theme.name || theme.name === brand
         const themeModeAgnostic = theme.mode === undefined || theme.mode === 'auto'
         const modeMatches = themeModeAgnostic || mode === undefined || theme.mode === mode
@@ -313,12 +310,9 @@ export function activeDefaultsFor (
     return merged
 }
 
-// Vue's inject() can only be used in setup
 function inject (this: ComponentPublicInstance, key: InjectionKey<any> | string) {
     const vm = this.$
 
-    // `provides` is a runtime property of ComponentInternalInstance that Vue's
-    // public types don't expose — cast to read it (appContext.provides is public).
     const parentProvides = (vm.parent as { provides?: Record<string | symbol, unknown> } | null)?.provides
 
     const provides = parentProvides ?? vm.vnode.appContext?.provides

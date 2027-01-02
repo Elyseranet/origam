@@ -39,40 +39,15 @@ export interface IExpansionPanelHeaderEmits extends IAdjacentEmits {}
  *  panel's current expand/disabled/readonly state plus the resolved
  *  expand/collapse icons. */
 export interface IExpansionPanelHeaderSlotProps {
-    /*****************************************************
-     * collapseIcon
-     *
-     * @description
-     * Icon shown when the panel is expanded.
-     ****************************************************/
+    /** Icon shown when the panel is expanded. */
     collapseIcon?: TIcon
-    /*****************************************************
-     * disabled
-     *
-     * @description
-     * Whether the panel is disabled.
-     ****************************************************/
+    /** Whether the panel is disabled. */
     disabled?: boolean
-    /*****************************************************
-     * expanded
-     *
-     * @description
-     * Whether the panel is expanded.
-     ****************************************************/
+    /** Whether the panel is expanded. */
     expanded: boolean
-    /*****************************************************
-     * expandIcon
-     *
-     * @description
-     * Icon shown when the panel is collapsed.
-     ****************************************************/
+    /** Icon shown when the panel is collapsed. */
     expandIcon?: TIcon
-    /*****************************************************
-     * readonly
-     *
-     * @description
-     * Whether the panel is read-only.
-     ****************************************************/
+    /** Whether the panel is read-only. */
     readonly?: boolean
 }
 
@@ -80,32 +55,12 @@ export interface IExpansionPanelHeaderSlotProps {
  *  `append` receive the same scope as `title` / `default` here (NOT
  *  the unscoped `IAdjacentSlots` shape used elsewhere in the DS). */
 export interface IExpansionPanelHeaderSlots {
-    /*****************************************************
-     * prepend
-     *
-     * @description
-     * Content before the title.
-     ****************************************************/
+    /** Content before the title. */
     prepend?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * title
-     *
-     * @description
-     * Replaces the title text.
-     ****************************************************/
+    /** Replaces the title text. */
     title?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Replaces the title area.
-     ****************************************************/
+    /** Replaces the title area. */
     default?: (data: IExpansionPanelHeaderSlotProps) => any
-    /*****************************************************
-     * append
-     *
-     * @description
-     * Content after the title area.
-     ****************************************************/
+    /** Content after the title area. */
     append?: (data: IExpansionPanelHeaderSlotProps) => any
 }

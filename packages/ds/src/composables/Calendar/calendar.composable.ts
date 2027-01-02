@@ -40,10 +40,6 @@ import { expandRecurrence } from '../../utils/Calendar/rrule.util'
 
 export type { ICalendarAgendaEntry, ICalendarTimeSlot } from '../../interfaces/Calendar/calendar.interface'
 
-/**
- * Internal navigation step lookup. Reads cleaner than a `switch`
- * inside `navigate(...)`.
- */
 const NAVIGATION_STEP: Record<
     TCalendarView,
     (date: Date, direction: 1 | -1) => Date
@@ -119,14 +115,17 @@ export function useCalendar (
     setView?: (view: TCalendarView) => void,
     setCurrentDate?: (date: Date) => void
 ) {
-    /**
+    /*********************************************************
+     * visibleDateRange
+     *
+     * @description
      * Visible date range based on the current view. Used to filter
      * events and decide where to point the recurrence expander.
      * - `month`: first/last day of the month grid (6 weeks).
      * - `week`: snapped Sunday/Monday → Saturday/Sunday.
      * - `day`: that day's 00:00 → 23:59:59.
      * - `agenda`: same as month (we show one month worth of events).
-     */
+     ********************************************************/
     const visibleDateRange: ComputedRef<{ start: Date, end: Date }> = computed(() => {
         const view = options.view()
         const date = options.currentDate()
@@ -136,8 +135,13 @@ export function useCalendar (
             case CALENDAR_VIEW.AGENDA: {
                 const monthStart = startOfMonth(date)
                 const gridStart = startOfWeekFixed(monthStart, firstDayOfWeek)
-                // The month grid always renders 6 rows × 7 cols so the
-                // calendar height stays stable across short months.
+                /*********************************************************
+                 * Month grid
+                 *
+                 * @description
+                 * Always 6 rows of 7 days, so the height stays the same across
+                 * months.
+                 ********************************************************/
                 const gridEnd = addDays(gridStart, CALENDAR_MONTH_GRID_WEEKS * CALENDAR_DAYS_PER_WEEK - 1)
                 return { start: gridStart, end: gridEnd }
             }
@@ -152,11 +156,14 @@ export function useCalendar (
         }
     })
 
-    /**
-     * Events expanded via RRULE + filtered to the visible range +
-     * sorted by `start` ascending. Sorting is stable on `id` so
-     * concurrent events appear in a deterministic order.
-     */
+    /*********************************************************
+     * expandedEvents
+     *
+     * @description
+     * Recurring events are expanded, filtered to the visible range and sorted
+     * by start. Equal starts are ordered by `id`, so concurrent events always
+     * come out in the same order.
+     ********************************************************/
     const expandedEvents: ComputedRef<Array<IEvent>> = computed(() => {
         const range = visibleDateRange.value
         const raw = options.events()
@@ -175,11 +182,6 @@ export function useCalendar (
         return out
     })
 
-    /**
-     * `navigate('prev' | 'next' | 'today')` — emits the change via
-     * the optional `setCurrentDate` callback. Bound bidirectionally
-     * to the `v-model:currentDate` in `<OrigamCalendar>`.
-     */
     function navigate (direction: TCalendarNavigate): void {
         const view = options.view()
         const current = options.currentDate()
@@ -190,7 +192,6 @@ export function useCalendar (
             const step = direction === CALENDAR_NAVIGATE.NEXT ? 1 : -1
             next = NAVIGATION_STEP[view](current, step)
         }
-        // Clamp to min/max.
         const min = options.minDate?.() ?? null
         const max = options.maxDate?.() ?? null
         if (min && isBefore(next, min)) next = new Date(min.getTime())
@@ -202,20 +203,10 @@ export function useCalendar (
         setView?.(next)
     }
 
-    /**
-     * Build the 6×7 day matrix for the month view. Returned dates are
-     * **midnight-local** so callers can compare via `isSameDay`
-     * without time-of-day surprises.
-     */
     function buildMonthGrid (date: Date): Array<Array<Date>> {
         return buildMonthMatrix(date, options.firstDayOfWeek())
     }
 
-    /**
-     * Build one column of the week timeline — i.e. the day's slot
-     * list. Caller maps the column index to a date via
-     * `addDays(weekStart, columnIndex)` then calls this function.
-     */
     function buildDayGrid (date: Date): Array<ICalendarTimeSlot> {
         const startHour = options.dayStartHour()
         const endHour = options.dayEndHour()
@@ -236,10 +227,6 @@ export function useCalendar (
         return slots
     }
 
-    /**
-     * Build the full week timeline — 7 columns, each one a day grid.
-     * Wraps `buildDayGrid` for ergonomic consumption in the SFC.
-     */
     function buildWeekGrid (date: Date): Array<Array<ICalendarTimeSlot>> {
         const firstDayOfWeek = options.firstDayOfWeek()
         const start = startOfWeekFixed(date, firstDayOfWeek)
@@ -250,10 +237,6 @@ export function useCalendar (
         return columns
     }
 
-    /**
-     * Build the agenda — events grouped by day, sorted by day ASC.
-     * The day list reflects the current visible range (one month).
-     */
     function buildAgenda (range?: { start: Date, end: Date }): Array<ICalendarAgendaEntry> {
         const effectiveRange = range ?? visibleDateRange.value
         const map = new Map<string, ICalendarAgendaEntry>()
@@ -273,10 +256,6 @@ export function useCalendar (
         )
     }
 
-    /**
-     * Compute the events that intersect a given day. Used by both the
-     * month grid (chip list) and the day/week views (positioning).
-     */
     function eventsOnDay (day: Date): Array<IEvent> {
         return expandedEvents.value.filter((event) => {
             const start = toDate(event.start)
@@ -289,13 +268,6 @@ export function useCalendar (
         })
     }
 
-    /**
-     * Vertical positioning of an event on the week / day timeline.
-     * Returns `{ top, height }` in pixels assuming each minute
-     * occupies 1 unit — the SFC scales it by the CSS-driven slot
-     * height so the timeline stays responsive without JS resize
-     * observers.
-     */
     function positionEvent (event: IEvent, dayStart: Date, pxPerMin: number): { top: number, height: number } | null {
         const start = toDate(event.start)
         if (!start) return null
@@ -319,8 +291,6 @@ export function useCalendar (
         buildAgenda,
         eventsOnDay,
         positionEvent,
-        // Re-export low-level helpers so consumers don't have to
-        // import them separately when extending the calendar surface.
         helpers: {
             isSameDay,
             isSameMonth,

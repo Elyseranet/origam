@@ -50,37 +50,17 @@ import type {
 export interface IBtnProps extends ICommonsComponentProps, IColorProps, IBgColorProps, IBackdropProps, IOpacityProps, IBorderProps, IDensityProps, IDimensionProps, IElevationProps, IRoundedProps, ITagProps, ISizeProps, ILinkProps, IRippleProps, IControlLoaderProps, IPositionProps, ILocationProps, IGroupItemProps, IPaddingProps, IMarginProps, IAdjacentProps, IHoverProps, IActiveProps, IActionVariantProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
     /** Pass `true` to activate icon-only mode; pass a `TIcon` value to set the icon. */
     icon?: boolean | TIcon
-    /*********************************************************
-     * Overlay
-     *
-     * @description
-     * `false` turns off the state veil (`__overlay`) shown on hover / focus-visible / active. Default `true`.
-     ********************************************************/
+    /** `false` turns off the state veil (`__overlay`) shown on hover / focus-visible / active. Default `true`. */
     overlay?: boolean
     block?: boolean
     slim?: boolean
     stacked?: boolean
-    /*********************************************************
-     * wrap
-     *
-     * @description
-     * Lets the label wrap onto several lines and the button grow with it.
-     ********************************************************/
+    /** Lets the label wrap onto several lines and the button grow with it. */
     wrap?: boolean
     text?: string
-    /*********************************************************
-     * status
-     *
-     * @description
-     * Status shown by the button: sets its color and its status icon.
-     ********************************************************/
+    /** Status shown by the button: sets its color and its status icon. */
     status?: TStatus
-    /*********************************************************
-     * statusIconPosition
-     *
-     * @description
-     * Where the status icon is placed.
-     ********************************************************/
+    /** Where the status icon is placed. */
     statusIconPosition?: TStatusPosition
 }
 
@@ -119,11 +99,6 @@ export interface IBtnSlots extends IAdjacentSlots {
     /** Overrides the active loader (line/circular), receives the
      *  forwarded `<OrigamProgress>` props. */
     loader?: (data: Record<string, unknown>) => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Label of the button.
-     ********************************************************/
+    /** Label of the button. */
     default?: () => any
 }

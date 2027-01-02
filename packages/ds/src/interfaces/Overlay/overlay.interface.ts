@@ -19,101 +19,36 @@ import type { ITransitionComponentProps } from '../Commons/transition-component.
  * Props of `<OrigamOverlay>`, the base of every floating layer.
  ********************************************************/
 export interface IOverlayProps extends ICommonsComponentProps, IDimensionProps, IActivatorProps, ILocationStrategyProps, IScrollStrategyProps, ILazyProps, ITransitionComponentProps, IScrimProps, IAttachProps {
-    /*********************************************************
-     * absolute
-     *
-     * @description
-     * Positions the overlay absolutely inside its parent.
-     ********************************************************/
+    /** Positions the overlay absolutely inside its parent. */
     absolute?: boolean
-    /*********************************************************
-     * closeOnBack
-     *
-     * @description
-     * Closes the overlay on a browser back navigation.
-     ********************************************************/
+    /** Closes the overlay on a browser back navigation. */
     closeOnBack?: boolean
-    /*********************************************************
-     * contentClass
-     *
-     * @description
-     * CSS classes of the content element.
-     ********************************************************/
+    /** CSS classes of the content element. */
     contentClass?: string | Array<string>,
-    /*********************************************************
-     * contentProps
-     *
-     * @description
-     * Attributes bound to the content element.
-     ********************************************************/
+    /** Attributes bound to the content element. */
     contentProps?: any
-    /*********************************************************
-     * disabled
-     *
-     * @description
-     * Prevents the overlay from opening.
-     ********************************************************/
+    /** Prevents the overlay from opening. */
     disabled?: boolean
-    /*********************************************************
-     * noClickAnimation
-     *
-     * @description
-     * Removes the bounce played on a click outside a persistent overlay.
-     ********************************************************/
+    /** Removes the bounce played on a click outside a persistent overlay. */
     noClickAnimation?: boolean
-    /*********************************************************
-     * modelValue
-     *
-     * @description
-     * Whether the overlay is open (`v-model`).
-     ********************************************************/
+    /** Whether the overlay is open (`v-model`). */
     modelValue?: boolean
-    /*********************************************************
-     * zIndex
-     *
-     * @description
-     * Base `z-index` of the overlay.
-     ********************************************************/
+    /** Base `z-index` of the overlay. */
     zIndex?: number | string
-    /*********************************************************
-     * disableGlobalStack
-     *
-     * @description
-     * Keeps the overlay out of the global stack.
-     ********************************************************/
+    /** Keeps the overlay out of the global stack. */
     disableGlobalStack?: boolean
-    /*********************************************************
-     * persistent
-     *
-     * @description
-     * Keeps the overlay open on a click outside or on Escape.
-     ********************************************************/
+    /** Keeps the overlay open on a click outside or on Escape. */
     persistent?: boolean
 }
 
 /** Emits fired by `<OrigamOverlay>` — v-model on the open state, outside
  *  click, transition lifecycle hooks, and keyboard bubble. */
 export interface IOverlayEmits extends ICommonsComponentEmits, IClickOutsideEmits {
-    /*********************************************************
-     * afterEnter
-     *
-     * @description
-     * Fired after the enter transition completes.
-     ********************************************************/
+    /** Fired after the enter transition completes. */
     (e: 'afterEnter'): void
-    /*********************************************************
-     * afterLeave
-     *
-     * @description
-     * Fired after the leave transition completes.
-     ********************************************************/
+    /** Fired after the leave transition completes. */
     (e: 'afterLeave'): void
-    /*********************************************************
-     * keydown
-     *
-     * @description
-     * A key was pressed.
-     ********************************************************/
+    /** A key was pressed. */
     (e: 'keydown', domEvent: KeyboardEvent): void
 }
 
@@ -122,11 +57,6 @@ export interface IOverlaySlots {
     /** Receives the merged activator ref/events/props bag — bind it with
      *  `v-bind="props"` on whatever element should toggle the overlay. */
     activator?: (data: { isActive: boolean, props: Record<string, unknown> }) => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content of the overlay.
-     ********************************************************/
+    /** Content of the overlay. */
     default?: (data: { isActive: boolean }) => any
 }

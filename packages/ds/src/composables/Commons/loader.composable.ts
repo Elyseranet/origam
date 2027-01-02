@@ -52,7 +52,6 @@ export function useLoader (
     const loaderConfig = computed<IResolvedLoader>(() => {
         const v = props.loading
 
-        // `true` → use defaultKind, indeterminate.
         if (v === true) {
             return {
                 isActive: true,
@@ -63,7 +62,6 @@ export function useLoader (
             }
         }
 
-        // number → use defaultKind, determinate at the given value.
         if (typeof v === 'number') {
             return {
                 isActive: true,
@@ -74,10 +72,14 @@ export function useLoader (
             }
         }
 
-        // object → explicit kind + per-instance overrides.
         if (v && typeof v === 'object' && 'type' in v) {
             const { type, ...rest } = v as TLoaderConfig
-            // determinate iff `modelValue` provided in override
+            /*********************************************************
+             * Determinate or not
+             *
+             * @description
+             * An object is determinate only when it carries a `modelValue`.
+             ********************************************************/
             const mv = (rest as { modelValue?: number }).modelValue
             return {
                 isActive: true,
@@ -88,7 +90,6 @@ export function useLoader (
             }
         }
 
-        // false / undefined / null → no loading.
         return {
             isActive: false,
             kind: defaultKind,

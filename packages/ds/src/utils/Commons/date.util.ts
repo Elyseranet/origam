@@ -67,7 +67,13 @@ export function date (value?: any): Date | null {
 export function parseLocalDate (value: string): Date {
     const parts = value.split('-').map(Number)
 
-    // new Date() uses local time zone when passing individual date component values
+    /*********************************************************
+     * Local time zone
+     *
+     * @description
+     * ⛔ `new Date()` uses it with separate components, but UTC with a
+     * date-only string.
+     ********************************************************/
     return new Date(parts[0], parts[1] - 1, parts[2])
 }
 
@@ -518,10 +524,8 @@ export function getWeekArray (date: Date, locale: string, firstDayOfWeek?: numbe
     for (let i = 1; i <= lastDayOfMonth.getDate(); i++) {
         const day = new Date(date.getFullYear(), date.getMonth(), i)
 
-        // Add the day to the current week
         currentWeek.push(day)
 
-        // If the current week has 7 days, add it to the weeks array and start a new week
         if (currentWeek.length === 7) {
             weeks.push(currentWeek)
             currentWeek = []

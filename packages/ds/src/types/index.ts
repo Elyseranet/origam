@@ -356,7 +356,6 @@ export * from './Chart/chart-streamgraph.type'
 export * from './Chart/chart-map.type'
 export * from './Chart/chart-sparkline.type'
 
-// Per-component instance types (`TOrigamChartXxx = InstanceType<typeof OrigamChartXxx>`)
 export * from './Chart/chart-axis.type'
 export * from './Chart/chart-box-plot.type'
 export * from './Chart/chart-bullet.type'

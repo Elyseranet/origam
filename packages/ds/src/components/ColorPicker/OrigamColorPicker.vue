@@ -181,7 +181,12 @@
 	let externalChange = true
 	watch(model, v => {
 		if (!externalChange) {
-			// prevent hue shift from rgb conversion inaccuracy
+			/*********************************************************
+			 * Same colour
+			 *
+			 * @description
+			 * Converting to RGB and back is not exact and would shift the hue.
+			 ********************************************************/
 			externalChange = true
 			return
 		}

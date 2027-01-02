@@ -8,7 +8,28 @@ import OrigamChart from '../../components/Chart/OrigamChart.vue'
  * for richer descriptors. Consumers normalise via
  * `IChartSeries.data` / `useChart`.
  */
-export type TChartItem = string | number | { value: number }
+export type TChartItem =
+    /*********************************************************
+     * string
+     *
+     * @description
+     * A raw label.
+     ********************************************************/
+    string |
+    /*********************************************************
+     * number
+     *
+     * @description
+     * A raw value.
+     ********************************************************/
+    number |
+    /*********************************************************
+     * { value: number }
+     *
+     * @description
+     * A descriptor object holding the value.
+     ********************************************************/
+    { value: number }
 
 /**
  * Path smoothing strategy for `line` / `area` / `spline` charts.
@@ -72,4 +93,46 @@ export type TPathPoint = [number, number]
  * Keyboard movement inside a chart: previous or next point, previous or next
  * series, first or last point.
  ********************************************************/
-export type TChartRovingAction = 'next' | 'previous' | 'nextSeries' | 'previousSeries' | 'first' | 'last'
+export type TChartRovingAction =
+    /*********************************************************
+     * 'next'
+     *
+     * @description
+     * Move to the next data point.
+     ********************************************************/
+    'next' |
+    /*********************************************************
+     * 'previous'
+     *
+     * @description
+     * Move to the previous data point.
+     ********************************************************/
+    'previous' |
+    /*********************************************************
+     * 'nextSeries'
+     *
+     * @description
+     * Move to the next series.
+     ********************************************************/
+    'nextSeries' |
+    /*********************************************************
+     * 'previousSeries'
+     *
+     * @description
+     * Move to the previous series.
+     ********************************************************/
+    'previousSeries' |
+    /*********************************************************
+     * 'first'
+     *
+     * @description
+     * Move to the first data point.
+     ********************************************************/
+    'first' |
+    /*********************************************************
+     * 'last'
+     *
+     * @description
+     * Move to the last data point.
+     ********************************************************/
+    'last'

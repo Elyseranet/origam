@@ -90,6 +90,15 @@ export function stripCommentBanner (description) {
 }
 
 /*
+ * The DS documents a member with a `/*** title … @description text ***` block:
+ * the checker's `description` is only the title, the text is in the tag.
+ */
+export function jsDocText (member) {
+    const tagged = (member.tags ?? []).filter(tag => tag.name === 'description' && tag.text).map(tag => stripCommentBanner(tag.text).trim())
+    return tagged.join('\n') || member.description || null
+}
+
+/*
  * Source B for one prop: the printed type, the union members (from the
  * printed union, or from the alias pass when the printer kept a name), and
  * which stage established them (`METADATA_SOURCE` member name).

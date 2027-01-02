@@ -8,25 +8,16 @@ import { getCurrentInstanceName, getUid } from '../../utils/Commons/getCurrentIn
 import { acquireSharedStyleRule, releaseSharedServerRule } from '../../utils/Commons/shared-style-sheet.util'
 import { toSafeCssDeclaration, toSafeCssDeclarations } from '../../utils/Commons/style.util'
 
-/**
- * Flatten a Vue style bag (`StyleValue`) into a list of `prop: value`
- * declaration strings.
+/*********************************************************
+ * Booleans and numbers are dropped
  *
- * Recursive, because `StyleValue` is recursive: an array may hold objects,
- * strings and further arrays at any depth. The previous single-level
- * `.map().flat()` left an object nested one array deep unexpanded, and it
- * reached the sheet as the literal `[object Object]`.
- *
- * Booleans and numbers are DROPPED, and that is the point: `StyleValue`
- * includes `false`, so `defineProps<{ style?: … | StyleValue }>` compiles to
- * a runtime prop type that contains `Boolean` — and Vue resolves an unpassed
- * prop whose declared type includes boolean to the concrete value `false`,
- * never `undefined`. Every component exposing the shared `style` prop
- * therefore fed a bare `false` into its own rule (`#id {false}`), which is
- * not a declaration: browsers discard it by error recovery and jsdom
- * discards the whole sheet with "Could not parse CSS stylesheet". Same
- * reasoning for numbers — a bare `0` is not a declaration either.
- */
+ * @description
+ * ⛔ `StyleValue` includes `false`, so the runtime type of a `style` prop
+ * contains `Boolean` and Vue resolves the prop to `false` when it is not
+ * passed, never to `undefined`. Written into the rule, `#id {false}` is not a
+ * declaration, and jsdom then rejects the whole sheet. A bare `0` is no
+ * declaration either.
+ ********************************************************/
 /*********************************************************
  * toKebabCase
  *
@@ -75,21 +66,6 @@ export function toDeclarations (value: unknown): string[] {
     return []
 }
 
-/**
- * Build a per-instance stylesheet out of a computed style bag and inject it
- * in `<head>`, scoped to the root element's id.
- *
- * `uniq` is the id the CALLER wants that root element to carry. Passing
- * `() => props.id` is what makes a consumer-supplied `id` win over the
- * generated one: the returned `id` is what the component binds to its root,
- * and the generated rule targets that same id — so honouring the consumer's
- * `id` never orphans the rule. Reactive (ref / getter) so that an `id` that
- * appears on a later render is picked up.
- *
- * When the caller passes nothing (or an empty value) the generated
- * `<name>-<uid>` id is used, exactly as before.
- */
-
 const styleSlots = new WeakMap<ComponentInternalInstance, number>()
 
 function nextStyleSlot (): number {
@@ -121,17 +97,28 @@ export function useStyle (
     uniq: MaybeRefOrGetter<string | undefined> = undefined,
     name = getCurrentInstanceName()
 ) {
-    // Resolved ONCE, in setup. `getUid()` is memoised per instance so the
-    // value was already stable, but it throws without an active instance —
-    // and a reactive `uniq` means this computed can now re-evaluate outside
-    // a render, where `getCurrentInstance()` is null.
+    /*********************************************************
+     * Generated id
+     *
+     * @description
+     * ⛔ Resolved once, in setup. `getUid()` throws without an active instance,
+     * and with a reactive `uniq` the computed below can run again outside a
+     * render.
+     ********************************************************/
     const fallbackId = `${name}-${getUid()}`
 
-    // The emptiness test is written out rather than folded into `||`: an empty
-    // string must fall back too — it would otherwise produce the invalid
-    // selector `# { … }` — and `??` alone would let it through. Spelling the
-    // condition out says which values are rejected instead of leaving it to the
-    // reader to recall what `||` treats as falsy.
+    /*********************************************************
+     * Id of the rule
+     *
+     * @description
+     * The id asked by the caller (usually `() => props.id`) wins over the
+     * generated one. The component binds this same id to its root, so the rule
+     * always finds its element.
+     *
+     * @description
+     * ⛔ An empty string must fall back too: it would give the invalid selector
+     * `# { … }`, and `??` would let it through.
+     ********************************************************/
     const id = computed(() => {
         const requested = toValue(uniq)
 

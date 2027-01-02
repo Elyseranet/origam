@@ -47,10 +47,46 @@ export const THEME_VARIANTS_KEY = 'variants'
  * computed styles across themes and modes.
  ********************************************************/
 export const VARIANT_PRESETS: TVariantPresetRegistry = {
+    /*********************************************************
+     * 'origam-blockquote'
+     *
+     * @description
+     * Variant presets of `OrigamBlockquote`.
+     ********************************************************/
     'origam-blockquote': BLOCKQUOTE_VARIANT_PRESETS,
+    /*********************************************************
+     * 'origam-btn'
+     *
+     * @description
+     * Variant presets of `OrigamBtn`.
+     ********************************************************/
     'origam-btn': BTN_VARIANT_PRESETS,
+    /*********************************************************
+     * 'origam-btn-group'
+     *
+     * @description
+     * Variant presets of `OrigamBtnGroup`.
+     ********************************************************/
     'origam-btn-group': BTN_GROUP_VARIANT_PRESETS,
+    /*********************************************************
+     * 'origam-chip'
+     *
+     * @description
+     * Variant presets of `OrigamChip`.
+     ********************************************************/
     'origam-chip': CHIP_VARIANT_PRESETS,
+    /*********************************************************
+     * 'origam-field'
+     *
+     * @description
+     * Variant presets of `OrigamField`.
+     ********************************************************/
     'origam-field': FIELD_VARIANT_PRESETS,
+    /*********************************************************
+     * 'origam-kbd'
+     *
+     * @description
+     * Variant presets of `OrigamKbd`.
+     ********************************************************/
     'origam-kbd': KBD_VARIANT_PRESETS
 }

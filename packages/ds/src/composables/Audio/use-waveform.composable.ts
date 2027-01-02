@@ -9,11 +9,14 @@ import { WAVEFORM_DEFAULT_BINS } from '../../consts/Audio/audio.const'
 
 import type { IUseWaveformOptions } from '../../interfaces/Audio/audio-player.interface'
 
-/**
- * Single pass through the channel: per bucket, keep the largest absolute
- * amplitude. We do NOT compute RMS here — visually `max` gives a punchier
- * waveform that matches the user's mental model of "loudness".
- */
+/*********************************************************
+ * downsamplePeaks
+ *
+ * @description
+ * Keeps the largest absolute amplitude of each bucket, in a single pass. ⛔ Not
+ * an RMS: `max` gives a punchier waveform, closer to what "loud" means to the
+ * listener.
+ ********************************************************/
 function downsamplePeaks (channel: Float32Array, bins: number): Array<number> {
     const samplesPerBin = Math.max(1, Math.floor(channel.length / bins))
     const out: Array<number> = new Array(bins)
@@ -30,11 +33,6 @@ function downsamplePeaks (channel: Float32Array, bins: number): Array<number> {
     return out
 }
 
-/**
- * Normalise so the loudest bucket is 1. This makes the visual independent
- * from the master volume of the recording — a softly-mastered track and a
- * loudness-war banger render at the same height.
- */
 function normalisePeaks (out: Array<number>): Array<number> {
     let maxPeak = 0
     for (const value of out) if (value > maxPeak) maxPeak = value
@@ -109,14 +107,14 @@ export function useWaveform (
     const isComputing: Ref<boolean> = ref(false)
     const error: Ref<Error | null> = ref(null)
 
-    /**
-     * Feature detection — Web Audio is available in every modern
-     * browser, but jsdom (Vitest) does not implement it, and older
-     * Edge/Safari versions used to expose only the prefixed
-     * `webkitAudioContext`. We resolve the actual constructor here
-     * (rather than at module load) so the composable can be imported
-     * during SSR without throwing.
-     */
+    /*********************************************************
+     * resolveOfflineCtor
+     *
+     * @description
+     * jsdom has no Web Audio, and older Safari only exposes the prefixed
+     * constructor. ⛔ Resolved here and not at module load, so that the
+     * composable can be imported during SSR.
+     ********************************************************/
     function resolveOfflineCtor (): typeof OfflineAudioContext | null {
         if (typeof window === 'undefined') return null
         const win = window as unknown as {
@@ -126,14 +124,14 @@ export function useWaveform (
         return win.OfflineAudioContext ?? win.webkitOfflineAudioContext ?? null
     }
 
-    /**
-     * Single compute pass. Awaits the network + decode round-trip,
-     * downsamples the channel into `bins` buckets, and exposes the
-     * resulting array. Errors are captured into `error.value` instead
-     * of bubbling — the consumer can branch on `error.value !== null`
-     * to render a fallback UI (e.g. skip the waveform and show only
-     * the scrubber).
-     */
+    /*********************************************************
+     * compute
+     *
+     * @description
+     * Downloads and decodes the source, then exposes one peak per bucket.
+     * Errors go to `error.value` instead of being thrown, so the consumer can
+     * render a fallback.
+     ********************************************************/
     async function compute (): Promise<void> {
         const src = srcRef.value
         peaks.value = []
@@ -151,11 +149,13 @@ export function useWaveform (
         try {
             const response = await fetch(src, {
                 credentials: toValue(options.crossOrigin) === 'use-credentials' ? 'include' : 'same-origin',
-                // Hint the network stack: we want the bytes, not the
-                // decoded media. The browser may still cache the
-                // response in the media cache, which is fine — both
-                // the player and the waveform decoder end up reading
-                // the same entry.
+                /*********************************************************
+                 * Bytes only
+                 *
+                 * @description
+                 * The player and the decoder can then share the same cache
+                 * entry.
+                 ********************************************************/
                 cache: 'force-cache'
             })
             if (!response.ok) {
@@ -163,16 +163,21 @@ export function useWaveform (
             }
             const buffer = await response.arrayBuffer()
 
-            // `decodeAudioData` requires an OfflineAudioContext to
-            // know the target sample rate up front. Picking 44_100 Hz
-            // matches typical MP3 / AAC streams; the actual decoded
-            // buffer keeps its own sample rate, but the instance must
-            // be valid for the API to accept the call.
+            /*********************************************************
+             * OfflineAudioContext
+             *
+             * @description
+             * It wants a sample rate up front. 44 100 Hz suits most streams,
+             * and the decoded buffer keeps its own rate anyway.
+             ********************************************************/
             const ctx = new Ctor(1, 44_100, 44_100)
-            // Safari (< 14.1) does NOT return a Promise from
-            // `decodeAudioData` — it accepts callback arguments
-            // instead. Wrap the call so both signatures resolve to
-            // the same AudioBuffer.
+            /*********************************************************
+             * Old Safari
+             *
+             * @description
+             * Before 14.1, `decodeAudioData` takes callbacks and returns no
+             * promise. The wrapper covers both forms.
+             ********************************************************/
             const audio = await decodeWithFallback(ctx, buffer)
 
             peaks.value = normalisePeaks(downsamplePeaks(audio.getChannelData(0), bins))
@@ -183,31 +188,16 @@ export function useWaveform (
         }
     }
 
-    /**
-     * Auto-recompute on src change. The watcher uses `immediate: true`
-     * so the first paint already triggers the computation. We deliberately
-     * do NOT debounce — the consumer typically passes a stable URL and
-     * the cost of a wasted decode on rapid changes is bounded by the
-     * `cache: 'force-cache'` hint above.
-     */
     watch(srcRef, () => { void compute() }, { immediate: true })
 
     return { peaks, isComputing, error, compute }
 }
 
-/**
- * Wrapper for `decodeAudioData` that accepts the legacy Safari callback
- * signature. Returns a Promise either way.
- */
 function decodeWithFallback (
     ctx: OfflineAudioContext,
     buffer: ArrayBuffer
 ): Promise<AudioBuffer> {
     return new Promise<AudioBuffer>((resolve, reject) => {
-        // The modern signature returns a Promise; if we get one, we
-        // chain through it. If we don't (the call returns undefined),
-        // the callback form has already been used and the promise
-        // settles via the callbacks instead.
         const maybePromise = ctx.decodeAudioData(buffer, resolve, reject) as unknown as Promise<AudioBuffer> | undefined
         if (maybePromise && typeof maybePromise.then === 'function') {
             maybePromise.then(resolve, reject)

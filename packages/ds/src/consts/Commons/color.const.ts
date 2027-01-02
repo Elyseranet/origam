@@ -42,16 +42,51 @@ export const CSS_NAMED_COLORS = new Set([
     'violet',
     'wheat', 'white', 'whitesmoke',
     'yellow', 'yellowgreen',
-    // CSS-wide keywords
     'currentcolor', 'transparent', 'inherit', 'initial', 'unset', 'revert',
 ])
 
 export const COLOR_MAPPERS = {
+    /*********************************************************
+     * rgb
+     *
+     * @description
+     * Builds an RGB color from red, green, blue and alpha.
+     ********************************************************/
     rgb: (r: number, g: number, b: number, a?: number) => ({r, g, b, a}),
+    /*********************************************************
+     * rgba
+     *
+     * @description
+     * Builds an RGB color from red, green, blue and alpha.
+     ********************************************************/
     rgba: (r: number, g: number, b: number, a?: number) => ({r, g, b, a}),
+    /*********************************************************
+     * hsl
+     *
+     * @description
+     * Converts hue, saturation, lightness and alpha to RGB.
+     ********************************************************/
     hsl: (h: number, s: number, l: number, a?: number) => HSLtoRGB({h, s, l, a}),
+    /*********************************************************
+     * hsla
+     *
+     * @description
+     * Converts hue, saturation, lightness and alpha to RGB.
+     ********************************************************/
     hsla: (h: number, s: number, l: number, a?: number) => HSLtoRGB({h, s, l, a}),
+    /*********************************************************
+     * hsv
+     *
+     * @description
+     * Converts hue, saturation, value and alpha to RGB.
+     ********************************************************/
     hsv: (h: number, s: number, v: number, a?: number) => HSVtoRGB({h, s, v, a}),
+    /*********************************************************
+     * hsva
+     *
+     * @description
+     * Converts hue, saturation, value and alpha to RGB.
+     ********************************************************/
     hsva: (h: number, s: number, v: number, a?: number) => HSVtoRGB({h, s, v, a})
 }
 
@@ -75,7 +110,7 @@ export const SRGB_REVERSE_TRANSFORM = (C: number): number => (
         ? C / 12.92
         : ((C + 0.055) / 1.055) ** 2.4
 )
-export const COLOR_DELTA = 0.20689655172413793 // 6÷29
+export const COLOR_DELTA = 0.20689655172413793
 export const CIELAB_FORWARD_TRANSFORM = (t: number): number => (
     t > COLOR_DELTA ** 3
         ? Math.cbrt(t)
@@ -88,20 +123,8 @@ export const CIELAB_REVERSE_TRANSFORM = (t: number): number => (
 )
 export const MAIN_TRC = 2.4
 
-// ── Intent runtime detection ────────────────────────────────────────────────
-// Runtime set of every semantic intent recognised by `useColorEffect` /
-// `useColor`, derived from the `INTENT` enum — the enum is the single
-// source of truth, adding a member there is enough for `isIntent` to
-// accept it at runtime.
 export const COLOR_INTENTS: ReadonlySet<string> = new Set(Object.values(INTENT))
 
-// Subset of `COLOR_INTENTS` for which a global utility class ships in
-// `src/assets/css/tokens/origam-utilities.css` (Phase 1 manifest).
-//
-// `ghost` is intentionally excluded — the design system does not ship
-// `.origam--bg-ghost` because the intent is meant to be a transparent
-// surface that adopts the parent's color, which can't be expressed by
-// a single utility class. Falls back to the inline-style path.
 export const COLOR_UTILITY_INTENTS: ReadonlySet<string> = new Set(
     Object.values(INTENT).filter(intent => intent !== INTENT.GHOST)
 )
@@ -120,31 +143,67 @@ export const COLOR_UTILITY_INTENTS: ReadonlySet<string> = new Set(
  * intents have no `bgSubtle` rung and keep their normal surface.
  ********************************************************/
 export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {
+    /*********************************************************
+     * primary
+     *
+     * @description
+     * Soft background, text and border colors of the primary intent.
+     ********************************************************/
     primary: {
         bg: 'var(--origam-color__action--primary---bgSubtle)',
         fg: 'var(--origam-color__action--primary---fgSubtle)',
         border: 'var(--origam-color__action--primary---fgSubtle)'
     },
+    /*********************************************************
+     * accent
+     *
+     * @description
+     * Soft background, text and border colors of the accent intent.
+     ********************************************************/
     accent: {
         bg: 'var(--origam-color__action--accent---bgSubtle)',
         fg: 'var(--origam-color__action--accent---fgSubtle)',
         border: 'var(--origam-color__action--accent---fgSubtle)'
     },
+    /*********************************************************
+     * success
+     *
+     * @description
+     * Soft background, text and border colors of the success intent.
+     ********************************************************/
     success: {
         bg: 'var(--origam-color__feedback--success---bgSubtle)',
         fg: 'var(--origam-color__feedback--success---fgSubtle)',
         border: 'var(--origam-color__feedback--success---border)'
     },
+    /*********************************************************
+     * warning
+     *
+     * @description
+     * Soft background, text and border colors of the warning intent.
+     ********************************************************/
     warning: {
         bg: 'var(--origam-color__feedback--warning---bgSubtle)',
         fg: 'var(--origam-color__feedback--warning---fgSubtle)',
         border: 'var(--origam-color__feedback--warning---border)'
     },
+    /*********************************************************
+     * danger
+     *
+     * @description
+     * Soft background, text and border colors of the danger intent.
+     ********************************************************/
     danger: {
         bg: 'var(--origam-color__feedback--danger---bgSubtle)',
         fg: 'var(--origam-color__feedback--danger---fgSubtle)',
         border: 'var(--origam-color__feedback--danger---border)'
     },
+    /*********************************************************
+     * info
+     *
+     * @description
+     * Soft background, text and border colors of the info intent.
+     ********************************************************/
     info: {
         bg: 'var(--origam-color__feedback--info---bgSubtle)',
         fg: 'var(--origam-color__feedback--info---fgSubtle)',
@@ -152,10 +211,6 @@ export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {
     }
 }
 
-// ── State darken progression (cross-component) ──────────────────────────────
-// Hover / active states derive from the rest-state bgColor by mixing
-// with black. The percentages below are the math-fallback values used
-// when a designer-tuned `bgHover` / `bgActive` token is missing.
 export const COLOR_HOVER_MIX_PCT = 20
 export const COLOR_ACTIVE_MIX_PCT = 30
 

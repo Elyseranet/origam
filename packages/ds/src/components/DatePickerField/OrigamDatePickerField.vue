@@ -284,9 +284,6 @@
 	/*********************************************************
 	 * Color
 	 ********************************************************/
-	// Phase 3 (Vague B) — class-first companion alongside inline styles.
-	// `textColorClasses` carries the global `.origam--color-{intent}` for
-	// tokenised values; `textColorStyles` keeps the legacy fallback path.
 	const {textColorClasses, textColorStyles} = useTextColor(toRef(props, 'color'))
 
 	/*********************************************************
@@ -421,11 +418,13 @@
 		return props.readonly || form?.isReadonly.value
 	})
 
-	// Typography bridge across the teleport — see `useTeleportTypography` for
-	// the full rationale. The calendar's weekday header, week-number column
-	// and day numbers, plus the popup title when one is set, size themselves
-	// with `rem`-based tokens, so they need the field's REAL font-size
-	// republished as those specific tokens, not just inherited.
+	/*********************************************************
+	 * Typography of the popup
+	 *
+	 * @description
+	 * The popup is teleported and its labels use `rem`: the field's font size
+	 * is given to their tokens. See `useTeleportTypography`.
+	 ********************************************************/
 	const { typographyStyles: menuTypographyStyles } = useTeleportTypography(origamTextFieldRef, menu, (fontSize) => ({
 		'--origam-picker-title---font-size': fontSize,
 		'--origam-date-picker-month__weekday---font-size': fontSize,
@@ -464,8 +463,6 @@
 			},
 			contentProps: {
 				...consumerContentProps,
-				// The consumer's own style is listed last so it still wins —
-				// the bridge is a default, not a lock.
 				style: [menuTypographyStyles.value, consumerContentProps.style]
 			}
 		}
@@ -566,15 +563,13 @@
 	})
 
 	const datePickerProps = computed(() => {
-		// Same exclusion list as `OrigamColorPickerField` —
-		// the field's `rounded: true` / `border: true` defaults are
-		// meant for the trigger outline, NOT the popup. Forwarding
-		// them down made the inner `<origam-date-picker>` apply the
-		// Sheet's `--rounded` modifier (24px), which doesn't match
-		// the popup menu's 8px corner — visible gap at the corners.
-		// Cast: props is IDatePickerFieldProps (superset). filterProps on the child
-		// ref expects T=IDatePickerProps. The cast is safe — all IDatePickerProps
-		// keys are present in IDatePickerFieldProps.
+		/*********************************************************
+		 * Props kept for the field
+		 *
+		 * @description
+		 * ⛔ `border`, `rounded` and the like describe the field: forwarded,
+		 * they would give the picker a larger radius than the popup.
+		 ********************************************************/
 		return pickPassed(filterPropsOf(OrigamDatePicker,
 			props as unknown as IDatePickerProps,
 			['class', 'id', 'style', 'modelValue',

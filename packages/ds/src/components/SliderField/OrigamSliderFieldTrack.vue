@@ -115,9 +115,13 @@
 		return props.isVertical ? ticks.slice().reverse() : ticks
 	})
 
-	// The props-OBJECT overload. The previous `computed(() => props.rounded)`
-	// hit the `Ref` overload, which carries the shorthand scalar ONLY — the
-	// four per-corner props were unreachable by construction.
+	/*********************************************************
+	 * useRounded(props)
+	 *
+	 * @description
+	 * ⛔ The whole props object: a single ref would lose the props of each
+	 * corner.
+	 ********************************************************/
 	const {roundedClasses, roundedStyles} = useRounded(props)
 	const {
 		backgroundColorClasses: trackFillColorClasses,

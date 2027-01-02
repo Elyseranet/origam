@@ -18,7 +18,63 @@ export type TTextFieldType = `${TEXT_FIELD_TYPE}`
  * @description
  * Value of the native `inputmode` attribute, which picks the virtual keyboard.
  ********************************************************/
-export type TTextFieldInputMode = 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'
+export type TTextFieldInputMode =
+    /*********************************************************
+     * 'none'
+     *
+     * @description
+     * No virtual keyboard.
+     ********************************************************/
+    'none' |
+    /*********************************************************
+     * 'text'
+     *
+     * @description
+     * Standard text keyboard.
+     ********************************************************/
+    'text' |
+    /*********************************************************
+     * 'decimal'
+     *
+     * @description
+     * Keypad with a decimal separator.
+     ********************************************************/
+    'decimal' |
+    /*********************************************************
+     * 'numeric'
+     *
+     * @description
+     * Digit keypad.
+     ********************************************************/
+    'numeric' |
+    /*********************************************************
+     * 'tel'
+     *
+     * @description
+     * Telephone keypad.
+     ********************************************************/
+    'tel' |
+    /*********************************************************
+     * 'search'
+     *
+     * @description
+     * Keyboard suited to search.
+     ********************************************************/
+    'search' |
+    /*********************************************************
+     * 'email'
+     *
+     * @description
+     * Keyboard suited to email addresses.
+     ********************************************************/
+    'email' |
+    /*********************************************************
+     * 'url'
+     *
+     * @description
+     * Keyboard suited to URLs.
+     ********************************************************/
+    'url'
 
 /*********************************************************
  * TTextFieldAutocapitalize
@@ -26,7 +82,49 @@ export type TTextFieldInputMode = 'none' | 'text' | 'decimal' | 'numeric' | 'tel
  * @description
  * Value of the native `autocapitalize` attribute, passed to the input as is.
  ********************************************************/
-export type TTextFieldAutocapitalize = 'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters'
+export type TTextFieldAutocapitalize =
+    /*********************************************************
+     * 'off'
+     *
+     * @description
+     * No automatic capitalization.
+     ********************************************************/
+    'off' |
+    /*********************************************************
+     * 'none'
+     *
+     * @description
+     * No automatic capitalization.
+     ********************************************************/
+    'none' |
+    /*********************************************************
+     * 'on'
+     *
+     * @description
+     * Capitalizes the first letter of sentences.
+     ********************************************************/
+    'on' |
+    /*********************************************************
+     * 'sentences'
+     *
+     * @description
+     * Capitalizes the first letter of each sentence.
+     ********************************************************/
+    'sentences' |
+    /*********************************************************
+     * 'words'
+     *
+     * @description
+     * Capitalizes the first letter of each word.
+     ********************************************************/
+    'words' |
+    /*********************************************************
+     * 'characters'
+     *
+     * @description
+     * Capitalizes every letter.
+     ********************************************************/
+    'characters'
 
 /*********************************************************
  * TTextFieldEnterKeyHint
@@ -35,7 +133,56 @@ export type TTextFieldAutocapitalize = 'off' | 'none' | 'on' | 'sentences' | 'wo
  * Value of the native `enterkeyhint` attribute, which labels the Enter key of
  * the virtual keyboard.
  ********************************************************/
-export type TTextFieldEnterKeyHint = 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'
+export type TTextFieldEnterKeyHint =
+    /*********************************************************
+     * 'enter'
+     *
+     * @description
+     * Enter key shown as a new line.
+     ********************************************************/
+    'enter' |
+    /*********************************************************
+     * 'done'
+     *
+     * @description
+     * Enter key shown as done.
+     ********************************************************/
+    'done' |
+    /*********************************************************
+     * 'go'
+     *
+     * @description
+     * Enter key shown as go.
+     ********************************************************/
+    'go' |
+    /*********************************************************
+     * 'next'
+     *
+     * @description
+     * Enter key shown as next.
+     ********************************************************/
+    'next' |
+    /*********************************************************
+     * 'previous'
+     *
+     * @description
+     * Enter key shown as previous.
+     ********************************************************/
+    'previous' |
+    /*********************************************************
+     * 'search'
+     *
+     * @description
+     * Enter key shown as search.
+     ********************************************************/
+    'search' |
+    /*********************************************************
+     * 'send'
+     *
+     * @description
+     * Enter key shown as send.
+     ********************************************************/
+    'send'
 
 /*********************************************************
  * TOrigamTextField
@@ -65,7 +212,21 @@ export type TBuiltInPattern = typeof BUILT_IN_PATTERN[keyof typeof BUILT_IN_PATT
  * Value of the `mask` prop: a preset name, a pattern (`#` digit, `A` letter,
  * `*` any), an options object or `null`.
  ********************************************************/
-export type TMask = TBuiltInPattern | TAnyString | IMaskOptions | null
+export type TMask = TBuiltInPattern |
+    /*********************************************************
+     * TAnyString
+     *
+     * @description
+     * A custom pattern: # is a digit, A a letter, * any character.
+     ********************************************************/
+    TAnyString |
+    /*********************************************************
+     * IMaskOptions
+     *
+     * @description
+     * A mask described by an options object.
+     ********************************************************/
+    IMaskOptions | null
 
 /*********************************************************
  * TMaskTokenKind
@@ -99,4 +260,11 @@ export type TPatternValidatorFn = (unmasked: string) => boolean
  * @description
  * Validator of a masked value: a built-in name or a function.
  ********************************************************/
-export type TPatternValidator = TPatternValidatorName | TPatternValidatorFn
+export type TPatternValidator = TPatternValidatorName |
+    /*********************************************************
+     * TPatternValidatorFn
+     *
+     * @description
+     * Your own function checking the unmasked value.
+     ********************************************************/
+    TPatternValidatorFn

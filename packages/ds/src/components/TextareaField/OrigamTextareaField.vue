@@ -383,9 +383,12 @@
 	const richInitialHtml = computed(() => {
 		if (!isRichMode.value) return ''
 		const v = (model.value ?? '').toString()
-		// Markdown round-trip isn't symmetrical here — we expect HTML on
-		// input even in markdown-output mode. The host is responsible for
-		// pre-loading content as HTML.
+		/*********************************************************
+		 * Markdown
+		 *
+		 * @description
+		 * The value is read as HTML, even when the output is markdown.
+		 ********************************************************/
 		return sanitizeHtml(v)
 	})
 
@@ -424,15 +427,16 @@
 		active: richActive
 	}))
 
-	// Keep the contenteditable host in sync when the v-model changes
-	// from the outside (e.g. parent resets the value). We only push
-	// changes when the model actually diverges from the host innerHTML
-	// to avoid clobbering the caret on every keystroke.
+	/*********************************************************
+	 * External change
+	 *
+	 * @description
+	 * The editor is only rewritten when the value differs, so that the caret
+	 * stays in place while typing.
+	 ********************************************************/
 	watch(() => model.value, (next) => {
 		if (!isRichMode.value || !richHostRef.value) return
 		if (props.output === TEXTAREA_OUTPUT.MARKDOWN) {
-			// Cannot meaningfully sync markdown back into the host —
-			// only re-seed if the host is currently empty.
 			if (!richHostRef.value.innerHTML) {
 				isApplyingExternal = true
 				rich.setValue(sanitizeHtml((next ?? '').toString()))
@@ -653,7 +657,6 @@
 
 			const padding = getPadding(getComputedStyle(textareaRef.value))
 
-			// Reset height so scrollHeight reflects real content
 			textareaRef.value.style.height = '0'
 			const scrollHeight = textareaRef.value.scrollHeight
 			textareaRef.value.style.height = ''
@@ -664,14 +667,13 @@
 		})
 	}
 
-	// `theme` and `mode` are watched ALONGSIDE the props, and that is required,
-	// not defensive. `density` is named by the theme's `components` block, so
-	// its slot on `instance.props` is an accessor installed by the theme-props
-	// resolver AFTER `setup()` has run — a watcher created here therefore holds
-	// no dependency on the theme, and a brand/mode swap that changes `density`
-	// would never recompute the control height. Watching the theme refs closes
-	// that path with no extra machinery. Measured: the prop alone never fires
-	// on a swap; prop+theme fires with the correct value.
+	/*********************************************************
+	 * Height
+	 *
+	 * @description
+	 * ⛔ `theme` and `mode` are watched too: the theme can set `density`, and a
+	 * watcher created in `setup()` does not see that change.
+	 ********************************************************/
 	const { theme: activeTheme, mode: activeMode } = useThemeState()
 
 	watch([model, () => props.maxRows, () => props.density, () => props.rows, activeTheme, activeMode], () => {

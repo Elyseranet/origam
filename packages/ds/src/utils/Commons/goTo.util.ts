@@ -210,13 +210,17 @@ export async function scrollTo (
 
             container[property] = location
 
-            // Allow for some jitter if target time has elapsed
+            /*********************************************************
+             * End of the animation
+             *
+             * @description
+             * A gap under 10 px is accepted once the time has elapsed.
+             ********************************************************/
             if (progress >= 1 && Math.abs(location - container[property]) < 10) {
                 signal?.removeEventListener('abort', onAbort)
 
                 return resolve(targetLocation)
             } else if (progress > 2) {
-                // The target might not be reachable
                 consoleWarn('Scroll target is not reachable')
                 signal?.removeEventListener('abort', onAbort)
 

@@ -194,14 +194,13 @@
 	const colorIsIntent = computed(() => typeof props.color === 'string' && isIntent(props.color))
 
 	const resolvedAccentColor = computed<TColor>(() => {
-		// Truthy checks, not `!== undefined`: Vue's runtime prop defaults
-		// coalesce an unset `TColor` prop to `false` (the type includes
-		// `false` in its union, so the compiler-generated default mirrors
-		// plain `boolean` props) — `!== undefined` would therefore always
-		// be true and permanently short-circuit the `bgColor` fallback.
-		// Same truthy-fallback idiom used across the DS color composables
-		// (e.g. `props.bgColor || props.color`) to route around the `false`
-		// default rather than `undefined`.
+		/*********************************************************
+		 * Truthy checks
+		 *
+		 * @description
+		 * ⛔ Not `!== undefined`: an unset colour prop is `false`, and the
+		 * fallback would never be reached.
+		 ********************************************************/
 		if (props.accentColor) return props.accentColor
 		if (props.bgColor) {
 			warnDeprecatedProp('OrigamBlockquote', 'bgColor', 'accentColor')

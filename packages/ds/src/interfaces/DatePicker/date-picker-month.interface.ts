@@ -13,19 +13,9 @@ export interface IDatePickerMonthProps extends ICommonsComponentProps, IColorPro
     multiple?: boolean | number | TAnyString
     range?: boolean
     showWeek?: boolean
-    /*****************************************************
-     * transition
-     *
-     * @description
-     * Transition played when moving forward between months.
-     ****************************************************/
+    /** Transition played when moving forward between months. */
     transition?: TTransitionProps
-    /*****************************************************
-     * reverseTransition
-     *
-     * @description
-     * Transition played when moving backward between months.
-     ****************************************************/
+    /** Transition played when moving backward between months. */
     reverseTransition?: TTransitionProps
 }
 
@@ -37,29 +27,14 @@ export interface IDatePickerMonthProps extends ICommonsComponentProps, IColorPro
  * clickable and keyboard reachable.
  ********************************************************/
 export interface IDatePickerMonthDaySlot {
-    /*****************************************************
-     * props
-     *
-     * @description
-     * Click handler and roving `tabindex` to bind on a custom day element.
-     ****************************************************/
+    /** Click handler and roving `tabindex` to bind on a custom day element. */
     props: {
         onClick: (event: MouseEvent) => void
         tabindex: number
     }
-    /*****************************************************
-     * item
-     *
-     * @description
-     * Day being rendered.
-     ****************************************************/
+    /** Day being rendered. */
     item: IDay
-    /*****************************************************
-     * index
-     *
-     * @description
-     * Position of the day in the grid.
-     ****************************************************/
+    /** Position of the day in the grid. */
     index: number
 }
 
@@ -70,12 +45,7 @@ export interface IDatePickerMonthDaySlot {
  * Slots of `<OrigamDatePickerMonth>`.
  ********************************************************/
 export interface IDatePickerMonthSlots {
-    /*****************************************************
-     * days
-     *
-     * @description
-     * Replaces the rendering of each day cell.
-     ****************************************************/
+    /** Replaces the rendering of each day cell. */
     days?: (props: IDatePickerMonthDaySlot) => any
 }
 
@@ -91,27 +61,12 @@ export interface IDatePickerMonthSlots {
  * The emits come from `useVModel` in `useDatePickerCalendar`.
  ********************************************************/
 export interface IDatePickerMonthEmits {
-    /*********************************************************
-     * update:date
-     *
-     * @description
-     * The selected dates changed.
-     ********************************************************/
+    /** The selected dates changed. */
     (e: 'update:date', value: ReadonlyArray<unknown> | Array<unknown>): void
 
-    /*********************************************************
-     * update:month
-     *
-     * @description
-     * The displayed month changed.
-     ********************************************************/
+    /** The displayed month changed. */
     (e: 'update:month', value: number): void
 
-    /*********************************************************
-     * update:year
-     *
-     * @description
-     * The displayed year changed.
-     ********************************************************/
+    /** The displayed year changed. */
     (e: 'update:year', value: number): void
 }

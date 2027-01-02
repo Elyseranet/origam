@@ -149,7 +149,6 @@ export function parseHeaderItems (items: Array<IInternalDataTableHeader>, maxDep
 
             if (item.children) {
                 for (const child of item.children) {
-                    // This internally sorts items that are on the same priority "row"
                     const sort = priority % 1 + (fraction / Math.pow(10, currentDepth + 2))
                     queue.enqueue(child, currentDepth + diff + sort)
                 }

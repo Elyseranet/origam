@@ -40,7 +40,6 @@ export function getDimensions (target: HTMLElement | [x: number, y: number], el:
     const sx = tsx / maxs || 0
     const sy = tsy / maxs || 0
 
-    // Animate elements larger than 12% of the screen area up to 1.5x slower
     const asa = (elBox.width * elBox.height) / (window.innerWidth * window.innerHeight)
     const speed = asa > 0.12
         ? Math.min(1.5, (asa - 0.12) * 10 + 1)

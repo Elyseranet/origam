@@ -104,13 +104,13 @@
 		items: items.value
 	}))
 
-	// Forward ONLY what the consumer actually passed — see #263. `color` is
-	// `TColor` (includes `false`) and `fixed` is boolean, so Vue coerces both
-	// to a concrete `false` when unset; `omitUndefined` alone cannot see it.
-	//
-	// `indicator` is unconditional: it follows the tabs' own RESOLVED variant
-	// (passed, or set by a theme's `'origam-tabs'` block), else a themed
-	// `underline` paints the tab bar but mounts no indicator.
+	/*********************************************************
+	 * Defaults of the tabs
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed (#263), except `indicator`: it
+	 * follows the variant, which a theme can set.
+	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const slotDefaults = computed(() => ({
 		'origam-tab': omitUndefined({

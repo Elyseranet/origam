@@ -533,35 +533,18 @@
 		}
 
 		if (canDownload.value) {
-			/*
-			 * Hybrid download strategy:
+			/*********************************************************
+			 * Download
 			 *
-			 *   - Same-origin / `data:` / `blob:` URLs → native
-			 *     `<a href download>` does the job. Cheap, one frame,
-			 *     no network round-trip, browser owns the user gesture.
+			 * @description
+			 * Same origin, `data:` or `blob:`: the native link does it.
 			 *
-			 *   - Cross-origin URLs → the HTML spec IGNORES the
-			 *     `download` attribute (anti-phishing safeguard). The
-			 *     anchor would just NAVIGATE to the media URL, which
-			 *     the browser then opens inline (the user's exact
-			 *     report: "le contenu est remplacé par l'audio natif").
-			 *     We `preventDefault()` and route through `fetch` →
-			 *     blob → `URL.createObjectURL` → blob URL anchor click.
-			 *     The blob URL IS same-origin so the `download`
-			 *     attribute on the second anchor IS honoured.
-			 *
-			 *   - Cross-origin without CORS (server rejects the fetch)
-			 *     → `window.open(url, '_blank')` so the user at least
-			 *     gets the file in a new tab rather than the current
-			 *     page being replaced by an inline media viewer.
-			 *
-			 * The user gesture is preserved across the async fetch:
-			 * the click handler kicks off `fetch` from inside the
-			 * synchronous gesture, and modern browsers extend the user
-			 * activation flag through the subsequent `a.click()` on
-			 * the blob URL. This is the same approach `<OrigamVideo>`
-			 * shipped before its CORS-enabled CDN made it unnecessary.
-			 */
+			 * @description
+			 * Another origin: browsers ignore `download` and would open the
+			 * file in place of the page. The file is fetched, then saved from
+			 * a blob URL. When the server refuses the request, it opens in a
+			 * new tab.
+			 ********************************************************/
 			items.push({
 				title: downloadLabel.value,
 				prependIcon: ICONS.DOWNLOAD,
@@ -664,13 +647,8 @@
 			}
 		}
 
-		// Same-origin / data: / blob: → the native anchor click is
-		// already correct (download attribute is honoured). Let the
-		// browser's default action proceed — we don't preventDefault.
 		if (isSameOriginOrLocal(url)) return
 
-		// Cross-origin: cancel the native navigation; route through
-		// `fetch` → blob → blob URL anchor.
 		event.preventDefault()
 
 		const filename = props.downloadFilename
@@ -698,9 +676,12 @@
 
 				const blobUrl = URL.createObjectURL(blob)
 				triggerAnchor(blobUrl)
-				// Defer revoke so the browser has time to start streaming.
-				// 30s is generous; multi-GB files might need more but
-				// holding the blob in memory beyond that is wasteful.
+				/*********************************************************
+				 * Delayed revoke
+				 *
+				 * @description
+				 * Leaves the browser time to start saving the file.
+				 ********************************************************/
 				const handle = window.setTimeout(() => {
 					pendingRevokes.delete(blobUrl)
 					URL.revokeObjectURL(blobUrl)
@@ -711,9 +692,6 @@
 			.catch(() => {
 				if (downloadAbort.signal.aborted) return
 
-				// CORS-denied or offline. Last-resort: open the URL in
-				// a new tab so the user is NOT stuck on a page replaced
-				// by an inline media viewer.
 				window.open(url, '_blank', 'noopener,noreferrer')
 			})
 	}

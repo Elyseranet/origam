@@ -83,10 +83,14 @@ export function useMargin (props: IMarginProps, name = getCurrentInstanceName())
         const margin = props.margin
         const styles: Array<string> = []
 
-        // ── Rung 1: global `margin` shorthand ────────────────────────
-        // Scale form: the utility class AND an inline copy (#2025 — the class
-        // ties with a (0,1,0) component default rule). The directional rungs
-        // below still run as additive overrides.
+        /*********************************************************
+         * Rung 1: the margin shorthand
+         *
+         * @description
+         * A scale step emits the utility class and an inline copy, because the
+         * class ties with a (0,1,0) default rule of the component (#2025). The
+         * directional rungs below still apply on top.
+         ********************************************************/
         if (isUtilityMarginScale(margin)) {
             styles.push(`margin: var(--origam-space---${margin}, ${Number(margin) * 4}px)`)
         } else if (typeof margin === 'string' && margin !== '') {
@@ -102,7 +106,13 @@ export function useMargin (props: IMarginProps, name = getCurrentInstanceName())
             styles.push(`margin: ${convertToUnit(margin)}`)
         }
 
-        // ── Rung 2: logical-axis `marginBlock` / `marginInline` ──────
+        /*********************************************************
+         * Rung 2: marginBlock and marginInline
+         *
+         * @description
+         * Pushed after the shorthand and before the sides, so a side wins over
+         * its axis.
+         ********************************************************/
         MARGIN_LOGICAL_AXIS_MAP.forEach(({axis, prop}) => {
             const resolved = resolveSpacingValue(props[prop])
 
@@ -128,7 +138,6 @@ export function useMargin (props: IMarginProps, name = getCurrentInstanceName())
             if (resolved) styles.push(`margin-${side}: ${resolved}`)
         })
 
-        // ── Rung 4: physical per-side ────────────────────────────────
         MARGIN_POSITION_MAP.forEach(({side, prop}) => {
             const resolved = resolveSpacingValue(props[prop])
 

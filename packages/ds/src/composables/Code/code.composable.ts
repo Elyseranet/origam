@@ -6,57 +6,39 @@ import type { TCodeLangOpen, TShikiHighlighter, TShikiHighlighterLoader, TShikiM
 import { CODE_CACHE_MAX_ENTRIES, CODE_DARK_THEME as DARK_THEME, CODE_LIGHT_THEME as LIGHT_THEME, ORIGAM_CODE_KEY, SUPPORTED_LANGS } from '../../consts/Code/code.const'
 import { CODE_LANG } from '../../enums/Code/code.enum'
 
-/**
- * `useCode()` — singleton shiki highlighter.
+/*********************************************************
+ * Shared shiki highlighter
  *
- * shiki is heavy (~3 MB of grammar + theme JSON when the full default set
- * is bundled). We therefore:
- *   1. Lazy-import the module on the first `highlight()` call so the cost
- *      is paid only when a `<OrigamCode>` actually mounts.
- *   2. Restrict the loaded langs to the curated origam subset
- *      (see `SUPPORTED_LANGS`). Two themes (light + dark) are embedded so
- *      shiki can emit dual-colour CSS vars and the rendered HTML works
- *      across both light and dark surfaces without re-tokenising.
- *   3. Cache the per-call HTML result in a tiny LRU keyed by
- *      `(code, lang)` so re-renders / re-hovers never re-tokenise.
+ * @description
+ * shiki is heavy, so it is imported on the first `highlight()` call, limited
+ * to `SUPPORTED_LANGS`, and its output is cached per code and language.
  *
- * The singleton is module-scoped — every `useCode()` consumer in the app
- * shares the same highlighter promise. `resetCacheForTesting()` is the
- * only test-only escape hatch.
+ * @description
+ * One highlighter serves the whole page. An app can supply its own module with
+ * `createOrigam({ code: { highlighter } })`, for example `shiki/core` with a
+ * JS regex engine. ⛔ That loader is read once, by the first `<origam-code>`
+ * that mounts, and every other instance reuses its highlighter.
  *
- * Custom highlighter (`createOrigam({ code: { highlighter } })`):
- * An app can replace WHAT gets dynamically imported — see `loadHighlighter()`
- * below — with its own shiki-compatible module (`TShikiModule`: anything
- * exposing `createHighlighter`), e.g. `shiki/core` + a JS regex engine
- * instead of the full `shiki` package (no WASM loader, no oniguruma
- * binary). Because the highlighter stays a page-wide singleton, the loader
- * is read once — via `inject(ORIGAM_CODE_KEY, …)`, synchronously inside
- * `useCode()` — by whichever `<OrigamCode>` instance mounts first; every
- * other instance, under this or another `createOrigam()` ancestor, reuses
- * that same highlighter for the rest of the page's life. Absent, nothing
- * changes: `loadHighlighter()` keeps importing `shiki` exactly as before.
- *
- * Theme integration (shiki v1+):
- * We call `codeToHtml(code, { themes: { light, dark }, defaultColor: false })`.
- * shiki then emits, on every token span:
- *     `style="--shiki-light:#xxx;--shiki-dark:#yyy"`
- * with NO inline `color:` declaration. The component SCSS consumes the
- * matching variable based on `<html data-theme="…">`, so theme switching
- * is a pure CSS cascade (no JS re-render).
- */
+ * @description
+ * Both themes are embedded: shiki writes `--shiki-light` and `--shiki-dark` on
+ * each token, without an inline `color`. The SCSS of the component picks one,
+ * so a theme switch is pure CSS.
+ ********************************************************/
 
 let _highlighterPromise: Promise<TShikiHighlighter | null> | null = null
 let _highlighterReady = false
-// `shiki` is an OPTIONAL peer dependency. When it is not installed, the dynamic
-// import below throws — we degrade to plain, un-highlighted code instead of
-// breaking the component. Consumers who want syntax colouring add `shiki` to
-// their own dependencies.
+/*********************************************************
+ * shiki is an optional peer
+ *
+ * @description
+ * When it is not installed, the import below throws and the code is shown
+ * without colours.
+ ********************************************************/
 let _highlighterUnavailable = false
 let _unavailableWarned = false
 const _cache = new Map<string, string>()
 let _unsupportedLangWarned = new Set<string>()
 
-/** Minimal HTML escaping for the plain (no-shiki) fallback path. */
 function escapeHtml (s: string): string {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
@@ -68,8 +50,6 @@ function makeCacheKey (code: string, lang: string): string {
 function lruGet (key: string): string | undefined {
     const hit = _cache.get(key)
     if (hit === undefined) return undefined
-    // Re-insert to move the entry to the tail (most-recent slot). Map
-    // preserves insertion order, which is exactly the LRU we want.
     _cache.delete(key)
     _cache.set(key, hit)
     return hit
@@ -77,8 +57,6 @@ function lruGet (key: string): string | undefined {
 
 function lruSet (key: string, value: string): void {
     if (_cache.size >= CODE_CACHE_MAX_ENTRIES) {
-        // Evict the oldest entry — Map iteration order is insertion order,
-        // so `keys().next().value` is the LRU victim.
         const oldest = _cache.keys().next().value
         if (oldest !== undefined) _cache.delete(oldest)
     }
@@ -273,10 +251,14 @@ export function useCode (): IUseCodeReturn {
 
         const highlighter = await loadHighlighter(highlighterLoader, customLangs)
         if (!highlighter) {
-            // shiki unavailable → plain, escaped code. `paintIntoDom` still
-            // splits on `\n` and wraps each line in a `.origam-code__row`, so
-            // line numbers / highlight-lines / copy keep working — only the
-            // syntax colours are absent.
+            /*********************************************************
+             * Without shiki
+             *
+             * @description
+             * The code is escaped. `paintIntoDom` still splits it into rows,
+             * so line numbers, highlighted lines and copy keep working: only
+             * the colours are missing.
+             ********************************************************/
             const plain = escapeHtml(code)
             lruSet(key, plain)
             return plain
@@ -290,8 +272,12 @@ export function useCode (): IUseCodeReturn {
         try {
             html = highlighter.codeToHtml(code, opts)
         } catch (err) {
-            // shiki throws on truly malformed input. Degrade gracefully to
-            // an escaped plaintext `<pre>` so the consumer never breaks.
+            /*********************************************************
+             * Input shiki refuses
+             *
+             * @description
+             * Falls back to the escaped text, so the consumer never breaks.
+             ********************************************************/
 
             /*********************************************************
              * Dev-only warning

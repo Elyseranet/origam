@@ -82,20 +82,14 @@ export interface IChartBaseProps
      * prop to the gauge warns once in dev.
      ********************************************************/
     showTooltip?: boolean
-    /*********************************************************
-     * animated
-     *
-     * @description
+    /**
      * Animates shapes on first paint and on data changes, respecting
      * `prefers-reduced-motion`. Default `true`, `false` on sparklines.
-     ********************************************************/
+     */
     animated?: boolean
     /** Animation duration in ms. Default `600`. */
     animationDuration?: number
-    /*********************************************************
-     * colorScheme
-     *
-     * @description
+    /**
      * Colours cycled over series that set no `color`: intent names or CSS colours.
      * Ignored by the bullet, candlestick and heatmap charts; on the map chart the
      * first two entries colour the areas and the first the lines.
@@ -105,7 +99,7 @@ export interface IChartBaseProps
      * (uniform fill and range palette, bullish/bearish, continuous
      * gradient) and warn once in dev when given this prop. On the map,
      * an explicit `colorRange` or `lineColor` takes precedence.
-     ********************************************************/
+     */
     colorScheme?: Array<TIntent | string>
     /**
      * CSS `aspect-ratio` shortcut (`'16/9'`, `'4/3'`, `'1/1'`…). When

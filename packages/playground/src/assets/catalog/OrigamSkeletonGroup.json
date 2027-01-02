@@ -18,7 +18,7 @@
         "none"
       ],
       "control": "select",
-      "description": "animation",
+      "description": "One animation clock for the whole group. `pulse` (default) animates\nthe group container itself, so blocks that mount at different moments\nstill breathe together. `wave` lets each block sweep its own shimmer.\n`none` is static. Blocks inherit it unless they set their own.",
       "source": "types"
     },
     {
@@ -30,7 +30,7 @@
       "defaultValue": "origam.loading",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "label",
+      "description": "Locale key of the ONE announcement made for the whole zone\n(`role=\"status\"`, `aria-busy=\"true\"`). Defaults to `'origam.loading'`.",
       "source": "types"
     },
     {
@@ -41,7 +41,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "id",
+      "description": "`id` attribute of the component.",
       "source": "types"
     },
     {

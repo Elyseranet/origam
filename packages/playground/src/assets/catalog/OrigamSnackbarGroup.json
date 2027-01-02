@@ -130,7 +130,7 @@
       "defaultValue": "div",
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "tag",
+      "description": "HTML element or component rendered as the root.",
       "source": "types"
     },
     {
@@ -144,7 +144,7 @@
       "required": false,
       "hasFactoryDefault": false,
       "control": "text",
-      "description": "attach",
+      "description": "`true` renders in place; unset or `false` uses `document.body`; a CSS selector\nor an element is used as the container. `null` selects the own default container\nof components that have one, such as the drawer.",
       "source": "types"
     }
   ],

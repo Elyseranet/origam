@@ -85,12 +85,13 @@ export function useVModel<
     const kebabProp = toKebabCase(prop)
     const checkKebab = kebabProp !== prop
 
-    // `vm.vnode.props` is `null` when the host component is rendered
-    // without ANY props/listeners (e.g. `<my-comp />` with no attributes).
-    // Calling `Object.prototype.hasOwnProperty.call(null, key)` throws
-    // "Cannot convert undefined or null to object". The `?? {}` fallback
-    // mirrors origam's `?.hasOwnProperty(...)` pattern but keeps the
-    // prototype-pollution-safe `.call()` form used elsewhere in origam.
+    /*********************************************************
+     * vnode.props can be null
+     *
+     * @description
+     * ⛔ It is the case for a component rendered without any attribute, and
+     * `Object.hasOwn(null, key)` throws.
+     ********************************************************/
     const has = (key: string) => Object.hasOwn(vm.vnode.props ?? {}, key)
 
     const isControlled = checkKebab

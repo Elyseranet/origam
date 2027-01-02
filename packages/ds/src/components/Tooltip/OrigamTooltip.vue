@@ -104,14 +104,6 @@
 
 	const {filterProps} = useProps<ITooltipProps>(props)
 
-	// `useBothColor` produces inline `color: …` and `background-color: …`
-	// declarations from intent props. Pre-fix `ITooltipProps` did NOT
-	// extend `IColorProps`, so a consumer `<origam-tooltip
-	// color="primary">` was a silent no-op despite the SCSS reading
-	// `var(--origam-tooltip---background-color)` from the design tokens.
-	// Wired here so the inline declaration on `.origam-tooltip__content`
-	// wins via inline-style specificity.
-	// Phase 3 (Vague C) — class-first companion alongside inline styles.
 	/*********************************************************
 	 * Composables
 	 ********************************************************/

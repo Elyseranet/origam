@@ -4,11 +4,17 @@
  * design systems without re-learning the API.
  */
 export enum VARIANT {
+    /** Text-only surface — no background fill. */
     TEXT = 'text',
+    /** Filled background with no elevation shadow. */
     FLAT = 'flat',
+    /** Filled background with box-shadow elevation. */
     ELEVATED = 'elevated',
+    /** Subtle tonal fill derived from the intent color. */
     TONAL = 'tonal',
+    /** Border only — no background fill. */
     OUTLINED = 'outlined',
+    /** Minimal chrome — blends into any surface. */
     PLAIN = 'plain',
     /**
      * Glassmorphism — translucent tint of the current text color plus a
@@ -27,9 +33,14 @@ export enum VARIANT {
  * action surfaces (elevated / tonal / outlined).
  */
 export enum VARIANT_INPUT {
+    /** Input has a bottom border only — classic Material Design style. */
     UNDERLINED = 'underlined',
+    /** Input has a filled background with a bottom border — Material filled style. */
     FILLED = 'filled',
+    /** Elevated card-like input with no visible border at rest. */
     SOLO = 'solo',
+    /** Input with a full surrounding border — the most common accessible style. */
     OUTLINED = 'outlined',
+    /** Borderless, backgroundless input — minimal chrome for inline editing. */
     PLAIN = 'plain'
 }

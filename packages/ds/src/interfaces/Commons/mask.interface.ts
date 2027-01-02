@@ -60,34 +60,16 @@ export interface IMaskToken {
  * Public return shape of `useMask`.
  */
 export interface IUseMaskReturn {
-    /*********************************************************
-     * masked
-     *
-     * @description
-     * Value with the mask applied.
-     ********************************************************/
+    /** Value with the mask applied. */
     masked: Ref<string>
-    /*********************************************************
-     * unmasked
-     *
-     * @description
-     * Value without the mask characters.
-     ********************************************************/
+    /** Value without the mask characters. */
     unmasked: Ref<string>
-    /*********************************************************
-     * isValid
-     *
-     * @description
+    /**
      * Whether the value is acceptable: a required value must be filled and complete,
      * and the validator, if any, must accept it.
-     ********************************************************/
+     */
     isValid: Ref<boolean>
-    /*********************************************************
-     * complete
-     *
-     * @description
-     * Whether every position of the pattern is filled.
-     ********************************************************/
+    /** Whether every position of the pattern is filled. */
     complete: Ref<boolean>
     /**
      * Imperatively re-run the formatter on a raw value

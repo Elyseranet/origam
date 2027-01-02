@@ -1,9 +1,3 @@
-/**
- * Named SVG path `d` strings for the pictorial chart icon picker.
- * Each path fits a `viewBox="0 0 24 24"` coordinate system.
- * Import the constant you want and pass it to `OrigamChartPictorial`'s
- * `icon` prop, or let the component use the person silhouette by default.
- */
 
 /** Person / human silhouette (default icon for OrigamChartPictorial). */
 export const PICTORIAL_ICON_PERSON =

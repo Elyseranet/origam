@@ -156,12 +156,7 @@ export interface IChartMapProps extends IChartBaseProps {
  * nodes ARE individually clickable/keyboard-activatable.
  */
 export interface IChartMapEmits {
-    /*********************************************************
-     * point-click
-     *
-     * @description
-     * A data point was clicked or activated from the keyboard.
-     ********************************************************/
+    /** A data point was clicked or activated from the keyboard. */
     (e: 'point-click', point: IChartPoint, originalEvent: MouseEvent | KeyboardEvent): void
 }
 

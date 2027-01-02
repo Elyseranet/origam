@@ -293,9 +293,6 @@
 	const isActive = useVModel(props, 'modelValue')
 	const { commands: registryCommands, isOpen: registryOpen } = useCommand()
 
-	// When a consumer drives the palette through `useCommand().open()`,
-	// mirror the registry's open state onto the local v-model so the
-	// declarative prop API stays consistent.
 	watch(registryOpen, (next) => {
 		if (next !== isActive.value) isActive.value = next
 	})
@@ -400,7 +397,12 @@
 		if (!raw) return []
 		if (raw.length === 0) return []
 
-		// A nested array means the user passed multiple combinations.
+		/*********************************************************
+		 * Several shortcuts
+		 *
+		 * @description
+		 * A nested array holds several combinations.
+		 ********************************************************/
 		if (Array.isArray(raw[0])) {
 			return raw as ReadonlyArray<ReadonlyArray<string>>
 		}
@@ -421,17 +423,17 @@
 				try {
 					dispose?.()
 				} catch {
-					// `useHotkey` swallows its own errors — defensive guard
-					// so a misbehaving cleanup never crashes the component.
+					/*********************************************************
+					 * Ignored
+					 *
+					 * @description
+					 * A failing clean-up must not break the component.
+					 ********************************************************/
 				}
 			}
 
 			next.forEach((combo) => {
 				const keysAsString = combo.join('+')
-				// `useHotkey` itself ignores key combinations when focus is
-				// inside an INPUT / TEXTAREA / contentEditable element
-				// (its `inputs: false` default). That matches the brief —
-				// we don't want to grab ⌘K typed inside a user input.
 				const cleanup = useHotkey(keysAsString, () => toggle())
 				installed.push(cleanup)
 			})
@@ -502,7 +504,6 @@
 
 	const groupedResults = computed<ReadonlyArray<IRenderedGroup>>(() => {
 		if (query.value.trim().length > 0) {
-			// Flat view when ranked.
 			return [{ label: null, items: filtered.value }]
 		}
 
@@ -556,9 +557,6 @@
 		return `origam-command-palette-option-${uid}-${commandId}`
 	}
 
-	// Reset the active cursor whenever the result set changes — keeps
-	// the highlight on the first match instead of pointing past the
-	// end of a shorter list.
 	watch(filtered, () => {
 		activeIndex.value = 0
 		nextTick(() => scrollActiveIntoView())
@@ -569,7 +567,6 @@
 
 		if (len === 0) return
 
-		// Skip disabled commands — they cannot be activated.
 		let next = activeIndex.value
 		for (let i = 0; i < len; i++) {
 			next = (next + delta + len) % len

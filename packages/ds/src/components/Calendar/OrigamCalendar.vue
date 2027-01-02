@@ -447,9 +447,6 @@
   const MONTH_EVENT_LIMIT = 3
   const DEFAULT_SLOT_HEIGHT_PX = 32
 
-  // UI chrome is localised through the DS i18n provider (`useLocale`) —
-  // keys under `origam.calendar.*` in the shipped locale messages. Dates /
-  // month / weekday names stay `Intl`-localised from the `locale` prop.
   const {t} = useLocale()
 
   const VIEW_LABEL_FALLBACK: Record<TCalendarView, string> = {
@@ -485,20 +482,18 @@
    * the disabled-date predicate once. Anything downstream consumes
    * the normalised forms.
    ********************************************************/
-  // View + current date are UNCONTROLLED-capable: the calendar owns its
-  // own state so a standalone `<origam-calendar>` (no v-model) stays
-  // interactive — the toolbar switches views / navigates on click. When
-  // the parent binds `v-model:view` / `v-model:current-date`, the watchers
-  // sync the controlled value back in.
-  //
-  // ⛔ ADR-005 — the seed used to be `props.view ?? CALENDAR_VIEW.MONTH`
-  // read directly inside `ref(...)`, which runs during `setup()` —
-  // BEFORE the theme-props-resolver's `beforeCreate` patches `instance.props`.
-  // A theme naming a default `view` (or `currentDate`) for every calendar
-  // was therefore silently ignored on first render (mirrors the `useVModel`
-  // fix, #448 / #487): the ref starts `UNSEEDED` and the prop is read lazily,
-  // inside the `resolvedView` / `resolvedDate` computed getters, which only
-  // evaluate at render — comfortably after `beforeCreate`.
+  /*********************************************************
+   * View and current date
+   *
+   * @description
+   * The calendar keeps its own state, so it works without `v-model`; the
+   * watchers bring in the parent's value.
+   *
+   * @description
+   * ⛔ Starts as `UNSEEDED` and not from the prop: the theme's defaults are
+   * applied after `setup()`, so the prop is read later, in the computed
+   * getters.
+   ********************************************************/
   const internalView = ref<TCalendarView | typeof UNSEEDED>(UNSEEDED)
   const internalDate = ref<Date | typeof UNSEEDED>(UNSEEDED)
 
@@ -589,10 +584,6 @@
     return isViewActive(view) ? VARIANT.FLAT : VARIANT.TEXT
   }
 
-  // The active view segment follows the calendar's OWN intent — the
-  // header's `bgColor`, else the `color` accent, else the primary
-  // default. Never a hardcoded colour: a `success` calendar paints a
-  // darker-success active segment, not a stray primary one.
   const toolbarIntent = computed<TIntent>(() => {
     const bg = props.bgColor
     if (bg && isIntent(bg as string)) return bg as TIntent
@@ -992,7 +983,6 @@
     const slotDate = new Date(day)
     slotDate.setHours(dayStartHour.value, 0, 0, 0)
     slotDate.setMinutes(slotDate.getMinutes() + minutes)
-    // Only emit when this wasn't part of a drag.
     const wasDrag = dragSelection.value !== null
     if (!wasDrag) emit('date-click', slotDate)
   }
@@ -1118,8 +1108,13 @@
   const {dimensionStyles} = useDimension(props)
   const {densityClasses} = useDensity(props, 'origam-calendar')
 
-  // `useBorder` (via useStateEffect) emits the raw `borderColor` value,
-  // invalid for an intent keyword — resolve intents to their token here.
+  /*********************************************************
+   * borderColorStyle
+   *
+   * @description
+   * `useBorder` writes `borderColor` as it is, which is not valid CSS for an
+   * intent name.
+   ********************************************************/
   const borderColorStyle = computed<string[]>(() => {
     const value = props.borderColor
 
@@ -1148,16 +1143,12 @@
     const fgIntent = Boolean(fg) && isIntent(fg as string)
     const fgCss = Boolean(fg) && typeof fg === 'string' && isCssColor(fg)
 
-    // 1. Toolbar paint — the HEADER only. Never the root, so no view
-    //    (month / week / day / agenda) ever tints its body.
     const toolbarBg = surfaceBackgroundFor(bg)
     if (toolbarBg) vars['--origam-calendar__toolbar---background-color'] = toolbarBg
 
     const bodyBg = surfaceBackgroundFor(props.bodyBgColor as string | undefined)
     if (bodyBg) vars['--origam-calendar---background-color'] = bodyBg
 
-    // 2. Toolbar foreground — contrasts the painted toolbar; falls back
-    //    to the `color` accent when the toolbar isn't painted.
     let headerFg: string | undefined
     if (bgIntent) {
       headerFg = tokenStylesForIntent(bg as TIntent, 'default').color
@@ -1171,9 +1162,6 @@
 
     if (headerFg) vars['--origam-calendar__toolbar---color'] = headerFg
 
-    // 3. Body foreground — weekday labels + day cells sit on the light
-    //    body surface, so they use the `color` intent directly. Left
-    //    unset when `color` is absent so they keep their natural text.
     let bodyFg: string | undefined
     if (fgIntent) bodyFg = tokenForegroundForIntent(fg as TIntent)
     else if (fgCss) bodyFg = fg as string

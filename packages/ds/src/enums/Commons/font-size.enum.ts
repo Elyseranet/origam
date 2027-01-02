@@ -9,13 +9,22 @@
  * member identifiers carry the reordering.
  */
 export enum FONT_SIZE {
+    /** 0.625rem. */
     XS = 'xs',
+    /** 0.75rem. */
     SM = 'sm',
+    /** 0.875rem. */
     MD = 'md',
+    /** 1rem. */
     LG = 'lg',
+    /** 1.125rem. */
     XL = 'xl',
+    /** 1.25rem. */
     XL_2 = '2xl',
+    /** 1.5rem. */
     XL_3 = '3xl',
+    /** 1.875rem. */
     XL_4 = '4xl',
+    /** 2.25rem. */
     XL_5 = '5xl'
 }

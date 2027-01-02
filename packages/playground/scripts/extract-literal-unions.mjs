@@ -27,6 +27,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createChecker } from 'vue-component-meta'
 
+import { jsDocText } from './lib/definition.mjs'
 import { stableTsType } from './lib/stable-type.mjs'
 import { REPO_ROOT, componentNameOf, familyOf, listComponentFiles } from './lib/component-files.mjs'
 
@@ -172,7 +173,7 @@ export function extractLiteralUnions ({ only = null } = {}) {
                     tsType,
                     required: prop.required === true,
                     default: prop.default ?? null,
-                    description: prop.description || null,
+                    description: jsDocText(prop),
                     options: members
                 }
             }
@@ -182,8 +183,8 @@ export function extractLiteralUnions ({ only = null } = {}) {
                 usable: true,
                 propCount: Object.keys(props).length,
                 unionCount,
-                events: meta.events.map(e => ({ name: e.name, type: e.type, description: e.description || null })),
-                slots: meta.slots.map(s => ({ name: s.name, type: s.type, description: s.description || null })),
+                events: meta.events.map(e => ({ name: e.name, type: e.type, description: jsDocText(e) })),
+                slots: meta.slots.map(s => ({ name: s.name, type: s.type, description: jsDocText(s) })),
                 props
             })
         } catch (error) {

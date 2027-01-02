@@ -179,10 +179,6 @@
 	 * Composes BEM classes and passes through host styles.
 	 ********************************************************/
 
-	// Spacing (padding / margin) is consumed HERE on the checkbox root —
-	// the SelectionControl chain below only owns color / density / dimension,
-	// so without this the `padding*` / `margin*` props are declared on the
-	// interface but silently ignored.
 	const {paddingClasses, paddingStyles} = usePadding(props)
 	const {marginClasses, marginStyles} = useMargin(props)
 

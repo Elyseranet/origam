@@ -137,7 +137,6 @@
    ********************************************************/
   const childrenAriaLabel = computed(() => t('origam.treeview.node_children_aria_label', props.node.label))
 
-  // Inject treeview context — always provided by OrigamTreeview wrapper
   const treeview = inject(ORIGAM_TREEVIEW_KEY)
 
   const hasChildren = computed(() => {
@@ -171,12 +170,10 @@
   const handleRowClick = () => {
     if (props.node.disabled) return
 
-    // expandOnClick: row click toggles expansion
     if (treeview?.expandOnClick.value === true && hasChildren.value) {
       treeview.toggleExpanded(props.node.id)
     }
 
-    // Selection
     if (isSelectable.value) {
       treeview?.toggleSelected(props.node.id)
     }
@@ -205,7 +202,6 @@
     if (hasChildren.value && !isNodeExpanded.value) {
       treeview?.toggleExpanded(props.node.id)
     } else if (hasChildren.value && isNodeExpanded.value) {
-      // Move focus to first child
       const row = (e.currentTarget as HTMLElement)
         .closest('.origam-treeview-node')
         ?.querySelector<HTMLElement>('.origam-treeview-node__children [role="treeitem"]')
@@ -218,7 +214,6 @@
       treeview?.toggleExpanded(props.node.id)
       return
     }
-    // Move focus to parent treeitem
     const parentChildren = (e.currentTarget as HTMLElement)
       .closest('.origam-treeview-node__children')
     if (parentChildren) {
