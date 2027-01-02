@@ -42,7 +42,7 @@
 		lang="ts"
 		setup
 >
-	import { COLOR_PICKER_CHECK_CIRCLE_OUTLINE_ICON } from '../../consts/ColorPicker/color-picker.const'
+	import { COLOR_PICKER_CHECK_CIRCLE_OUTLINE_ICON } from '../../consts/ColorPicker/color-picker-swatches.const'
 	import OrigamIcon from '../Icon/OrigamIcon.vue'
 
 	import { useDimension } from '../../composables/Commons/dimension.composable'

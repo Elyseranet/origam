@@ -40,15 +40,8 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 import { h, ref } from 'vue'
 
 import { createOrigam } from '@origam/origam'
-import {
-    ORIGAM_DATA_TABLE_EXPAND_KEY,
-    ORIGAM_DATA_TABLE_GROUP_KEY,
-    ORIGAM_DATA_TABLE_HEADERS_KEY,
-    ORIGAM_DATA_TABLE_PAGINATION_KEY,
-    ORIGAM_DATA_TABLE_SELECT_KEY,
-    ORIGAM_DATA_TABLE_SHOW_SELECT_KEY,
-    ORIGAM_DATA_TABLE_SORT_KEY
-} from '@origam/consts/DataTable/data-table.const'
+import { ORIGAM_DATA_TABLE_EXPAND_KEY, ORIGAM_DATA_TABLE_GROUP_KEY, ORIGAM_DATA_TABLE_PAGINATION_KEY, ORIGAM_DATA_TABLE_SELECT_KEY, ORIGAM_DATA_TABLE_SHOW_SELECT_KEY, ORIGAM_DATA_TABLE_SORT_KEY } from '@origam/consts/DataTable/data-table.const'
+import { ORIGAM_DATA_TABLE_HEADERS_KEY } from '@origam/consts/DataTable/data-table-headers.const'
 
 import OrigamChartAxis from '@origam/components/Chart/OrigamChartAxis.vue'
 import OrigamClientOnly from '@origam/components/ClientOnly/OrigamClientOnly.vue'

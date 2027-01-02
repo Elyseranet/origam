@@ -20,7 +20,7 @@
 	import { useProps } from '../../composables/Commons/props.composable'
 	import { useRounded } from '../../composables/Commons/rounded.composable'
 	import { useSize } from '../../composables/Commons/size.composable'
-	import { ORIGAM_SKELETON_GROUP_KEY } from '../../consts/Skeleton/skeleton.const'
+	import { ORIGAM_SKELETON_GROUP_KEY } from '../../consts/Skeleton/skeleton-group.const'
 	import { SKELETON_ANIMATION } from '../../enums/Skeleton/skeleton.enum'
 	import type { ICommonsComponentSlots } from '../../interfaces/Commons/commons.interface'
 	import type { ISkeletonEmits, ISkeletonProps } from '../../interfaces/Skeleton/skeleton.interface'

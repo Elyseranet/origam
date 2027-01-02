@@ -70,7 +70,7 @@
 >
   import { computed, inject, nextTick, ref, shallowRef, StyleValue, toRef, useAttrs } from 'vue'
 
-  import { ORIGAM_SELECTION_CONTROL_GROUP_KEY } from '../../consts/SelectionControl/selection-control.const'
+  import { ORIGAM_SELECTION_CONTROL_GROUP_KEY } from '../../consts/SelectionControl/selection-control-group.const'
   import type { TOrigamLabel } from '../../types/Label/label.type'
   import OrigamIcon from '../Icon/OrigamIcon.vue'
   import OrigamLabel from '../Label/OrigamLabel.vue'

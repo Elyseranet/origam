@@ -16,7 +16,7 @@
 >
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
-	import { ORIGAM_SKELETON_GROUP_KEY } from '../../consts/Skeleton/skeleton.const'
+	import { ORIGAM_SKELETON_GROUP_KEY } from '../../consts/Skeleton/skeleton-group.const'
 	import { SKELETON_ANIMATION } from '../../enums/Skeleton/skeleton.enum'
 	import type { ICommonsComponentSlots } from '../../interfaces/Commons/commons.interface'
 	import type { ISkeletonGroupEmits, ISkeletonGroupProps } from '../../interfaces/Skeleton/skeleton-group.interface'

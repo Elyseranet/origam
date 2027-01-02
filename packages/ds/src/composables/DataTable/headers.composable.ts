@@ -1,6 +1,6 @@
 import type { Ref } from 'vue'
 import { capitalize, inject, provide, ref, watchEffect } from 'vue'
-import { ORIGAM_DATA_TABLE_HEADERS_KEY } from '../../consts/DataTable/data-table.const'
+import { ORIGAM_DATA_TABLE_HEADERS_KEY } from '../../consts/DataTable/data-table-headers.const'
 import type { IDataTableHeader, IDataTableHeaderProps, IInternalDataTableHeader } from '../../interfaces/DataTable/data-table-header.interface'
 import type { IDataTableSortItem } from '../../interfaces/DataTable/sort.interface'
 import type { TFilterKeyFunctions } from '../../types/Commons/filters.type'

@@ -23,11 +23,6 @@ export const ORIGAM_DATA_TABLE_GROUP_KEY: InjectionKey<{
     extractRows: (items: Array<IDataTableItem | IDataTableGroup<IDataTableItem>>) => Array<IDataTableItem>
 }> = Symbol.for('origam:data-table-group')
 
-export const ORIGAM_DATA_TABLE_HEADERS_KEY: InjectionKey<{
-    headers: Ref<Array<Array<IInternalDataTableHeader>>>
-    columns: Ref<Array<IInternalDataTableHeader>>
-}> = Symbol.for('origam:data-table-headers')
-
 export const DEFAULT_HEADER = {title: '', sortable: false}
 export const DEFAULT_ACTION_HEADER = {...DEFAULT_HEADER, width: 48}
 
@@ -93,74 +88,6 @@ export const DATA_TABLE_MIN_PAGE_COUNT = 1
  * `providePagination`.
  ********************************************************/
 export const DATA_TABLE_PAGINATION_MISSING_ERROR = 'Missing pagination!'
-
-/*********************************************************
- * DATA_TABLE_ROWS_SLOT_NAMES
- *
- * @description
- * Slot names `<OrigamDataTable>` relays verbatim down to
- * `<OrigamDataTableRows>`, which owns the loading / empty / per-row
- * rendering. `data-table-group` and `data-table-select` travel one hop
- * further, to `<OrigamDataTableGroupHeaderRow>`.
- *
- * @description
- * They are listed rather than inferred because the relay is an
- * INTERSECTION: only a name a descendant actually renders is worth
- * forwarding, and a `v-for` over `$slots` would also push `top` /
- * `bottom` / `thead` — names `<OrigamDataTableRows>` does not declare —
- * into its `$slots`.
- ********************************************************/
-export const DATA_TABLE_ROWS_SLOT_NAMES = [
-    /*********************************************************
-     * 'loading'
-     *
-     * @description
-     * The loading slot, forwarded by the data table to its rows.
-     ********************************************************/
-    'loading',
-    /*********************************************************
-     * 'no-data'
-     *
-     * @description
-     * The no-data slot, forwarded by the data table to its rows.
-     ********************************************************/
-    'no-data',
-    /*********************************************************
-     * 'item'
-     *
-     * @description
-     * The item slot, forwarded by the data table to its rows.
-     ********************************************************/
-    'item',
-    /*********************************************************
-     * 'group-header'
-     *
-     * @description
-     * The group-header slot, forwarded by the data table to its rows.
-     ********************************************************/
-    'group-header',
-    /*********************************************************
-     * 'expanded-row'
-     *
-     * @description
-     * The expanded-row slot, forwarded by the data table to its rows.
-     ********************************************************/
-    'expanded-row',
-    /*********************************************************
-     * 'data-table-group'
-     *
-     * @description
-     * The data-table-group slot, forwarded by the data table to its rows.
-     ********************************************************/
-    'data-table-group',
-    /*********************************************************
-     * 'data-table-select'
-     *
-     * @description
-     * The data-table-select slot, forwarded by the data table to its rows.
-     ********************************************************/
-    'data-table-select'
-] as const
 
 /*********************************************************
  * DATA_TABLE_ITEM_SLOT_PREFIX
@@ -268,5 +195,4 @@ export const DATA_TABLE_CHECKBOX_BLANK_OUTLINE_ICON = 'M19,3H5C3.89,3 3,3.89 3,5
 export const DATA_TABLE_CHECKBOX_MARKED_OUTLINE_ICON = 'M19,19H5V5H15V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V11H19M7.91,10.08L6.5,11.5L11,16L21,6L19.59,4.58L11,13.17L7.91,10.08Z'
 export const DATA_TABLE_CHEVRON_DOWN_ICON = 'M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z'
 export const DATA_TABLE_CHEVRON_RIGHT_ICON = 'M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z'
-export const DATA_TABLE_CHEVRON_UP_ICON = 'M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z'
 export const DATA_TABLE_MINUS_BOX_ICON = 'M17,13H7V11H17M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z'

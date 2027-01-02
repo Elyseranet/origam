@@ -4,10 +4,8 @@ import type { IDataTableSortItem } from './sort.interface'
 import type { IInternalDataTableHeader } from './data-table-header.interface'
 import type { IInternalItem } from '../List/list-children.interface'
 
-import type {
-    TDataTableCell,
-    TDataTableRow
-} from '../../types/DataTable/data-table.type'
+import type { TDataTableCell } from '../../types/DataTable/data-table.type'
+import type { TDataTableRow } from '../../types/DataTable/data-table-row.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 import type { TSelectItemKey } from '../../types/Commons/commons.type'
 

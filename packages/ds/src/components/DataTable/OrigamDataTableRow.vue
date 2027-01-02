@@ -109,11 +109,8 @@
 	import { getCurrentInstance } from '../../utils/Commons/getCurrentInstance.util'
 	import { getObjectValueByPath } from '../../utils/Commons/commons.util'
 
-	import {
-		DATA_TABLE_CHEVRON_DOWN_ICON,
-		DATA_TABLE_CHEVRON_UP_ICON,
-		ORIGAM_DATA_TABLE_SHOW_SELECT_KEY
-	} from '../../consts/DataTable/data-table.const'
+	import { DATA_TABLE_CHEVRON_DOWN_ICON, ORIGAM_DATA_TABLE_SHOW_SELECT_KEY } from '../../consts/DataTable/data-table.const'
+	import { DATA_TABLE_CHEVRON_UP_ICON } from '../../consts/DataTable/data-table-row.const'
 
 	import { computed, inject, ref, Ref, StyleValue, toDisplayString } from 'vue'
 

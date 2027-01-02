@@ -26,14 +26,8 @@ import OrigamDataTableHeadersCell from '@origam/components/DataTable/OrigamDataT
 import OrigamTextField from '@origam/components/TextField/OrigamTextField.vue'
 import OrigamCheckbox from '@origam/components/Checkbox/OrigamCheckbox.vue'
 
-import {
-    ORIGAM_DATA_TABLE_EXPAND_KEY,
-    ORIGAM_DATA_TABLE_GROUP_KEY,
-    ORIGAM_DATA_TABLE_HEADERS_KEY,
-    ORIGAM_DATA_TABLE_PAGINATION_KEY,
-    ORIGAM_DATA_TABLE_SELECT_KEY,
-    ORIGAM_DATA_TABLE_SORT_KEY
-} from '@origam/consts/DataTable/data-table.const'
+import { ORIGAM_DATA_TABLE_EXPAND_KEY, ORIGAM_DATA_TABLE_GROUP_KEY, ORIGAM_DATA_TABLE_PAGINATION_KEY, ORIGAM_DATA_TABLE_SELECT_KEY, ORIGAM_DATA_TABLE_SORT_KEY } from '@origam/consts/DataTable/data-table.const'
+import { ORIGAM_DATA_TABLE_HEADERS_KEY } from '@origam/consts/DataTable/data-table-headers.const'
 import type { IInternalDataTableHeader } from '@origam/interfaces/DataTable/data-table-header.interface'
 
 /*

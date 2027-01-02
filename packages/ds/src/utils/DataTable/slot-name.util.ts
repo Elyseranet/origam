@@ -1,15 +1,8 @@
-import {
-    DATA_TABLE_HEADER_SLOT_PREFIX,
-    DATA_TABLE_ITEM_SLOT_PREFIX,
-    DATA_TABLE_RESERVED_HEADER_SLOT_NAMES,
-    DATA_TABLE_ROWS_SLOT_NAMES
-} from '../../consts/DataTable/data-table.const'
+import { DATA_TABLE_HEADER_SLOT_PREFIX, DATA_TABLE_ITEM_SLOT_PREFIX, DATA_TABLE_RESERVED_HEADER_SLOT_NAMES } from '../../consts/DataTable/data-table.const'
+import { DATA_TABLE_ROWS_SLOT_NAMES } from '../../consts/DataTable/data-table-rows.const'
 
-import type { TDataTableRowsSlotName } from '../../types/DataTable/data-table.type'
-import type {
-    TDataTableHeaderColumnSlotName,
-    TDataTableItemColumnSlotName
-} from '../../types/DataTable/data-table-rows.type'
+import type { TDataTableRowsSlotName } from '../../types/DataTable/data-table-rows.type'
+import type { TDataTableHeaderColumnSlotName, TDataTableItemColumnSlotName } from '../../types/DataTable/data-table-row.type'
 
 /*********************************************************
  * isDataTableItemColumnSlot

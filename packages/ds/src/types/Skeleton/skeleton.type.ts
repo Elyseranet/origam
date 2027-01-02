@@ -1,5 +1,4 @@
 import OrigamSkeleton from '../../components/Skeleton/OrigamSkeleton.vue'
-import OrigamSkeletonGroup from '../../components/Skeleton/OrigamSkeletonGroup.vue'
 import { SKELETON_ANIMATION, SKELETON_SHAPE } from '../../enums/Skeleton/skeleton.enum'
 
 /*********************************************************
@@ -9,14 +8,6 @@ import { SKELETON_ANIMATION, SKELETON_SHAPE } from '../../enums/Skeleton/skeleto
  * Instance type of `<OrigamSkeleton>`, for typing a template ref.
  ********************************************************/
 export type TOrigamSkeleton = InstanceType<typeof OrigamSkeleton>
-
-/*********************************************************
- * TOrigamSkeletonGroup
- *
- * @description
- * Instance type of `<OrigamSkeletonGroup>`, for typing a template ref.
- ********************************************************/
-export type TOrigamSkeletonGroup = InstanceType<typeof OrigamSkeletonGroup>
 
 export type TSkeletonShape = `${SKELETON_SHAPE}`
 

@@ -15,7 +15,7 @@ import type { IMarginProps } from '../Commons/margin.interface'
 import type { IPaddingProps } from '../Commons/padding.interface'
 import type { IRoundedProps } from '../Commons/rounded.interface'
 
-import type { TBreadcrumbItem } from '../../types/Breadcrumb/breadcrumb.type'
+import type { TBreadcrumbItem } from '../../types/Breadcrumb/breadcrumb-item.type'
 import type { TIcon } from '../../types/Icon/icon.type'
 
 export interface IBreadcrumbProps extends IColorProps, IBgColorProps, ITagProps, ICommonsComponentProps, IDensityProps, IRoundedProps, IPaddingProps, IMarginProps, IBorderProps, IElevationProps, IHoverProps, IActiveProps {

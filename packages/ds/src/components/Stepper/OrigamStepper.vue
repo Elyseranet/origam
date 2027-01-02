@@ -73,7 +73,7 @@
 	import { useVModel } from '../../composables/Commons/vModel.composable'
 
 	import type { IStepperEmits, IStepperProps, IStepperSlots } from '../../interfaces/Stepper/stepper.interface'
-	import type { TStepperItemStatus } from '../../types/Stepper/stepper.type'
+	import type { TStepperItemStatus } from '../../types/Stepper/stepper-item.type'
 
 	/*********************************************************
 	 * Global

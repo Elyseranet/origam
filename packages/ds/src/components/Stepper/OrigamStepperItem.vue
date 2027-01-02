@@ -64,7 +64,7 @@
 	import { ORIGAM_STEPPER_KEY } from '../../consts/Stepper/stepper.const'
 	import { STEPPER_ITEM_CHECK_ICON, STEPPER_ITEM_EXCLAMATION_ICON } from '../../consts/Stepper/stepper-item.const'
 	import { DIRECTION } from '../../enums/Commons/direction.enum'
-	import { STEPPER_ITEM_STATUS } from '../../enums/Stepper/stepper.enum'
+	import { STEPPER_ITEM_STATUS } from '../../enums/Stepper/stepper-item.enum'
 	import { useLocale } from '../../composables/Commons/locale.composable'
 	import { useProps } from '../../composables/Commons/props.composable'
 	import vContrast from '../../directives/Contrast/contrast.directive'
