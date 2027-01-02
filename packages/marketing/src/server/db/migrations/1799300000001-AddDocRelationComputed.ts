@@ -7,8 +7,8 @@ import type { MigrationInterface, QueryRunner } from 'typeorm'
 
 import { DB_TABLES } from '../../../consts/db.const'
 
-export class AddDocRelationComputed1800000000001 implements MigrationInterface {
-    name = 'AddDocRelationComputed1800000000001'
+export class AddDocRelationComputed1799300000001 implements MigrationInterface {
+    name = 'AddDocRelationComputed1799300000001'
 
     public async up (q: QueryRunner): Promise<void> {
         await q.query(`ALTER TABLE ${DB_TABLES.DOC_RELATION} ADD COLUMN IF NOT EXISTS computed boolean NOT NULL DEFAULT false`)
