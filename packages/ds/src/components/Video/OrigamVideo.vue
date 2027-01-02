@@ -361,8 +361,12 @@
 
 	const resolvedMuted = computed(() => {
 		if (props.muted) return true
-		// Browsers gate `autoplay` on `muted` — auto-force when the
-		// consumer asked for autoplay without explicitly muting.
+		/*********************************************************
+		 * muted
+		 *
+		 * @description
+		 * Browsers block `autoplay` with sound.
+		 ********************************************************/
 		if (resolvedAutoplay.value) return true
 		return false
 	})
@@ -379,12 +383,6 @@
 
 	const resolvedSources = computed<Array<IVideoSource>>(() => {
 		const sources = Array.isArray(props.src) ? props.src : []
-		// When quality variants are declared, only render the active
-		// quality's <source> tags (plus any without a quality field,
-		// which are treated as codec siblings of every quality). The
-		// quality switcher then `video.load()`-swaps the underlying URL
-		// directly via `video.src`, so this list only matters for the
-		// initial mount.
 		if (currentQuality.value && hasQualityOptions.value) {
 			return sources.filter((s) => !s.quality || s.quality === currentQuality.value)
 		}
@@ -460,11 +458,6 @@
 		emit('loadedmetadata', { duration: state.duration.value })
 	}
 
-	// Effective aspect-ratio fed to OrigamResponsive. Priority:
-	//   1. Explicit `aspectRatio` prop (string '16/9' or number).
-	//   2. Natural dimensions from <video> metadata once loaded.
-	//   3. Fallback to 16/9 so the placeholder area has a sensible
-	//      shape before the video metadata arrives.
 	const effectiveAspectRatio = computed<string | number>(() => {
 		if (props.aspectRatio) return props.aspectRatio
 		if (naturalWidth.value && naturalHeight.value) {
@@ -488,9 +481,6 @@
 	const onPlayerMouseLeave = (): void => { hovered.value = false }
 
 	const controlsVisible = computed<boolean>(() => {
-		// In `inset` mode the bottom toolbar auto-hides while the
-		// video plays and the cursor sits outside the player. In the
-		// non-inset (always-on) mode, the toolbar always paints.
 		if (!props.inset) return true
 		if (state.paused.value) return true
 		return hovered.value
@@ -583,17 +573,11 @@
 	})
 
 	const onVideoTap = (event: PointerEvent): void => {
-		// Skip keyboard / synthetic events without coordinates.
 		if (event.clientX == null) return
 
-		// Ignore taps on the inline center skip buttons — they have
-		// their own @click handlers and should not also count as a
-		// surface tap.
 		const eventTarget = event.target as HTMLElement | null
 		if (eventTarget?.closest('.origam-video__center-btn')) return
 
-		// Compute the side based on the VIDEO element bounding box,
-		// not the current target (which may be the center overlay).
 		const videoEl = videoRef.value
 		if (!videoEl) return
 		const rect = videoEl.getBoundingClientRect()
@@ -601,8 +585,6 @@
 		const now = Date.now()
 		const last = _lastTap.value
 		if (props.doubleTapToSkip && last && now - last.time < 300 && last.side === side) {
-			// Second tap of a same-side pair → skip, suppress the pending
-			// togglePlay that was queued by the first tap.
 			clearPendingTogglePlay()
 			if (side === 'left') onSkipBack()
 			else onSkipForward()
@@ -610,11 +592,13 @@
 			_lastTap.value = null
 			event.preventDefault()
 		} else {
-			// First tap (or a second tap that doesn't qualify as a
-			// same-side skip pair): record for a potential pairing and
-			// schedule a deferred togglePlay. If a second tap comes in
-			// soon enough on the same side, the pending toggle is
-			// cancelled and a skip happens instead.
+			/*********************************************************
+			 * First tap
+			 *
+			 * @description
+			 * The play toggle waits for a possible second tap on the same
+			 * side, which cancels it and skips instead.
+			 ********************************************************/
 			_lastTap.value = { time: now, side }
 			schedulePendingTogglePlay()
 		}
@@ -630,9 +614,6 @@
 	 * derivation + the `<source>` swap because both depend on the
 	 * `props.src` shape which is video-specific.
 	 ********************************************************/
-	// `src` is required here (unlike the generic `TQualityOption.src?`):
-	// every entry is derived from `IVideoSource.src`, which IS required —
-	// the `video.src = target.src` swap below relies on that guarantee.
 	const qualityOptions = computed<Array<TQualityOption & { src: string }>>(() => {
 		const sources = Array.isArray(props.src) ? props.src : []
 		const seen = new Set<string>()
@@ -648,8 +629,6 @@
 	const hasQualityOptions = computed<boolean>(() => qualityOptions.value.length >= 2)
 	const currentQuality = ref<string | null>(null)
 
-	// Initialise the active quality from the first source that has one
-	// once the props settle.
 	const initQuality = () => {
 		if (currentQuality.value !== null) return
 		if (!hasQualityOptions.value) return
@@ -665,11 +644,25 @@
 		const at = video.currentTime
 		currentQuality.value = quality
 		emit('quality-change', quality)
-		// Swap source in place, then resume position + play state once
-		// the new track has its metadata ready.
 		const onReady = () => {
-			try { video.currentTime = at } catch { /* range error → noop */ }
-			if (!wasPaused) video.play().catch(() => { /* autoplay blocked, ignore */ })
+			try {
+				video.currentTime = at
+			} catch {
+				/*********************************************************
+				 * Out of range
+				 *
+				 * @description
+				 * The new source can be shorter: it starts from the beginning.
+				 ********************************************************/
+			}
+			if (!wasPaused) video.play().catch(() => {
+				/*********************************************************
+				 * Autoplay blocked
+				 *
+				 * @description
+				 * The browser refused: the video stays paused.
+				 ********************************************************/
+			})
 			video.removeEventListener('loadedmetadata', onReady)
 		}
 		video.addEventListener('loadedmetadata', onReady)
@@ -700,7 +693,6 @@
 
 	const downloadUrl = computed<string | null>(() => {
 		if (typeof props.src === 'string') return props.src || null
-		// Multi-source array: prefer the active quality, fall back to first.
 		const sources = props.src as Array<IVideoSource>
 		if (!sources.length) return null
 		if (currentQuality.value) {
@@ -747,9 +739,6 @@
 	async function toggleFullscreenBtn (): Promise<void> {
 		const wasFs = state.fullscreen.value
 		await methods.toggleFullscreen()
-		// The composable updates `fullscreen` via the document-level
-		// `fullscreenchange` listener — after the await we know the
-		// new value is committed and can fire the right event.
 		if (state.fullscreen.value && !wasFs) emit('enterfullscreen')
 		else if (!state.fullscreen.value && wasFs) emit('exitfullscreen')
 	}
@@ -779,8 +768,6 @@
 			if (!captionsEnabled.value) {
 				track.mode = 'disabled'
 			} else {
-				// Activate the first one that matches the user's
-				// declared default; otherwise the very first.
 				const declared = props.tracks[i]
 				if (declared?.default) track.mode = 'showing'
 				else if (i === 0) track.mode = 'showing'
@@ -789,13 +776,10 @@
 		}
 	}
 
-	// Watch ready to initialise captions once tracks are wired up.
 	watch(() => state.ready.value, (ready) => {
 		if (!ready) return
 		const el = videoRef.value
 		if (!el) return
-		// Mirror the `default` attribute to our internal flag so the
-		// first paint after metadata matches what the user expected.
 		const someShowing = Array.from(el.textTracks).some((track) => track.mode === 'showing')
 		captionsEnabled.value = someShowing
 	})
@@ -984,10 +968,6 @@
 		props.class
 	])
 
-	// aspect-ratio is now handled by `<origam-responsive :aspect-ratio>`.
-	// rootStyles carries the user pass-through + the scrubber colour
-	// variable + the inline output of `useColorEffect` for raw / custom
-	// values that don't have a utility class.
 	const rootStyles = computed<StyleValue>(() => [
 		colorStyles.value,
 		scrubberColorStyle.value,

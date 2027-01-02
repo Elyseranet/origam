@@ -321,9 +321,12 @@
 		validate: props.validate,
 		trim: props.trim,
 		onConfirm: (value: string) => {
-			// Preserve the original v-model shape (string vs number)
-			// when round-tripping through the input. Failed coercion
-			// (NaN) falls back to the raw string.
+			/*********************************************************
+			 * normalised
+			 *
+			 * @description
+			 * Keeps the type of the model, unless the text is not a number.
+			 ********************************************************/
 			const normalised: string | number =
 				typeof props.modelValue === 'number'
 					? Number(value)
@@ -674,10 +677,6 @@
 		props.class
 	])
 
-	// __error reads --origam-inline-edit__error---font-{size,weight}.
-	// __action-btn reads --origam-inline-edit__action-btn---font-size.
-	// Both var sets are declared on the root so they cascade to their
-	// respective descendants via normal CSS custom-property inheritance.
 	const {typographyStyles: errorTypoStyles} = useTypography(props, 'inline-edit__error')
 	const {typographyStyles: actionBtnTypoStyles} = useTypography(props, 'inline-edit__action-btn')
 

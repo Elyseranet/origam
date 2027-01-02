@@ -194,21 +194,14 @@
 		tag: 'div',
 		density: DENSITY.DEFAULT,
 		hideDefaultFooter: false,
-		// `useDisplay` falls back to the global `mobileBreakpoint: 'lg'`
-		// (1280px) when the DataTable doesn't pin its own. That's far
-		// too aggressive — every viewport under 1280px ended up
-		// rendering each row as a stack of `[label, value]` cells (the
-		// "mobile" fallback), which the user reports as "completely
-		// bugged". Pin to `'xs'` (= 0px threshold) so the table only
-		// ever switches to mobile when the consumer explicitly opts in
-		// by passing a higher breakpoint. Aligns with Vuetify v3's
-		// `<v-data-table>` whose `mobile` is opt-in.
+		/*********************************************************
+		 * mobileBreakpoint
+		 *
+		 * @description
+		 * ⛔ `xs`, so that the mobile rows are a choice: the global default
+		 * would stack the cells on most laptops.
+		 ********************************************************/
 		mobileBreakpoint: 'xs',
-		// Sort indicators — without defaults, `getSortIcon()` returns
-		// undefined and the `<origam-icon>` renders nothing, so users
-		// got NO visual feedback when clicking a sortable header. Match
-		// Vuetify's `v-data-table` defaults: a unicode-sort triangle
-		// (`mdi-arrow-up`) that flips to `mdi-arrow-down` for DESC.
 		sortAscIcon: DATA_TABLE_ARROW_UP_ICON,
 		sortDescIcon: DATA_TABLE_ARROW_DOWN_ICON,
 		/*********************************************************
@@ -380,10 +373,6 @@
 		return filterPropsOf(OrigamDataTableRows, props, ['class', 'style', 'id', 'items'])
 	})
 
-	// Merges fallthrough attrs with the filtered rows props.
-	// Typed as `Record<string, unknown>` to prevent TS from widening
-	// `class`/`style` to include `null | false` (from `useAttrs()`)
-	// which `OrigamDataTableRows` does not accept.
 	const dataTableRowsBindProps = computed((): Record<string, unknown> => {
 		return { ...attrs, ...dataTableRowsProps.value } as Record<string, unknown>
 	})

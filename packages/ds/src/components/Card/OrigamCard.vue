@@ -268,18 +268,6 @@
 	 * Resolves prepend/append icons, click handlers and the
 	 * clickable flag that enables ripple + overlay.
 	 ********************************************************/
-	// `useStateEffect` produces inline `color: …` / `background-color: …`
-	// declarations from intent props (`color`, `bgColor`) and also reacts
-	// to hover/active states by swapping in the `hover` / `active` object
-	// prop's `color` / `bgColor` overrides (or auto-darken via color-mix
-	// when no explicit override is provided).
-	//
-	// Pre-fix Card used `useBothColor` — the legacy composable — which
-	// is stateless: passing `<origam-card :hover="{ color: 'success' }">`
-	// was a silent no-op because the composable never saw `isHover.value`.
-	// We now wire `useStateFlag` (hover + active) so the resting / hover /
-	// pressed cycles cascade through the same intent system as Btn /
-	// BottomNav / Alert.
 
 	/*********************************************************
 	 * Effect
@@ -292,31 +280,16 @@
 	 * Color
 	 ********************************************************/
 
-	// `useElevation` (inside `useStateEffect` below) treats `flat` as a hard
-	// "no shadow, ever" override of `elevation` — by design, for the case
-	// where a consumer sets BOTH props explicitly on the same instance.
-	// Since the ADR-005 resolver, `flat` can also resolve
-	// from `theme.components['origam-card'].flat` (the origam base theme
-	// defaults every card to `flat: true`) — so a consumer who explicitly
-	// passes only `elevation` (e.g. the free-form custom box-shadow escape
-	// hatch) had their explicit choice silently suppressed by the THEME's
-	// flat default, even though `elevation` itself correctly resolved via
-	// the resolver's own explicit-prop-wins precedence. `props.elevation` is
-	// non-null ONLY when a consumer explicitly sets it (the origam base
-	// theme never sets `elevation` on `origam-card`) — a reliable, low-risk
-	// signal to stop `flat` from suppressing that explicit choice, without
-	// touching the shared `useElevation`/`useStateEffect` composables used
-	// by other components. `origam-card--flat` (the visual/hover modifier
-	// class) is unaffected — only the value fed to useElevation's shadow
-	// suppression is adjusted.
+	/*********************************************************
+	 * flat and elevation
+	 *
+	 * @description
+	 * `useElevation` drops the shadow when `flat` is on, and a theme can turn
+	 * `flat` on for every card. An `elevation` that is set therefore switches
+	 * `flat` off for the shadow; the `--flat` class is unchanged.
+	 ********************************************************/
 	const flatForElevation = computed(() => props.elevation != null ? false : props.flat)
 
-	// Single state-aware composable for ALL 8 visual axes
-	// (color/bgColor/border/rounded/elevation/padding/margin/gap).
-	// Hover / active object overrides (e.g. `:hover="{ border: 'thick' }"`)
-	// flow through here uniformly; previously these axes were each
-	// resolved by their own per-axis composable AND missed the state
-	// swap entirely.
 	/*********************************************************
 	 * paintedHover (#1765)
 	 *
@@ -376,23 +349,14 @@
 		link.navigate?.(event)
 	}
 
-	// `isClickable` drives the ripple, the `__overlay` element, the
-	// `--link` modifier class and the click-to-navigate bridge. It must be
-	// true whenever the card is interactive for any reason — i.e. when
-	// EITHER of the following holds:
-	//   • `props.link` toggles explicit router-link mode
-	//   • `link.isClickable.value` — useLink detects an `href`, a `to`,
-	//     OR an `onClick` listener (on attrs or props)
-	//
-	// Unlike `OrigamChip` / `OrigamListItem`, Card has no group notion, so
-	// there is no `!!group` disjunct to carry over here.
-	//
-	// Pre-fix the chain was `… && props.link && (props.link || …)`. The
-	// middle `props.link` short-circuited the whole parenthesis to false
-	// whenever the consumer didn't opt into link mode, making
-	// `link.isClickable.value` dead code — an `href`-only card rendered as
-	// an `<a>` but stayed visually and behaviourally inert. Same repair as
-	// `OrigamListItem` and `OrigamChip` before it.
+	/*********************************************************
+	 * isClickable
+	 *
+	 * @description
+	 * `link.isClickable` already covers `href`, `to` and an `onClick`
+	 * listener. ⛔ Do not require `props.link` as well: a card with only an
+	 * `href` would be an inert anchor.
+	 ********************************************************/
 	const isClickable = computed(() => {
 		return !props.disabled && !isStretched.value && (props.link || link.isClickable.value)
 	})
@@ -435,10 +399,6 @@
 	 ********************************************************/
 	const mouseenterHandler = computed(() => (isHoverable.value ? onMouseenter : undefined))
 	const mouseleaveHandler = computed(() => (isHoverable.value ? onMouseleave : undefined))
-
-	// Combined click handler — drives both `isActive` (so `activeColor`
-	// / `activeBgColor` resolve via `useStateEffect`) and the link
-	// navigation when the Card is interactive (`link` prop / clickable).
 
 	/*********************************************************
 	 * isChildClick (#1765)
@@ -553,18 +513,6 @@
 	const skeletonOverrides = computed(() => splitSkeletonOverrides(loaderConfig.value.overrides, props.loadingText))
 
 	const hasLoading = computed(() => {
-		// `loaderConfig` is a `ComputedRef<IResolvedLoader>` from
-		// `useLoader`. In `<script setup>` JS the ref must be unwrapped via
-		// `.value` to read its fields — pre-fix this read `loaderConfig
-		// .isActive` (a property of the Ref object itself, always
-		// `undefined`) so `hasLoading` was permanently falsy and the
-		// `<template v-if="hasLoading">` block — including the
-		// `<origam-card__loader>` div with the linear/circular/skeleton
-		// renderer — never mounted. The Card was visually marked
-		// `origam-card--loading` (because `loaderClasses` does the
-		// auto-unwrap correctly) yet rendered no loader, breaking the
-		// "Loading shapes" e2e suite. Btn already uses the correct
-		// `loaderConfig.value.isActive` form.
 		return slots.loader || loaderConfig.value.isActive
 	})
 
@@ -605,9 +553,6 @@
 	const {dimensionStyles} = useDimension(props)
 	const {locationStyles} = useLocation(props)
 	const {positionClasses} = usePosition(props)
-	// border / rounded / elevation / padding / margin all come from
-	// `useStateEffect` above — state-aware versions that honour
-	// `:hover="{ … }"` / `:active="{ … }"` overrides.
 
 	const cardStyles = computed(() => {
 		return [

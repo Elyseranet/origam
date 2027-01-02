@@ -393,8 +393,12 @@
 			return totals.map((t) => -t / 2)
 		}
 
-		// wiggle — Byron-Wattenberg algorithm
-		// Minimises the weighted sum of slope changes at the baseline
+		/*********************************************************
+		 * wiggle
+		 *
+		 * @description
+		 * Byron and Wattenberg: reduces the slope changes of the baseline.
+		 ********************************************************/
 		const offsets = Array(n).fill(0)
 		offsets[0] = -totals[0] / 2
 

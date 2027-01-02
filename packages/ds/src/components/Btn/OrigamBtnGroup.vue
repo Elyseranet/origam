@@ -67,48 +67,32 @@
 
 	defineSlots<IBtnGroupSlots>()
 
-	// Push the visual-token props down to every descendant `<origam-btn>`
-	// as DEFAULTS — children that pass their own `density` / `color` /
-	// `bgColor` / etc. still win (that's the contract: parent provides
-	// defaults, child overrides). Children consume this map via
-	// the ADR-005 resolver, which patches `instance.props` on every mount.
-	//
-	// A prop the CONSUMER never passed to `<origam-btn-group>` must NOT be
-	// forwarded — else `mergeDeep` (used by `provideDefaults`
-	// to combine this map with an ancestor/theme `'origam-btn'` defaults
-	// entry) copies it unconditionally and silently overwrites the theme
-	// default (e.g. `origam-btn: { density: 'comfortable' }`) — see #263,
-	// the same bug already fixed on `OrigamAvatarGroup`.
-	//
-	// A plain `omitUndefined` is NOT enough for `hover` / `active`: both are
-	// typed `boolean | IHoverState / IActiveState`, so Vue resolves an UNSET
-	// prop to the concrete value `false` (its boolean-prop coercion), never
-	// to `undefined` — there is no `undefined` left to filter. `wasPropPassed`
-	// reads `vnode.props` directly, so it tells the truth regardless of
-	// Vue's coercion.
+	/*********************************************************
+	 * Defaults of the buttons
+	 *
+	 * @description
+	 * A button's own props still win.
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed: `mergeDeep` would otherwise
+	 * write over the theme's `origam-btn` defaults (#263). `omitUndefined` is
+	 * not enough, Vue turns an unset boolean prop into `false`.
+	 ********************************************************/
 	const {isPreset, toPresetStyles, wasPropPassed} = useVariantPreset(props)
 	const slotDefaults = computed(() => ({
 		'origam-btn': omitUndefined({
-			// `variant` is the ONE deliberate exception, kept unconditional:
-			// `text` (the group's own root default, and every
-			// child's own component default) stays transparent when active —
-			// only `outlined`/`tonal` paint a filled surface on the selected
-			// segment (see "Variant states" in OrigamBtn.vue).
-			// The group's OWN resolved `variant` (whether explicitly passed,
-			// or resolved from a theme's `'origam-btn-group'` defaults) must
-			// always reach the children — else a themed
-			// `<origam-btn-toggle variant="outlined">` gets the right root
-			// chrome but every child silently stays on 'text', so the active
-			// segment never fills — no visible selection at all.
+			/*********************************************************
+			 * variant
+			 *
+			 * @description
+			 * ⛔ Forwarded even when not passed: a variant set by the theme
+			 * must reach the buttons, or the active segment shows no fill.
+			 ********************************************************/
 			variant: props.variant,
 			density: wasPropPassed('density') ? props.density : undefined,
 			color: wasPropPassed('color') ? props.color : undefined,
 			bgColor: wasPropPassed('bgColor') ? props.bgColor : undefined,
 			size: wasPropPassed('size') ? props.size : undefined,
-			// New API: `hover` / `active` accept boolean | IHoverState |
-			// IActiveState; pass-through propagates the parent's intent
-			// override to each child OrigamBtn — only when the consumer
-			// actually set it.
 			hover: wasPropPassed('hover') ? props.hover : undefined,
 			active: wasPropPassed('active') ? props.active : undefined,
 			hoverClass: wasPropPassed('hoverClass') ? props.hoverClass : undefined,
@@ -116,11 +100,6 @@
 		})
 	}))
 
-	// The `items` array path used to manually merge with `props.x ?? item.x`,
-	// which made the parent OVERRIDE the item (the inverse of the documented
-	// "parent default, item override" contract). The merge is no longer
-	// needed — the ADR-005 resolver enforces the correct
-	// resolution order and respects per-item overrides automatically.
 	const items = computed(() => (props.items ?? []) as Array<IBtnProps>)
 
 	const slots = useSlots()
@@ -142,29 +121,15 @@
 
 	const {densityClasses} = useDensity(props)
 
-	// A themed `<origam-btn-toggle size="small">` must resolve to the SAME
-	// height as a standalone `size="small"` Btn (e.g. the Split button
-	// sitting next to it) — otherwise the group is visibly taller than
-	// every real themed button around it, and at a fixed radius a taller
-	// control also just reads as "less rounded" (same curve, bigger box).
-	// `--origam-btn---height` is set LOCALLY on each Btn instance by its
-	// OWN `--size-*` modifier class — it is NOT a theme-global custom
-	// property, so the group (a SIBLING of Split, not its descendant)
-	// cannot simply inherit it via CSS cascade. The group needs its OWN
-	// `size` prop and its OWN matching `--size-*` rules (below) to
-	// resolve independently to the same height. Mirrors `OrigamBtn.vue`'s
-	// exact `useSize` usage.
+	/*********************************************************
+	 * size
+	 *
+	 * @description
+	 * The group needs its own size classes: `--origam-btn---height` is set on
+	 * each button, and a sibling cannot inherit it.
+	 ********************************************************/
 	const {sizeClasses} = useSize(props)
 
-	// The group's OWN surface must read as "the theme's btn, uncut" — a
-	// themed `origam-btn: { variant: 'tonal' }` (e.g. glass) should paint
-	// the SAME translucent surface on the group that a standalone Btn
-	// would get, not fall back to a plain/transparent default that then
-	// gets patched over by each child's own background (which is exactly
-	// what produced the "flat white toggle" bug: children individually
-	// painting their own tonal bg, unevenly, instead of one shared
-	// surface). Its preset (`BTN_GROUP_VARIANT_PRESETS`) reads the SAME
-	// CSS custom properties as `OrigamBtn`'s; the class carries no style.
 	const {variantClasses} = useVariant(props)
 
 	/*********************************************************

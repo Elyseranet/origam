@@ -183,12 +183,13 @@
 		filterIcon: CHECK_ICON,
 		closeLabel: 'origam.close',
 		modelValue: true,
-		// Default size — without this `withDefaults` value, `useSize`
-		// emits no `--size-*` class on the chip root, and the size
-		// variants (which alone declare padding / font-size) never
-		// apply. Result pre-fix: chip rendered at body's 16px font and
-		// 0 padding, collapsing to ~18px tall. Mirrors `OrigamBtn`'s
-		// own `size: SIZES.DEFAULT` default.
+		/*********************************************************
+		 * size
+		 *
+		 * @description
+		 * ⛔ Must have a default: the padding and the text size are only set by
+		 * the size classes.
+		 ********************************************************/
 		size: SIZES.DEFAULT
 	})
 
@@ -236,7 +237,6 @@
 	const {typographyStyles} = useTypography(props, 'chip')
 	const {variantClasses} = useVariant(props)
 	const {toPresetStyles} = useVariantPreset(props)
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color — porte par useStateEffect, PAS par useBothColor.
@@ -361,13 +361,13 @@
 	const isLink = computed(() => {
 		return props.link && link.isLink.value
 	})
-	// `props.link &&` used to gate the whole expression, which short-circuited
-	// the `!!group` disjunct into dead code: a chip inside an
-	// `<origam-chip-group>` was inert unless it ALSO carried `link`, so the
-	// group never emitted `update:modelValue`. Same shape as the repaired
-	// `OrigamListItem.isClickable` — a chip is clickable when it belongs to a
-	// group, when it opts in via `link`, or when `useLink` detects an `href` /
-	// `to` / a bound `click` listener.
+	/*********************************************************
+	 * isClickable
+	 *
+	 * @description
+	 * ⛔ Do not require `props.link`: a chip in a group is clickable without
+	 * it.
+	 ********************************************************/
 	const isClickable = computed(() => {
 		return !props.disabled && (!!group || props.link || link.isClickable.value)
 	})
@@ -482,11 +482,6 @@
 	const chipClasses = computed(() => {
 		return [
 			'origam-chip',
-			// `OrigamChipGroup` declares `selectedClass: 'origam-chip--selected'`
-			// and the chip exposed it to the default slot only, so a chip that
-			// WAS selected carried no class on its root and stayed visually
-			// indistinguishable. Same position as `OrigamBtn`, `OrigamItem`,
-			// `OrigamTab` and `OrigamWindowItem`.
 			group?.selectedClass.value,
 			{
 				'origam-chip--disabled': props.disabled,

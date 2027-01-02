@@ -69,8 +69,6 @@
 	const {elevationClasses} = useElevation(props)
 	const {typographyStyles} = useTypography(props, 'system-bar')
 
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
-
 	/*********************************************************
 	 * Color
 	 ********************************************************/

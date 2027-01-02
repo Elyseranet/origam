@@ -162,9 +162,6 @@
 		itemTitle: undefined,
 		itemProps: undefined,
 		itemType: 'type',
-		// Matches `OrigamList`'s own default (see OrigamList.vue) so a
-		// consumer's item objects use the same nested-children key
-		// whether they render through `<origam-list>` or `<origam-menu>`.
 		itemChildren: 'children',
 		transition: () => ({component: OrigamTranslateScale}) as unknown as TTransitionProps
 	})
@@ -185,16 +182,6 @@
 	 * `useBothColor` wires those declarations onto `.origam-menu__content`
 	 * so the inline-style specificity wins over class-level CSS.
 	 ********************************************************/
-	// `useBothColor` produces inline `color: …` and `background-color: …`
-	// declarations from intent props (`color`, `bgColor`). Pre-fix the
-	// SCSS read `var(--origam-menu---background)` from tokens but the
-	// consumer-facing `<origam-menu color="primary">` was a silent
-	// no-op. Wired here so the inline declaration on the
-	// `.origam-menu__content` body wins via inline-style specificity.
-	// Phase 3 (Vague C) — class-first companion alongside inline styles.
-	// `colorClasses` lands the global `.origam--bg-{intent}` /
-	// `.origam--color-{intent}` utility on the menu body for tokenised
-	// intents; `colorStyles` keeps the legacy raw-color fallback.
 
 	/*********************************************************
 	 * Color
@@ -353,11 +340,15 @@
 				isActive.value &&
 				before !== after &&
 				origamOverlayRef.value?.contentEl &&
-				// We're the topmost menu
+				/*********************************************************
+				 * Focus left the menu
+				 *
+				 * @description
+				 * Only for the topmost menu, when the new target is neither
+				 * the document nor inside the menu.
+				 ********************************************************/
 				origamOverlayRef.value?.globalTop &&
-				// It isn't the document or the menu body
 				![document, origamOverlayRef.value.contentEl].includes(after!) &&
-				// It isn't inside the menu body
 				!origamOverlayRef.value.contentEl.contains(after)
 		) {
 			const focusable = focusableChildren(origamOverlayRef.value.contentEl)
@@ -535,16 +526,13 @@
 		emit('contextmenu', e)
 	}
 
-	/**
-	 * Fires the `select` emit for a picked leaf row.
+	/*********************************************************
+	 * handleSelect
 	 *
-	 * Bound only on the `v-if="!hasChilds(item)"` branch of the items
-	 * loop, so a row that merely opens a submenu stays silent — opening a
-	 * submenu is navigation, not a choice. The row's own `onClick` (spread
-	 * through `menuItemProps`) still runs: Vue merges the two handlers
-	 * rather than letting one replace the other, so consumers already
-	 * relying on per-item callbacks keep working unchanged.
-	 */
+	 * @description
+	 * Only bound on rows without children: opening a submenu is not a choice.
+	 * The row's own `onClick` still runs.
+	 ********************************************************/
 	const handleSelect = (item: IListItemProps) => {
 		if (props.disabled) return
 
@@ -645,22 +633,6 @@
 		return pickPassed(filterPropsOf(OrigamOverlay, props, ['activatorProps', 'id', 'class', 'style', 'role', 'modelValue', 'absolute', 'activator', 'target', 'openOnClick', 'openOnContextMenu']), wasPropPassed, OrigamOverlay)
 	})
 
-	/**
-	 * ⛔ BUG 4 FIX — was `return item?.items`, hardcoding the child-items
-	 * key to the literal `'items'` and ignoring `props.itemChildren`
-	 * entirely (declared on `IItemProps`, defaulted above to `'children'`
-	 * — the SAME default `OrigamList` already uses). A consumer whose
-	 * item objects nest children under `children` (the DS-wide default,
-	 * e.g. `OrigamMediaController`'s `configMenuItems`) got `hasChilds()
-	 * === undefined` for every row: no nested `<origam-menu>` was ever
-	 * rendered, so a click on that row fell through to the PARENT menu's
-	 * ordinary `closeOnContentClick` handling and closed the whole menu
-	 * instead of opening a submenu. `childItems` now resolves the
-	 * children array through the same `getPropertyFromItem` helper
-	 * `transformListItem` (packages/ds/src/utils/List/list-item.util.ts)
-	 * already uses for `<origam-list>`, so both components agree on
-	 * where an item's children live.
-	 */
 	/*********************************************************
 	 * List and row props relayed to the built-in list (#752)
 	 *
@@ -680,18 +652,13 @@
 		return childItems(item).length > 0
 	}
 
-	/**
-	 * The raw children array lives under `item[props.itemChildren]` (e.g.
-	 * `item.children`) — it is NOT a real `<origam-menu>` / `<origam-list-
-	 * item>` prop. Spreading `item` as-is (`v-bind="item"`) therefore leaks
-	 * that key as a fallthrough attribute. When it cascades down to a
-	 * native DOM element it collides with the browser's own read-only
-	 * `Element.children` and Vue throws `TypeError: Cannot set property
-	 * children of #<Element> which has only a getter` on every render.
-	 * `menuItemProps` strips it before spreading (`childItems(item)` is
-	 * bound explicitly as `:items="…"` on the recursive `<origam-menu>`
-	 * instead — see the template).
-	 */
+	/*********************************************************
+	 * menuItemProps
+	 *
+	 * @description
+	 * ⛔ Removes the children array before the spread: a `children` attribute
+	 * on a DOM element throws, the property is read-only.
+	 ********************************************************/
 	const menuItemProps = (item: IItemProps) => {
 		const row: Record<string, any> = typeof props.itemChildren === 'string'
 			? omit(item as Record<string, any>, [props.itemChildren])

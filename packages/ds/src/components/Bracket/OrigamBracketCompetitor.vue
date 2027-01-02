@@ -182,17 +182,15 @@
 		emit('click', event)
 	}
 
-	// Interaction + cross-cutting surface — same pattern as every other
-	// component: useHover / useActive drive useStateEffect, which paints the
-	// resting AND hover / active surface (color, bgColor, border, rounded,
-	// elevation, padding, margin) from the props and the hover / active
-	// state objects. `bgColor` unset → transparent row inheriting the
-	// bracket's auto-contrast colour through `currentColor`.
 	const {classes: hoverClasses, isOn: isHover, config: hoverState, set: onMouseenter, unset: onMouseleave} = useStateFlag(props, {state: 'hover'})
 	const {classes: activeClasses, isOn: isActive, config: activeState, toggle: onActive} = useStateFlag(props, {state: 'active'})
 
-	// Hover wins over active: while hovering, suppress the active flag so the
-	// hover surface takes precedence (active → hover cascade).
+	/*********************************************************
+	 * activeNotHover
+	 *
+	 * @description
+	 * Hover wins over active.
+	 ********************************************************/
 	const activeNotHover = computed<boolean>(() => Boolean((isActive as unknown as { value: boolean }).value) && !isHover.value)
 
 	const {
@@ -207,8 +205,13 @@
 	const {dimensionStyles} = useDimension(props)
 	const {densityClasses} = useDensity(props, 'origam-bracket-competitor')
 
-	// `useBorder` (via useStateEffect) emits the raw `borderColor` value,
-	// invalid for an intent keyword — resolve intents to their token here.
+	/*********************************************************
+	 * borderColorStyle
+	 *
+	 * @description
+	 * `useBorder` writes `borderColor` as it is, which is not valid CSS for an
+	 * intent name.
+	 ********************************************************/
 	const borderColorStyle = computed<string[]>(() => {
 		const value = props.borderColor
 

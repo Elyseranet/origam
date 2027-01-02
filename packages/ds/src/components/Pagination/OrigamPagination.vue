@@ -299,7 +299,6 @@
 		if (!firstItem) return
 
 		const totalWidth = contentRect.width
-		// spacing between two items is the list's column gap (#1278: it replaced the li margins)
 		const itemWidth =
 				firstItem.offsetWidth +
 				(parseFloat(getComputedStyle(firstItem.parentElement!).columnGap) || 0)
@@ -365,65 +364,36 @@
 			return [start.value, props.ellipsis, ...createRange(rangeLength, rangeStart), props.ellipsis, length.value]
 		}
 	})
-	// Uniform color contract — every btn in the row (page items 1..n,
-	// the ellipsis, AND first / prev / next / last) receives the SAME
-	// six IColorProps fields. Changing `color` repaints every text/icon,
-	// changing `bgColor` repaints every surface, hover/active rungs
-	// work identically. The active item differentiates itself via
-	// `active: true` only; a disabled btn shows its standard --disabled
-	// veil (Btn's opacity rule), nothing intent-specific.
-	// User report: "putain pourquoi tous les btn ne sont pas gérés de
-	// la même manière sur la pagination ; je change la couleur, tous
-	// les btns voient leur couleur changer ; etc."
+	/*********************************************************
+	 * Colours of the row
+	 *
+	 * @description
+	 * Every button gets the same colour props, ellipsis and arrows included.
+	 * The current page adds `active` and its own colours.
+	 ********************************************************/
 	const sharedBtnColorProps = computed(() => {
-		// ── Surface / text contrast synthesis (colored mode) ──────────
-		// In `--colored` mode the pagination paints the inner btn's
-		// surface via the SCSS `--bg-base` CSS var — useStateEffect on
-		// the inner btn doesn't see the bg side of the contract because
-		// the consumer didn't necessarily pass `bgColor` to the
-		// pagination root. Without that info, the btn's fg resolves to
-		// `tokenForegroundForIntent(color)` = the same-hue subtle rung
-		// (e.g. primary.fgSubtle = primary.700 — dark violet on a
-		// primary.500 surface, the very "violet-on-violet" the user
-		// just spotted on screen).
-		//
-		// Synthesise bgColor = color when the consumer only specified
-		// `color`: the inner btn's useStateEffect then detects the
-		// color-clash (`color === bgColor` both intents) and swaps fg
-		// to the bg's paired contrast token (primary.fg = white). The
-		// JS-side bg is the same intent the SCSS already paints, so the
-		// inline declaration is harmless (same value), and the fg now
-		// wins by virtue of being on the same axis as the synthesised
-		// bg.
-		// NB: `TColor = string | false | null | undefined`, and Vue's
-		// defineProps emits `false` (not `undefined`) when a TColor prop
-		// is omitted. We MUST use `||` (truthy fallback), NOT `??`
-		// (nullish only) — `false ?? "primary"` keeps `false` and the
-		// synthesis silently no-ops, while `false || "primary"` falls
-		// through to the consumer's chosen intent as intended.
-		//
-		// hover / active are NOT forwarded here: the inner `<OrigamBtn>`
-		// derives its own hover/active darken cascade (bgHover / bgActive
-		// token rungs) from ITS OWN `hover` / `active` state via
-		// `useStateFlag` + `useStateEffect` — Pagination never had a
-		// `hover` / `active` object prop of its own to relay, and the
-		// legacy flat `hoverColor` / `hoverBgColor` / `activeColor` /
-		// `activeBgColor` props this comment used to describe forwarding
-		// were removed (`OrigamBtn` had already stopped reading them —
-		// this forwarding was dead code). The active PAGE item still
-		// differentiates itself via the per-item `active: true` boolean
-		// (see `controls` below), which IS live.
+		/*********************************************************
+		 * bgColor falls back to color
+		 *
+		 * @description
+		 * The stylesheet paints the surface with `color`. Passing it as
+		 * `bgColor` too lets the button pick the text colour paired with that
+		 * surface.
+		 *
+		 * @description
+		 * ⛔ `||` and not `??`: an unset colour prop is `false`, not
+		 * `undefined`.
+		 ********************************************************/
 		const baseBg = props.bgColor || props.color
 		return {
-			// In colored mode force `flat` so the btn actually PAINTS the
-			// pagination-driven `--origam-btn---background-color`. The theme's
-			// default `text` variant sets `background-color: transparent
-			// !important`, which would otherwise swallow the colored fill. When
-			// no color is set, leave `variant` undefined → the neutral text look.
+			/*********************************************************
+			 * variant
+			 *
+			 * @description
+			 * A `text` button forces its background to transparent: `flat`
+			 * lets the fill show.
+			 ********************************************************/
 			variant: baseBg ? VARIANT.FLAT : undefined,
-			// Size / density flow through to every nav btn so the whole row
-			// scales consistently — matches the PDF spec which shows the
-			// pagination at sm / default / lg sizes (no per-btn override).
 			size: props.size ?? 'small',
 			density: props.density,
 			rounded: 'var(--origam-pagination---border-radius, 8px)',
@@ -442,15 +412,6 @@
 					page: item,
 					props: {
 						ref,
-						// Same six IColorProps as the rest of the row —
-						// even though the ellipsis is non-clickable
-						// (`disabled: true`), it must read as visually
-						// part of the same nav row, just dimmed by the
-						// Btn's --disabled veil. Pre-fix it rendered
-						// in the default neutral grey while the
-						// surrounding btns took the consumer's bgColor,
-						// breaking the user's "tous les btn ensemble"
-						// expectation.
 						...sharedBtnColorProps.value,
 						ellipsis: true,
 						icon: true,
@@ -466,33 +427,18 @@
 					props: {
 						ref,
 						...sharedBtnColorProps.value,
-						// Neutral active page: `flat` paints the fill on the btn itself (the `text`
-						// variant forces it transparent), so `v-contrast` measures the real surface (#1278)
+						/*********************************************************
+						 * Current page without a colour
+						 *
+						 * @description
+						 * `flat` paints the fill on the button itself, so
+						 * `v-contrast` measures the real surface (#1278).
+						 ********************************************************/
 						...(isActive && !sharedBtnColorProps.value.variant ? { variant: VARIANT.FLAT } : {}),
 						...(isActive ? activeBtnColorProps.value : {}),
 						ellipsis: false,
-						// `icon: true` keeps the btn in icon-mode so its
-						// width clamps to its height — a 36×36 square at
-						// the default size. The pagination SCSS override
-						// re-sets the corner radius from the btn's
-						// default 50% to 8px, producing the rounded-SQUARE
-						// shape the PDF prescribes (NOT a full circle).
-						// Inactive page btns paint a transparent surface
-						// via the `&:not(&--colored) .origam-btn:not(--active)`
-						// rule below, so they read as plain numbers; only
-						// the active page paints the intent-coloured fill.
 						icon: true,
 						disabled: !!props.disabled || +props.length < 2,
-						// `active: true` lets the inner `<origam-btn>`
-						// add its own --active overlay so the current
-						// page reads as selected — without forcing the
-						// non-active items into a different shape. All
-						// six IColorProps fields are forwarded
-						// uniformly via `sharedBtnColorProps` (above),
-						// so a `color` / `bgColor` change on the
-						// pagination updates EVERY btn at once — the
-						// behaviour the user expects from a uniform row
-						// of nav buttons.
 						active: isActive,
 						'aria-current': isActive ? 'page' : undefined,
 						'aria-label': t(isActive ? props.currentPageAriaLabel : props.pageAriaLabel, item),
@@ -544,11 +490,6 @@
 		const prevDisabled = !!props.disabled || page.value <= start.value
 		const nextDisabled = !!props.disabled || page.value >= start.value + length.value - 1
 
-		// `withInfo` mode renders Prev / Next as TEXT BUTTONS with the
-		// chevron as a prepend / append icon (PDF spec: WITH INFO).
-		// Default mode keeps them icon-only (the chevron alone). The
-		// first / last controls always stay icon-only — they only show
-		// when `showFirstLastPage` is set and are decorative anchors.
 		const prevTextual = props.withInfo
 			? {
 				text: t(props.previousText ?? 'origam.pagination.previous'),
@@ -616,7 +557,6 @@
 	const getMax = (totalWidth: number, itemWidth: number) => {
 		const minButtons = props.showFirstLastPage ? 5 : 3
 		return Math.max(0, Math.floor(
-				// Round to two decimal places to avoid floating point errors
 				+((totalWidth - itemWidth * minButtons) / itemWidth).toFixed(2)
 		))
 	}
@@ -664,7 +604,6 @@
 			? start.value
 			: Math.min(Math.max(raw, start.value), length.value)
 
-		// Sync the input's displayed value to the clamped value
 		input.value = String(clamped)
 		page.value = clamped
 	}

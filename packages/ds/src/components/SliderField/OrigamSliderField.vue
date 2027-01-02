@@ -614,12 +614,6 @@
 		return toPercent(clamped)
 	})
 
-	/**
-	 * Where the buffered fill is anchored: vertical sliders grow from the
-	 * bottom, horizontal ones from whichever inline edge the track starts at.
-	 * Split out of `bufferedStyles` as guard clauses — the three cases are
-	 * mutually exclusive and read better than a nested ternary.
-	 */
 	const bufferedPosition = computed(() => {
 		const pct = bufferedPercentage.value
 		if (isVertical.value) return { height: `${pct}%`, bottom: '0' }
@@ -861,7 +855,6 @@
 		const rawValue = clamp(resolvedMin.value + adjusted * span, resolvedMin.value, resolvedMax.value)
 		const value = roundValue(rawValue)
 		const [start, stop] = rangeValue.value
-		// Pick the thumb whose value is closer to the click position.
 		const distStart = Math.abs(value - start)
 		const distStop = Math.abs(value - stop)
 		if (distStart <= distStop) {

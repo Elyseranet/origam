@@ -190,13 +190,16 @@
 
 	const {filterProps} = useProps<IListProps>(props)
 
-	// Push visual-token props down to every descendant `<origam-list-item>` as
-	// DEFAULTS — items that pass their own props still win.
-	// Forward ONLY what the consumer actually passed — see #263. `color` /
-	// `bgColor` are `TColor` (which includes `false`) so Vue coerces them to a
-	// concrete `false` when unset; `size` additionally leaked a bare
-	// `undefined`, which `mergeDeep` copies unconditionally and which
-	// therefore ERASED any ancestor/theme item size.
+	/*********************************************************
+	 * Defaults of the items
+	 *
+	 * @description
+	 * An item's own props still win.
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed: `mergeDeep` would otherwise
+	 * write over the theme's `origam-list-item` defaults (#263).
+	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const slotDefaults = computed(() => ({
 		'origam-list-item': omitUndefined({
@@ -236,7 +239,6 @@
 		isExpanded.value = !isExpanded.value
 	}
 	const toggleLabel = computed(() => isExpanded.value ? t('origam.list.show_fewer') : t('origam.list.show_all', total.value))
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color

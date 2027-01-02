@@ -165,8 +165,6 @@
 	const resolveGapPx = () => {
 		const el = rootEl.value
 		if (!el) return
-		// Read the painted value rather than the raw token so we honour
-		// theme overrides (a brand theme might pump the gap up).
 		const v = getComputedStyle(el).getPropertyValue('--origam-masonry---resolved-gap').trim()
 		const numeric = parseFloat(v)
 		if (Number.isFinite(numeric)) gapPx.value = numeric
@@ -249,16 +247,13 @@
 		scheduleFrame(() => relayout())
 	})
 
-	// Re-resolve gap when the prop changes (token rename, raw value).
-	//
-	// `theme` and `mode` are watched ALONGSIDE the prop, and that is required,
-	// not defensive. `gap` is named by the theme's `components` block, so its
-	// slot on `instance.props` is an accessor installed by the theme-props
-	// resolver AFTER `setup()` has run — a watcher created here therefore holds
-	// no dependency on the theme, and a brand/mode swap that changes `gap`
-	// would never re-run it. Watching the theme refs closes that path with no
-	// extra machinery. Measured: prop alone never fires on a swap; prop+theme
-	// fires with the correct value.
+	/*********************************************************
+	 * Gap
+	 *
+	 * @description
+	 * ⛔ `theme` and `mode` are watched too: the theme can set `gap`, and a
+	 * watcher created in `setup()` does not see that change.
+	 ********************************************************/
 	const { theme, mode } = useThemeState()
 
 	/*********************************************************
@@ -286,16 +281,23 @@
 		const out: any[] = []
 		const visit = (nodes: any[]): void => {
 			for (const node of nodes) {
-				// Fragment vnodes (e.g. produced by `v-for` inside the slot)
-				// have a `Symbol` `type` AND an `Array` `children` payload.
-				// We unwrap them recursively so the masonry layout sees the
-				// actual leaf elements rather than discarding the fragment.
+				/*********************************************************
+				 * Fragments
+				 *
+				 * @description
+				 * A `v-for` in the slot gives a fragment, whose children are
+				 * the real items.
+				 ********************************************************/
 				if (typeof node.type === 'symbol' && Array.isArray(node.children)) {
 					visit(node.children)
 					continue
 				}
-				// Comment / whitespace text nodes carry no visible content —
-				// drop them so they don't claim a column slot.
+				/*********************************************************
+				 * Empty nodes
+				 *
+				 * @description
+				 * Comments and white space must not take a column.
+				 ********************************************************/
 				if (typeof node.type === 'symbol') continue
 				if (typeof node.children === 'string' && node.children.trim() === '') continue
 				out.push(node)

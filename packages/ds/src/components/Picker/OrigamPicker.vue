@@ -84,7 +84,6 @@
 	 * backgroundColorStyles drives the header background from bgColor.
 	 * hasTitle guards the title slot / title prop render.
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Composables

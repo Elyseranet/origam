@@ -683,16 +683,6 @@
 		hoveredBar.value?.category ?? ''
 	)
 
-	/**
-	 * Builds the `IChartParetoSlots['tooltip']` scope from the default
-	 * `{ point, series, category }` binding + the hovered bar's own
-	 * fields (`value`, `formattedValue`, `share`, `cumulative`,
-	 * `color`). `bar` is guaranteed non-null whenever this runs — the
-	 * tooltip only renders while `hoveredBar` backs `hoveredPoint` /
-	 * `hoveredSeries`, which the `<origam-chart-tooltip>` wrapper's own
-	 * `v-if="point && series"` already gates — but the fallback keeps
-	 * the return type honest without a non-null assertion.
-	 */
 	const tooltipBindings = (bindings: { point: IChartPoint, series: IChartSeries, category: string | number }) => {
 		const bar = hoveredBar.value
 		return {

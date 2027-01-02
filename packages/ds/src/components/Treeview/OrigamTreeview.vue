@@ -121,7 +121,6 @@
 		}
 	)
 
-	// Selected set — source of truth
 	const toSelectedSet = (v: string[] | string | undefined): Set<string> => {
 		if (!v) return new Set()
 		if (Array.isArray(v)) return new Set(v)
@@ -183,7 +182,6 @@
 			selectedSet.value = next
 			emit('update:modelValue', next.size === 1 ? Array.from(next)[0] : '')
 		} else {
-			// multiple
 			if (next.has(id)) {
 				next.delete(id)
 			} else {
@@ -199,7 +197,6 @@
 	const isExpanded = (id: string) => expandedSet.value.has(id)
 	const isSelected = (id: string) => selectedSet.value.has(id)
 
-	// Provide context to all descendant nodes
 	provide(ORIGAM_TREEVIEW_KEY, {
 		toggleExpanded,
 		toggleSelected,
@@ -214,8 +211,6 @@
 			return typeof c === 'string' ? c : undefined
 		})
 	})
-
-	// Keyboard navigation: collect all currently visible rows and move focus
 
 	/*********************************************************
 	 * Event handlers
@@ -241,7 +236,6 @@
 	/*********************************************************
 	 * Class & Style
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 	/*********************************************************
 	 * Composables
 	 ********************************************************/

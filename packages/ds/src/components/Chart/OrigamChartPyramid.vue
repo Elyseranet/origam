@@ -368,15 +368,6 @@
 
 		const isFunnel = props.type !== 'pyramid'
 
-		/*
-		 * Silhouette endpoints — fraction of plotW. TIP_FRACTION=0
-		 * gives a true point at the narrow end (canonical funnel /
-		 * pyramid). Labels on the narrow-end band auto-relocate
-		 * outside via labelFitsInside when the band gets too short.
-		 *
-		 * Funnel:  top = full width →  bottom = 0 (point)
-		 * Pyramid: top = 0 (point)  →  bottom = full width
-		 */
 		const TIP_FRACTION = 0
 		const topSilhouette = isFunnel ? plotW : plotW * TIP_FRACTION
 		const botSilhouette = isFunnel ? plotW * TIP_FRACTION : plotW
@@ -384,21 +375,21 @@
 		const widthAt = (alpha: number): number =>
 			topSilhouette + (botSilhouette - topSilhouette) * Math.max(0, Math.min(1, alpha))
 
-		/*
-		 * Data-index mapping. Funnel renders in array order. Pyramid
-		 * reverses so the consumer-supplied descending list becomes
-		 * smallest-at-top, largest-at-bottom — the canonical pyramid.
-		 */
+		/*********************************************************
+		 * dataIndexForSlot
+		 *
+		 * @description
+		 * The pyramid reads the data in reverse: the smallest value is at the
+		 * top.
+		 ********************************************************/
 		const dataIndexForSlot = (slot: number): number => isFunnel ? slot : (count - 1 - slot)
 
-		/*
-		 * Visible band heights are proportional to their values
-		 * relative to the total — that is the defining property of
-		 * the canonical pyramid (height ∝ value, width = linear
-		 * interpolation along Y). Optional sliceGap is subtracted
-		 * from the available vertical space; default = 0 so the
-		 * silhouette stays unbroken.
-		 */
+		/*********************************************************
+		 * Band height
+		 *
+		 * @description
+		 * Proportional to the value; the width follows the silhouette.
+		 ********************************************************/
 		const gap = props.sliceGap ?? 0
 		const usableH = Math.max(totalH - gap * Math.max(0, count - 1), 1)
 
@@ -429,12 +420,13 @@
 			const d = `M ${ tl },${ slotTop } L ${ tr },${ slotTop } L ${ br },${ slotBot } L ${ bl },${ slotBot } Z`
 
 			const labelY = (slotTop + slotBot) / 2
-			/*
-			 * Inside-fit requires BOTH enough vertical room AND enough
-			 * width at the band's midpoint to host the label text.
-			 * For the narrow tip of a pyramid / funnel the band is
-			 * tall but ~0px wide → label must go outside.
-			 */
+			/*********************************************************
+			 * Label inside the band
+			 *
+			 * @description
+			 * Needs enough height and enough width: near the tip, a band can
+			 * be tall and almost without width.
+			 ********************************************************/
 			const alphaMid = (labelY - y0) / totalH
 			const midW = widthAt(alphaMid)
 			const labelFitsInside = bandH >= LABEL_FITS_INSIDE_MIN_HEIGHT

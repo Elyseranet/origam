@@ -100,15 +100,8 @@
 	 ********************************************************/
 
 	const props = withDefaults(defineProps<ISlideGroupProps>(), {
-		// `tag` MUST default to a real string — without it the root
-		// `<component :is="tag">` resolved to `<component :is="undefined">`
-		// which Vue renders as a `<!--[object Object]-->` placeholder
-		// and silently swallows the rest of the template (no error
-		// surface, the story shell looked empty).
 		tag: 'div',
 		direction: DIRECTION.HORIZONTAL,
-		// Affix icons were swapped: prev pointed RIGHT, next pointed LEFT.
-		// Reversed so the chevrons match the scroll direction they trigger.
 		prevIcon: SLIDE_GROUP_CHEVRON_LEFT_ICON,
 		nextIcon: SLIDE_GROUP_CHEVRON_RIGHT_ICON,
 		selectedClass: 'origam-slide-group-item--active'
@@ -252,19 +245,15 @@
 
 		if (
 				scrollSize <= offsetSize ||
-				// Prevent scrolling by only a couple of pixels, which doesn't look smooth
 				Math.abs(newPosition - scrollPosition) < 16
 		) return
 
-		// In RTL, scroll positions are mirrored: position 0 is the
-		// right-most edge and increases as you go left. Flip
-		// `newPosition` against the max scrollable distance so the
-		// caller always works in LTR-style coordinates. In LTR, leave
-		// the requested position untouched — the previous code applied
-		// this flip unconditionally, which sent every "go to N" call
-		// to `(maxScroll − N)` instead of `N`. With a 5-tab viewport
-		// that meant clicking "next" jumped past the middle of the
-		// list and skipped tabs.
+		/*********************************************************
+		 * RTL
+		 *
+		 * @description
+		 * Positions are mirrored: the caller always counts from the left.
+		 ********************************************************/
 		if (isHorizontal.value && isRtl.value && containerRef.value) {
 			const {scrollWidth, offsetWidth: containerWidth} = containerRef.value!
 
@@ -296,8 +285,12 @@
 
 		if (!isOverflowing.value || !contentRef.value) return
 
-		// Focused element is likely to be the root of an item, so a
-		// breadth-first search will probably find it in the first iteration
+		/*********************************************************
+		 * Focused element
+		 *
+		 * @description
+		 * Most often the root of an item, so the children are searched first.
+		 ********************************************************/
 		for (const el of e.composedPath()) {
 			for (const item of contentRef.value.children) {
 				if (item === el) {
@@ -312,7 +305,13 @@
 		isFocused.value = false
 	}
 
-	// Affix clicks produce onFocus that we have to ignore to avoid extra scrollToChildren
+	/*********************************************************
+	 * ignoreFocusEvent
+	 *
+	 * @description
+	 * A click on an arrow also gives the focus, which must not scroll to an
+	 * item.
+	 ********************************************************/
 	let ignoreFocusEvent = false
 	const handleFocus = (e: FocusEvent) => {
 		if (!ignoreFocusEvent && !isFocused.value && !(e.relatedTarget && contentRef.value?.contains(e.relatedTarget as Node))) focus()
@@ -379,12 +378,6 @@
 	}
 
 	const scrollTo = (location: 'prev' | 'next') => {
-		// Step one container-width per click, in the direction of the
-		// affix. The previous implementation added `scrollWidth -
-		// containerWidth` on top of the step, jumping straight to the
-		// far end on the first click and then walking back from there —
-		// arrows looked broken. A pure `currentOffset ± containerSize`
-		// behaviour is the standard pattern for slide groups.
 		const offsetStep = (location === 'prev' ? -1 : 1) * containerSize.value
 		scrollToPosition(scrollOffset.value + offsetStep)
 	}
@@ -412,29 +405,28 @@
 		 ********************************************************/
 		if (props.wrap) return false
 		switch (props.showArrows) {
-				// Always show arrows on desktop & mobile
 			case 'always':
 				return true
 
-				// Always show arrows on desktop
 			case 'desktop':
 				return !mobile.value
 
-				// Show arrows on mobile when overflowing.
-				// This matches the default 2.2 behavior
 			case true:
 				return isOverflowing.value || Math.abs(scrollOffset.value) > 0
 
-				// Always show on mobile
 			case 'mobile':
 				return (
 						mobile.value ||
 						(isOverflowing.value || Math.abs(scrollOffset.value) > 0)
 				)
 
-				// https://material.io/components/tabs#scrollable-tabs
-				// Always show arrows when
-				// overflowed on desktop
+				/*********************************************************
+				 * Default
+				 *
+				 * @description
+				 * Arrows on desktop when the content overflows:
+				 * https://material.io/components/tabs#scrollable-tabs
+				 ********************************************************/
 			default:
 				return (
 						!mobile.value &&
@@ -443,7 +435,12 @@
 		}
 	})
 	const hasPrev = computed(() => {
-		// 1 pixel in reserve, may be lost after rounding
+		/*********************************************************
+		 * One pixel of margin
+		 *
+		 * @description
+		 * Rounding can lose it. Same for `hasNext`.
+		 ********************************************************/
 		return Math.abs(scrollOffset.value) > 1
 	})
 	const hasNext = computed(() => {
@@ -454,7 +451,6 @@
 
 		const scrollSizeMax = scrollSize - clientSize
 
-		// 1 pixel in reserve, may be lost after rounding
 		return scrollSizeMax - Math.abs(scrollOffset.value) > 1
 	})
 
@@ -503,9 +499,6 @@
 		return [
 			'origam-slide-group__next',
 			{
-				// Was `!hasPrev.value` (copy-paste from the prev affix
-				// classes) — the next button stayed enabled at the end
-				// of the scroll and disabled at the start.
 				'origam-slide-group__next--disabled': !hasNext.value
 			}
 		]

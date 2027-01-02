@@ -65,7 +65,6 @@
 	 * dividerClasses and dividerStyles computed properties.
 	 * Length and thickness are forwarded as CSS custom properties.
 	 ********************************************************/
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color

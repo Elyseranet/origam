@@ -113,10 +113,13 @@
 			reinjectScheduled = false
 			const root = rootEl.value
 			if (!root) return
-			// If the layer was removed entirely, re-create a div with
-			// the same shape Vue would have produced. We keep the new
-			// node identity in `layerEl` so the observer keeps watching
-			// the right target.
+			/*********************************************************
+			 * Layer removed
+			 *
+			 * @description
+			 * Rebuilt as Vue renders it, and kept in `layerEl` so that the
+			 * observer follows it.
+			 ********************************************************/
 			if (!layerEl.value || !root.contains(layerEl.value)) {
 				const fresh = document.createElement('div')
 				fresh.className = 'origam-watermark__layer'
@@ -137,8 +140,6 @@
 				root.appendChild(fresh)
 				layerEl.value = fresh
 			} else {
-				// Layer is still there but its style was tampered with —
-				// re-apply the canonical inline declarations.
 				const layer = layerEl.value
 				Object.assign(layer.style, layerPaint.value)
 				layer.style.pointerEvents = props.pointerEvents

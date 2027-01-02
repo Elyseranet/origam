@@ -151,30 +151,16 @@
 		width: 256,
 		location: INLINE.LEFT,
 		modelValue: true,
-		// `null` (NOT undefined / false) so Vue's boolean prop coercion
-		// doesn't silently force the heuristic off. See IDrawerProps doc.
+		/*********************************************************
+		 * push, clipped, attach
+		 *
+		 * @description
+		 * ⛔ `null` means "not set". Vue turns an unset boolean prop into
+		 * `false`, which would be read as an explicit choice.
+		 ********************************************************/
 		push: null,
 		clipped: null,
-		// Same device, same reason — #attach-harmonisation. An UNSET
-		// `attach` must stay distinguishable from an explicit `false`:
-		// unset keeps the layout-wrapper / orphan-inline default below,
-		// `false` escapes it to `document.body` like the rest of the
-		// Overlay family. See IDrawerProps.attach doc.
 		attach: null,
-		// Default enter / leave animation: the drawer slides its FULL
-		// width in / out of view. The matching `origam-transition--drawer-*`
-		// keyframes live in OrigamDrawer.vue's global <style> block at
-		// the bottom of the file — `translateX(-100%)` for left,
-		// `translateX(100%)` for right, `translateY(±100%)` for top /
-		// bottom. We pass the name as a string so Vue's <Transition>
-		// auto-applies the matching classes; the keyframes are
-		// guaranteed to be loaded because they ship with this very
-		// component.
-		//
-		// Consumer overrides:
-		//   :transition="false"                  → no animation
-		//   :transition="'origam-transition--…'" → another named transition
-		//   :transition="{ component: OrigamFade }" → custom component
 		transition: 'origam-transition--drawer'
 	})
 
@@ -183,11 +169,6 @@
 	defineSlots<IDrawerSlots>()
 
 	const {filterProps} = useProps<IDrawerProps>(props)
-
-	// Phase 3 (Vague C) — class-first companion alongside inline styles.
-	// `backgroundColorClasses` ships `.origam--bg-{intent}` for tokenised
-	// intents on the drawer root; `backgroundColorStyles` keeps the
-	// legacy raw-color fallback in parallel.
 
 	/*********************************************************
 	 * Composables
@@ -371,9 +352,6 @@
 	 * teleport is disabled so the drawer renders inline.
 	 ********************************************************/
 	const layoutSize = computed(() => {
-		// Push gate: if the drawer isn't supposed to push the layout,
-		// reserve 0 space so adjacent toolbar / main / footer stay full
-		// width regardless of whether the drawer is currently visible.
 		if (!isPushing.value) return 0
 
 		const restingSize = props.rail && props.expandOnHover ? int(props.railWidth) : width.value
@@ -382,31 +360,19 @@
 		return isDragging.value ? size * dragProgress.value : size
 	})
 
-	// ── Push / clipped resolution ─────────────────────────────────
-	//
-	// `push`: does the drawer reserve space in the layout grid (push
-	//          adjacent toolbar / main / footer) or overlay them?
-	//   • explicit prop wins
-	//   • else: permanent drawers push, temporary drawers overlay
-	//
-	// `clipped`: does the drawer slot BELOW the AppBar (and any other
-	//            top-anchored layout item) or extend full-height
-	//            (covering the AppBar from the left)?
-	//   • explicit prop wins
-	//   • else: HTML declaration order decides
-	//     (AppBar before Drawer → clipped; Drawer before AppBar → full-height)
-	//
-	// Effective order:
-	//   • clipped=true  → bump order to 1 so drawer comes AFTER any
-	//                     AppBar registered at order 0
-	//   • clipped=false → keep order 0 so drawer comes BEFORE the AppBar
-	//   • default (undefined) → 0 + natural HTML order via
-	//     `registered.value` insertion (top items at index < drawer index
-	//     will register first)
+	/*********************************************************
+	 * push and clipped
+	 *
+	 * @description
+	 * `push`: the drawer reserves space in the layout instead of covering it.
+	 * Unset, a permanent drawer pushes and a temporary one overlays.
+	 *
+	 * @description
+	 * `clipped`: the drawer starts below the app bar. `true` gives it order 1,
+	 * after an app bar at order 0. Unset, the declaration order in the
+	 * template decides.
+	 ********************************************************/
 	const isPushing = computed<boolean>(() => {
-		// `null` means "not set by consumer" — fall back to heuristic
-		// (permanent drawers push, temporary drawers overlay).
-		// `true` / `false` is the explicit consumer choice.
 		if (props.push === null || props.push === undefined) {
 			return !!props.permanent && !props.temporary
 		}
@@ -417,7 +383,7 @@
 		if (Number.isFinite(explicit)) return explicit
 		if (props.clipped === true)  return 1
 		if (props.clipped === false) return 0
-		return 0 // HTML order decides via registered.value insertion
+		return 0
 	})
 
 	/*********************************************************
@@ -442,12 +408,14 @@
 		position: location,
 		layoutSize,
 		elementSize: width,
-		// `active` controls the VISUAL transform of the drawer (open
-		// vs off-screen via translateX(0%) / translateX(-110%)).
-		// It must follow `isActive` regardless of push mode — otherwise
-		// the inline transform would stick the drawer off-screen even
-		// when the consumer is trying to display it. The PUSH gate
-		// lives in `layoutSize` above (returns 0 → no layer reservation).
+		/*********************************************************
+		 * active
+		 *
+		 * @description
+		 * ⛔ Follows `isActive` whatever `push` says: it drives the transform,
+		 * and the drawer would stay off-screen. `layoutSize` handles the
+		 * reserved space.
+		 ********************************************************/
 		active: computed(() => isActive.value || isDragging.value) as ComputedRef<boolean>,
 		disableTransitions: computed(() => isDragging.value),
 		absolute: computed(() =>
@@ -455,14 +423,13 @@
 		)
 	})
 
-	// `useLayoutItem` falls back to `layoutId: 'origam-layout-orphan'`
-	// when no `<OrigamLayout>` ancestor is in the tree (stories, modal
-	// previews, tests). The corresponding `#origam-layout-orphan
-	// .origam-layout__wrapper` selector doesn't exist in the DOM, so
-	// `<teleport :to="…">` silently no-ops and the drawer never mounts.
-	// Detect the orphan case and disable the teleport — Vue's
-	// `disabled` flag falls back to inline rendering at the declared
-	// position, which is what the consumer expects in standalone use.
+	/*********************************************************
+	 * Drawer without a layout
+	 *
+	 * @description
+	 * `useLayoutItem` then returns `origam-layout-orphan`, a target that does
+	 * not exist: the teleport is disabled and the drawer renders in place.
+	 ********************************************************/
 	const resolvedLayoutId = computed<string>(() => isRef(layoutId) ? layoutId.value : layoutId)
 	const isLayoutOrphan = computed(() => resolvedLayoutId.value === 'origam-layout-orphan')
 	const teleportDrawer = computed(() => {

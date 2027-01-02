@@ -422,18 +422,14 @@
 			for: id.value,
 			text: props.label,
 			...defaultLabelProps,
-			// BEM-child typography — emits --origam-field__label---font-size on the
-			// label element so the SCSS floating rule and JS animation scale read it.
 			style: typographyStyles.value,
-			// The field's `border` / `rounded` visual props belong to
-			// the FIELD outline (the input box). Forwarding them onto
-			// the `<origam-label>` would draw a chip-like border + 8px
-			// radius around the label text — which is what user
-			// reported on OrigamFileField (the default `border: true,
-			// rounded: true` defaults of FileField were bleeding into
-			// the "Document" label). Reset them to `false` here so the
-			// label always renders as plain text regardless of what the
-			// surrounding field declares.
+			/*********************************************************
+			 * border and rounded
+			 *
+			 * @description
+			 * ⛔ They belong to the outline of the field: forwarded, they would
+			 * draw a frame around the label. Same reset on the floating label.
+			 ********************************************************/
 			border: false,
 			rounded: false,
 		}
@@ -460,16 +456,7 @@
 			floating: true,
 			ref: 'origamFloatingLabelRef',
 			...defaultFloatingLabelProps,
-			// BEM-child typography — same var as labelProps so the floating
-			// label's font-size SCSS rule and the JS scale animation both read it.
 			style: typographyStyles.value,
-			// Same reason as `labelProps` above — the field's `border` /
-			// `rounded` defaults belong to the field outline, NOT to the
-			// floating label that animates above/inside the input on focus.
-			// Without this override the floating "Document" label inherits
-			// `--border-thin` + `--rounded-md` from the field's defaults
-			// and renders as a chip-bordered pill, which the user reported
-			// as still wrong after fixing the static label.
 			border: false,
 			rounded: false,
 		}
@@ -635,22 +622,19 @@
 	 * fieldClasses is a computed property that returns an array of classes for the field element.
 	 * fieldStyles is a computed property that returns an array of styles for the field element.
 	 ********************************************************/
-	// `activeColor` / `activeBgColor` (flat props) were removed — the
-	// override now reads from the `active` object prop (`activeState`,
-	// already resolved above by `useStateFlag` for the rounded/elevation
-	// axes at line ~541). Gate stays `isActive.value && isFocused.value`
-	// exactly as before: `isActive` alone also turns true on dirty/prefix/
-	// suffix WITHOUT focus, and the accent colour is deliberately a
-	// focus-only affordance (unlike rounded/elevation, which persist once
-	// the field carries content).
+	/*********************************************************
+	 * Active colour
+	 *
+	 * @description
+	 * ⛔ Only when focused: `isActive` is also true for a field that has
+	 * content, a prefix or a suffix.
+	 ********************************************************/
 	const color = computed(() => {
 		return isActive.value && isFocused.value && activeState.value?.color ? activeState.value.color : props.color
 	})
 	const bgColor = computed(() => {
 		return isActive.value && isFocused.value && activeState.value?.bgColor ? activeState.value.bgColor : props.bgColor
 	})
-
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
 	/*********************************************************
 	 * Color
@@ -673,10 +657,13 @@
 	 ********************************************************/
 	const {borderStyles} = useBorder(props)
 	const {densityClasses} = useDensity(props)
-	// Field re-defines its own `isActive` computed above (line 405) combining
-	// `active` from useActive + `dirty` + `hasPrefix` + `hasSuffix` — pass
-	// the computed one so the state-aware rounded / elevation cycle through
-	// any `:active="{ rounded: 'lg', elevation: 'md' }"` override.
+	/*********************************************************
+	 * isActive
+	 *
+	 * @description
+	 * The one computed above, which also covers the content, the prefix and
+	 * the suffix.
+	 ********************************************************/
 	const {
 		roundedClasses, roundedStyles,
 		elevationClasses, elevationStyles,

@@ -79,9 +79,6 @@
 
 	const {t} = useLocale()
 
-	// `swatches` items are typed as TColorType (string | number | THSVA | TRGBA | THSLA)
-	// in the interface. At runtime the consumer always passes RGBA objects, so the
-	// cast via unknown is safe and avoids TS2345 on the template bindings.
 	const rgba = (color: TColorType) => {
 		return parseColor(color as unknown as TRGBA)
 	}

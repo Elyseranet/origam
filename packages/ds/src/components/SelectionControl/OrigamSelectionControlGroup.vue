@@ -82,17 +82,15 @@
 	 * updated and the radio looked broken. Forward `type` plus
 	 * the rest of the group-level surface. (Closes task #24.)
 	 ********************************************************/
-	// A prop the CONSUMER never passed must NOT be forwarded — `mergeDeep`
-	// (used by `provideDefaults` to combine this map with an
-	// ancestor/theme `'origam-selection-control'` entry) copies it
-	// unconditionally and silently overwrites the theme default — see #263.
-	//
-	// A plain `omitUndefined` is NOT enough: `disabled`/`readonly`/`error`/
-	// `multiple`/`ripple` are boolean-typed and `color` is `TColor` (which
-	// includes `false`), so Vue resolves them to the concrete value `false`
-	// when unset — there is no `undefined` left to filter. `usePassedProps`
-	// reads `vnode.props` directly, so it tells the truth regardless of
-	// Vue's coercion.
+	/*********************************************************
+	 * Defaults of the controls
+	 *
+	 * @description
+	 * ⛔ Forward only what the consumer passed: `mergeDeep` would otherwise
+	 * write over the theme's `origam-selection-control` defaults (#263).
+	 * `omitUndefined` is not enough, Vue turns an unset boolean prop into
+	 * `false`.
+	 ********************************************************/
 	const wasPropPassed = usePassedProps(props)
 	const slotDefaults = computed(() => ({
 		'origam-selection-control': omitUndefined({

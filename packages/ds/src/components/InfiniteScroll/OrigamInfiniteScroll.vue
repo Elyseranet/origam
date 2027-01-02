@@ -182,12 +182,7 @@
 	 ********************************************************/
 
 	const {dimensionStyles} = useDimension(props)
-	// Phase 3 (Vague D) — class-first companion alongside inline styles.
 
-	// BEM-child surface: .origam-infinite-scroll__side reads
-	// --origam-infinite-scroll__loader---font-size. Bound directly on both
-	// __side divs; only fontSize has a real visual effect (no font-weight /
-	// font-family / line-height / letter-spacing rule in the SCSS).
 	const {typographyStyles} = useTypography(props, 'infinite-scroll__loader')
 
 	/*********************************************************
@@ -437,12 +432,6 @@
 		return props.side === INFINITE_SCROLL_SIDE.START || props.side === INFINITE_SCROLL_SIDE.BOTH
 	})
 	const hasEndIntersect = computed(() => {
-		// Pre-fix: `props.side === END || INFINITE_SCROLL_SIDE.BOTH` —
-		// the second operand was a string literal (truthy), so this
-		// always returned true regardless of the `side` prop. The end
-		// sentinel rendered even when `side="start"`, the start
-		// sentinel rendered as expected, and side="both" worked by
-		// accident.
 		return props.side === INFINITE_SCROLL_SIDE.END || props.side === INFINITE_SCROLL_SIDE.BOTH
 	})
 	const isIntersectMode = computed(() => {
