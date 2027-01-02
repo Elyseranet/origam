@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { benchEvents, instance, openBench } from './_support/bench'
-import { RATING_FIELD_STAR_ICON } from '../../ds/src/consts/RatingField/rating-field.const'
+import { RATING_FIELD_STAR_ICON } from '../../ds/src/consts/RatingField/rating-field-item.const'
 
 const FILLED_STAR = `.origam-icon path[d="${RATING_FIELD_STAR_ICON}"]`
 

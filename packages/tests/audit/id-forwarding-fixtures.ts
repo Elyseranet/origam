@@ -40,7 +40,8 @@ import { computed, h, ref } from 'vue'
 
 import { ORIGAM_EXPANSION_PANEL_KEY } from '@origam/consts/ExpansionPanel/expansion-panel.const'
 import { ORIGAM_ITEM_GROUP_KEY } from '@origam/consts/ItemGroup/item-group.const'
-import { ORIGAM_TABS_KEY, ORIGAM_TAB_PANELS_KEY } from '@origam/consts/Tabs/tabs.const'
+import { ORIGAM_TAB_PANELS_KEY } from '@origam/consts/Tabs/tab-panels.const'
+import { ORIGAM_TABS_KEY } from '@origam/consts/Tabs/tabs.const'
 import { ORIGAM_WINDOW_GROUP_KEY, ORIGAM_WINDOW_KEY } from '@origam/consts/Window/window.const'
 import { ORIGAM_PARALLAX_KEY } from '@origam/consts/Parallax/parallax.const'
 import { ORIGAM_PARALLAX_LAYER_KEY } from '@origam/consts/Parallax/parallax-layer.const'
@@ -49,11 +50,11 @@ import { ORIGAM_LAYOUT_KEY } from '@origam/consts/Commons/layout.const'
 import {
     ORIGAM_DATA_TABLE_EXPAND_KEY,
     ORIGAM_DATA_TABLE_GROUP_KEY,
-    ORIGAM_DATA_TABLE_HEADERS_KEY,
     ORIGAM_DATA_TABLE_PAGINATION_KEY,
     ORIGAM_DATA_TABLE_SELECT_KEY,
     ORIGAM_DATA_TABLE_SORT_KEY
 } from '@origam/consts/DataTable/data-table.const'
+import { ORIGAM_DATA_TABLE_HEADERS_KEY } from '@origam/consts/DataTable/data-table-headers.const'
 
 import type { IGroupProvide } from '@origam/interfaces/Commons/group.interface'
 import type { IExpansionPanelGroupItemProvide } from '@origam/interfaces/ExpansionPanel/expansion-panel.interface'

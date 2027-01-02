@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { instance, openBench } from './_support/bench'
-import { RATING_FIELD_STAR_ICON } from '../../ds/src/consts/RatingField/rating-field.const'
+import { RATING_FIELD_STAR_ICON } from '../../ds/src/consts/RatingField/rating-field-item.const'
 
 const FILLED_STAR = `.origam-icon path[d="${RATING_FIELD_STAR_ICON}"]`
 
