@@ -142,6 +142,8 @@ defineExpose({})
     }
 
     &__arrow {
+        // A row without context would otherwise pull the arrow into the context column.
+        grid-column: 3;
         color: var(--origam-color__text---tertiary);
     }
 }

@@ -7,6 +7,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { splitInlineCode } from '../utils/inline-code.util'
 import type { IInlineCodeTextProps } from '../interfaces/inline-code-text.interface'
 
 /*********************************************************
@@ -18,5 +19,5 @@ import type { IInlineCodeTextProps } from '../interfaces/inline-code-text.interf
  ********************************************************/
 const props = defineProps<IInlineCodeTextProps>()
 
-const parts = computed(() => props.text.split(/`([^`\n]+)`/))
+const parts = computed(() => splitInlineCode(props.text))
 </script>

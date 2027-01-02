@@ -62,6 +62,7 @@ import { AddFieldAnatomyZones1799200000001 } from './migrations/1799200000001-Ad
 import { AddAnatomyZonesLot41799200000004 } from './migrations/1799200000004-AddAnatomyZonesLot4'
 import { AddAnatomyZonesLot31799200000003 } from './migrations/1799200000003-AddAnatomyZonesLot3'
 import { AddAnatomyZonesLot21799200000002 } from './migrations/1799200000002-AddAnatomyZonesLot2'
+import { AddDocRelationComputed1799300000001 } from './migrations/1799300000001-AddDocRelationComputed'
 import { AddDocTranslation1797200000001 } from './migrations/1797200000001-AddDocTranslation'
 import { RemoveCardTypeProp1798400000001 } from './migrations/1798400000001-RemoveCardTypeProp'
 import { AddInfiniteScrollResetExposed1798500000001 } from './migrations/1798500000001-AddInfiniteScrollResetExposed'
@@ -72,7 +73,7 @@ export function buildDataSourceOptions (env: NodeJS.ProcessEnv = process.env): D
         type: 'postgres',
         ...resolveConnection(env),
         entities: ENTITIES,
-        migrations: [InitDocReference1719600000001, AddDocMeta1782000000001, AddDocEntrySvgKeys1785400000001, FixDocReferenceDataQuality1786000000001, FixAlertDismissableDemo1786100000001, DropDocEntryDocUrl1796300000001, DropDocEntryStoryUrl1796400000001, FixCatalogueContentGaps1796500000001, SettleComponentKindExtra1796600000001, MergeStateFlagCatalogue1796700000001, AddDocPropDeclaredIn1796800000001, AddOverlayWasTopAtExposed1796900000001, RemoveBtnFlatProp1797000000001, RenameStructuralVariants1797100000001, AddDocTranslation1797200000001, AddSiteText1798200000001, AddDocExampleOrphanedAt1798300000001, RemoveCardTypeProp1798400000001, AddInfiniteScrollResetExposed1798500000001, FixReferenceTexts1799000000001, AddChartAnatomyZones1799100000001, AddFieldAnatomyZones1799200000001, AddAnatomyZonesLot21799200000002, AddAnatomyZonesLot31799200000003, AddAnatomyZonesLot41799200000004],
+        migrations: [InitDocReference1719600000001, AddDocMeta1782000000001, AddDocEntrySvgKeys1785400000001, FixDocReferenceDataQuality1786000000001, FixAlertDismissableDemo1786100000001, DropDocEntryDocUrl1796300000001, DropDocEntryStoryUrl1796400000001, FixCatalogueContentGaps1796500000001, SettleComponentKindExtra1796600000001, MergeStateFlagCatalogue1796700000001, AddDocPropDeclaredIn1796800000001, AddOverlayWasTopAtExposed1796900000001, RemoveBtnFlatProp1797000000001, RenameStructuralVariants1797100000001, AddDocTranslation1797200000001, AddSiteText1798200000001, AddDocExampleOrphanedAt1798300000001, RemoveCardTypeProp1798400000001, AddInfiniteScrollResetExposed1798500000001, FixReferenceTexts1799000000001, AddChartAnatomyZones1799100000001, AddFieldAnatomyZones1799200000001, AddAnatomyZonesLot21799200000002, AddAnatomyZonesLot31799200000003, AddAnatomyZonesLot41799200000004, AddDocRelationComputed1799300000001],
         migrationsTableName: MIGRATIONS_TABLE,
         namingStrategy: new SnakeNamingStrategy(),
         synchronize: false,
