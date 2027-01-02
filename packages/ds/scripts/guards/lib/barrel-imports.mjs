@@ -21,7 +21,7 @@
  ********************************************************/
 import path from 'node:path'
 
-const SPECIFIER = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])([^'"\n]+)\1/g
+export const SPECIFIER = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])([^'"\n]+)\1/g
 
 // `import type * as X from '<barrel>'` : namespace needed for `keyof typeof X` (commons.interface.ts),
 // erased at compile time, so no runtime edge. shortcut: tolerated by shape, re-check if a 2nd use appears.
