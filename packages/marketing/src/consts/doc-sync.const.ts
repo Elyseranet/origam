@@ -36,7 +36,8 @@ const NO_KIND_EXTRA = { derived: [], checked: [] }
  */
 export const RESYNC_POLICY = {
     // ── the four historical families: behaviour unchanged (defaults) ─────────
-    enums: { kindExtra: NO_KIND_EXTRA },
+    // `usedByProps`: the `used_by` edges computed from the component props are added to the hand-written ones (#2125).
+    enums: { usedByProps: true, kindExtra: NO_KIND_EXTRA },
     interfaces: { kindExtra: NO_KIND_EXTRA },
     consts: { kindExtra: NO_KIND_EXTRA },
     utils: { kindExtra: NO_KIND_EXTRA },
@@ -111,6 +112,7 @@ export const RESYNC_POLICY = {
         entryCols: ['name', 'definition', 'source_file'],
         collections: ['values'],
         relations: false,
+        usedByProps: true,
         orphanEntries: true,
         kindExtra: NO_KIND_EXTRA,
     },

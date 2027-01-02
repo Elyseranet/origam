@@ -233,6 +233,7 @@ import { useT } from '~/composables/useT'
 import type { ICatalogFicheTag } from '~/interfaces/catalog-fiche-meta.interface'
 import { useReferenceDoc } from '~/composables/useApiReference'
 import { useLocaleHref } from '~/composables/useLocaleHref'
+import { stripInlineCode } from '~/utils/inline-code.util'
 import { catalogDefinitionFacts } from '~/utils/catalog-definition.util'
 import { useCatalogRelatedCategories } from '~/composables/useCatalogRelatedCategories'
 import { githubSourceUrl } from '~/utils/github-source.util'
@@ -258,10 +259,12 @@ const catalogEntry = computed(() => displayDoc.value)
 /** §5.3 — une ligne par référence ; au-delà de 12, « 12 des N » + « Voir les N » (CatalogUsedBy). */
 const usedByEntries = computed(() =>
     (displayDoc.value?.usedBy ?? []).map(ref => ({
-        key: ref.slug,
+        // A component can repeat (one hand-written row per prop): the slug alone is not unique.
+        key: `${ref.slug}-${ref.propName}`,
         name: ref.name,
         to: localeHref(`/components/${ref.slug}`),
-        context: t('catalog_fiche.used_by_prop', 'prop'),
+        // No prop name when several props of the component use it.
+        context: ref.propName ? t('catalog_fiche.used_by_prop', 'prop') : undefined,
         contextCode: ref.propName,
     }))
 )
@@ -302,9 +305,9 @@ const tocSections = computed(() => {
 
 useSeoMeta({
     title: () => t('types.detail.meta.title', `${typeName.value} · API types`, { name: typeName.value }),
-    description: () => t(typeDescKey.value, typeDescFallback.value),
+    description: () => stripInlineCode(t(typeDescKey.value, typeDescFallback.value)),
     ogTitle: () => t('types.detail.meta.title', `${typeName.value} · API types`, { name: typeName.value }),
-    ogDescription: () => t(typeDescKey.value, typeDescFallback.value),
+    ogDescription: () => stripInlineCode(t(typeDescKey.value, typeDescFallback.value)),
 })
 </script>
 

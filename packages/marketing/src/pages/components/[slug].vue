@@ -966,6 +966,7 @@
     PLAYGROUND_UNAVAILABLE_REASONS
   } from '~/consts/playground-host.const'
   import type { IPlaygroundHostEntry } from '~/interfaces/playground-host.interface'
+  import { stripInlineCode } from '~/utils/inline-code.util'
   import { withVariant } from '~/utils/playground-host.util'
   import { referenceTypePath } from '~/utils/reference-row.util'
   import { anatomyMarkerNums, anatomySlotZones, sanitizeAnatomyHtml } from '~/utils/anatomy-slot.util'
@@ -1311,9 +1312,9 @@ const heroTags = computed<ICatalogFicheTag[]>(() => [
   /* ── SEO ──────────────────────────────────────────────────────────── */
   useSeoMeta({
     title: () => t('components.detail.meta.title', `${ componentName.value } · components`, { name: componentName.value }),
-    description: () => t(componentDescKey.value, componentDescFallback.value),
+    description: () => stripInlineCode(t(componentDescKey.value, componentDescFallback.value)),
     ogTitle: () => t('components.detail.meta.title', `${ componentName.value } · components`, { name: componentName.value }),
-    ogDescription: () => t(componentDescKey.value, componentDescFallback.value)
+    ogDescription: () => stripInlineCode(t(componentDescKey.value, componentDescFallback.value))
   })
 </script>
 

@@ -123,6 +123,7 @@ const relationShape = (r) => ({
     rel_type: r.rel_type, to_kind: r.to_kind, to_slug: r.to_slug, to_name: r.to_name,
     prop_name: r.prop_name, position: Number(r.position),
     description_key: r.description_key, description_fallback: r.description_fallback,
+    ...(r.computed && { computed: true }),
 })
 
 // ─── Group child rows by entry_id ────────────────────────────────────────────

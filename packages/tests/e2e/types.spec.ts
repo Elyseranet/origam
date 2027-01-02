@@ -270,7 +270,7 @@ test.describe('Enums — /enums/parallax-direction (§5.1, §5.3, §5.4)', () =>
     })
 
     test('§5.3 — une ligne par référence, avec la prop', async ({ page }) => {
-        const row = page.locator('[data-cy="enum-used-by-card-parallax"]')
+        const row = page.locator('[data-cy="enum-used-by-card-parallax-direction"]')
         await expect(row).toContainText('Parallax')
         await expect(row).toContainText('direction')
     })
