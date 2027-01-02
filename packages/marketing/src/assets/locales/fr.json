@@ -1370,7 +1370,8 @@
                 "root": "Élément racine. Applique les classes utilitaires RTL et transmet toutes les props à l'OrigamLayout interne.",
                 "figcaption": "Anatomie de <code>&lt;origam-app&gt;</code> — 2 parties. La racine ① délègue à OrigamLayout ② qui reçoit color/bgColor/fullHeight/overlaps comme props transmises.",
                 "svg_title": "Anatomie de OrigamApp",
-                "svg_desc": "Schéma du composant App avec 2 parties internes numérotées."
+                "svg_desc": "Schéma du composant App avec 3 parties internes numérotées.",
+                "wrapper_zone": "Enveloppe du layout qui contient le contenu de la page."
             }
         },
         "app_bar": {
@@ -1381,7 +1382,8 @@
                 "prepend": "Zone de début. Héberge l'icône de navigation, le logo ou une image de fond optionnelle via le slot #img.",
                 "figcaption": "Anatomie de <code>&lt;origam-app-bar&gt;</code> — 4 zones : prepend ①, contenu par défaut ②, append ③ et slot de contenu optionnel ④ sous la barre principale.",
                 "svg_title": "Anatomie de OrigamAppBar",
-                "svg_desc": "Schéma du composant AppBar avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant AppBar avec 6 parties internes numérotées.",
+                "title_zone": "Zone de titre de la barre."
             }
         },
         "audio": {
@@ -1394,7 +1396,9 @@
                 "waveform": "Visualiseur de forme d'onde : les pics décodés sont dessinés en barres SVG. Visible uniquement si la prop waveform est vraie.",
                 "figcaption": "Anatomie de <code>&lt;origam-audio&gt;</code> — 5 parties internes. L'élément <code>&lt;audio&gt;</code> masqué (⓪) pilote l'état ; la coque visuelle est une colonne flex : pochette ①, en-tête de métadonnées ②, forme d'onde ③, contrôleur de transport ④, playlist optionnelle ⑤.",
                 "svg_title": "Anatomie de OrigamAudio",
-                "svg_desc": "Schéma du composant Audio avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant Audio avec 8 parties internes numérotées.",
+                "loading_zone": "Affiché pendant le chargement de l’audio.",
+                "error_zone": "Affiché quand la lecture échoue."
             }
         },
         "avatar": {
@@ -1459,7 +1463,8 @@
                 "rounds": "Rangée flex (horizontale) ou colonne (verticale) qui contient toutes les colonnes de tours.",
                 "figcaption": "Anatomie de <code>&lt;origam-bracket&gt;</code> — 5 parties : conteneur racine ①, colonne de tour ②, carte de match ③, tracés SVG des connecteurs ④, ligne de concurrent ⑤.",
                 "svg_title": "Anatomie de OrigamBracket",
-                "svg_desc": "Schéma du composant Bracket avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Bracket avec 6 parties internes numérotées.",
+                "round_zone": "Une colonne de tour avec son titre et ses rencontres."
             }
         },
         "bracket_competitor": {
@@ -1484,7 +1489,8 @@
                 "row_b": "Ligne du concurrent B : identique à A, pour le second participant.",
                 "figcaption": "Anatomie de <code>&lt;origam-bracket-match&gt;</code> — 5 parties : carte racine, en-tête de métadonnées, corps, lignes de concurrents (A / B) et séparateur.",
                 "svg_title": "Anatomie de OrigamBracketMatch",
-                "svg_desc": "Schéma de la carte BracketMatch avec 5 parties numérotées."
+                "svg_desc": "Schéma de la carte BracketMatch avec 6 parties numérotées.",
+                "body_zone": "Corps qui contient les deux lignes de concurrents."
             }
         },
         "bracket_round": {
@@ -1572,7 +1578,9 @@
                 "weekdays": "Rangée d'en-tête des jours de la semaine. role=\"row\" avec des enfants columnheader. Affichée uniquement en vue mensuelle.",
                 "figcaption": "Anatomie de <code>&lt;origam-calendar&gt;</code> — 4 parties visibles : barre d'outils ①, rangée d'en-tête des jours ②, grille des jours ③ et pastilles d'événements ④. La racine role=\"application\" gère tous les événements clavier via un unique gestionnaire {'@'}keydown.",
                 "svg_title": "Anatomie de OrigamCalendar",
-                "svg_desc": "Schéma du composant Calendar avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Calendar avec 7 parties internes numérotées.",
+                "day_header_zone": "En-tête d’une colonne de jour.",
+                "agenda_empty_zone": "Affiché quand l’agenda n’a aucun évènement."
             }
         },
         "card": {
@@ -1889,7 +1897,8 @@
                 "underlay": "Calque inférieur absolu réservé. <code>position: absolute</code>. Actuellement non peint (sans arrière-plan).",
                 "figcaption": "Anatomie de <code>&lt;origam-chip&gt;</code> — 7 parties internes. La puce est une pilule arrondie par défaut. Les calques absolus (overlay ⑥, underlay ⑦) gèrent les états d'interaction.",
                 "svg_title": "Anatomie de OrigamChip",
-                "svg_desc": "Schéma du composant Chip avec 7 parties internes numérotées."
+                "svg_desc": "Schéma du composant Chip avec 8 parties internes numérotées.",
+                "append_zone": "Zone après le contenu du chip."
             }
         },
         "chip_group": {
@@ -1900,7 +1909,8 @@
                 "slide_group": "Conteneur à défilement horizontal avec boutons précédent/suivant. Reçoit les props SlideGroup filtrées.",
                 "figcaption": "Anatomie de <code>&lt;origam-chip-group&gt;</code> — 4 parties internes. La racine ① enveloppe un <code>origam-slide-group</code> ② qui contient les puces enfants ③. Un <code>origam-defaults-provider</code> ④ propage les props de tokens visuels à toutes les puces descendantes.",
                 "svg_title": "Anatomie de OrigamChipGroup",
-                "svg_desc": "Schéma du composant ChipGroup avec 4 parties internes numérotées."
+                "svg_desc": "Schéma du composant ChipGroup avec 5 parties internes numérotées.",
+                "content_zone": "Contenu défilant qui contient les chips."
             }
         },
         "class_icon": {
@@ -1967,7 +1977,10 @@
                 "swatches": "Grille de pastilles prédéfinies (OrigamColorPickerSwatches). Visible uniquement si showSwatches=true.",
                 "figcaption": "Anatomie de <code>&lt;origam-color-picker&gt;</code> — 6 zones composables.",
                 "svg_title": "Anatomie de OrigamColorPicker",
-                "svg_desc": "Schéma du ColorPicker avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du ColorPicker avec 9 parties internes numérotées.",
+                "title_zone": "Ligne de titre du sélecteur.",
+                "header_zone": "En-tête du sélecteur.",
+                "actions_zone": "Ligne d’actions du sélecteur."
             }
         },
         "color_picker_canvas": {
@@ -2049,7 +2062,8 @@
                 "search": "Rangée de la barre de recherche. Contient une icône de loupe et un <code>&lt;input role=\"combobox\"&gt;</code>.",
                 "figcaption": "Anatomie de <code>&lt;origam-command-palette&gt;</code> — 6 zones internes. L'arrière-plan ① est un voile fixe avec flou ; la boîte de dialogue ② contient la barre de recherche, la liste et le pied.",
                 "svg_title": "Anatomie de OrigamCommandPalette",
-                "svg_desc": "Schéma du composant CommandPalette avec ses parties internes numérotées."
+                "svg_desc": "Schéma du composant CommandPalette avec ses parties internes numérotées.",
+                "loading_zone": "Affiché pendant le chargement des résultats."
             }
         },
         "component_icon": {

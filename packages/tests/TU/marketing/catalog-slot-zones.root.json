@@ -1,54 +1,5 @@
 {
     "todo": {
-        "app": [
-            "default"
-        ],
-        "app-bar": [
-            "append",
-            "content",
-            "default",
-            "prepend",
-            "title"
-        ],
-        "audio": [
-            "error",
-            "loading"
-        ],
-        "bracket": [
-            "competitor",
-            "match",
-            "round-title"
-        ],
-        "bracket-match": [
-            "competitor"
-        ],
-        "calendar": [
-            "dayHeader",
-            "empty"
-        ],
-        "chip": [
-            "append"
-        ],
-        "chip-group": [
-            "default"
-        ],
-        "clipboard": [
-            "default"
-        ],
-        "color-picker": [
-            "actions",
-            "header",
-            "title"
-        ],
-        "command-palette": [
-            "item",
-            "loading"
-        ],
-        "data-list": [
-            "item.text",
-            "item.text.append",
-            "item.text.prepend"
-        ],
         "form": [
             "actions"
         ],
@@ -136,6 +87,7 @@
             "fallback"
         ],
         "clipboard": [
+            "default",
             "feedback"
         ],
         "code": [
@@ -292,6 +244,9 @@
         ],
         "expansion-panel": [
             "wrapper"
+        ],
+        "data-list": [
+            "default"
         ]
     },
     "multi": {
@@ -300,9 +255,6 @@
         ],
         "chart-legend": [
             "legend-item"
-        ],
-        "data-list": [
-            "default"
         ],
         "drawer": [
             "wrapper"
