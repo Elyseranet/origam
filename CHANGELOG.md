@@ -16,6 +16,17 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ---
 
+## [2.55.2] - 2027-01-02
+
+### Added
+
+- Module Nuxt : `autoImport: 'components'` importe les composants sans les composables, pour une application qui a déjà son propre `useTheme` (#2140).
+
+### Fixed
+
+- `sass` est maintenant déclaré en peer obligatoire : un projet neuf construit sans l'installer à la main (#2143).
+- `parseColor` : l'erreur affiche la couleur reçue quand c'est un objet, au lieu de `[object Object]` (#781).
+
 ## [2.55.1] - 2027-01-02
 
 ### Fixed
