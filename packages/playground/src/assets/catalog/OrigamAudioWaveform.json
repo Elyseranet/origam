@@ -1,7 +1,7 @@
 {
   "name": "OrigamAudioWaveform",
   "tag": "origam-audio-waveform",
-  "family": "Audio",
+  "family": "SliderField",
   "label": "AudioWaveform",
   "props": [
     {

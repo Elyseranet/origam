@@ -416,7 +416,7 @@
 	import OrigamInput from '../Input/OrigamInput.vue'
 	import OrigamLabel from '../Label/OrigamLabel.vue'
 	import OrigamSliderFieldTrack from './OrigamSliderFieldTrack.vue'
-	import OrigamAudioWaveform from '../Audio/OrigamAudioWaveform.vue'
+	import OrigamAudioWaveform from './OrigamAudioWaveform.vue'
 
 	import { useBackgroundColor } from '../../composables/Commons/backgroundColor.composable'
 	import { useStateFlag } from '../../composables/Commons/stateFlag.composable'
