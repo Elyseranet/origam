@@ -34,13 +34,6 @@ import type { TQrCodeErrorCorrectionLevel } from '../../types/QrCode/qr-code.typ
  ********************************************************/
 const matrixCache = new Map<string, boolean[][]>()
 
-/*********************************************************
- * buildMatrix
- *
- * @description
- * The square grid of the payload at this correction level, where `true` is a
- * dark module.
- ********************************************************/
 function buildMatrix (value: string, ecc: TQrCodeErrorCorrectionLevel): boolean[][] {
     const cacheKey = `${ecc}::${value}`
 

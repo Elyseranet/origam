@@ -104,36 +104,16 @@ export function useRounded (
 
         if (!rounded && rounded !== '') return classes
 
-        /*********************************************************
-         * Utility rung
-         *
-         * @description
-         * `xs` to `xl`, `none` and `full` take the `.origam--rounded-*` class.
-         ********************************************************/
         if (isUtilityRounded(rounded)) {
             classes.push(`origam--rounded-${rounded}`)
             return classes
         }
 
-        /*********************************************************
-         * Legacy named variant
-         *
-         * @description
-         * Emits a component class, so its SCSS can pick the right
-         * `--origam-{cmp}---border-radius` token.
-         ********************************************************/
         if (typeof rounded === 'string' && PREDEFINED_ROUNDED.includes(rounded as TRounded)) {
             classes.push(`${name}--rounded-${rounded}`)
             return classes
         }
 
-        /*********************************************************
-         * Boolean or empty string
-         *
-         * @description
-         * `<origam-btn rounded>` means the default radius; its utility class
-         * is `md`.
-         ********************************************************/
         if (rounded === true || (typeof rounded === 'string' && rounded === '')) {
             classes.push(`${name}--rounded`)
             classes.push('origam--rounded-md')
@@ -188,13 +168,6 @@ export function useRounded (
             return styles
         }
 
-        /*********************************************************
-         * Boolean or empty string
-         *
-         * @description
-         * Inline copy of the `md` rung, for components whose SCSS does not
-         * cover the class.
-         ********************************************************/
         if (rounded === true || (typeof rounded === 'string' && rounded === '')) {
             styles.push(`border-radius: var(--origam-radius---md, 8px)`)
             return styles

@@ -106,12 +106,6 @@ export function useTextareaRich(options: IUseTextareaRichOptions) {
         hostRef.value.innerHTML = sanitizeHtml(options.value())
 
         selectionListener = () => {
-            /*********************************************************
-             * Selection of this field
-             *
-             * @description
-             * A selection outside the host is ignored.
-             ********************************************************/
             const sel = document.getSelection()
             if (!sel || sel.rangeCount === 0) return
             const node = sel.anchorNode
@@ -266,12 +260,6 @@ export function useTextareaRich(options: IUseTextareaRichOptions) {
             document.execCommand('removeFormat')
             return
         }
-        /*********************************************************
-         * Adding inline code
-         *
-         * @description
-         * `insertHTML` keeps the selected text, wrapped in a `<code>` tag.
-         ********************************************************/
         const sel = document.getSelection()
         if (!sel || sel.rangeCount === 0) return
         const text = sel.toString()

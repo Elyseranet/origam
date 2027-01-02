@@ -103,13 +103,6 @@ export function useChartZoom(options: { dataLength: () => number }) {
             : Math.max(0, len - 1)
     })
 
-    /*********************************************************
-     * applyZoom
-     *
-     * @description
-     * Clamps a proposed range so it satisfies every invariant, then writes it
-     * to the refs.
-     ********************************************************/
     const applyZoom = (start: number, end: number): void => {
         const len = options.dataLength()
         if (len <= 0) return
@@ -124,22 +117,10 @@ export function useChartZoom(options: { dataLength: () => number }) {
         zoomEnd.value = Math.round(e)
     }
 
-    /*********************************************************
-     * zoomTo
-     *
-     * @description
-     * Zooms to an explicit range of category indexes.
-     ********************************************************/
     const zoomTo = (start: number, end: number): void => {
         applyZoom(start, end)
     }
 
-    /*********************************************************
-     * zoomReset
-     *
-     * @description
-     * Restores the full range.
-     ********************************************************/
     const zoomReset = (): void => {
         zoomStart.value = 0
         zoomEnd.value = Infinity
@@ -169,13 +150,6 @@ export function useChartZoom(options: { dataLength: () => number }) {
         applyZoom(newStart, newEnd)
     }
 
-    /*********************************************************
-     * panBy
-     *
-     * @description
-     * Shifts the window by a number of categories, positive to the right. Its
-     * size is kept, and nothing happens when it would leave the bounds.
-     ********************************************************/
     const panBy = (deltaCategories: number): void => {
         const len = options.dataLength()
         if (len <= 0) return
@@ -185,13 +159,6 @@ export function useChartZoom(options: { dataLength: () => number }) {
         applyZoom(newStart, newStart + windowSize)
     }
 
-    /*********************************************************
-     * pxToCategoryIndex
-     *
-     * @description
-     * Converts an X position of the plot, in SVG coordinates, to a fractional
-     * category index between 0 and `dataLength - 1`.
-     ********************************************************/
     const pxToCategoryIndex = (
         svgX: number,
         plotX0: number,
@@ -204,12 +171,6 @@ export function useChartZoom(options: { dataLength: () => number }) {
         return zoomStart.value + ratio * (cur - zoomStart.value)
     }
 
-    /*********************************************************
-     * categoryIndexToPx
-     *
-     * @description
-     * The reverse conversion, used to position the drag-selection overlay.
-     ********************************************************/
     const categoryIndexToPx = (
         categoryIndex: number,
         plotX0: number,

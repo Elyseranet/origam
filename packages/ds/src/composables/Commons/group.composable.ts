@@ -94,13 +94,6 @@ export function useGroup (
         }
     }
 
-    /*********************************************************
-     * forceMandatoryValue
-     *
-     * @description
-     * When a mandatory group holds nothing, selects its first item that is not
-     * disabled.
-     ********************************************************/
     const forceMandatoryValue = () => {
         const item = items.find(item => !item.disabled)
         if (item && props.mandatory && !selected.value.length) {
@@ -123,24 +116,12 @@ export function useGroup (
         const isSelected = ~index
         const newValue = value ?? !isSelected
 
-        /*********************************************************
-         * Mandatory
-         *
-         * @description
-         * The only selected value of a mandatory group cannot be removed.
-         ********************************************************/
         if (
             isSelected &&
             props.mandatory &&
             internalValue.length <= 1
         ) return
 
-        /*********************************************************
-         * Max
-         *
-         * @description
-         * A value that would exceed `max` is not added.
-         ********************************************************/
         if (
             !isSelected &&
             props.max != null &&

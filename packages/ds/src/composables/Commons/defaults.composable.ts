@@ -85,13 +85,6 @@ export function useDefaults<T extends object> (
     const propNames = Object.keys(props)
     if (!propNames.length) return props
 
-    /*********************************************************
-     * Passed props
-     *
-     * @description
-     * A plain `!== undefined` check cannot tell a passed prop from a default
-     * one, see `usePassedProps()`.
-     ********************************************************/
     const wasPropPassed = usePassedProps(props, 'useDefaults')
 
     const result = {} as Record<string, any>
@@ -127,13 +120,6 @@ export function useDefaults<T extends object> (
         })
     }
 
-    /*********************************************************
-     * Proxy
-     *
-     * @description
-     * Keys that are not props (Vue internals, symbols) are read on the
-     * original `props`, so reactive bindings keep working.
-     ********************************************************/
     return new Proxy(result as T, {
         get (target, prop, receiver) {
             if (typeof prop === 'symbol' || !(prop in target)) {

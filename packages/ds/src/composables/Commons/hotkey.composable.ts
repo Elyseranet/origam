@@ -138,12 +138,6 @@ export function useHotkey (
         }
     }, {immediate: true})
 
-    /*********************************************************
-     * Event type
-     *
-     * @description
-     * The listener is registered again when the event type changes.
-     ********************************************************/
     watch(() => toValue(event), function (newEvent, oldEvent) {
         if (oldEvent && keyGroups && keyGroups.length > 0) {
             window.removeEventListener(oldEvent, handler)

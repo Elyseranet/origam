@@ -148,12 +148,6 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
         last.value = estimateLast()
     })
 
-    /*********************************************************
-     * containerRef
-     *
-     * @description
-     * The scrollable element.
-     ********************************************************/
     const containerRef = ref<HTMLElement>()
     /*********************************************************
      * markerRef
@@ -163,12 +157,6 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
      * when padding or other elements sit above the virtual list.
      ********************************************************/
     const markerRef = ref<HTMLElement>()
-    /*********************************************************
-     * markerOffset
-     *
-     * @description
-     * The `offsetTop` of `markerRef`, lazily evaluated.
-     ********************************************************/
     let markerOffset = 0
 
     const {resizeRef, contentRect} = useResizeObserver()
@@ -191,12 +179,6 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
             ? display.height.value
             : contentRect.value?.height || int(props.height!) || 0
     })
-    /*********************************************************
-     * hasInitialRender
-     *
-     * @description
-     * All static elements are rendered and an item height is assumed.
-     ********************************************************/
     const hasInitialRender = computed(() => {
         return !!(containerRef.value && markerRef.value && viewportHeight.value && itemHeight.value)
     })
@@ -366,13 +348,6 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
                 first.value = start
                 last.value = end
             } else {
-                /*********************************************************
-                 * Limits
-                 *
-                 * @description
-                 * Only the side that reached its limit is updated when some
-                 * buffer is left.
-                 ********************************************************/
                 if (start <= 0) first.value = start
                 if (end >= items.value.length) last.value = end
             }
@@ -396,13 +371,6 @@ export function useVirtual<T> (props: IVirtualProps, items: Ref<readonly T[]>) {
             return
         }
 
-        /*********************************************************
-         * Animation options
-         *
-         * @description
-         * The props give the defaults, and the `options` of a call override
-         * them.
-         ********************************************************/
         const duration = options.duration ?? props.scrollDuration ?? VIRTUAL_SCROLL_DURATION_MS
         const easing = options.easing ?? props.scrollEasing ?? VIRTUAL_SCROLL_EASING
 

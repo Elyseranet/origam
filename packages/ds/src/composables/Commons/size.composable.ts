@@ -79,12 +79,6 @@ export function useSize (props: ISizeProps, name = getCurrentInstanceName(), typ
         if (typeof size === 'string' && SIZES_ARRAY.includes(size as TSize)) {
             classes.push(`${name}--size-${size}`)
 
-            /*********************************************************
-             * Typographic utility
-             *
-             * @description
-             * Only for the components that ask for it.
-             ********************************************************/
             const utilityRung = LEGACY_SIZE_TO_UTILITY[size]
             if (typography && utilityRung) {
                 classes.push(`origam--text-${utilityRung}`)

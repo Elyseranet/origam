@@ -30,13 +30,6 @@ const upsert = (cmd: ICommand): void => {
     if (idx === -1) {
         REGISTRY.items.value.push(cmd)
     } else {
-        /*********************************************************
-         * In place
-         *
-         * @description
-         * The array reference stays the same, so watchers see a single
-         * mutation.
-         ********************************************************/
         REGISTRY.items.value.splice(idx, 1, cmd)
     }
 }
@@ -93,13 +86,6 @@ export function useCommand (): IUseCommandReturn {
 
         const dispose = () => removeById(cmd.id)
 
-        /*********************************************************
-         * Automatic cleanup
-         *
-         * @description
-         * Inside an effect scope, the command is removed with it. Outside one,
-         * nothing is registered.
-         ********************************************************/
         tryOnScopeDispose(dispose)
 
         return dispose

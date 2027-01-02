@@ -48,12 +48,6 @@ export function useWindowTransition (props: ITransitionProps) {
         if (window.transitionCount.value > 0) {
             window.transitionCount.value -= 1
 
-            /*********************************************************
-             * Last transition over
-             *
-             * @description
-             * The container goes back to its own height.
-             ********************************************************/
             if (window.transitionCount.value === 0) {
                 window.transitionHeight.value = undefined
             }
@@ -68,12 +62,6 @@ export function useWindowTransition (props: ITransitionProps) {
         isTransitioning.value = true
 
         if (window.transitionCount.value === 0) {
-            /*********************************************************
-             * Starting height
-             *
-             * @description
-             * Needed to animate the height of the container.
-             ********************************************************/
             window.transitionHeight.value = convertToUnit(window.rootRef.value?.clientHeight)
         }
 
@@ -90,12 +78,6 @@ export function useWindowTransition (props: ITransitionProps) {
         }
 
         nextTick(() => {
-            /*********************************************************
-             * Cancelled
-             *
-             * @description
-             * No height is set without a running transition.
-             ********************************************************/
             if (!isTransitioning.value || !window) {
                 return
             }

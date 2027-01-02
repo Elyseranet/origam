@@ -73,12 +73,6 @@ export function useColorEffect (
              ********************************************************/
         }
 
-        /*********************************************************
-         * Hover and active
-         *
-         * @description
-         * They resolve to different roles (-20 % and -30 %), and hover wins.
-         ********************************************************/
         let bgRole: TBgFgRole = 'default'
         if (isHover.value) bgRole = 'hover'
         else if (isActive.value) bgRole = 'active'

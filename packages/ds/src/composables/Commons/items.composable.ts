@@ -46,12 +46,6 @@ export function useItems (props: IItemProps & { itemType?: string }) {
 
     const transformIn = (value: Array<unknown>): IInternalListItem[] => {
         if (!hasNullItem.value) {
-            /*********************************************************
-             * Null model value
-             *
-             * @description
-             * `null` gives an item only when `null` is one of the items.
-             ********************************************************/
             value = value.filter(v => v !== null)
         }
 

@@ -5,13 +5,6 @@ import type { TColor } from '../../types/Commons/color.type'
 import { getCurrentInstanceName } from '../../utils/Commons/getCurrentInstance.util'
 import { computed } from 'vue'
 
-/*********************************************************
- * STATUS_TO_INTENT
- *
- * @description
- * A status takes the surface colour of its feedback intent. `error` becomes
- * `danger`; the others keep their name.
- ********************************************************/
 const STATUS_TO_INTENT: Record<string, TColor> = {
     success: 'success',
     info: 'info',

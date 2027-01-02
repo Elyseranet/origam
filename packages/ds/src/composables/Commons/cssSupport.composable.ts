@@ -42,13 +42,6 @@ let _initialized = false
 export type { TCssFeatureName, TCssSupportMap } from '../../types/Commons/css-support.type'
 export type { IUseCssSupport, IUseCssSupportClientOptions } from '../../interfaces/Commons/css-support.interface'
 
-/*********************************************************
- * _flags
- *
- * @description
- * All `false` during SSR, filled by the first `useCssSupport()` call in the
- * browser.
- ********************************************************/
 const _flags = ref<TCssSupportMap>(emptyMap())
 
 function emptyMap (): TCssSupportMap {

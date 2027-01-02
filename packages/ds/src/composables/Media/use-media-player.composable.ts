@@ -124,20 +124,7 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
     const ready: Ref<boolean> = ref(false)
     const loading: Ref<boolean> = ref(false)
     const error: Ref<MediaError | Error | null> = ref(null)
-    /*********************************************************
-     * playbackRate
-     *
-     * @description
-     * 1 is the normal speed.
-     ********************************************************/
     const playbackRate: Ref<number> = ref(MEDIA_DEFAULT_PLAYBACK_RATE)
-    /*********************************************************
-     * remoteAvailable and remoteState
-     *
-     * @description
-     * Availability and state of the Remote Playback API
-     * (`HTMLMediaElement.remote`).
-     ********************************************************/
     const remoteAvailable: Ref<boolean> = ref(false)
     const remoteState: Ref<'disconnected' | 'connecting' | 'connected'> = ref('disconnected')
 
@@ -201,37 +188,18 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
         mediaRef.value?.load()
     }
 
-    /*********************************************************
-     * skipBackward
-     *
-     * @description
-     * Clamped to the start of the media.
-     ********************************************************/
     const skipBackward = (seconds: number): void => {
         const el = mediaRef.value
         if (!el) return
         seek(el.currentTime - seconds)
     }
 
-    /*********************************************************
-     * skipForward
-     *
-     * @description
-     * Clamped to the duration.
-     ********************************************************/
     const skipForward = (seconds: number): void => {
         const el = mediaRef.value
         if (!el) return
         seek(el.currentTime + seconds)
     }
 
-    /*********************************************************
-     * setPlaybackRate
-     *
-     * @description
-     * Clamped to a usable range: negative rates are not supported everywhere,
-     * and very fast ones are inaudible.
-     ********************************************************/
     const setPlaybackRate = (rate: number): void => {
         const el = mediaRef.value
         if (!el) return
@@ -247,13 +215,6 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
         playbackRate.value = clamped
     }
 
-    /*********************************************************
-     * requestRemotePlayback
-     *
-     * @description
-     * Opens the native cast or AirPlay picker. Does nothing when the API is
-     * missing or the user cancels.
-     ********************************************************/
     const requestRemotePlayback = async (): Promise<void> => {
         const el = mediaRef.value as unknown as { remote?: { prompt?: () => Promise<void> } } | null
         if (!el?.remote?.prompt) return
@@ -379,12 +340,6 @@ export function useMediaPlayer (options: IUseMediaPlayerOptions = {}): {
         el.addEventListener('error', onError)
         el.addEventListener('ratechange', onRateChange)
 
-        /*********************************************************
-         * Optional API
-         *
-         * @description
-         * Skipped when the browser lacks it.
-         ********************************************************/
         const remote = (el as unknown as { remote?: {
             state?: 'disconnected' | 'connecting' | 'connected'
             watchAvailability?: (cb: (available: boolean) => void) => Promise<number>

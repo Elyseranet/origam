@@ -62,12 +62,6 @@ export function useLoader (
             }
         }
 
-        /*********************************************************
-         * Number
-         *
-         * @description
-         * Determinate, at the given value.
-         ********************************************************/
         if (typeof v === 'number') {
             return {
                 isActive: true,
@@ -78,12 +72,6 @@ export function useLoader (
             }
         }
 
-        /*********************************************************
-         * Object
-         *
-         * @description
-         * An explicit kind, with the overrides of this instance.
-         ********************************************************/
         if (v && typeof v === 'object' && 'type' in v) {
             const { type, ...rest } = v as TLoaderConfig
             /*********************************************************

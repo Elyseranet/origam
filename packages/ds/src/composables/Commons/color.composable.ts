@@ -54,13 +54,6 @@ function resolveBackground (background: TColor | undefined): IColorBackground {
     return none
 }
 
-/*********************************************************
- * resolveTextGradient
- *
- * @description
- * Foreground gradient: the `background-clip: text` triad, with the original
- * text colour hidden.
- ********************************************************/
 function resolveTextGradient (text: TColor): { fgDecl: string | null, gradientStyles: string[] } {
     const grad = resolveGradient(text)
     if (!grad) return { fgDecl: null, gradientStyles: [] }
@@ -70,13 +63,6 @@ function resolveTextGradient (text: TColor): { fgDecl: string | null, gradientSt
     }
 }
 
-/*********************************************************
- * resolveIntentText
- *
- * @description
- * Text colour of an intent, with the contrast swap when text and background
- * clash.
- ********************************************************/
 function resolveIntentText (colors: { background?: TColor, text?: TColor }, bgIntentFg: string | null): string {
     /*********************************************************
      * Same intent on text and background
@@ -96,12 +82,6 @@ function resolveIntentText (colors: { background?: TColor, text?: TColor }, bgIn
     return `color: ${tokenForegroundForIntent(colors.text as TIntent)}`
 }
 
-/*********************************************************
- * resolveAutoContrast
- *
- * @description
- * Automatic contrast for raw CSS colours. Translucent backgrounds are skipped.
- ********************************************************/
 function resolveAutoContrast (background: TColor | undefined): string | null {
     if (
         typeof background === 'string' &&
@@ -137,12 +117,6 @@ function resolveForeground (
         if (typeof text === 'string' && isCssColor(text)) return { fgDecl: `color: ${text}`, gradientStyles: [] }
         return { fgDecl: null, gradientStyles: [] }
     }
-    /*********************************************************
-     * Background intent without a text colour
-     *
-     * @description
-     * The text takes the foreground token paired with the intent.
-     ********************************************************/
     if (bgIntentFg && !bgIsGradient) return { fgDecl: `color: ${bgIntentFg}`, gradientStyles: [] }
     if (bgDecl && !bgIsGradient) return { fgDecl: resolveAutoContrast(background), gradientStyles: [] }
     return { fgDecl: null, gradientStyles: [] }
@@ -162,22 +136,8 @@ function resolveForeground (
  * algorithm, not a variant of this one.
  ********************************************************/
 export function useColor (colors: ComputedRef<{ background?: TColor, text?: TColor }>) {
-    /*********************************************************
-     * colorClasses
-     *
-     * @description
-     * Exposes the `.origam--bg-*` and `.origam--color-*` utilities when a
-     * value resolves to an intent. The matching styles stay populated next to
-     * them.
-     ********************************************************/
     const colorClasses = computed<string[]>(() => {
         const classes: string[] = []
-        /*********************************************************
-         * Gradients have no class
-         *
-         * @description
-         * No utility matches a gradient: it lives on the inline channel only.
-         ********************************************************/
         if (
             colors.value.background &&
             !isGradient(colors.value.background) &&

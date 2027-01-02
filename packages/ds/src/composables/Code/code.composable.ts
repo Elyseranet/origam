@@ -39,12 +39,6 @@ let _unavailableWarned = false
 const _cache = new Map<string, string>()
 let _unsupportedLangWarned = new Set<string>()
 
-/*********************************************************
- * escapeHtml
- *
- * @description
- * For the path without shiki.
- ********************************************************/
 function escapeHtml (s: string): string {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
@@ -56,13 +50,6 @@ function makeCacheKey (code: string, lang: string): string {
 function lruGet (key: string): string | undefined {
     const hit = _cache.get(key)
     if (hit === undefined) return undefined
-    /*********************************************************
-     * Recently used entry
-     *
-     * @description
-     * A `Map` keeps the insertion order, so inserting the entry again moves it
-     * to the end.
-     ********************************************************/
     _cache.delete(key)
     _cache.set(key, hit)
     return hit
@@ -70,12 +57,6 @@ function lruGet (key: string): string | undefined {
 
 function lruSet (key: string, value: string): void {
     if (_cache.size >= CODE_CACHE_MAX_ENTRIES) {
-        /*********************************************************
-         * Eviction
-         *
-         * @description
-         * The first key of the `Map` is the least recently used.
-         ********************************************************/
         const oldest = _cache.keys().next().value
         if (oldest !== undefined) _cache.delete(oldest)
     }

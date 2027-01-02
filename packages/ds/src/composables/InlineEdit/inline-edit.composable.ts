@@ -13,13 +13,6 @@ import type { IUseInlineEditOptions, TInlineEditValidator } from '../../interfac
 
 import { collectRuleErrors } from '../../utils/Commons/validation.util'
 
-/*********************************************************
- * toDraft
- *
- * @description
- * Turns any model value into the string of the input. `null` and `undefined`
- * become an empty string.
- ********************************************************/
 const toDraft = (value: unknown): string => {
     if (value === null || value === undefined) return ''
     return String(value)
@@ -145,30 +138,10 @@ export function useInlineEdit (
      ********************************************************/
     let validationToken = 0
 
-    /*********************************************************
-     * normalisedDraft
-     *
-     * @description
-     * The string, trimmed when `trim` is set, used by the validator and by the
-     * emitted value.
-     ********************************************************/
     const normalisedDraft = computed<string>(() => trim.value ? draft.value.trim() : draft.value)
 
-    /*********************************************************
-     * isDraftEmpty
-     *
-     * @description
-     * Whether the live draft would resolve to an empty string.
-     ********************************************************/
     const isDraftEmpty = computed<boolean>(() => normalisedDraft.value.length === 0)
 
-    /*********************************************************
-     * edit
-     *
-     * @description
-     * Enters edit mode. The value is copied into the draft, so the parent is
-     * untouched until the user confirms.
-     ********************************************************/
     const edit = (): void => {
         if (isEditing.value) return
         draft.value = toDraft(unref(modelValue))
@@ -177,22 +150,9 @@ export function useInlineEdit (
         isEditing.value = true
     }
 
-    /*********************************************************
-     * setValue
-     *
-     * @description
-     * Used by the slot binding and by the field.
-     ********************************************************/
     const setValue = (next: string): void => {
         draft.value = next
         if (error.value !== null) {
-            /*********************************************************
-             * Stale error
-             *
-             * @description
-             * Cleared as soon as the user types; the next confirm validates
-             * again.
-             ********************************************************/
             error.value = null
         }
     }
@@ -294,12 +254,6 @@ export function useInlineEdit (
         isEditing.value = false
         currentOptions.onConfirm?.(next)
         draft.value = ''
-        /*********************************************************
-         * After the commit
-         *
-         * @description
-         * One tick is awaited, so that consumers see the committed state.
-         ********************************************************/
         await nextTick()
         return true
     }
