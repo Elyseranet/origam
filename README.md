@@ -26,6 +26,7 @@ Peer dependencies — pulled in by default, but you can dedupe in your app:
 | Package      | Required | Used by                       |
 |--------------|----------|-------------------------------|
 | `vue`        | `^3.5`   | Always.                       |
+| `sass`       | `^1.70`  | Build — components ship SCSS. |
 | `vue-i18n`   | `^11.1`  | Optional — locale composable. |
 | `vue-router` | `^4.5 \|\| ^5`   | Optional — link components.   |
 

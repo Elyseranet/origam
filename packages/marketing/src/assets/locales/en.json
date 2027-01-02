@@ -1250,11 +1250,12 @@
         "peer_deps": {
             "eyebrow": "REQUIREMENTS",
             "title": "Peer dependencies.",
-            "subtitle": "origam has a minimal footprint. Vue 3 is the only mandatory peer — everything else is optional and tree-shaken when unused.",
+            "subtitle": "origam has a minimal footprint. Vue 3 and Sass are the only mandatory peers (Sass at build time only) — everything else is optional and tree-shaken when unused.",
             "tag_required": "Required",
             "tag_optional": "Optional",
             "table_caption": "Peer dependencies",
             "vue_used_by": "Always — core runtime",
+            "sass_used_by": "Build — compiles SCSS",
             "vue_i18n_used_by": "Optional — locale composable",
             "vue_router_used_by": "Optional — link components",
             "node_note": "Node >= 22 is required to build origam from source. Consumers need only Vue 3.5+ at runtime."

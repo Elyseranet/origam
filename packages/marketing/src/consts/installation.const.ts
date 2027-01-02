@@ -91,6 +91,12 @@ export const INSTALLATION_PEER_DEPS: IInstallationPeerDep[] = [
         usedByKey: 'installation.peer_deps.vue_used_by'
     },
     {
+        pkg: 'sass',
+        mandatory: true,
+        required: '^1.70',
+        usedByKey: 'installation.peer_deps.sass_used_by'
+    },
+    {
         pkg: 'vue-i18n',
         mandatory: false,
         required: '^11.1',

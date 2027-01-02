@@ -100,8 +100,9 @@ test.describe('installation — DS-first', () => {
     test('les dépendances pairs sont trois cartes OrigamCard (vue, vue-i18n, vue-router)', async ({ page }) => {
         const list = page.locator('[data-cy="installation-peer-deps-list"]')
         await expect(list).toBeVisible()
-        await expect(page.locator('[data-cy^="peer-dep-"] .origam-card')).toHaveCount(3)
+        await expect(page.locator('[data-cy^="peer-dep-"] .origam-card')).toHaveCount(4)
         await expect(page.locator('[data-cy="peer-dep-vue"]')).toBeVisible()
+        await expect(page.locator('[data-cy="peer-dep-sass"]')).toBeVisible()
         await expect(page.locator('[data-cy="peer-dep-vue-i18n"]')).toBeVisible()
         await expect(page.locator('[data-cy="peer-dep-vue-router"]')).toBeVisible()
         await expect(page.locator('[data-cy="peer-dep-vue"] .origam-chip')).toHaveText('Required')
