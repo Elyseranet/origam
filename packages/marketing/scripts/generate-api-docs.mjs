@@ -228,7 +228,11 @@ async function runResync (manager) {
                 components: getRealComponents().map(cmp => ({ file: cmp.file, slug: cmp.kebabName, name: `Origam${cmp.pascalName}` })),
             })
             : null
-        if (policy.usedByProps) propConsumers ??= computePropTypeConsumers(extractComponents(program, checker), buildDeclarationIndex(program))
+        if (policy.usedByProps && !propConsumers) {
+            // Its own program: the order the checker resolves types in decides the order of the extracted union values.
+            const own = createProgram()
+            propConsumers = computePropTypeConsumers(extractComponents(own.program, own.checker), buildDeclarationIndex(own.program))
+        }
 
         const c = blank()
         for (const src of symbols) {
