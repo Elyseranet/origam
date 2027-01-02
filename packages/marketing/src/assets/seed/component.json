@@ -28142,15 +28142,13 @@
             "sourceFile": "packages/ds/src/assets/css/tokens/light.css"
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"320\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"280\" rx=\"8\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"5\" rx=\"4\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\" opacity=\"0.3\"/>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"5\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" opacity=\"0\"/>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"80\" rx=\"4\" fill=\"var(--origam-color__surface---overlay, rgba(124,58,237,0.03))\" stroke=\"var(--origam-color__border---subtle, rgba(168,85,247,0.2))\" stroke-width=\"1\"/>\n  <text x=\"350\" y=\"68\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #525252)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-card-header: prepend / title / subtitle / append</text>\n  <rect x=\"50\" y=\"105\" width=\"600\" height=\"80\" rx=\"0\" fill=\"var(--origam-color__surface---sunken, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__border---subtle, rgba(168,85,247,0.15))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"150\" font-size=\"10\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">__asset (image / #asset slot)</text>\n  <rect x=\"50\" y=\"190\" width=\"600\" height=\"80\" rx=\"0\" fill=\"var(--origam-color__surface---raised, #fff)\"/>\n  <text x=\"350\" y=\"235\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #525252)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">__content: origam-card-text + #default slot</text>\n  <rect x=\"50\" y=\"275\" width=\"600\" height=\"25\" rx=\"0\" fill=\"var(--origam-color__surface---sunken, rgba(124,58,237,0.03))\" stroke=\"var(--origam-color__border---subtle, rgba(168,85,247,0.15))\" stroke-width=\"1\"/>\n  <text x=\"350\" y=\"293\" font-size=\"10\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">__footer (#footer slot)</text>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"280\" rx=\"8\" fill=\"var(--origam-color__overlay---scrim, rgba(0,0,0,0.04))\" stroke=\"none\" opacity=\"0\" class=\"origam-card__overlay\"/>\n  <circle cx=\"52\" cy=\"22\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"52\" y=\"26\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"64\" cy=\"22\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"64\" y=\"26\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"52\" cy=\"107\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"52\" y=\"111\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"52\" cy=\"192\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"52\" y=\"196\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <circle cx=\"52\" cy=\"277\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"52\" y=\"281\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"320\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"280\" rx=\"8\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"5\" rx=\"4\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\" opacity=\"0.3\"/>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"5\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" opacity=\"0\"/>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"80\" rx=\"4\" fill=\"var(--origam-color__surface---overlay, rgba(124,58,237,0.03))\" stroke=\"var(--origam-color__border---subtle, rgba(168,85,247,0.2))\" stroke-width=\"1\"/>\n  <text x=\"350\" y=\"68\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #525252)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-card-header: prepend / title / subtitle / append</text>\n  <rect x=\"50\" y=\"105\" width=\"600\" height=\"80\" rx=\"0\" fill=\"var(--origam-color__surface---sunken, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__border---subtle, rgba(168,85,247,0.15))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"150\" font-size=\"10\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">__asset (image / #asset slot)</text>\n  <rect x=\"50\" y=\"190\" width=\"600\" height=\"80\" rx=\"0\" fill=\"var(--origam-color__surface---raised, #fff)\"/>\n  <text x=\"350\" y=\"235\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #525252)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">__content: origam-card-text + #default slot</text>\n  <rect x=\"50\" y=\"275\" width=\"600\" height=\"25\" rx=\"0\" fill=\"var(--origam-color__surface---sunken, rgba(124,58,237,0.03))\" stroke=\"var(--origam-color__border---subtle, rgba(168,85,247,0.15))\" stroke-width=\"1\"/>\n  <text x=\"350\" y=\"293\" font-size=\"10\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">__footer (#footer slot)</text>\n  <rect x=\"50\" y=\"20\" width=\"600\" height=\"280\" rx=\"8\" fill=\"var(--origam-color__overlay---scrim, rgba(0,0,0,0.04))\" stroke=\"none\" opacity=\"0\" class=\"origam-card__overlay\"/>\n  <circle cx=\"52\" cy=\"22\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"52\" y=\"26\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"64\" cy=\"22\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"64\" y=\"26\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"52\" cy=\"107\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"52\" y=\"111\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <circle cx=\"52\" cy=\"192\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"52\" y=\"196\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <circle cx=\"52\" cy=\"277\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"52\" y=\"281\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">7</text>\n  <circle cx=\"66\" cy=\"52\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"66\" y=\"56\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"620\" cy=\"214\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"620\" y=\"218\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">6</text>\n  <circle cx=\"620\" cy=\"40\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"620\" y=\"44\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">8</text>",
             "legend": [
               {
                 "cls": ".origam-card",
                 "num": 1,
                 "slots": [
-                  "wrapper",
-                  "loader",
-                  "footer"
+                  "wrapper"
                 ],
                 "descriptionKey": "components.card.anatomy.root",
                 "descriptionFallback": "Root element. Defaults to <div>; becomes <a> when href/to is set. Carries color, shadow, rounded and density classes."
@@ -28188,8 +28186,7 @@
                 "cls": ".origam-card__content",
                 "num": 5,
                 "slots": [
-                  "default",
-                  "text"
+                  "default"
                 ],
                 "descriptionKey": "components.card.anatomy.content",
                 "descriptionFallback": "Main content wrapper. Contains OrigamCardText (if text prop is set) and the #default slot."
@@ -30028,7 +30025,7 @@
             ]
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"140\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"100\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"100\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #a855f7)\" stroke-width=\"1\" stroke-dasharray=\"6 3\" opacity=\"0.5\"/>\n  <rect x=\"30\" y=\"30\" width=\"60\" height=\"80\" rx=\"4\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.08))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"60\" y=\"73\" font-size=\"8\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">prepend</text>\n  <rect x=\"100\" y=\"30\" width=\"480\" height=\"80\" rx=\"4\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"110\" y=\"38\" width=\"460\" height=\"24\" rx=\"2\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.10))\"/>\n  <text x=\"340\" y=\"54\" font-size=\"12\" fill=\"var(--origam-color__text---primary, #1a0533)\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"600\">Title</text>\n  <rect x=\"110\" y=\"66\" width=\"460\" height=\"18\" rx=\"2\" fill=\"rgba(124,58,237,0.04)\"/>\n  <text x=\"340\" y=\"79\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"sans-serif\" opacity=\"0.7\">Subtitle</text>\n  <rect x=\"590\" y=\"30\" width=\"60\" height=\"80\" rx=\"4\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.08))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"620\" y=\"73\" font-size=\"8\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">append</text>\n  <circle cx=\"28\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"28\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"38\" cy=\"32\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"38\" y=\"36.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"38\" cy=\"22\" r=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\"/>\n  <text x=\"38\" y=\"26.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"108\" cy=\"32\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"108\" y=\"36.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <circle cx=\"118\" cy=\"40\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"118\" y=\"44.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <circle cx=\"118\" cy=\"68\" r=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\"/>\n  <text x=\"118\" y=\"72.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">6</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"140\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"100\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"100\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #a855f7)\" stroke-width=\"1\" stroke-dasharray=\"6 3\" opacity=\"0.5\"/>\n  <rect x=\"30\" y=\"30\" width=\"60\" height=\"80\" rx=\"4\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.08))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"60\" y=\"73\" font-size=\"8\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">prepend</text>\n  <rect x=\"100\" y=\"30\" width=\"480\" height=\"80\" rx=\"4\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"110\" y=\"38\" width=\"460\" height=\"24\" rx=\"2\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.10))\"/>\n  <text x=\"340\" y=\"54\" font-size=\"12\" fill=\"var(--origam-color__text---primary, #1a0533)\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"600\">Title</text>\n  <rect x=\"110\" y=\"66\" width=\"460\" height=\"18\" rx=\"2\" fill=\"rgba(124,58,237,0.04)\"/>\n  <text x=\"340\" y=\"79\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"sans-serif\" opacity=\"0.7\">Subtitle</text>\n  <rect x=\"590\" y=\"30\" width=\"60\" height=\"80\" rx=\"4\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.08))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"620\" y=\"73\" font-size=\"8\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">append</text>\n  <circle cx=\"28\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"28\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"38\" cy=\"32\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"38\" y=\"36.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"38\" cy=\"22\" r=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\"/>\n  <text x=\"38\" y=\"26.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"108\" cy=\"32\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"108\" y=\"36.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <circle cx=\"118\" cy=\"40\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"118\" y=\"44.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <circle cx=\"118\" cy=\"68\" r=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\"/>\n  <text x=\"118\" y=\"72.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">6</text>\n  <circle cx=\"618\" cy=\"34\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"618\" y=\"38\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">7</text>\n  <text x=\"605\" y=\"38\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"end\" font-family=\"'JetBrains Mono',monospace\">#append</text>",
             "code": "<!-- root: OrigamToolbar with overrides -->\n<component :is=\"tag\" class=\"origam-card-header\">\n  <!-- absolute underlay layer -->\n  <span class=\"origam-card-header__underlay\" />\n  <slot name=\"wrapper\">\n    <!-- prepend: avatar or icon -->\n    <div class=\"origam-card-header__prepend\">\n      <slot name=\"prepend\">\n        <origam-avatar v-if=\"prependAvatar\" :image=\"prependAvatar\" />\n        <origam-icon v-if=\"prependIcon\" :icon=\"prependIcon\" />\n      </slot>\n    </div>\n    <!-- content: title + subtitle + default slot -->\n    <div class=\"origam-card-header__content\">\n      <div class=\"origam-card-header__title\">\n        <slot name=\"title\">{{ title }}</slot>\n      </div>\n      <div class=\"origam-card-header__subtitle\">\n        <slot name=\"subtitle\">{{ subtitle }}</slot>\n      </div>\n      <slot name=\"default\" />\n    </div>\n    <!-- append: avatar or icon -->\n    <div class=\"origam-card-header__append\">\n      <slot name=\"append\">\n        <origam-avatar v-if=\"appendAvatar\" :image=\"appendAvatar\" />\n        <origam-icon v-if=\"appendIcon\" :icon=\"appendIcon\" />\n      </slot>\n    </div>\n  </slot>\n</component>",
             "legend": [
               {
@@ -30066,6 +30063,15 @@
                 "num": 6,
                 "descriptionKey": "components.card_header.anatomy.subtitle",
                 "descriptionFallback": "Subtitle text block. opacity: 0.6, font-size: 0.875rem. Line-clamped via -webkit-box-orient: vertical."
+              },
+              {
+                "cls": ".origam-card-header__append",
+                "num": 7,
+                "descriptionKey": "components.card_header.anatomy.append_zone",
+                "descriptionFallback": "Area after the title block.",
+                "slots": [
+                  "append"
+                ]
               }
             ],
             "classes": [
@@ -30105,7 +30111,7 @@
                 "descriptionFallback": "Trailing icon/avatar column."
               }
             ],
-            "svgDesc": "Schematic of the CardHeader component with 6 numbered internal parts.",
+            "svgDesc": "Schematic of the CardHeader component with 7 numbered internal parts.",
             "svgTitle": "Anatomy of OrigamCardHeader",
             "rootClass": "origam-card-header",
             "figcaption": "Anatomy of <code>&lt;origam-card-header&gt;</code> — root grid ① (3-column: prepend / content / append), underlay ② (absolute), prepend ③, content area ④, title ⑤, subtitle ⑥.",
@@ -32619,17 +32625,14 @@
             "sourceFile": "packages/ds/src/assets/css/tokens/light.css"
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"240\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"160\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <text x=\"350\" y=\"108\" font-size=\"13\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">Slide content (#default slot)</text>\n  <rect x=\"20\" y=\"160\" width=\"660\" height=\"20\" rx=\"0\" fill=\"rgba(0,0,0,0.38)\"/>\n  <circle cx=\"320\" cy=\"170\" r=\"5\" fill=\"var(--origam-color__text---disabled, #b5a0d8)\"/>\n  <circle cx=\"340\" cy=\"170\" r=\"5\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <circle cx=\"360\" cy=\"170\" r=\"5\" fill=\"var(--origam-color__text---disabled, #b5a0d8)\"/>\n  <rect x=\"20\" y=\"20\" width=\"32\" height=\"160\" rx=\"4\" fill=\"rgba(0,0,0,0.18)\"/>\n  <text x=\"36\" y=\"105\" font-size=\"18\" fill=\"#fff\" text-anchor=\"middle\">‹</text>\n  <rect x=\"648\" y=\"20\" width=\"32\" height=\"160\" rx=\"4\" fill=\"rgba(0,0,0,0.18)\"/>\n  <text x=\"664\" y=\"105\" font-size=\"18\" fill=\"#fff\" text-anchor=\"middle\">›</text>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"4\" rx=\"0\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\" opacity=\"0.7\"/>\n  <circle cx=\"28\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"28\" y=\"32\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"28\" cy=\"164\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"28\" y=\"168\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"340\" cy=\"164\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"340\" y=\"168\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"36\" cy=\"32\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"36\" y=\"36\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <circle cx=\"350\" cy=\"24\" r=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\"/>\n  <text x=\"350\" y=\"28\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <text x=\"350\" y=\"220\" font-size=\"9\" fill=\"var(--origam-color__text---disabled, #b5a0d8)\" text-anchor=\"middle\" font-style=\"italic\">⑤ progress bar is absolutely positioned at top; ② controls strip sits at bottom</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"240\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"160\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <text x=\"350\" y=\"108\" font-size=\"13\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">Slide content (#default slot)</text>\n  <rect x=\"20\" y=\"160\" width=\"660\" height=\"20\" rx=\"0\" fill=\"rgba(0,0,0,0.38)\"/>\n  <circle cx=\"320\" cy=\"170\" r=\"5\" fill=\"var(--origam-color__text---disabled, #b5a0d8)\"/>\n  <circle cx=\"340\" cy=\"170\" r=\"5\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <circle cx=\"360\" cy=\"170\" r=\"5\" fill=\"var(--origam-color__text---disabled, #b5a0d8)\"/>\n  <rect x=\"20\" y=\"20\" width=\"32\" height=\"160\" rx=\"4\" fill=\"rgba(0,0,0,0.18)\"/>\n  <text x=\"36\" y=\"105\" font-size=\"18\" fill=\"#fff\" text-anchor=\"middle\">‹</text>\n  <rect x=\"648\" y=\"20\" width=\"32\" height=\"160\" rx=\"4\" fill=\"rgba(0,0,0,0.18)\"/>\n  <text x=\"664\" y=\"105\" font-size=\"18\" fill=\"#fff\" text-anchor=\"middle\">›</text>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"4\" rx=\"0\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\" opacity=\"0.7\"/>\n  <circle cx=\"28\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"28\" y=\"32\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"28\" cy=\"164\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"28\" y=\"168\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"340\" cy=\"164\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"340\" y=\"168\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"36\" cy=\"32\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"36\" y=\"36\" font-size=\"8\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <circle cx=\"350\" cy=\"24\" r=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\"/>\n  <text x=\"350\" y=\"28\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <text x=\"350\" y=\"220\" font-size=\"9\" fill=\"var(--origam-color__text---disabled, #b5a0d8)\" text-anchor=\"middle\" font-style=\"italic\">⑤ progress bar is absolutely positioned at top; ② controls strip sits at bottom</text>\n  <rect x=\"70\" y=\"40\" width=\"560\" height=\"110\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"84\" cy=\"54\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"84\" y=\"58\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">6</text>\n  <text x=\"97\" y=\"58\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#default</text>\n  <circle cx=\"42\" cy=\"66\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"42\" y=\"70\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">7</text>\n  <text x=\"55\" y=\"70\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#prev</text>\n  <text x=\"55\" y=\"81\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#next</text>\n  <text x=\"55\" y=\"92\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#arrows</text>\n  <rect x=\"560\" y=\"146\" width=\"100\" height=\"24\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"572\" cy=\"158\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"572\" y=\"162\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">8</text>\n  <text x=\"585\" y=\"162\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#play-pause</text>",
             "code": "<!-- root wraps OrigamWindow -->\n<origam-window class=\"origam-carousel\">\n  <!-- slide items projected here -->\n  <slot name=\"default\" />\n\n  <!-- additional content: dots + progress -->\n  <template #additional>\n    <!-- pagination dots (hidden when hideDelimiters) -->\n    <div class=\"origam-carousel__controls\">\n      <origam-btn\n        v-for=\"(item, index) in items\"\n        :key=\"index\"\n        class=\"origam-carousel__controls-item\"\n      />\n    </div>\n\n    <!-- progress bar (visible when progress=true) -->\n    <div class=\"origam-carousel__progress\">\n      <origam-progress-linear :model-value=\"progressPercent\" />\n    </div>\n  </template>\n</origam-window>",
             "legend": [
               {
                 "cls": ".origam-carousel",
                 "num": 1,
                 "slots": [
-                  "play-pause",
-                  "prev",
-                  "next",
-                  "arrows"
+                  "additional"
                 ],
                 "descriptionKey": "components.carousel.anatomy.root",
                 "descriptionFallback": "Root element. Delegates slide rendering to an inner OrigamWindow."
@@ -32638,7 +32641,6 @@
                 "cls": ".origam-carousel__controls",
                 "num": 2,
                 "slots": [
-                  "additional",
                   "item"
                 ],
                 "descriptionKey": "components.carousel.anatomy.controls",
@@ -32660,11 +32662,39 @@
                 "cls": ".origam-carousel__progress",
                 "num": 5,
                 "slots": [
-                  "additional",
                   "progress"
                 ],
                 "descriptionKey": "components.carousel.anatomy.progress",
                 "descriptionFallback": "Absolute strip at the top. Wraps OrigamProgressLinear. Visible only when progress=true."
+              },
+              {
+                "cls": ".origam-window__container",
+                "num": 6,
+                "descriptionKey": "components.carousel.anatomy.container_zone",
+                "descriptionFallback": "Container of the slides.",
+                "slots": [
+                  "default"
+                ]
+              },
+              {
+                "cls": ".origam-window__controls",
+                "num": 7,
+                "descriptionKey": "components.carousel.anatomy.controls_zone",
+                "descriptionFallback": "Previous and next arrows.",
+                "slots": [
+                  "prev",
+                  "next",
+                  "arrows"
+                ]
+              },
+              {
+                "cls": ".origam-carousel__play-pause",
+                "num": 8,
+                "descriptionKey": "components.carousel.anatomy.play_pause_zone",
+                "descriptionFallback": "Play / pause button.",
+                "slots": [
+                  "play-pause"
+                ]
               }
             ],
             "classes": [
@@ -32694,7 +32724,7 @@
                 "descriptionFallback": "Progress bar container, absolutely positioned at the top."
               }
             ],
-            "svgDesc": "Schematic of the Carousel component with 5 numbered internal parts.",
+            "svgDesc": "Schematic of the Carousel component with 8 numbered internal parts.",
             "svgTitle": "Anatomy of OrigamCarousel",
             "rootClass": "origam-carousel",
             "figcaption": "Anatomy of <code>&lt;origam-carousel&gt;</code> — 5 internal parts.",
@@ -34168,7 +34198,7 @@
             ]
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"200\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"140\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"140\" rx=\"4\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.30))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <rect x=\"50\" y=\"40\" width=\"600\" height=\"100\" rx=\"3\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.08))\"/>\n  <text x=\"350\" y=\"96\" font-size=\"11\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-img (src, cover, srcset, alt…)</text>\n  <rect x=\"50\" y=\"110\" width=\"300\" height=\"30\" rx=\"2\" fill=\"var(--origam-color__feedback--info---bg, rgba(8,145,178,0.12))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"3 2\"/>\n  <text x=\"200\" y=\"128\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">#content slot (overlay)</text>\n  <circle cx=\"28\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"28\" y=\"32\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"58\" cy=\"48\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"58\" y=\"52\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"58\" cy=\"118\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"58\" y=\"122\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"350\" y=\"185\" font-size=\"9\" fill=\"var(--origam-color__text---disabled, #b5a0d8)\" text-anchor=\"middle\" font-style=\"italic\">① root = origam-window-item; height: inherit flows from the parent Carousel</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"200\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"140\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"140\" rx=\"4\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.30))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <rect x=\"50\" y=\"40\" width=\"600\" height=\"100\" rx=\"3\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.08))\"/>\n  <text x=\"350\" y=\"96\" font-size=\"11\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-img (src, cover, srcset, alt…)</text>\n  <rect x=\"50\" y=\"110\" width=\"300\" height=\"30\" rx=\"2\" fill=\"var(--origam-color__feedback--info---bg, rgba(8,145,178,0.12))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"3 2\"/>\n  <text x=\"200\" y=\"128\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">#content slot (overlay)</text>\n  <circle cx=\"28\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"28\" y=\"32\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"58\" cy=\"48\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"58\" y=\"52\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"58\" cy=\"118\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"58\" y=\"122\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"350\" y=\"185\" font-size=\"9\" fill=\"var(--origam-color__text---disabled, #b5a0d8)\" text-anchor=\"middle\" font-style=\"italic\">① root = origam-window-item; height: inherit flows from the parent Carousel</text>\n  <rect x=\"320\" y=\"40\" width=\"160\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"336\" cy=\"55\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"336\" y=\"59\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <text x=\"349\" y=\"59\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#placeholder</text>\n  <rect x=\"500\" y=\"40\" width=\"160\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"516\" cy=\"55\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"516\" y=\"59\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <text x=\"529\" y=\"59\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#error</text>",
             "code": "<!-- root delegates to origam-window-item -->\n<origam-window-item class=\"origam-carousel-item\">\n  <template #default>\n    <!-- default slot: full custom content -->\n    <slot name=\"default\">\n      <!-- embedded image when no default slot is provided -->\n      <origam-img v-bind=\"imgProps\">\n        <!-- overlay content -->\n        <template #default>\n          <slot name=\"content\" />\n        </template>\n        <!-- error fallback -->\n        <template #error>\n          <slot name=\"error\" />\n        </template>\n        <!-- loading placeholder -->\n        <template #placeholder>\n          <slot name=\"placeholder\" />\n        </template>\n      </origam-img>\n    </slot>\n  </template>\n</origam-window-item>",
             "legend": [
               {
@@ -34181,13 +34211,37 @@
                 "cls": "origam-img (embedded)",
                 "num": 2,
                 "descriptionKey": "components.carousel_item.anatomy.img",
-                "descriptionFallback": "OrigamImg instance filling the slide area. Props (src, cover, alt, srcset, eager…) are forwarded automatically. Skipped when the default slot is used."
+                "descriptionFallback": "OrigamImg instance filling the slide area. Props (src, cover, alt, srcset, eager…) are forwarded automatically. Skipped when the default slot is used.",
+                "slots": [
+                  "default"
+                ]
               },
               {
                 "cls": "#content slot",
                 "num": 3,
                 "descriptionKey": "components.carousel_item.anatomy.content_slot",
-                "descriptionFallback": "Projected into OrigamImg's default slot. Use for overlay captions, badges, or action buttons positioned over the image."
+                "descriptionFallback": "Projected into OrigamImg's default slot. Use for overlay captions, badges, or action buttons positioned over the image.",
+                "slots": [
+                  "content"
+                ]
+              },
+              {
+                "cls": ".origam-img__placeholder",
+                "num": 4,
+                "descriptionKey": "components.carousel_item.anatomy.placeholder_zone",
+                "descriptionFallback": "Shown while the image loads.",
+                "slots": [
+                  "placeholder"
+                ]
+              },
+              {
+                "cls": ".origam-img__error",
+                "num": 5,
+                "descriptionKey": "components.carousel_item.anatomy.error_zone",
+                "descriptionFallback": "Shown when the image fails.",
+                "slots": [
+                  "error"
+                ]
               }
             ],
             "classes": [
@@ -34197,7 +34251,7 @@
                 "descriptionFallback": "Root element. display: block; height: inherit — fills the Carousel height."
               }
             ],
-            "svgDesc": "Schematic of the CarouselItem component with 3 numbered internal parts.",
+            "svgDesc": "Schematic of the CarouselItem component with 5 numbered internal parts.",
             "svgTitle": "Anatomy of OrigamCarouselItem",
             "rootClass": "origam-carousel-item",
             "figcaption": "Anatomy of <code>&lt;origam-carousel-item&gt;</code> — 3 internal parts. The root delegates to OrigamWindowItem; the image fills the inherited height.",
@@ -97528,7 +97582,7 @@
             "sourceFile": "packages/ds/src/assets/css/tokens/light.css"
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"300\" fill=\"var(--origam-color__surface---sunken, #f9fafb)\" rx=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"260\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.1))\" stroke-width=\"1.5\"/>\n  <circle cx=\"36\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"36\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <rect x=\"20\" y=\"38\" width=\"660\" height=\"38\" rx=\"0\" fill=\"var(--origam-color__surface---raised, #1e1e2e)\" stroke=\"none\"/>\n  <circle cx=\"36\" cy=\"57\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"36\" y=\"61.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <text x=\"80\" y=\"61\" font-size=\"10\" fill=\"#fff\" font-family=\"system-ui\" font-weight=\"600\">Name</text>\n  <text x=\"260\" y=\"61\" font-size=\"10\" fill=\"#fff\" font-family=\"system-ui\" font-weight=\"600\">Email</text>\n  <text x=\"500\" y=\"61\" font-size=\"10\" fill=\"#fff\" font-family=\"system-ui\" font-weight=\"600\">Role</text>\n  <rect x=\"20\" y=\"76\" width=\"660\" height=\"44\" rx=\"0\" fill=\"var(--origam-color__surface---raised, #f0f0f0)\"/>\n  <circle cx=\"36\" cy=\"98\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"36\" y=\"102.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"80\" y=\"102\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">Alice Martin</text>\n  <text x=\"260\" y=\"102\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">alice@example.com</text>\n  <text x=\"500\" y=\"102\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">Admin</text>\n  <rect x=\"20\" y=\"120\" width=\"660\" height=\"44\" rx=\"0\" fill=\"none\"/>\n  <circle cx=\"36\" cy=\"142\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"36\" y=\"146.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"80\" y=\"146\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">Bob Smith</text>\n  <line x1=\"20\" y1=\"164\" x2=\"680\" y2=\"164\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.08))\" stroke-width=\"1\"/>\n  <rect x=\"20\" y=\"248\" width=\"660\" height=\"32\" rx=\"0\" fill=\"var(--origam-color__surface---default, #fafafa)\" stroke=\"none\"/>\n  <line x1=\"20\" y1=\"248\" x2=\"680\" y2=\"248\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.1))\" stroke-width=\"1\"/>\n  <circle cx=\"36\" cy=\"264\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"36\" y=\"268.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <text x=\"580\" y=\"268\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #555)\" font-family=\"system-ui\">1-10 of 52  &lt; 1 2 3 &gt;</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"300\" fill=\"var(--origam-color__surface---sunken, #f9fafb)\" rx=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"660\" height=\"260\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.1))\" stroke-width=\"1.5\"/>\n  <circle cx=\"36\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"36\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <rect x=\"20\" y=\"38\" width=\"660\" height=\"38\" rx=\"0\" fill=\"var(--origam-color__surface---raised, #1e1e2e)\" stroke=\"none\"/>\n  <circle cx=\"36\" cy=\"57\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"36\" y=\"61.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <text x=\"80\" y=\"61\" font-size=\"10\" fill=\"#fff\" font-family=\"system-ui\" font-weight=\"600\">Name</text>\n  <text x=\"260\" y=\"61\" font-size=\"10\" fill=\"#fff\" font-family=\"system-ui\" font-weight=\"600\">Email</text>\n  <text x=\"500\" y=\"61\" font-size=\"10\" fill=\"#fff\" font-family=\"system-ui\" font-weight=\"600\">Role</text>\n  <rect x=\"20\" y=\"76\" width=\"660\" height=\"44\" rx=\"0\" fill=\"var(--origam-color__surface---raised, #f0f0f0)\"/>\n  <circle cx=\"36\" cy=\"98\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"36\" y=\"102.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"80\" y=\"102\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">Alice Martin</text>\n  <text x=\"260\" y=\"102\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">alice@example.com</text>\n  <text x=\"500\" y=\"102\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">Admin</text>\n  <rect x=\"20\" y=\"120\" width=\"660\" height=\"44\" rx=\"0\" fill=\"none\"/>\n  <circle cx=\"36\" cy=\"142\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"36\" y=\"146.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"80\" y=\"146\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">Bob Smith</text>\n  <line x1=\"20\" y1=\"164\" x2=\"680\" y2=\"164\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.08))\" stroke-width=\"1\"/>\n  <rect x=\"20\" y=\"248\" width=\"660\" height=\"32\" rx=\"0\" fill=\"var(--origam-color__surface---default, #fafafa)\" stroke=\"none\"/>\n  <line x1=\"20\" y1=\"248\" x2=\"680\" y2=\"248\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.1))\" stroke-width=\"1\"/>\n  <circle cx=\"36\" cy=\"264\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"36\" y=\"268.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <text x=\"580\" y=\"268\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #555)\" font-family=\"system-ui\">1-10 of 52  &lt; 1 2 3 &gt;</text>\n  <rect x=\"28\" y=\"70\" width=\"644\" height=\"8\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"520\" cy=\"74\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"520\" y=\"78\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <text x=\"533\" y=\"78\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#header.loader</text>\n  <rect x=\"28\" y=\"164\" width=\"644\" height=\"34\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"50\" cy=\"175\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"50\" y=\"179\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">6</text>\n  <text x=\"63\" y=\"179\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#group-header</text>\n  <text x=\"63\" y=\"190\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#data-table-group</text>\n  <text x=\"63\" y=\"201\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#data-table-select</text>\n  <rect x=\"280\" y=\"204\" width=\"392\" height=\"18\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"292\" cy=\"213\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"292\" y=\"217\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">7</text>\n  <text x=\"305\" y=\"217\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#expanded-row</text>\n  <rect x=\"28\" y=\"228\" width=\"300\" height=\"18\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"50\" cy=\"237\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"50\" y=\"241\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">8</text>\n  <text x=\"63\" y=\"241\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#loading</text>\n  <rect x=\"352\" y=\"228\" width=\"320\" height=\"18\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"374\" cy=\"237\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"374\" y=\"241\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">9</text>\n  <text x=\"387\" y=\"241\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#no-data</text>",
             "code": "<div class=\"origam-data-table\">\n  <!-- slot: #top -->\n  <table class=\"origam-data-table__table\">\n    <thead>\n      <!-- OrigamDataTableHeaders -->\n      <tr>\n        <th class=\"origam-data-table-header-cell origam-data-table-header-cell--sortable\">\n          Name\n          <span class=\"origam-data-table-header-cell__sort-icon\" />\n        </th>\n        <!-- … more <th> … -->\n      </tr>\n    </thead>\n    <tbody>\n      <!-- OrigamDataTableRows → OrigamDataTableRow → OrigamDataTableColumnCell -->\n      <tr class=\"origam-data-table-row\">\n        <td class=\"origam-data-table-cell\">Alice Martin</td>\n        <!-- … more <td> … -->\n      </tr>\n    </tbody>\n  </table>\n  <!-- slot: #bottom → OrigamDataTableFooter -->\n  <div class=\"origam-data-table-footer\">…</div>\n</div>",
             "legend": [
               {
@@ -97538,21 +97592,11 @@
                   "top",
                   "default",
                   "colgroup",
-                  "header",
-                  "header.mobile",
-                  "header.loader",
                   "thead",
                   "prepend",
                   "body",
                   "append",
-                  "bottom",
-                  "loading",
-                  "no-data",
-                  "item",
-                  "group-header",
-                  "expanded-row",
-                  "data-table-group",
-                  "data-table-select"
+                  "bottom"
                 ],
                 "descriptionKey": "components.data_table.anatomy.root",
                 "descriptionFallback": "Root wrapper. Provides background, border-collapse, width=100%. Contains OrigamTable as the semantic <table>."
@@ -97561,19 +97605,73 @@
                 "cls": ".origam-data-table-header-cell (<th>)",
                 "num": 2,
                 "descriptionKey": "components.data_table.anatomy.header_cell",
-                "descriptionFallback": "Column header cell (OrigamDataTableHeaderCell). Dark background from header.background-color token. Sortable headers show a sort icon (opacity-based reveal on hover/active)."
+                "descriptionFallback": "Column header cell (OrigamDataTableHeaderCell). Dark background from header.background-color token. Sortable headers show a sort icon (opacity-based reveal on hover/active).",
+                "slots": [
+                  "header",
+                  "header.mobile"
+                ]
               },
               {
                 "cls": ".origam-data-table-row (<tr>)",
                 "num": 3,
                 "descriptionKey": "components.data_table.anatomy.row",
-                "descriptionFallback": "Body row (OrigamDataTableRow). Alternating background for striped variant. Hover background from row.hover-background-color token. Selected rows use row.selected-background-color."
+                "descriptionFallback": "Body row (OrigamDataTableRow). Alternating background for striped variant. Hover background from row.hover-background-color token. Selected rows use row.selected-background-color.",
+                "slots": [
+                  "item"
+                ]
               },
               {
                 "cls": ".origam-data-table-footer",
                 "num": 4,
                 "descriptionKey": "components.data_table.anatomy.footer",
                 "descriptionFallback": "Footer bar (OrigamDataTableFooter). Hosts items-per-page select, \"x-y of z\" info and pagination control. Fixed or inline depending on fixedFooter prop."
+              },
+              {
+                "cls": ".origam-data-table-headers__progress-cell",
+                "num": 5,
+                "descriptionKey": "components.data_table.anatomy.progress_cell_zone",
+                "descriptionFallback": "Loading bar row under the headers.",
+                "slots": [
+                  "header.loader"
+                ]
+              },
+              {
+                "cls": ".origam-data-table-group-header-row",
+                "num": 6,
+                "descriptionKey": "components.data_table.anatomy.origam_data_table_group_header_row_zone",
+                "descriptionFallback": "Group header row.",
+                "slots": [
+                  "group-header",
+                  "data-table-group",
+                  "data-table-select"
+                ]
+              },
+              {
+                "cls": "tbody (expanded-row)",
+                "num": 7,
+                "descriptionKey": "components.data_table.anatomy.tbody_zone",
+                "descriptionFallback": "Extra row under an expanded item.",
+                "slots": [
+                  "expanded-row"
+                ]
+              },
+              {
+                "cls": ".origam-data-table-rows--loading",
+                "num": 8,
+                "descriptionKey": "components.data_table.anatomy.loading_zone",
+                "descriptionFallback": "Row shown while loading.",
+                "slots": [
+                  "loading"
+                ]
+              },
+              {
+                "cls": ".origam-data-table-rows--no-data",
+                "num": 9,
+                "descriptionKey": "components.data_table.anatomy.no_data_zone",
+                "descriptionFallback": "Row shown when there is no data.",
+                "slots": [
+                  "no-data"
+                ]
               }
             ],
             "classes": [
@@ -101977,7 +102075,10 @@
                 "cls": ".origam-data-table-headers--progress",
                 "num": 3,
                 "descriptionKey": "components.data_table_headers.anatomy.progress",
-                "descriptionFallback": "Additional <code>&lt;tr&gt;</code> row rendered conditionally when <code>loading</code> is active and loader kind is not \"skeleton\". Contains a full-width <code>&lt;th&gt;</code> with <code>OrigamProgress</code>."
+                "descriptionFallback": "Additional <code>&lt;tr&gt;</code> row rendered conditionally when <code>loading</code> is active and loader kind is not \"skeleton\". Contains a full-width <code>&lt;th&gt;</code> with <code>OrigamProgress</code>.",
+                "slots": [
+                  "loader"
+                ]
               }
             ],
             "classes": [
@@ -103321,36 +103422,45 @@
                 "cls": "OrigamDataTableRow",
                 "num": 1,
                 "descriptionKey": "components.data_table_rows.anatomy.data_row",
-                "descriptionFallback": "Standard <code>OrigamDataTableRow</code> rendered for each flat data item. Receives computed <code>itemSlotProps.props</code> including key, onClick, mobileBreakpoint and aria-rowindex."
+                "descriptionFallback": "Standard <code>OrigamDataTableRow</code> rendered for each flat data item. Receives computed <code>itemSlotProps.props</code> including key, onClick, mobileBreakpoint and aria-rowindex.",
+                "slots": [
+                  "item"
+                ]
               },
               {
                 "cls": "OrigamDataTableGroupHeaderRow",
                 "num": 2,
                 "descriptionKey": "components.data_table_rows.anatomy.group_row",
-                "descriptionFallback": "<code>OrigamDataTableGroupHeaderRow</code> rendered for group items (type === \"group\"). Receives toggleGroup, isGroupOpen and selection/expand context."
+                "descriptionFallback": "<code>OrigamDataTableGroupHeaderRow</code> rendered for group items (type === \"group\"). Receives toggleGroup, isGroupOpen and selection/expand context.",
+                "slots": [
+                  "group-header",
+                  "data-table-group",
+                  "data-table-select"
+                ]
               },
               {
                 "cls": ".origam-data-table-rows--no-data",
                 "num": 3,
                 "descriptionKey": "components.data_table_rows.anatomy.no_data",
-                "descriptionFallback": "Single full-width row rendered when items is empty and hideNoData=false. Text aligned center via --origam-data-table-empty---text-align."
+                "descriptionFallback": "Single full-width row rendered when items is empty and hideNoData=false. Text aligned center via --origam-data-table-empty---text-align.",
+                "slots": [
+                  "no-data"
+                ]
               },
               {
                 "cls": ".origam-data-table-rows--skeleton / --loading",
                 "num": 4,
                 "descriptionKey": "components.data_table_rows.anatomy.skeleton",
-                "descriptionFallback": "Loading state rows. Skeleton mode: 5 <code>&lt;tr aria-busy=\"true\"&gt;</code> rows with one <code>OrigamSkeleton</code> per cell. Text mode: single row with localised loading text."
+                "descriptionFallback": "Loading state rows. Skeleton mode: 5 <code>&lt;tr aria-busy=\"true\"&gt;</code> rows with one <code>OrigamSkeleton</code> per cell. Text mode: single row with localised loading text.",
+                "slots": [
+                  "loading"
+                ]
               },
               {
                 "cls": ".origam-data-table-rows",
                 "num": 5,
                 "slots": [
-                  "loading",
-                  "group-header",
-                  "item",
-                  "expanded-row",
-                  "data-table-group",
-                  "data-table-select"
+                  "expanded-row"
                 ],
                 "descriptionKey": "components.data-table-rows.anatomy.root",
                 "descriptionFallback": "Root element: it encloses every other part of the component."
@@ -105692,18 +105802,12 @@
             "sourceFile": "packages/ds/src/assets/css/tokens/light.css"
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"360\" fill=\"var(--origam-color__surface---sunken, #f9fafb)\" rx=\"4\"/>\n  <rect x=\"200\" y=\"20\" width=\"300\" height=\"320\" rx=\"10\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.1))\" stroke-width=\"1.5\"/>\n  <circle cx=\"216\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"216\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <rect x=\"200\" y=\"20\" width=\"300\" height=\"64\" rx=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <rect x=\"200\" y=\"64\" width=\"300\" height=\"16\" rx=\"0\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <circle cx=\"216\" cy=\"52\" r=\"10\" fill=\"rgba(0,0,0,0.2)\"/>\n  <text x=\"216\" y=\"56.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <text x=\"350\" y=\"54\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"600\" font-family=\"system-ui\">15 juin 2026</text>\n  <rect x=\"200\" y=\"80\" width=\"300\" height=\"40\" rx=\"0\" fill=\"none\"/>\n  <circle cx=\"216\" cy=\"100\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"216\" y=\"104.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"244\" y=\"104\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #555)\" font-family=\"system-ui\">&lt;</text>\n  <text x=\"350\" y=\"104\" font-size=\"11\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\" font-weight=\"600\">Juin 2026</text>\n  <text x=\"454\" y=\"104\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #555)\" font-family=\"system-ui\">&gt;</text>\n  <rect x=\"206\" y=\"124\" width=\"288\" height=\"168\" rx=\"4\" fill=\"none\" stroke=\"none\"/>\n  <circle cx=\"216\" cy=\"132\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"216\" y=\"136.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <text x=\"219\" y=\"148\" font-size=\"9\" fill=\"var(--origam-color__text---secondary, #888)\" font-family=\"system-ui\">Lu  Ma  Me  Je  Ve  Sa  Di</text>\n  <text x=\"219\" y=\"170\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\"> 1   2   3   4   5   6   7</text>\n  <text x=\"219\" y=\"192\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\"> 8   9  10  11  12  13  14</text>\n  <circle cx=\"282\" cy=\"212\" r=\"14\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"283\" y=\"216\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15</text>\n  <text x=\"222\" y=\"215\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">16  17  18  19  20  21</text>\n  <text x=\"219\" y=\"236\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">22  23  24  25  26  27  28</text>\n  <text x=\"219\" y=\"258\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">29  30</text>\n  <rect x=\"200\" y=\"300\" width=\"300\" height=\"40\" rx=\"0\" fill=\"var(--origam-color__surface---sunken, #f9f9f9)\" stroke=\"none\"/>\n  <line x1=\"200\" y1=\"300\" x2=\"500\" y2=\"300\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.1))\" stroke-width=\"1\"/>\n  <circle cx=\"216\" cy=\"320\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"216\" y=\"324.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <text x=\"420\" y=\"324\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #666)\" font-family=\"system-ui\">Cancel</text>\n  <text x=\"468\" y=\"324\" font-size=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\" font-family=\"system-ui\" font-weight=\"700\">OK</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"360\" fill=\"var(--origam-color__surface---sunken, #f9fafb)\" rx=\"4\"/>\n  <rect x=\"200\" y=\"20\" width=\"300\" height=\"320\" rx=\"10\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.1))\" stroke-width=\"1.5\"/>\n  <circle cx=\"216\" cy=\"28\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"216\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <rect x=\"200\" y=\"20\" width=\"300\" height=\"64\" rx=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <rect x=\"200\" y=\"64\" width=\"300\" height=\"16\" rx=\"0\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <circle cx=\"216\" cy=\"52\" r=\"10\" fill=\"rgba(0,0,0,0.2)\"/>\n  <text x=\"216\" y=\"56.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <text x=\"350\" y=\"54\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"600\" font-family=\"system-ui\">15 juin 2026</text>\n  <rect x=\"200\" y=\"80\" width=\"300\" height=\"40\" rx=\"0\" fill=\"none\"/>\n  <circle cx=\"216\" cy=\"100\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"216\" y=\"104.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"244\" y=\"104\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #555)\" font-family=\"system-ui\">&lt;</text>\n  <text x=\"350\" y=\"104\" font-size=\"11\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\" font-weight=\"600\">Juin 2026</text>\n  <text x=\"454\" y=\"104\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #555)\" font-family=\"system-ui\">&gt;</text>\n  <rect x=\"206\" y=\"124\" width=\"288\" height=\"168\" rx=\"4\" fill=\"none\" stroke=\"none\"/>\n  <circle cx=\"216\" cy=\"132\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"216\" y=\"136.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <text x=\"219\" y=\"148\" font-size=\"9\" fill=\"var(--origam-color__text---secondary, #888)\" font-family=\"system-ui\">Lu  Ma  Me  Je  Ve  Sa  Di</text>\n  <text x=\"219\" y=\"170\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\"> 1   2   3   4   5   6   7</text>\n  <text x=\"219\" y=\"192\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\"> 8   9  10  11  12  13  14</text>\n  <circle cx=\"282\" cy=\"212\" r=\"14\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"283\" y=\"216\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15</text>\n  <text x=\"222\" y=\"215\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">16  17  18  19  20  21</text>\n  <text x=\"219\" y=\"236\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">22  23  24  25  26  27  28</text>\n  <text x=\"219\" y=\"258\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" font-family=\"system-ui\">29  30</text>\n  <rect x=\"200\" y=\"300\" width=\"300\" height=\"40\" rx=\"0\" fill=\"var(--origam-color__surface---sunken, #f9f9f9)\" stroke=\"none\"/>\n  <line x1=\"200\" y1=\"300\" x2=\"500\" y2=\"300\" stroke=\"var(--origam-color__border---subtle, rgba(0,0,0,0.1))\" stroke-width=\"1\"/>\n  <circle cx=\"216\" cy=\"320\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"216\" y=\"324.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <text x=\"420\" y=\"324\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #666)\" font-family=\"system-ui\">Cancel</text>\n  <text x=\"468\" y=\"324\" font-size=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\" font-family=\"system-ui\" font-weight=\"700\">OK</text>\n  <rect x=\"420\" y=\"24\" width=\"74\" height=\"22\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"432\" cy=\"35\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"432\" y=\"39\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">6</text>\n  <text x=\"445\" y=\"39\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#title</text>\n  <rect x=\"204\" y=\"86\" width=\"292\" height=\"214\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"430\" cy=\"96\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"430\" y=\"100\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">7</text>\n  <text x=\"443\" y=\"100\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#default</text>",
             "code": "<origam-picker class=\"origam-date-picker origam-date-picker--month\">\n  <!-- slot: #title -->\n\n  <!-- slot: #header → OrigamDatePickerHeader -->\n  <template #header>\n    <origam-date-picker-header :header=\"selectedDateLabel\" />\n  </template>\n\n  <!-- default slot: controls + animated grid -->\n  <origam-date-picker-controls @click:prev=\"prev\" @click:next=\"next\" @click:month=\"viewMonths\" />\n\n  <origam-fade>\n    <!-- view: month grid -->\n    <origam-date-picker-month v-model:date=\"model\" v-model:month=\"month\" v-model:year=\"year\" />\n\n    <!-- OR view: months -->\n    <origam-date-picker-months v-model:month=\"month\" :year=\"year\" />\n\n    <!-- OR view: years -->\n    <origam-date-picker-years v-model:year=\"year\" />\n  </origam-fade>\n\n  <!-- slot: #actions -->\n  <template #actions>\n    <origam-btn text=\"Cancel\" variant=\"text\" />\n    <origam-btn text=\"OK\" color=\"primary\" />\n  </template>\n</origam-picker>",
             "legend": [
               {
                 "cls": ".origam-date-picker",
                 "num": 1,
-                "slots": [
-                  "title",
-                  "header",
-                  "default",
-                  "actions"
-                ],
                 "descriptionKey": "components.date_picker.anatomy.root",
                 "descriptionFallback": "Root element. Fixed width 328px (368px with showWeek). Built on OrigamPicker with overflow:hidden. Modifier --year / --months applied while switching view."
               },
@@ -105711,7 +105815,10 @@
                 "cls": "OrigamDatePickerHeader",
                 "num": 2,
                 "descriptionKey": "components.date_picker.anatomy.header",
-                "descriptionFallback": "Coloured header strip (background from header.background-color token = color.action.primary.bg). Shows the selected date. Hidden via hideHeader prop. Replaced by the #header slot."
+                "descriptionFallback": "Coloured header strip (background from header.background-color token = color.action.primary.bg). Shows the selected date. Hidden via hideHeader prop. Replaced by the #header slot.",
+                "slots": [
+                  "header"
+                ]
               },
               {
                 "cls": "OrigamDatePickerControls",
@@ -105726,10 +105833,31 @@
                 "descriptionFallback": "Day-grid view. Weekday labels row + 6 rows of day buttons. Day cells use day.size (40px) and day.border-radius (full). Animated via OrigamFade when switching views."
               },
               {
-                "cls": "#actions slot",
+                "cls": ".origam-picker__actions",
                 "num": 5,
                 "descriptionKey": "components.date_picker.anatomy.actions",
-                "descriptionFallback": "Optional action buttons row. Use for Cancel / OK confirmation pattern. Only rendered when the #actions slot is provided."
+                "descriptionFallback": "Optional action buttons row. Use for Cancel / OK confirmation pattern. Only rendered when the #actions slot is provided.",
+                "slots": [
+                  "actions"
+                ]
+              },
+              {
+                "cls": ".origam-picker__title",
+                "num": 6,
+                "descriptionKey": "components.date_picker.anatomy.title_zone",
+                "descriptionFallback": "Title line of the picker.",
+                "slots": [
+                  "title"
+                ]
+              },
+              {
+                "cls": ".origam-picker__body",
+                "num": 7,
+                "descriptionKey": "components.date_picker.anatomy.body_zone",
+                "descriptionFallback": "Body holding the controls and the month.",
+                "slots": [
+                  "default"
+                ]
               }
             ],
             "classes": [
@@ -111597,15 +111725,12 @@
             "sourceFile": "packages/ds/src/assets/css/tokens/light.css"
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"280\" fill=\"var(--origam-color__surface---sunken, #f9fafb)\" rx=\"4\"/>\n  <!-- root -->\n  <rect x=\"40\" y=\"20\" width=\"620\" height=\"240\" rx=\"6\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <!-- week numbers column -->\n  <rect x=\"40\" y=\"20\" width=\"52\" height=\"240\" rx=\"6\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.05))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.2))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"66\" y=\"50\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">Wk</text>\n  <text x=\"66\" y=\"80\"  font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">22</text>\n  <text x=\"66\" y=\"110\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">23</text>\n  <text x=\"66\" y=\"140\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">24</text>\n  <text x=\"66\" y=\"170\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">25</text>\n  <text x=\"66\" y=\"200\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">26</text>\n  <!-- days grid -->\n  <rect x=\"96\" y=\"20\" width=\"564\" height=\"240\" rx=\"0\" fill=\"none\"/>\n  <!-- weekday header row -->\n  <rect x=\"96\" y=\"20\" width=\"564\" height=\"36\" rx=\"0\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.15))\" stroke-width=\"1\"/>\n  <text x=\"378\" y=\"42\" font-size=\"9\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">Lu  Ma  Me  Je  Ve  Sa  Di</text>\n  <!-- day cells sample -->\n  <text x=\"378\" y=\"76\"  font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\"> 1   2   3   4   5   6   7</text>\n  <text x=\"378\" y=\"106\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\"> 8   9  10  11  12  13  14</text>\n  <!-- selected day -->\n  <circle cx=\"312\" cy=\"135\" r=\"14\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"312\" y=\"139\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15</text>\n  <text x=\"386\" y=\"140\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\">16  17  18  19  20  21</text>\n  <text x=\"378\" y=\"170\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\">22  23  24  25  26  27  28</text>\n  <text x=\"346\" y=\"200\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\">29  30</text>\n  <!-- adjacent days faded -->\n  <text x=\"430\" y=\"200\" font-size=\"9\" fill=\"var(--origam-color__text---disabled, #aaa)\" text-anchor=\"middle\" font-family=\"system-ui\" opacity=\"0.5\"> 1   2   3   4</text>\n  <!-- markers -->\n  <circle cx=\"48\" cy=\"28\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"48\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"104\" cy=\"28\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"104\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"104\" cy=\"56\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"104\" y=\"60.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"312\" cy=\"118\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"312\" y=\"122.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"280\" fill=\"var(--origam-color__surface---sunken, #f9fafb)\" rx=\"4\"/>\n  <!-- root -->\n  <rect x=\"40\" y=\"20\" width=\"620\" height=\"240\" rx=\"6\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <!-- week numbers column -->\n  <rect x=\"40\" y=\"20\" width=\"52\" height=\"240\" rx=\"6\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.05))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.2))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"66\" y=\"50\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">Wk</text>\n  <text x=\"66\" y=\"80\"  font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">22</text>\n  <text x=\"66\" y=\"110\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">23</text>\n  <text x=\"66\" y=\"140\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">24</text>\n  <text x=\"66\" y=\"170\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">25</text>\n  <text x=\"66\" y=\"200\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">26</text>\n  <!-- days grid -->\n  <rect x=\"96\" y=\"20\" width=\"564\" height=\"240\" rx=\"0\" fill=\"none\"/>\n  <!-- weekday header row -->\n  <rect x=\"96\" y=\"20\" width=\"564\" height=\"36\" rx=\"0\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.15))\" stroke-width=\"1\"/>\n  <text x=\"378\" y=\"42\" font-size=\"9\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">Lu  Ma  Me  Je  Ve  Sa  Di</text>\n  <!-- day cells sample -->\n  <text x=\"378\" y=\"76\"  font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\"> 1   2   3   4   5   6   7</text>\n  <text x=\"378\" y=\"106\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\"> 8   9  10  11  12  13  14</text>\n  <!-- selected day -->\n  <circle cx=\"312\" cy=\"135\" r=\"14\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"312\" y=\"139\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\">15</text>\n  <text x=\"386\" y=\"140\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\">16  17  18  19  20  21</text>\n  <text x=\"378\" y=\"170\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\">22  23  24  25  26  27  28</text>\n  <text x=\"346\" y=\"200\" font-size=\"9\" fill=\"var(--origam-color__text---primary, #222)\" text-anchor=\"middle\" font-family=\"system-ui\">29  30</text>\n  <!-- adjacent days faded -->\n  <text x=\"430\" y=\"200\" font-size=\"9\" fill=\"var(--origam-color__text---disabled, #aaa)\" text-anchor=\"middle\" font-family=\"system-ui\" opacity=\"0.5\"> 1   2   3   4</text>\n  <!-- markers -->\n  <circle cx=\"48\" cy=\"28\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"48\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"104\" cy=\"28\" r=\"9\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"104\" y=\"32.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"104\" cy=\"56\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"104\" y=\"60.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"312\" cy=\"118\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"312\" y=\"122.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <rect x=\"104\" y=\"184\" width=\"540\" height=\"26\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"560\" cy=\"197\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"560\" y=\"201\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <text x=\"573\" y=\"201\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#days</text>",
             "code": "<div class=\"origam-date-picker-month\">\n  <!-- optional week numbers column (showWeek=true) -->\n  <div class=\"origam-date-picker-month__weeks\">\n    <div class=\"origam-date-picker-month__day\">&nbsp;</div>\n    <div class=\"origam-date-picker-month__day origam-date-picker-month__day--adjacent\">\n      <span>22</span>\n    </div>\n    <!-- … -->\n  </div>\n\n  <!-- animated day grid (OrigamTransition wraps the inner div) -->\n  <div class=\"origam-date-picker-month__days\">\n    <!-- weekday headers (hidden when hideWeekdays=true) -->\n    <div class=\"origam-date-picker-month__day origam-date-picker-month__weekday\">\n      <span>Lu</span>\n    </div>\n    <!-- … -->\n\n    <!-- day cell -->\n    <div class=\"origam-date-picker-month__day origam-date-picker-month__day--selected\">\n      <origam-btn\n        class=\"origam-date-picker-month__day-btn\"\n        :active=\"item.isSelected\"\n        :border=\"item.isToday\"\n        icon\n        :text=\"item.localized\"\n      />\n    </div>\n  </div>\n</div>",
             "legend": [
               {
                 "cls": ".origam-date-picker-month",
                 "num": 1,
-                "slots": [
-                  "days"
-                ],
                 "descriptionKey": "components.date_picker_month.anatomy.root",
                 "descriptionFallback": "Root flex container. Display: flex, padding: 0 12px 8px. Hosts the weeks column and the days grid side by side."
               },
@@ -111626,6 +111751,15 @@
                 "num": 4,
                 "descriptionKey": "components.date_picker_month.anatomy.day",
                 "descriptionFallback": "Day cell. 40×40px. Contains the day button. Modifiers: --selected, --today, --adjacent, --hide-adjacent, --week-start, --week-end."
+              },
+              {
+                "cls": ".origam-date-picker-month__row",
+                "num": 5,
+                "descriptionKey": "components.date_picker_month.anatomy.row_zone",
+                "descriptionFallback": "One week row of day buttons.",
+                "slots": [
+                  "days"
+                ]
               }
             ],
             "classes": [
@@ -113496,7 +113630,7 @@
             "sourceFile": "packages/ds/src/assets/css/tokens/light.css"
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"300\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <!-- overlay scrim -->\n  <rect x=\"10\" y=\"10\" width=\"680\" height=\"280\" rx=\"4\" fill=\"rgba(0,0,0,0.08)\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.25))\" stroke-width=\"1\" stroke-dasharray=\"6 3\"/>\n  <text x=\"350\" y=\"25\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\" font-style=\"italic\">origam-overlay (scrim)</text>\n  <!-- card surface -->\n  <rect x=\"100\" y=\"40\" width=\"500\" height=\"220\" rx=\"8\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <!-- header zone -->\n  <rect x=\"100\" y=\"40\" width=\"500\" height=\"56\" rx=\"8\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.06))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\"/>\n  <text x=\"350\" y=\"72\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">header — prepend | title | subtitle | append (close btn)</text>\n  <!-- content zone -->\n  <rect x=\"100\" y=\"96\" width=\"500\" height=\"108\" rx=\"0\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.15))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"155\" font-size=\"10\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">#content slot + isRead sentinel</text>\n  <!-- footer zone -->\n  <rect x=\"100\" y=\"204\" width=\"500\" height=\"56\" rx=\"8\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.2))\" stroke-width=\"1\"/>\n  <text x=\"350\" y=\"236\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">footer — action buttons</text>\n  <!-- numbering -->\n  <circle cx=\"18\" cy=\"18\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"18\" y=\"22.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"108\" cy=\"48\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"108\" y=\"52.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"108\" cy=\"104\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"108\" y=\"108.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"108\" cy=\"212\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"108\" y=\"216.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n\n  <rect x=\"3\" y=\"3\" width=\"694\" height=\"294\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1\" stroke-dasharray=\"6 3\" opacity=\"0.5\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"12\" y=\"16\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"300\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <!-- overlay scrim -->\n  <rect x=\"10\" y=\"10\" width=\"680\" height=\"280\" rx=\"4\" fill=\"rgba(0,0,0,0.08)\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.25))\" stroke-width=\"1\" stroke-dasharray=\"6 3\"/>\n  <text x=\"350\" y=\"25\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\" font-style=\"italic\">origam-overlay (scrim)</text>\n  <!-- card surface -->\n  <rect x=\"100\" y=\"40\" width=\"500\" height=\"220\" rx=\"8\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <!-- header zone -->\n  <rect x=\"100\" y=\"40\" width=\"500\" height=\"56\" rx=\"8\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.06))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\"/>\n  <text x=\"350\" y=\"72\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">header — prepend | title | subtitle | append (close btn)</text>\n  <!-- content zone -->\n  <rect x=\"100\" y=\"96\" width=\"500\" height=\"108\" rx=\"0\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.15))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"155\" font-size=\"10\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">#content slot + isRead sentinel</text>\n  <!-- footer zone -->\n  <rect x=\"100\" y=\"204\" width=\"500\" height=\"56\" rx=\"8\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.04))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.2))\" stroke-width=\"1\"/>\n  <text x=\"350\" y=\"236\" font-size=\"10\" fill=\"var(--origam-color__text---secondary, #5b3e8c)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">footer — action buttons</text>\n  <!-- numbering -->\n  <circle cx=\"18\" cy=\"18\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"18\" y=\"22.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"108\" cy=\"48\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"108\" y=\"52.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"108\" cy=\"104\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"108\" y=\"108.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"108\" cy=\"212\" r=\"10\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"108\" y=\"216.5\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n\n  <rect x=\"3\" y=\"3\" width=\"694\" height=\"294\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1\" stroke-dasharray=\"6 3\" opacity=\"0.5\"/>\n  <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"12\" y=\"16\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <rect x=\"130\" y=\"100\" width=\"200\" height=\"28\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"144\" cy=\"114\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"144\" y=\"118\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">6</text>\n  <text x=\"157\" y=\"118\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#asset</text>\n  <rect x=\"370\" y=\"100\" width=\"200\" height=\"28\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"384\" cy=\"114\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"384\" y=\"118\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">7</text>\n  <text x=\"397\" y=\"118\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#loader</text>",
             "code": "<origam-overlay v-model=\"isActive\" class=\"origam-dialog\">\n  <!-- activator trigger element -->\n  <template #activator=\"{ props }\">\n    <slot name=\"activator\" v-bind=\"{ props }\" />\n  </template>\n\n  <template #default=\"{ isActive }\">\n    <slot name=\"default\" v-bind=\"{ isActive }\">\n      <!-- default body: OrigamCard -->\n      <origam-card\n        role=\"dialog\"\n        aria-modal=\"true\"\n        :aria-labelledby=\"dialogTitleId\"\n      >\n        <!-- header zone: prepend | title | subtitle | append(close) -->\n        <template #header-prepend><slot name=\"header-prepend\" /></template>\n        <template #header-title=\"{ titleId }\"><slot name=\"header-title\" v-bind=\"{ titleId }\" /></template>\n        <template #header-append>\n          <slot name=\"header-append\">\n            <origam-btn icon=\"mdi-close\" @click=\"handleClose\" aria-label=\"Close dialog\" />\n          </slot>\n        </template>\n\n        <!-- scrollable content body -->\n        <template #default>\n          <slot name=\"content\" />\n          <div ref=\"endText\" v-intersect=\"handleIntersect\" />\n        </template>\n\n        <!-- footer actions -->\n        <template #footer><slot name=\"footer\" /></template>\n      </origam-card>\n    </slot>\n  </template>\n</origam-overlay>",
             "legend": [
               {
@@ -113545,12 +113679,28 @@
                 "cls": ".origam-dialog",
                 "num": 5,
                 "slots": [
-                  "activator",
-                  "loader",
-                  "asset"
+                  "activator"
                 ],
                 "descriptionKey": "components.dialog.anatomy.root",
                 "descriptionFallback": "Root element: it encloses every other part of the component."
+              },
+              {
+                "cls": ".origam-card__asset",
+                "num": 6,
+                "descriptionKey": "components.dialog.anatomy.asset_zone",
+                "descriptionFallback": "Media area of the inner card.",
+                "slots": [
+                  "asset"
+                ]
+              },
+              {
+                "cls": ".origam-card__skeleton",
+                "num": 7,
+                "descriptionKey": "components.dialog.anatomy.skeleton_zone",
+                "descriptionFallback": "Loading state of the inner card.",
+                "slots": [
+                  "loader"
+                ]
               }
             ],
             "classes": [
@@ -121826,16 +121976,13 @@
             "sourceFile": "packages/ds/src/assets/css/tokens/light.css"
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"200\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"28\" y=\"16\" width=\"644\" height=\"168\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"28\" y=\"16\" width=\"644\" height=\"168\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #a855f7)\" stroke-width=\"1\" stroke-dasharray=\"6 3\" opacity=\"0.6\"/>\n  <rect x=\"28\" y=\"16\" width=\"644\" height=\"4\" rx=\"0\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.18))\"/>\n  <rect x=\"48\" y=\"32\" width=\"604\" height=\"52\" rx=\"3\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.08))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"61\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-expansion-panel-header (button)</text>\n  <rect x=\"48\" y=\"96\" width=\"604\" height=\"76\" rx=\"3\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.25))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"138\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-expansion-panel-content (role=region)</text>\n  <circle cx=\"36\" cy=\"24\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"36\" y=\"28.5\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"36\" cy=\"20\" r=\"7\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"36\" y=\"23\" font-size=\"7\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"56\" cy=\"40\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"56\" y=\"44\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"56\" cy=\"104\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"56\" y=\"108\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"200\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"28\" y=\"16\" width=\"644\" height=\"168\" rx=\"4\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <rect x=\"28\" y=\"16\" width=\"644\" height=\"168\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #a855f7)\" stroke-width=\"1\" stroke-dasharray=\"6 3\" opacity=\"0.6\"/>\n  <rect x=\"28\" y=\"16\" width=\"644\" height=\"4\" rx=\"0\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.18))\"/>\n  <rect x=\"48\" y=\"32\" width=\"604\" height=\"52\" rx=\"3\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.08))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"61\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-expansion-panel-header (button)</text>\n  <rect x=\"48\" y=\"96\" width=\"604\" height=\"76\" rx=\"3\" fill=\"var(--origam-color__surface---raised, #fff)\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.25))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"138\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-expansion-panel-content (role=region)</text>\n  <circle cx=\"36\" cy=\"24\" r=\"10\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"36\" y=\"28.5\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"36\" cy=\"20\" r=\"7\" fill=\"var(--origam-color__action--primary---bgHover, #a855f7)\"/>\n  <text x=\"36\" y=\"23\" font-size=\"7\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <circle cx=\"56\" cy=\"40\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"56\" y=\"44\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <circle cx=\"56\" cy=\"104\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"56\" y=\"108\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <rect x=\"36\" y=\"86\" width=\"624\" height=\"8\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"580\" cy=\"90\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"580\" y=\"94\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">5</text>\n  <text x=\"593\" y=\"94\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#loader</text>",
             "code": "<div class=\"origam-expansion-panel\">\n  <!-- shadow pseudo-element -->\n  <div class=\"origam-expansion-panel__shadow\" />\n\n  <!-- conditional loader -->\n  <div class=\"origam-expansion-panel__loader\"><!-- OrigamProgress --></div>\n\n  <!-- header (button) -->\n  <origam-expansion-panel-header\n    class=\"origam-expansion-panel__header\"\n    aria-expanded=\"false\"\n    aria-controls=\"expansion-panel-content-{id}\"\n  >\n    <slot name=\"prepend\" />\n    <slot name=\"title\" />\n    <!-- expand/collapse icon -->\n  </origam-expansion-panel-header>\n\n  <!-- content (region) -->\n  <origam-expansion-panel-content\n    class=\"origam-expansion-panel__content\"\n    role=\"region\"\n    aria-labelledby=\"expansion-panel-header-{id}\"\n  >\n    <slot name=\"default\" />\n  </origam-expansion-panel-content>\n</div>",
             "legend": [
               {
                 "cls": ".origam-expansion-panel",
                 "num": 1,
                 "slots": [
-                  "loader",
-                  "header",
-                  "append",
                   "wrapper"
                 ],
                 "descriptionKey": "components.expansion_panel.anatomy.root",
@@ -121851,13 +121998,26 @@
                 "cls": ".origam-expansion-panel__header / origam-expansion-panel-header",
                 "num": 3,
                 "descriptionKey": "components.expansion_panel.anatomy.header",
-                "descriptionFallback": "Rendered as a <button> with aria-expanded and aria-controls. Carries the overlay, wrapper, prepend, title, append and expand icon."
+                "descriptionFallback": "Rendered as a <button> with aria-expanded and aria-controls. Carries the overlay, wrapper, prepend, title, append and expand icon.",
+                "slots": [
+                  "header",
+                  "append"
+                ]
               },
               {
                 "cls": ".origam-expansion-panel__content / origam-expansion-panel-content",
                 "num": 4,
                 "descriptionKey": "components.expansion_panel.anatomy.content",
                 "descriptionFallback": "Content region with role=\"region\" and aria-labelledby. Animated via OrigamExpandY transition. Hosts the default slot."
+              },
+              {
+                "cls": ".origam-expansion-panel__loader",
+                "num": 5,
+                "descriptionKey": "components.expansion_panel.anatomy.loader_zone",
+                "descriptionFallback": "Loading bar of the panel.",
+                "slots": [
+                  "loader"
+                ]
               }
             ],
             "classes": [
@@ -126163,7 +126323,7 @@
             "sourceFile": "packages/ds/src/assets/css/tokens/light.css"
           },
           "anatomy": {
-            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"220\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"16\" y=\"16\" width=\"668\" height=\"188\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <text x=\"350\" y=\"44\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">.origam-expansion-panels</text>\n  <rect x=\"32\" y=\"56\" width=\"636\" height=\"60\" rx=\"3\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.06))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"90\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-expansion-panel ① (slot item 0)</text>\n  <rect x=\"32\" y=\"128\" width=\"636\" height=\"60\" rx=\"3\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.06))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"162\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-expansion-panel ② (slot item 1)</text>\n  <circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"24\" y=\"28\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"40\" cy=\"64\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"40\" y=\"68\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n",
+            "svg": "\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"220\" fill=\"var(--origam-color__surface---sunken, #fbf5ff)\" rx=\"4\"/>\n  <rect x=\"16\" y=\"16\" width=\"668\" height=\"188\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-width=\"1.5\"/>\n  <text x=\"350\" y=\"44\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">.origam-expansion-panels</text>\n  <rect x=\"32\" y=\"56\" width=\"636\" height=\"60\" rx=\"3\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.06))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"90\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-expansion-panel ① (slot item 0)</text>\n  <rect x=\"32\" y=\"128\" width=\"636\" height=\"60\" rx=\"3\" fill=\"var(--origam-color__action--primary---bgSubtle, rgba(124,58,237,0.06))\" stroke=\"var(--origam-color__border---default, rgba(168,85,247,0.3))\" stroke-width=\"1\" stroke-dasharray=\"4 2\"/>\n  <text x=\"350\" y=\"162\" font-size=\"9\" fill=\"var(--origam-color__text---tertiary, #7e5fb0)\" text-anchor=\"middle\" font-family=\"'JetBrains Mono',monospace\">origam-expansion-panel ② (slot item 1)</text>\n  <circle cx=\"24\" cy=\"24\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"24\" y=\"28\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">1</text>\n  <circle cx=\"40\" cy=\"64\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"40\" y=\"68\" font-size=\"9\" fill=\"var(--origam-color__action--primary---fg, #fff)\" text-anchor=\"middle\" font-weight=\"700\">2</text>\n  <rect x=\"420\" y=\"60\" width=\"240\" height=\"52\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"436\" cy=\"70\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"436\" y=\"74\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text>\n  <text x=\"449\" y=\"74\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#header</text>\n  <text x=\"449\" y=\"85\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#prepend</text>\n  <text x=\"449\" y=\"96\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#title</text>\n  <text x=\"449\" y=\"107\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#append</text>\n  <rect x=\"420\" y=\"134\" width=\"240\" height=\"46\" rx=\"4\" fill=\"none\" stroke=\"var(--origam-color__action--primary---bg, #7c3aed)\" stroke-dasharray=\"4 2\"/>\n  <circle cx=\"436\" cy=\"156\" r=\"9\" fill=\"var(--origam-color__action--primary---bg, #7c3aed)\"/>\n  <text x=\"436\" y=\"160\" font-size=\"9\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">4</text>\n  <text x=\"449\" y=\"160\" font-size=\"10\" fill=\"var(--origam-color__text---primary, #1f1235)\" text-anchor=\"start\" font-family=\"'JetBrains Mono',monospace\">#content</text>",
             "code": "<div class=\"origam-expansion-panels origam-expansion-panels--accordion\">\n  <!-- DefaultsProvider cascades density, color, bgColor, rounded, border -->\n  <origam-expansion-panel title=\"Section 1\">...</origam-expansion-panel>\n  <origam-expansion-panel title=\"Section 2\">...</origam-expansion-panel>\n</div>",
             "legend": [
               {
@@ -126171,13 +126331,7 @@
                 "num": 1,
                 "slots": [
                   "default",
-                  "item",
-                  "header",
-                  "prepend",
-                  "title",
-                  "append",
-                  "wrapper",
-                  "content"
+                  "item"
                 ],
                 "descriptionKey": "components.expansion_panels.anatomy.root",
                 "descriptionFallback": "Root flex container. Wraps all panels. Mode modifier classes (--accordion, --flat, --popout, --inset) control layout and border-radius of children."
@@ -126186,7 +126340,31 @@
                 "cls": ".origam-expansion-panel (child)",
                 "num": 2,
                 "descriptionKey": "components.expansion_panels.anatomy.panel_child",
-                "descriptionFallback": "Each OrigamExpansionPanel child. Border-radius is managed by the parent's CSS selectors (:first-child, :last-child) for mode-specific shapes."
+                "descriptionFallback": "Each OrigamExpansionPanel child. Border-radius is managed by the parent's CSS selectors (:first-child, :last-child) for mode-specific shapes.",
+                "slots": [
+                  "wrapper"
+                ]
+              },
+              {
+                "cls": ".origam-expansion-panel__header",
+                "num": 3,
+                "descriptionKey": "components.expansion_panels.anatomy.header_zone",
+                "descriptionFallback": "Header of each child panel.",
+                "slots": [
+                  "header",
+                  "prepend",
+                  "title",
+                  "append"
+                ]
+              },
+              {
+                "cls": ".origam-expansion-panel__content",
+                "num": 4,
+                "descriptionKey": "components.expansion_panels.anatomy.content_zone",
+                "descriptionFallback": "Content of each child panel.",
+                "slots": [
+                  "content"
+                ]
               }
             ],
             "classes": [
@@ -126216,7 +126394,7 @@
                 "descriptionFallback": "Inset mode: active panel shrinks inside container width."
               }
             ],
-            "svgDesc": "Schematic of the ExpansionPanels container with 3 numbered internal parts.",
+            "svgDesc": "Schematic of the ExpansionPanels container with 4 numbered internal parts.",
             "svgTitle": "Anatomy of OrigamExpansionPanels",
             "rootClass": "origam-expansion-panels",
             "figcaption": "Anatomy of <code>&lt;origam-expansion-panels&gt;</code>. The root ① is a flex container wrapping all child panels ②. Mode modifiers (accordion, flat, popout, inset) are applied as root class modifiers.",

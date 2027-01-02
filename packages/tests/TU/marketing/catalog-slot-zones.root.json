@@ -26,26 +26,6 @@
             "dayHeader",
             "empty"
         ],
-        "card": [
-            "footer",
-            "loader",
-            "wrapper"
-        ],
-        "card-header": [
-            "append",
-            "wrapper"
-        ],
-        "carousel": [
-            "arrows",
-            "default",
-            "next",
-            "play-pause",
-            "prev"
-        ],
-        "carousel-item": [
-            "error",
-            "placeholder"
-        ],
         "chip": [
             "append"
         ],
@@ -68,51 +48,6 @@
             "item.text",
             "item.text.append",
             "item.text.prepend"
-        ],
-        "data-table": [
-            "data-table-group",
-            "data-table-select",
-            "expanded-row",
-            "group-header",
-            "header",
-            "header.loader",
-            "header.mobile",
-            "item",
-            "loading",
-            "no-data"
-        ],
-        "data-table-headers": [
-            "loader"
-        ],
-        "data-table-rows": [
-            "data-table-group"
-        ],
-        "date-picker": [
-            "actions",
-            "default",
-            "header",
-            "title"
-        ],
-        "date-picker-month": [
-            "days"
-        ],
-        "dialog": [
-            "asset",
-            "loader"
-        ],
-        "expansion-panel": [
-            "append",
-            "header",
-            "loader",
-            "wrapper"
-        ],
-        "expansion-panels": [
-            "append",
-            "content",
-            "header",
-            "prepend",
-            "title",
-            "wrapper"
         ],
         "form": [
             "actions"
@@ -157,10 +92,6 @@
             "item"
         ],
         "card-text": [
-            "default"
-        ],
-        "carousel-item": [
-            "content",
             "default"
         ],
         "chart-box-plot": [
@@ -242,12 +173,7 @@
             "item.data-table-select"
         ],
         "data-table-rows": [
-            "data-table-select",
-            "expanded-row",
-            "group-header",
-            "item",
-            "loading",
-            "no-data"
+            "expanded-row"
         ],
         "dialog": [
             "activator"
@@ -354,14 +280,23 @@
         ],
         "window-item": [
             "default"
+        ],
+        "card": [
+            "wrapper"
+        ],
+        "card-header": [
+            "wrapper"
+        ],
+        "carousel": [
+            "additional"
+        ],
+        "expansion-panel": [
+            "wrapper"
         ]
     },
     "multi": {
         "alert": [
             "wrapper"
-        ],
-        "carousel": [
-            "additional"
         ],
         "chart-legend": [
             "legend-item"

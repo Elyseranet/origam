@@ -1600,7 +1600,8 @@
                 "underlay": "Span de calque inférieur en position absolue. Réservé aux surcouches d'interaction (position: absolute, inset: 0).",
                 "figcaption": "Anatomie de <code>&lt;origam-card-header&gt;</code> — grille racine ① (3 colonnes : prepend / content / append), underlay ② (absolu), prepend ③, zone de contenu ④, titre ⑤, sous-titre ⑥.",
                 "svg_title": "Anatomie de OrigamCardHeader",
-                "svg_desc": "Schéma du composant CardHeader avec 6 parties internes numérotées."
+                "svg_desc": "Schéma du composant CardHeader avec 7 parties internes numérotées.",
+                "append_zone": "Zone après le bloc du titre."
             }
         },
         "card_text": {
@@ -1621,7 +1622,10 @@
                 "root": "Élément racine. Délègue l'affichage des diapositives à un OrigamWindow interne.",
                 "figcaption": "Anatomie de <code>&lt;origam-carousel&gt;</code> — 5 parties internes.",
                 "svg_title": "Anatomie de OrigamCarousel",
-                "svg_desc": "Schéma du composant Carousel avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant Carousel avec 8 parties internes numérotées.",
+                "container_zone": "Conteneur des diapositives.",
+                "controls_zone": "Flèches précédent et suivant.",
+                "play_pause_zone": "Bouton lecture / pause."
             }
         },
         "carousel_item": {
@@ -1631,7 +1635,9 @@
                 "root": "Élément racine. Délègue à OrigamWindowItem et hérite de la hauteur du Carousel parent.",
                 "figcaption": "Anatomie de <code>&lt;origam-carousel-item&gt;</code> — 3 parties internes. La racine délègue à OrigamWindowItem ; l'image remplit la hauteur héritée.",
                 "svg_title": "Anatomie de OrigamCarouselItem",
-                "svg_desc": "Schéma du composant CarouselItem avec 3 parties internes numérotées."
+                "svg_desc": "Schéma du composant CarouselItem avec 5 parties internes numérotées.",
+                "placeholder_zone": "Affiché pendant le chargement de l’image.",
+                "error_zone": "Affiché quand l’image échoue."
             }
         },
         "chart-candlestick": {
@@ -2125,7 +2131,12 @@
                 "row": "Ligne du corps (OrigamDataTableRow). Arrière-plan alterné pour la variante striped. Arrière-plan au survol issu du token row.hover-background-color. Les lignes sélectionnées utilisent row.selected-background-color.",
                 "figcaption": "Anatomie de <code>&lt;origam-data-table&gt;</code> — 4 zones principales : enveloppe racine ①, ligne d'en-tête ②, lignes du corps ③ et pied de pagination ④. Des sous-composants gèrent chaque zone indépendamment.",
                 "svg_title": "Anatomie de OrigamDataTable",
-                "svg_desc": "Schéma du composant DataTable avec ses zones internes numérotées."
+                "svg_desc": "Schéma du composant DataTable avec ses zones internes numérotées.",
+                "progress_cell_zone": "Ligne de la barre de chargement sous les en-têtes.",
+                "origam_data_table_group_header_row_zone": "Ligne d’en-tête de groupe.",
+                "tbody_zone": "Ligne ajoutée sous un élément déplié.",
+                "loading_zone": "Ligne affichée pendant le chargement.",
+                "no_data_zone": "Ligne affichée quand il n’y a pas de données."
             }
         },
         "data_table_footer": {
@@ -2217,7 +2228,9 @@
                 "root": "Élément racine. Largeur fixe de 328px (368px avec showWeek). Construit sur OrigamPicker avec overflow:hidden. Modificateur --year / --months appliqué pendant le changement de vue.",
                 "figcaption": "Anatomie de <code>&lt;origam-date-picker&gt;</code> — 5 zones : racine ①, bandeau d'en-tête ②, contrôles de navigation ③, grille des jours ④ et actions optionnelles ⑤.",
                 "svg_title": "Anatomie de OrigamDatePicker",
-                "svg_desc": "Schéma du composant DatePicker avec ses zones internes numérotées."
+                "svg_desc": "Schéma du composant DatePicker avec ses zones internes numérotées.",
+                "title_zone": "Ligne de titre du sélecteur.",
+                "body_zone": "Corps qui contient les contrôles et le mois."
             }
         },
         "date_picker_controls": {
@@ -2259,7 +2272,8 @@
                 "weeks": "Colonne optionnelle des numéros de semaine. Visible lorsque showWeek=true. Utilise grid-template-rows: repeat(7, 1fr).",
                 "figcaption": "Anatomie de <code>&lt;origam-date-picker-month&gt;</code> — 4 parties : ① enveloppe racine, ② colonne des numéros de semaine (showWeek), ③ rangée d'en-tête des jours de la semaine, ④ cellules de boutons de jour.",
                 "svg_title": "Anatomie de OrigamDatePickerMonth",
-                "svg_desc": "Schéma du composant DatePickerMonth montrant les libellés des jours de la semaine, les cellules de jour et la colonne des numéros de semaine."
+                "svg_desc": "Schéma du composant DatePickerMonth montrant les libellés des jours de la semaine, les cellules de jour et la colonne des numéros de semaine.",
+                "row_zone": "Une ligne de semaine de boutons de jour."
             }
         },
         "date_picker_months": {
@@ -2310,7 +2324,9 @@
                 "root": "Élément racine : il englobe toutes les autres parties du composant.",
                 "figcaption": "Anatomie de <code>&lt;origam-dialog&gt;</code> — 4 zones : ① voile de l'overlay, ② en-tête de carte (prepend / titre / append), ③ corps de contenu défilant, ④ pied pour les actions.",
                 "svg_title": "Anatomie de OrigamDialog",
-                "svg_desc": "Schéma du composant Dialog montrant l'enveloppe de l'overlay, le corps de carte, l'en-tête, le contenu et le pied."
+                "svg_desc": "Schéma du composant Dialog montrant l'enveloppe de l'overlay, le corps de carte, l'en-tête, le contenu et le pied.",
+                "asset_zone": "Zone média de la carte interne.",
+                "skeleton_zone": "État de chargement de la carte interne."
             }
         },
         "dialog_confirmation": {
@@ -2393,7 +2409,8 @@
                 "shadow": "Calque d'ombre en position absolue. Utilise le token box-shadow. z-index: -1 évite de rogner le contenu.",
                 "figcaption": "Anatomie de <code>&lt;origam-expansion-panel&gt;</code> — 4 parties internes. L'ombre ① est un frère en position absolue. L'en-tête ③ est un <code>&lt;button&gt;</code> avec aria-expanded. Le contenu ④ porte <code>role=\"region\"</code> et <code>aria-labelledby</code> qui pointe vers l'en-tête.",
                 "svg_title": "Anatomie de OrigamExpansionPanel",
-                "svg_desc": "Schéma du composant ExpansionPanel avec 5 parties internes numérotées."
+                "svg_desc": "Schéma du composant ExpansionPanel avec 5 parties internes numérotées.",
+                "loader_zone": "Barre de chargement du panneau."
             }
         },
         "expansion_panel_content": {
@@ -2423,7 +2440,9 @@
                 "root": "Conteneur flex racine. Enveloppe tous les panneaux. Les classes de mode (--accordion, --flat, --popout, --inset) pilotent la disposition et le border-radius des enfants.",
                 "figcaption": "Anatomie de <code>&lt;origam-expansion-panels&gt;</code>. La racine ① est un conteneur flex qui enveloppe tous les panneaux enfants ②. Les modificateurs de mode (accordion, flat, popout, inset) sont appliqués comme classes de la racine.",
                 "svg_title": "Anatomie de OrigamExpansionPanels",
-                "svg_desc": "Schéma du conteneur ExpansionPanels avec 3 parties internes numérotées."
+                "svg_desc": "Schéma du conteneur ExpansionPanels avec 4 parties internes numérotées.",
+                "header_zone": "En-tête de chaque panneau enfant.",
+                "content_zone": "Contenu de chaque panneau enfant."
             }
         },
         "fade": {
