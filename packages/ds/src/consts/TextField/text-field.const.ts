@@ -73,10 +73,6 @@ export const BUILT_IN_PATTERNS: Record<TBuiltInPattern, IMaskOptions> = {
      * IBAN mask in blocks of four, checked with the IBAN validator.
      ********************************************************/
     [BUILT_IN_PATTERN.IBAN]: {
-        // IBAN max length is 34, FR is 27, EN is 22.
-        // Pattern accepts up to 34 alphanumeric chars in
-        // 4-char blocks. The `validator` enforces the
-        // mod-97 checksum on the unmasked value.
         pattern: '**** **** **** **** **** **** ****  **',
         validator: PATTERN_VALIDATOR.IBAN
     },

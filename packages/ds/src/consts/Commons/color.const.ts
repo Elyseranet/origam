@@ -42,7 +42,6 @@ export const CSS_NAMED_COLORS = new Set([
     'violet',
     'wheat', 'white', 'whitesmoke',
     'yellow', 'yellowgreen',
-    // CSS-wide keywords
     'currentcolor', 'transparent', 'inherit', 'initial', 'unset', 'revert',
 ])
 
@@ -111,7 +110,7 @@ export const SRGB_REVERSE_TRANSFORM = (C: number): number => (
         ? C / 12.92
         : ((C + 0.055) / 1.055) ** 2.4
 )
-export const COLOR_DELTA = 0.20689655172413793 // 6÷29
+export const COLOR_DELTA = 0.20689655172413793
 export const CIELAB_FORWARD_TRANSFORM = (t: number): number => (
     t > COLOR_DELTA ** 3
         ? Math.cbrt(t)
@@ -124,20 +123,8 @@ export const CIELAB_REVERSE_TRANSFORM = (t: number): number => (
 )
 export const MAIN_TRC = 2.4
 
-// ── Intent runtime detection ────────────────────────────────────────────────
-// Runtime set of every semantic intent recognised by `useColorEffect` /
-// `useColor`, derived from the `INTENT` enum — the enum is the single
-// source of truth, adding a member there is enough for `isIntent` to
-// accept it at runtime.
 export const COLOR_INTENTS: ReadonlySet<string> = new Set(Object.values(INTENT))
 
-// Subset of `COLOR_INTENTS` for which a global utility class ships in
-// `src/assets/css/tokens/origam-utilities.css` (Phase 1 manifest).
-//
-// `ghost` is intentionally excluded — the design system does not ship
-// `.origam--bg-ghost` because the intent is meant to be a transparent
-// surface that adopts the parent's color, which can't be expressed by
-// a single utility class. Falls back to the inline-style path.
 export const COLOR_UTILITY_INTENTS: ReadonlySet<string> = new Set(
     Object.values(INTENT).filter(intent => intent !== INTENT.GHOST)
 )
@@ -224,10 +211,6 @@ export const TONAL_TOKENS: Readonly<Record<string, ITonalTokens>> = {
     }
 }
 
-// ── State darken progression (cross-component) ──────────────────────────────
-// Hover / active states derive from the rest-state bgColor by mixing
-// with black. The percentages below are the math-fallback values used
-// when a designer-tuned `bgHover` / `bgActive` token is missing.
 export const COLOR_HOVER_MIX_PCT = 20
 export const COLOR_ACTIVE_MIX_PCT = 30
 

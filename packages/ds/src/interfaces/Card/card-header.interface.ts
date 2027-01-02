@@ -17,13 +17,10 @@ import type { ITypographyProps } from '../Commons/typography.interface'
 export interface ICardHeaderProps extends ITagProps, ICommonsComponentProps, IBorderProps, IRoundedProps, IPaddingProps, IMarginProps, IDensityProps, IAdjacentProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
     subtitle?: string | number
     title?: string | number
-    /*********************************************************
-     * titleId
-     *
-     * @description
+    /**
      * DOM id of the title element, distinct from `id`, so another element such as a
      * dialog can point `aria-labelledby` at it.
-     ********************************************************/
+     */
     titleId?: string
 }
 
@@ -34,25 +31,10 @@ export interface ICardHeaderEmits extends IAdjacentEmits {}
 export interface ICardHeaderSlots extends IAdjacentSlots {
     /** Overrides the whole prepend/content/append layout. */
     wrapper?: () => any
-    /*********************************************************
-     * title
-     *
-     * @description
-     * Replaces the title text. Receives `title`.
-     ********************************************************/
+    /** Replaces the title text. Receives `title`. */
     title?: (data: { title: string | number | undefined }) => any
-    /*********************************************************
-     * subtitle
-     *
-     * @description
-     * Replaces the subtitle text. Receives `subtitle`.
-     ********************************************************/
+    /** Replaces the subtitle text. Receives `subtitle`. */
     subtitle?: (data: { subtitle: string | number | undefined }) => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content placed after the title and subtitle.
-     ********************************************************/
+    /** Content placed after the title and subtitle. */
     default?: () => any
 }

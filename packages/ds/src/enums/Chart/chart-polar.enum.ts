@@ -3,18 +3,8 @@
  * family's `type` prop surface.
  */
 export enum CHART_POLAR_KIND {
-    /*********************************************************
-     * PIE
-     *
-     * @description
-     * Full pie chart — segments fill the entire circle.
-     ********************************************************/
+    /** Full pie chart — segments fill the entire circle. */
     PIE = 'pie',
-    /*********************************************************
-     * DONUT
-     *
-     * @description
-     * Donut chart — segments form a ring around a hollow center.
-     ********************************************************/
+    /** Donut chart — segments form a ring around a hollow center. */
     DONUT = 'donut'
 }

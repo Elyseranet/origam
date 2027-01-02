@@ -30,11 +30,6 @@ export interface IItemGroupEmits extends ICommonsComponentEmits {}
  *  selection API, forwarded as-is (its `selected` field stays a `Ref`,
  *  unlike `OrigamItemGroupItem`'s own unwrapped `default` scope). */
 export interface IItemGroupSlots {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Content of the group; receives the selection helpers.
-     ****************************************************/
+    /** Content of the group; receives the selection helpers. */
     default?: (data: Pick<IGroupProvide, 'isSelected' | 'select' | 'next' | 'prev' | 'selected'>) => any
 }

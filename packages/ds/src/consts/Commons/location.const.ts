@@ -17,12 +17,12 @@ export const LOCATION_STRATEGIES = {
      * @description
      * Places the content at a fixed viewport position, usually centered.
      ********************************************************/
-    static: staticLocationStrategy, // specific viewport position, usually centered
+    static: staticLocationStrategy,
     /*********************************************************
      * connected
      *
      * @description
      * Places the content next to the element it is connected to.
      ********************************************************/
-    connected: connectedLocationStrategy // connected to a certain element
+    connected: connectedLocationStrategy
 }

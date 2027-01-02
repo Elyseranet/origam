@@ -27,35 +27,17 @@ export interface IFormProvide {
 }
 
 export interface IFormProps extends ICommonsComponentProps, IContentProps, Pick<ITypographyProps, 'fontSize' | 'fontWeight' | 'lineHeight' | 'letterSpacing'> {
-    /*****************************************************
-     * disabled
-     *
-     * @description
-     * Disables every field of the form.
-     ****************************************************/
+    /** Disables every field of the form. */
     disabled?: boolean
-    /*****************************************************
-     * fastFail
-     *
-     * @description
-     * Stops validation at the first invalid field.
-     ****************************************************/
+    /** Stops validation at the first invalid field. */
     fastFail?: boolean
-    /*****************************************************
-     * readonly
-     *
-     * @description
-     * Makes every field of the form read-only.
-     ****************************************************/
+    /** Makes every field of the form read-only. */
     readonly?: boolean
     modelValue?: boolean | null
-    /*****************************************************
-     * validateOn
-     *
-     * @description
+    /**
      * When fields validate, unless a field sets its own value; defaults to
      * `input`.
-     ****************************************************/
+     */
     validateOn?: TValidateOn
     rules?: Array<any>
     errorMessages?: Array<string> | string
@@ -101,19 +83,9 @@ export interface IFormSlots extends ICommonsComponentSlots {
  * $attrs, ou inheritAttrs le pose sur l'element <form> racine.
  ********************************************************/
 export interface IFormEmits extends ICommonsComponentEmits {
-    /*********************************************************
-     * submit
-     *
-     * @description
-     * The form was submitted.
-     ********************************************************/
+    /** The form was submitted. */
     (e: 'submit', value: any): void
-    /*********************************************************
-     * reset
-     *
-     * @description
-     * Fired when the form is reset (via the native reset event or the exposed reset() method).
-     ********************************************************/
+    /** Fired when the form is reset (via the native reset event or the exposed reset() method). */
     (e: 'reset', value: any): void
 }
 

@@ -38,13 +38,10 @@ export interface ITypographyProps {
      * When unset, the component keeps its theme font-family.
      */
     fontFamily?: TFontFamilyValue
-    /*********************************************************
-     * fontSize
-     *
-     * @description
+    /**
      * Font size: a token step (`xs` to `5xl`) or any CSS length. When unset, the
      * component keeps its theme and density size.
-     ********************************************************/
+     */
     fontSize?: TFontSizeValue
     /**
      * Font weight token. Maps to `--origam-font__weight---{fontWeight}`
@@ -64,10 +61,7 @@ export interface ITypographyProps {
      * When unset, the component keeps its theme letter-spacing.
      */
     letterSpacing?: TLetterSpacingValue
-    /*********************************************************
-     * fontStyle
-     *
-     * @description
+    /**
      * CSS `font-style` keyword, such as `italic`, applied as is.
      *
      * @remarks
@@ -77,12 +71,9 @@ export interface ITypographyProps {
      * is allowed. It paints only if the component reads the generic
      * `--origam-{prefix}---font-style`: a state-modifier variable such
      * as the one of `OrigamBracketCompetitor` does not count.
-     ********************************************************/
+     */
     fontStyle?: string
-    /*********************************************************
-     * textTransform
-     *
-     * @description
+    /**
      * CSS `text-transform` keyword (`none`, `uppercase`, `lowercase`, `capitalize`).
      * Honoured by Chip, Title, TextMask and Blockquote.
      *
@@ -91,6 +82,6 @@ export interface ITypographyProps {
      * the component's SCSS reads `--origam-{prefix}---text-transform`:
      * do not add the prop to a component without wiring that and
      * checking it in a browser.
-     ********************************************************/
+     */
     textTransform?: TTextTransform
 }

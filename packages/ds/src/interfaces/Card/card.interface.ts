@@ -31,42 +31,19 @@ import type { IRoundedProps } from '../Commons/rounded.interface'
 import type { IContentProps } from '../Commons/content.interface'
 
 
-// `IColorProps` exposes `color` / `bgColor` / hover / active colour
-// hooks. Pre-fix `ICardProps` did NOT extend it, so a consumer
-// `<origam-card color="primary">` was silently a no-op despite Card's
-// SCSS reading `var(--origam-card---color)` / `--background`.
-// Reported by the user in the audit pass that surfaced the Switch
-// `color` regression.
-//
-// `IActiveProps` adds `active?: boolean | IStateEffectConfig` /
-// `activeClass?: string` so `useStateFlag` can vmodel the pressed state
-// and `useStateEffect` resolves the `active` object's `color` /
-// `bgColor` overrides. `IHoverProps` types `hover` as `boolean | IStateEffectConfig`
-// (#1100) — the runtime already read the object form.
 export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderProps, IColorProps, IBgColorProps, IDensityProps, IDimensionProps, IElevationProps, ILoaderProps, ILocationProps, IPositionProps, IRoundedProps, IMarginProps, IPaddingProps, ILinkProps, IRippleProps, IAdjacentProps, IActiveProps, IHoverProps, IContentProps {
     disabled?: boolean
-    /*********************************************************
-     * flat
-     *
-     * @description
+    /**
      * Removes the shadow and the hover effect. An explicit `elevation` still draws its
      * shadow.
-     ********************************************************/
+     */
     flat?: boolean
-    /*********************************************************
-     * image
-     *
-     * @description
-     * URL of the image shown in the media area of the card.
-     ********************************************************/
+    /** URL of the image shown in the media area of the card. */
     image?: string
-    /*********************************************************
-     * link
-     *
-     * @description
+    /**
      * Makes the card interactive (ripple and overlay) even without `href`, `to` or a
      * click listener.
-     ********************************************************/
+     */
     link?: boolean
     /*********************************************************
      * stretchedLink (#1735)
@@ -80,17 +57,14 @@ export interface ICardProps extends ICommonsComponentProps, ITagProps, IBorderPr
     subtitle?: string | number
     text?: string | number
     title?: string | number
-    /*********************************************************
-     * titleId
-     *
-     * @description
+    /**
      * DOM id of the title element, so another element such as a dialog can point
      * `aria-labelledby` at it.
      *
      * @remarks
      * Forwarded to `OrigamCardHeader`; kept apart from `id`, already the
      * card's root and style id.
-     ********************************************************/
+     */
     titleId?: string
 }
 
@@ -103,81 +77,26 @@ export interface ICardEmits extends IAdjacentEmits, IActiveEmits, IHoverEmits {}
 export interface ICardSlots {
     /** Overrides the whole loader/header/asset/text/footer layout. */
     wrapper?: () => any
-    /*********************************************************
-     * loader
-     *
-     * @description
-     * Replaces the loading indicator.
-     ********************************************************/
+    /** Replaces the loading indicator. */
     loader?: () => any
-    /*********************************************************
-     * header
-     *
-     * @description
-     * Replaces the card header.
-     ********************************************************/
+    /** Replaces the card header. */
     header?: () => any
-    /*********************************************************
-     * header.append
-     *
-     * @description
-     * Content after the header text.
-     ********************************************************/
+    /** Content after the header text. */
     'header.append'?: () => any
-    /*********************************************************
-     * header.prepend
-     *
-     * @description
-     * Content before the header text.
-     ********************************************************/
+    /** Content before the header text. */
     'header.prepend'?: () => any
-    /*********************************************************
-     * header.title
-     *
-     * @description
-     * Title of the header.
-     ********************************************************/
+    /** Title of the header. */
     'header.title'?: () => any
-    /*********************************************************
-     * header.subtitle
-     *
-     * @description
-     * Subtitle of the header.
-     ********************************************************/
+    /** Subtitle of the header. */
     'header.subtitle'?: () => any
-    /*********************************************************
-     * header.content
-     *
-     * @description
-     * Replaces the text block of the header.
-     ********************************************************/
+    /** Replaces the text block of the header. */
     'header.content'?: () => any
-    /*********************************************************
-     * asset
-     *
-     * @description
-     * Replaces the media area.
-     ********************************************************/
+    /** Replaces the media area. */
     asset?: () => any
-    /*********************************************************
-     * text
-     *
-     * @description
-     * Replaces the text block.
-     ********************************************************/
+    /** Replaces the text block. */
     text?: () => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Free content of the card body.
-     ********************************************************/
+    /** Free content of the card body. */
     default?: () => any
-    /*********************************************************
-     * footer
-     *
-     * @description
-     * Content at the bottom of the card.
-     ********************************************************/
+    /** Content at the bottom of the card. */
     footer?: () => any
 }

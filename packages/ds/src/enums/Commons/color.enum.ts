@@ -10,25 +10,10 @@
  * token, and a `var()` that fails at computed-value time erases the surface.
  ********************************************************/
 export enum BG_FG_ROLE {
-    /*********************************************************
-     * DEFAULT
-     *
-     * @description
-     * Resting state.
-     ********************************************************/
+    /** Resting state. */
     DEFAULT = 'default',
-    /*********************************************************
-     * HOVER
-     *
-     * @description
-     * Pointer over the element.
-     ********************************************************/
+    /** Pointer over the element. */
     HOVER = 'hover',
-    /*********************************************************
-     * ACTIVE
-     *
-     * @description
-     * Pressed or selected element.
-     ********************************************************/
+    /** Pressed or selected element. */
     ACTIVE = 'active'
 }

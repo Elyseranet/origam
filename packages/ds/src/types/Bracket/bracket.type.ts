@@ -61,25 +61,13 @@ export type TBracketType = `${BRACKET_TYPE}`
  ********************************************************/
 export type TOrigamBracket = InstanceType<typeof OrigamBracket>
 
-/**
- * Input vocabularies accepted by the `resolveBracket*` helpers in
- * `src/utils/Bracket/bracket-surface.util.ts`.
+/*********************************************************
+ * Values read by the resolveBracket helpers
  *
- * Each one is DERIVED from the matching Commons surface rather than
- * restated as a literal union. The four started life as four hand-typed
- * unions — three of which (`rounded`, `elevation`, `border`) had
- * collapsed to the byte-identical `string | number | boolean | null |
- * undefined`, so nothing in the type system stopped them drifting apart
- * from the props they are fed by, nor from each other. Deriving them
- * means a widening of `IRoundedProps['rounded']` (or of `TElevation`)
- * reaches the resolver's signature on its own.
- *
- * They are LOOSER than the props they mirror on one axis: the resolvers
- * are called with raw prop bags through a cast (see
- * `bracketSurfaceVars(props as IBracketSurfaceInput)` in
- * `OrigamBracket.vue`), so `null` and a bare `true` opt-in both have to
- * be accepted and are handled explicitly at runtime.
- */
+ * @description
+ * Derived from the common props, so that a wider prop reaches the helpers.
+ * They also accept `null` and a bare `true`, which the helpers handle.
+ ********************************************************/
 
 /**
  * Colour input — the string half of {@link TColor}. The bracket

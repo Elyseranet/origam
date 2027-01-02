@@ -49,10 +49,7 @@ export interface IRoundedProps {
     roundedBottomLeft?: TBoxValue
     /** Bottom-right corner only. Same vocabulary as `roundedTopRight`. */
     roundedBottomRight?: TBoxValue
-    /*********************************************************
-     * roundedStartStart
-     *
-     * @description
+    /**
      * Radius of the block-start, inline-start corner: top left in left-to-right text.
      * The name reads block then inline. Overrides `rounded`; `roundedTopLeft`
      * overrides it.
@@ -63,30 +60,21 @@ export interface IRoundedProps {
      * The name is not a clockwise walk: swapping its two halves silently
      * rounds the opposite corner. `shaped` and `shaped-invert` are not
      * accepted, being asymmetric by definition.
-     ********************************************************/
+     */
     roundedStartStart?: TBoxValue
-    /*********************************************************
-     * roundedStartEnd
-     *
-     * @description
+    /**
      * Radius of the block-start, inline-end corner: top right in left-to-right text.
      * Overrides `rounded`; `roundedTopRight` overrides it.
-     ********************************************************/
+     */
     roundedStartEnd?: TBoxValue
-    /*********************************************************
-     * roundedEndStart
-     *
-     * @description
+    /**
      * Radius of the block-end, inline-start corner: bottom left in left-to-right text.
      * Overrides `rounded`; `roundedBottomLeft` overrides it.
-     ********************************************************/
+     */
     roundedEndStart?: TBoxValue
-    /*********************************************************
-     * roundedEndEnd
-     *
-     * @description
+    /**
      * Radius of the block-end, inline-end corner: bottom right in left-to-right text.
      * Overrides `rounded`; `roundedBottomRight` overrides it.
-     ********************************************************/
+     */
     roundedEndEnd?: TBoxValue
 }

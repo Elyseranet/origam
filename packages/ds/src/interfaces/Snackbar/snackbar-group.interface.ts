@@ -102,33 +102,13 @@ export interface ISnackbarGroupSlots {}
  * One auto-dismiss countdown of a stack, pausable.
  *********************************************************/
 export interface ISnackbarGroupTimer {
-    /*********************************************************
-     * handle
-     *
-     * @description
-     * Browser timeout id, unset while the countdown is paused.
-     ********************************************************/
+    /** Browser timeout id, unset while the countdown is paused. */
     handle?: number
-    /*********************************************************
-     * remaining
-     *
-     * @description
-     * Time left before dismissal, in ms.
-     ********************************************************/
+    /** Time left before dismissal, in ms. */
     remaining: number
-    /*********************************************************
-     * startedAt
-     *
-     * @description
-     * Timestamp of the last start of the countdown.
-     ********************************************************/
+    /** Timestamp of the last start of the countdown. */
     startedAt: number
-    /*********************************************************
-     * expire
-     *
-     * @description
-     * Called when the countdown ends.
-     ********************************************************/
+    /** Called when the countdown ends. */
     expire: () => void
 }
 
@@ -143,38 +123,15 @@ export interface ISnackbarGroupTimer {
  * same `id` shares it.
  ********************************************************/
 export interface ISnackbarGroupState {
-    /*********************************************************
-     * items
-     *
-     * @description
-     * Notifications currently in the stack.
-     ********************************************************/
+    /** Notifications currently in the stack. */
     items: Ref<Array<ISnackbarGroupItem>>
-    /*********************************************************
-     * timers
-     *
-     * @description
-     * Auto-dismiss countdowns, by item id.
-     ********************************************************/
+    /** Auto-dismiss countdowns, by item id. */
     timers: Map<string, ISnackbarGroupTimer>
-    /*********************************************************
-     * isPaused
-     *
-     * @description
-     * True while the pointer or the focus holds the stack (WCAG 2.2.1).
-     ********************************************************/
+    /** True while the pointer or the focus holds the stack (WCAG 2.2.1). */
     isPaused: boolean
-    /*********************************************************
-     * counter
-     *
-     * @description
-     * Counter used to generate item ids.
-     ********************************************************/
+    /** Counter used to generate item ids. */
     counter: { current: number }
-    /*********************************************************
-     * defaultDuration
-     *
-     * @description
+    /**
      * Duration (ms) for items without their own, set by the mounted
      * `<OrigamSnackbarGroup>`.
      *
@@ -182,18 +139,13 @@ export interface ISnackbarGroupState {
      * Registered by the component (`registerDefaultDuration`) so that
      * `notify()`, called from anywhere, honours it without each caller
      * repeating the option.
-     ********************************************************/
+     */
     defaultDuration: Ref<number>
 }
 
 /** Options accepted by `useSnackbarGroup`. */
 export interface IUseSnackbarGroupOptions {
-    /*********************************************************
-     * id
-     *
-     * @description
-     * Identifier of the stack to address.
-     ********************************************************/
+    /** Identifier of the stack to address. */
     id?: string
     /**
      * Maximum number of items kept in the stack. When `notify` would
@@ -216,32 +168,12 @@ export interface IUseSnackbarGroupOptions {
  * of `notify` / `dismiss` is discouraged.
  */
 export interface IUseSnackbarGroupReturn {
-    /*********************************************************
-     * items
-     *
-     * @description
-     * Notifications of the stack, read only.
-     ********************************************************/
+    /** Notifications of the stack, read only. */
     items: Readonly<Ref<ReadonlyArray<ISnackbarGroupItem>>>
-    /*********************************************************
-     * notify
-     *
-     * @description
-     * Adds a notification and returns its id.
-     ********************************************************/
+    /** Adds a notification and returns its id. */
     notify: (opts: ISnackbarGroupItemOptions) => string
-    /*********************************************************
-     * dismiss
-     *
-     * @description
-     * Removes a notification by id.
-     ********************************************************/
+    /** Removes a notification by id. */
     dismiss: (itemId: string) => void
-    /*********************************************************
-     * dismissAll
-     *
-     * @description
-     * Removes every notification of the stack.
-     ********************************************************/
+    /** Removes every notification of the stack. */
     dismissAll: () => void
 }

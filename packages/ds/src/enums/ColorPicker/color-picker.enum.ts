@@ -1,44 +1,14 @@
 export enum COLOR_MODES_NAMES {
-    /*********************************************************
-     * RGB
-     *
-     * @description
-     * Red / Green / Blue (no alpha).
-     ********************************************************/
+    /** Red / Green / Blue (no alpha). */
     RGB = "rgb",
-    /*********************************************************
-     * RGBA
-     *
-     * @description
-     * Red / Green / Blue / Alpha.
-     ********************************************************/
+    /** Red / Green / Blue / Alpha. */
     RGBA = "rgba",
-    /*********************************************************
-     * HSL
-     *
-     * @description
-     * Hue / Saturation / Lightness (no alpha).
-     ********************************************************/
+    /** Hue / Saturation / Lightness (no alpha). */
     HSL = "hsl",
-    /*********************************************************
-     * HSLA
-     *
-     * @description
-     * Hue / Saturation / Lightness / Alpha.
-     ********************************************************/
+    /** Hue / Saturation / Lightness / Alpha. */
     HSLA = "hsla",
-    /*********************************************************
-     * HEX
-     *
-     * @description
-     * Hexadecimal (6-digit, no alpha).
-     ********************************************************/
+    /** Hexadecimal (6-digit, no alpha). */
     HEX = "hex",
-    /*********************************************************
-     * HEXA
-     *
-     * @description
-     * Hexadecimal with alpha channel (8-digit).
-     ********************************************************/
+    /** Hexadecimal with alpha channel (8-digit). */
     HEXA = "hexa"
 }

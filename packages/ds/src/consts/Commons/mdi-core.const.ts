@@ -3,11 +3,13 @@ import { OrigamClassIcon } from '../../components/Icon/index'
 import type { IIconAliases, IIconSet } from '../../interfaces/Icon/icon.interface'
 
 export const MDI: IIconSet = {
-    // The MDI font CSS exposes each glyph as `.mdi-<name>` (e.g. `.mdi-magnify`).
-    // Consumers may pass either the bare name (`magnify`) — as is the case when
-    // an `mdi:` prefix has been stripped by the icon resolver — or the already-
-    // prefixed form (`mdi-magnify`, as found in MDI_ALIASES below). We
-    // normalise to always emit the `mdi-` class so the font renders.
+    /*********************************************************
+     * Class name
+     *
+     * @description
+     * The name can come with or without its `mdi-` prefix; the font only knows
+     * the class that has it.
+     ********************************************************/
     /*********************************************************
      * component
      *

@@ -33,23 +33,17 @@ export interface IParallaxLayerProps extends ICommonsComponentProps, ITagProps {
      */
     offsetY?: number
 
-    /*********************************************************
-     * mouseX
-     *
-     * @description
+    /**
      * Pointer amplitude in px: how far the layer slides when the pointer goes
      * from the host centre to its edge. Needs a fine pointer and no
      * reduced-motion preference. Unset, it follows `speed` when the host has
      * `direction="both"`, otherwise the layer ignores the pointer.
-     ********************************************************/
+     */
     mouseX?: number
-    /*********************************************************
-     * mouseY
-     *
-     * @description
+    /**
      * Vertical pointer amplitude in px, with the same conditions as `mouseX`.
      * Unset, the pointer does not move the layer vertically.
-     ********************************************************/
+     */
     mouseY?: number
 
     /**
@@ -70,12 +64,7 @@ export interface IParallaxLayerEmits {}
 
 /** Slot signatures for `<OrigamParallaxLayer>`. */
 export interface IParallaxLayerSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content of the layer.
-     ********************************************************/
+    /** Content of the layer. */
     default?: () => any
 }
 
@@ -90,19 +79,9 @@ export interface IParallaxLayerRegistry {
     speed: number
     offsetX: number
     offsetY: number
-    /*********************************************************
-     * mouseX
-     *
-     * @description
-     * Horizontal pointer amplitude of the layer, in px.
-     ********************************************************/
+    /** Horizontal pointer amplitude of the layer, in px. */
     mouseX?: number
-    /*********************************************************
-     * mouseY
-     *
-     * @description
-     * Vertical pointer amplitude of the layer, in px.
-     ********************************************************/
+    /** Vertical pointer amplitude of the layer, in px. */
     mouseY?: number
     target: HTMLElement
 }

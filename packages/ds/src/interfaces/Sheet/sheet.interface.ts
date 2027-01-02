@@ -24,22 +24,16 @@ import type {
 } from '../../types/Sheet/sheet.type'
 
 export interface ISheetProps extends ITagProps, ICommonsComponentProps, IPaddingProps, IMarginProps, IColorProps, IBgColorProps, IBorderProps, IRoundedProps, IElevationProps, IDimensionProps, ILocationProps, IPositionProps, IActiveProps, IHoverProps {
-    /*********************************************************
-     * side
-     *
-     * @description
+    /**
      * Edge the sheet is anchored to. The swipe gesture and drag handle only
      * exist with `'bottom'`.
-     ********************************************************/
+     */
     side?: TDirectionBoth
 
-    /*********************************************************
-     * swipeable
-     *
-     * @description
+    /**
      * Enables swipe to expand or dismiss, with a drag handle, when `side` is
      * `'bottom'`.
-     ********************************************************/
+     */
     swipeable?: boolean
 
     /**
@@ -92,8 +86,3 @@ export interface ISheetProps extends ITagProps, ICommonsComponentProps, IPadding
     handleLabel?: string
 }
 
-// `ISheetEmits` lives in its own file
-// (`src/interfaces/Sheet/sheet-emits.interface.ts`) per the project
-// convention that interface declarations are split per concern. It is
-// re-exported through the `src/interfaces` barrel — consumers should
-// `import type { ISheetEmits } from '@/interfaces'`.

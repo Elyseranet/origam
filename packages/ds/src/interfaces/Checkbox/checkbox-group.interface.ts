@@ -60,26 +60,13 @@ export interface ICheckboxGroupEmits extends ICommonsComponentEmits {}
  * `#item` name is not mistaken for a bug.
  ********************************************************/
 export interface ICheckboxGroupSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
+    /**
      * The checkboxes of the group. Receives the input state: ids, disabled, read-only
      * and validity.
-     ********************************************************/
+     */
     default?: (data: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
-    /*********************************************************
-     * label
-     *
-     * @description
-     * Replaces the label of the group. Receives `label` and `required`.
-     ********************************************************/
+    /** Replaces the label of the group. Receives `label` and `required`. */
     label?: (data: { label?: string, required?: boolean }) => any
-    /*********************************************************
-     * item
-     *
-     * @description
-     * Receives the same group state as `default`, not one item.
-     ********************************************************/
+    /** Receives the same group state as `default`, not one item. */
     item?: (data: { id: string, messagesId: string, isDisabled: boolean, isReadonly: boolean, isValid: boolean | undefined }) => any
 }

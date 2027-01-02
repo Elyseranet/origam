@@ -5,33 +5,13 @@
  * Top-level view modes of `<OrigamCalendar>`: month, week, day or agenda.
  ********************************************************/
 export enum CALENDAR_VIEW {
-    /*********************************************************
-     * MONTH
-     *
-     * @description
-     * Month grid.
-     ********************************************************/
+    /** Month grid. */
     MONTH = 'month',
-    /*********************************************************
-     * WEEK
-     *
-     * @description
-     * One week with a time axis.
-     ********************************************************/
+    /** One week with a time axis. */
     WEEK = 'week',
-    /*********************************************************
-     * DAY
-     *
-     * @description
-     * One day with a time axis.
-     ********************************************************/
+    /** One day with a time axis. */
     DAY = 'day',
-    /*********************************************************
-     * AGENDA
-     *
-     * @description
-     * List of events by date.
-     ********************************************************/
+    /** List of events by date. */
     AGENDA = 'agenda'
 }
 
@@ -41,26 +21,11 @@ export enum CALENDAR_VIEW {
  * view.
  */
 export enum CALENDAR_NAVIGATE {
-    /*********************************************************
-     * PREV
-     *
-     * @description
-     * Previous period.
-     ********************************************************/
+    /** Previous period. */
     PREV = 'prev',
-    /*********************************************************
-     * NEXT
-     *
-     * @description
-     * Next period.
-     ********************************************************/
+    /** Next period. */
     NEXT = 'next',
-    /*********************************************************
-     * TODAY
-     *
-     * @description
-     * The period that holds today.
-     ********************************************************/
+    /** The period that holds today. */
     TODAY = 'today'
 }
 
@@ -68,18 +33,8 @@ export enum CALENDAR_NAVIGATE {
  * Clock format for time labels in week / day / agenda views.
  */
 export enum CALENDAR_TIME_FORMAT {
-    /*********************************************************
-     * H12
-     *
-     * @description
-     * 12-hour clock.
-     ********************************************************/
+    /** 12-hour clock. */
     H12 = '12h',
-    /*********************************************************
-     * H24
-     *
-     * @description
-     * 24-hour clock.
-     ********************************************************/
+    /** 24-hour clock. */
     H24 = '24h'
 }

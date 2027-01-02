@@ -58,13 +58,10 @@ export interface IChartRangeSelectorProps {
     activeIndex?: number
     /** Total category count — the window each button computes against. */
     dataLength?: number
-    /*********************************************************
-     * ariaLabel
-     *
-     * @description
+    /**
      * Accessible name of the toolbar: a translation key or plain text. Defaults to a
      * localised label.
-     ********************************************************/
+     */
     ariaLabel?: string
 }
 

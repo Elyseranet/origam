@@ -1,12 +1,7 @@
 import type { DirectiveBinding } from 'vue'
 
 export interface IRippleProps {
-    /*********************************************************
-     * ripple
-     *
-     * @description
-     * Ripple effect on press; an object adds a CSS class to the ripple.
-     ********************************************************/
+    /** Ripple effect on press; an object adds a CSS class to the ripple. */
     ripple?: boolean | { class: string }
 }
 
@@ -38,10 +33,7 @@ export interface IRippleHtmlElementRipple {
     isTouch?: boolean
     showTimer?: number
     showTimerCommit?: null | (() => void)
-    /*********************************************************
-     * timers
-     *
-     * @description
+    /**
      * Pending ripple animation timers, cancelled when the element is unmounted.
      *
      * @remarks
@@ -49,7 +41,7 @@ export interface IRippleHtmlElementRipple {
      * `--in` and `--out` phases and can outlive a button removed by its
      * own click. The owner is the element (a directive), not a Vue
      * scope, so the handles live with the rest of the ripple state.
-     ********************************************************/
+     */
     timers?: Set<ReturnType<typeof setTimeout>>
 }
 

@@ -24,13 +24,10 @@ import type { TTransitionProps } from '../../types/Transition/transition.type'
  * sharing is intra-family and does not block the split.
  ********************************************************/
 export interface ITransitionComponentProps {
-    /*********************************************************
-     * transition
-     *
-     * @description
+    /**
      * Transition of the component: `false` disables it, a string names a CSS
      * transition, an object picks a component and its props.
-     ********************************************************/
+     */
     transition?: boolean | string | TTransitionProps
 }
 
@@ -47,12 +44,7 @@ export interface ITransitionComponentProps {
  * declaring the prop there would promise an effect that does not exist.
  ********************************************************/
 export interface ITransitionHostProps extends ITransitionComponentProps {
-    /*********************************************************
-     * disabled
-     *
-     * @description
-     * Turns the transition off.
-     ********************************************************/
+    /** Turns the transition off. */
     disabled?: boolean
 }
 

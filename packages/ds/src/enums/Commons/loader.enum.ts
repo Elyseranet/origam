@@ -8,25 +8,10 @@
  * widen every `loading` prop to a value its renderer cannot mount.
  */
 export enum LOADER_KIND {
-    /*********************************************************
-     * LINE
-     *
-     * @description
-     * Linear progress bar.
-     ********************************************************/
+    /** Linear progress bar. */
     LINE = 'line',
-    /*********************************************************
-     * CIRCULAR
-     *
-     * @description
-     * Circular spinner.
-     ********************************************************/
+    /** Circular spinner. */
     CIRCULAR = 'circular',
-    /*********************************************************
-     * SKELETON
-     *
-     * @description
-     * Skeleton placeholder.
-     ********************************************************/
+    /** Skeleton placeholder. */
     SKELETON = 'skeleton'
 }

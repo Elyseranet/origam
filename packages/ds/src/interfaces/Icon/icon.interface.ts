@@ -19,13 +19,10 @@ import type {
 } from '../../types/Icon/icon.type'
 
 export interface IIconProps {
-    /*****************************************************
-     * icon
-     *
-     * @description
+    /**
      * Icon to show: a name from an icon set, a `$` alias, an SVG path (or list
      * of paths) or a component.
-     ****************************************************/
+     */
     icon?: TIcon
 }
 
@@ -62,12 +59,7 @@ export interface IIconComponentEmits {}
 /** Slot signatures shared by `<OrigamIcon>` and `<OrigamComponentIcon>` —
  *  a single unscoped `default` slot holding the icon glyph / fallback. */
 export interface IIconComponentSlots {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * Custom icon content or fallback.
-     ****************************************************/
+    /** Custom icon content or fallback. */
     default?: () => any
 }
 

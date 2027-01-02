@@ -63,15 +63,15 @@ export type TSelectItemKey<T = Record<string, any>> =
      * @description
      * true returns the item itself; false returns the fallback.
      ********************************************************/
-    | boolean | null | undefined // Ignored
+    | boolean | null | undefined
     /*********************************************************
      * string
      *
      * @description
      * Property key of the item; dot notation reaches nested objects.
      ********************************************************/
-    | string // Lookup by key, can use dot notation for nested objects
-    | Readonly<Array<(string | number)>> // Nested lookup by key, each array item is a key in the next level
+    | string
+    | Readonly<Array<(string | number)>>
     | ((item: T, fallback?: any) => any)
 
 /*********************************************************

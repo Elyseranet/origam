@@ -14,13 +14,10 @@ import type { TSelectItemKey } from '../../types/Commons/commons.type'
 export interface IDataTableItemsProps {
     items?: Array<any>
     itemValue?: TSelectItemKey
-    /*****************************************************
-     * itemSelectable
-     *
-     * @description
+    /**
      * Item property (or function) telling whether a row can be selected; rows
      * are selectable by default.
-     ****************************************************/
+     */
     itemSelectable?: TSelectItemKey
     rowProps?: TDataTableRow<any>
     cellProps?: TDataTableCell<any>

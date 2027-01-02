@@ -21,24 +21,14 @@ import type { THSVA } from '../../types/Commons/color.type'
  *  same channel). Factored here so the four sub-component interfaces
  *  can extend it without redeclaring. */
 export interface IColorHsvEmits {
-    /*********************************************************
-     * update:colorHsv
-     *
-     * @description
-     * The colour changed, in HSV.
-     ********************************************************/
+    /** The colour changed, in HSV. */
     (e: 'update:colorHsv', value: THSVA): void
 }
 
 /** Shared emit shape for sub-components that flip between color modes
  *  (RGB / HSL / HSV / HEX, …). */
 export interface IColorModeEmits {
-    /*********************************************************
-     * update:mode
-     *
-     * @description
-     * The colour mode changed.
-     ********************************************************/
+    /** The colour mode changed. */
     (e: 'update:mode', value: TColorModes): void
 }
 

@@ -19,19 +19,9 @@ import { INLINE } from '../Commons/anchor.enum'
  * a pure additive change.
  */
 export enum AUDIO_LAYOUT {
-    /*********************************************************
-     * EXPANDED
-     *
-     * @description
-     * Full studio strip: 96px album cover, title/artist/album header, waveform scrubber and transport row.
-     ********************************************************/
+    /** Full studio strip: 96px album cover, title/artist/album header, waveform scrubber and transport row. */
     EXPANDED = 'expanded',
-    /*********************************************************
-     * COMPACT
-     *
-     * @description
-     * Slim transport-only dock: 48px cover, single inline metadata strip, transport row only.
-     ********************************************************/
+    /** Slim transport-only dock: 48px cover, single inline metadata strip, transport row only. */
     COMPACT = 'compact',
     /** @deprecated Use `EXPANDED` — same runtime value. */
     NORMAL = 'normal',
@@ -52,38 +42,27 @@ export enum AUDIO_LAYOUT {
  * The loop button cycles through `NONE → ALL → ONE → NONE …`.
  */
 export enum AUDIO_LOOP_MODE {
-    /*********************************************************
-     * NONE
-     *
-     * @description
-     * No loop — playback stops when the last track ends.
-     ********************************************************/
+    /** No loop — playback stops when the last track ends. */
     NONE = 'none',
-    /*********************************************************
-     * ALL
-     *
-     * @description
-     * Loop the whole playlist — wraps back to the first track after the last.
-     ********************************************************/
+    /** Loop the whole playlist — wraps back to the first track after the last. */
     ALL = 'all',
-    /*********************************************************
-     * ONE
-     *
-     * @description
-     * Loop the current track — restarts the same track at 0 when it ends.
-     ********************************************************/
+    /** Loop the current track — restarts the same track at 0 when it ends. */
     ONE = 'one'
 }
 
-/**
- * Side of the audio surface where the album cover is painted relative
- * to the controller / metadata column. Consumed by `<OrigamAudio>` to
- * flip the flex direction of the layout row.
+/*********************************************************
+ * COVER_POSITION
  *
- * Mirrors `INLINE` (see `Commons/anchor.enum.ts`) 1:1 — both name the
- * same physical inline-axis pair (`left` / `right`). Kept as its own
- * exported symbol for backward compatibility with the public API
- * (`COVER_POSITION.LEFT`), but re-exports `INLINE` rather than
- * redeclaring its values.
- */
+ * @description
+ * Side of the audio surface where the album cover is painted relative to the
+ * controller / metadata column. Consumed by `<OrigamAudio>` to flip the flex
+ * direction of the layout row.
+ *
+ * @description
+ * Mirrors `INLINE` (see `Commons/anchor.enum.ts`) 1:1 — both name the same
+ * physical inline-axis pair (`left` / `right`). Kept as its own exported
+ * symbol for backward compatibility with the public API
+ * (`COVER_POSITION.LEFT`), but re-exports `INLINE` rather than redeclaring its
+ * values.
+ ********************************************************/
 export { INLINE as COVER_POSITION }

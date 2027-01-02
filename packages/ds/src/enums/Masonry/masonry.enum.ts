@@ -6,18 +6,8 @@
  * center. `center` uses the JavaScript layout instead of native CSS masonry.
  ********************************************************/
 export enum MASONRY_ALIGN {
-    /*********************************************************
-     * TOP
-     *
-     * @description
-     * Items start at the top of their column.
-     ********************************************************/
+    /** Items start at the top of their column. */
     TOP = 'top',
-    /*********************************************************
-     * CENTER
-     *
-     * @description
-     * Items centred in their column, with the JavaScript layout.
-     ********************************************************/
+    /** Items centred in their column, with the JavaScript layout. */
     CENTER = 'center'
 }

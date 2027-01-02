@@ -5,32 +5,12 @@
  * lookup key into `--origam-password-field__strength---bg-{level}`.
  */
 export enum PASSWORD_STRENGTH_LEVEL {
-    /*********************************************************
-     * WEAK
-     *
-     * @description
-     * Weak password.
-     ********************************************************/
+    /** Weak password. */
     WEAK = 'weak',
-    /*********************************************************
-     * FAIR
-     *
-     * @description
-     * Fair password.
-     ********************************************************/
+    /** Fair password. */
     FAIR = 'fair',
-    /*********************************************************
-     * GOOD
-     *
-     * @description
-     * Good password.
-     ********************************************************/
+    /** Good password. */
     GOOD = 'good',
-    /*********************************************************
-     * STRONG
-     *
-     * @description
-     * Strong password.
-     ********************************************************/
+    /** Strong password. */
     STRONG = 'strong'
 }

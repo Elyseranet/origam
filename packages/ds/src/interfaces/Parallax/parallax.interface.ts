@@ -27,11 +27,6 @@ import type { TPoint } from '../../types/Commons/point.type'
 import type { Ref } from 'vue'
 import type { TAnyString } from '../../types/Commons/commons.type'
 
-// `IColorProps` exposes `color` / `bgColor` hooks. The Parallax SCSS
-// already reads `var(--origam-parallax---background-color)` and
-// `--color` from the design tokens (added in 2931d43); declaring the
-// props here lets the consumer override them per-instance via inline
-// styles, matching every other coloured component.
 /*********************************************************
  * IParallaxProps
  *
@@ -54,17 +49,15 @@ import type { TAnyString } from '../../types/Commons/commons.type'
  * Issue #550, critere C1.
  ********************************************************/
 export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColorProps, IBgColorProps, IPaddingProps, IMarginProps, IBorderProps, IRoundedProps, IElevationProps, IDimensionProps, IUseAudioProps {
-    /*********************************************************
-     * animationDuration
-     *
-     * @description
+    /**
      * Deprecated alias of `duration` (ms), removed in v3.0.0. It wins over
      * `duration` when both are set.
+     *
      * @deprecated Use `duration` instead.
      *
      * @remarks
      * A one-shot console warning is emitted when it is used.
-     ********************************************************/
+     */
     animationDuration?: number
     /**
      * Easing curve. Accepts either:
@@ -81,8 +74,6 @@ export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColo
     event?: TParallaxEvent
     active?: boolean
     duration?: number
-
-    // Phase 4 — multi-layer parallax.
 
     /**
      * Direction of the parallax effect.
@@ -137,37 +128,17 @@ export interface IParallaxProps extends ICommonsComponentProps, ITagProps, IColo
 /** Emits fired by `<OrigamParallax>` — mouse/scroll movement lifecycle
  *  and live scroll-progress reporting. */
 export interface IParallaxEmits {
-    /*********************************************************
-     * enter
-     *
-     * @description
-     * Fired when the mouse enters the parallax area (move mode).
-     ********************************************************/
+    /** Fired when the mouse enters the parallax area (move mode). */
     (e: 'enter'): void
-    /*********************************************************
-     * leave
-     *
-     * @description
-     * Fired when the mouse leaves the parallax area (move mode).
-     ********************************************************/
+    /** Fired when the mouse leaves the parallax area (move mode). */
     (e: 'leave'): void
-    /*********************************************************
-     * scroll-progress
-     *
-     * @description
-     * Fired on scroll with the normalised progress value (0–1).
-     ********************************************************/
+    /** Fired on scroll with the normalised progress value (0–1). */
     (e: 'scroll-progress', progress: number): void
 }
 
 /** Slot signatures for `<OrigamParallax>`. */
 export interface IParallaxSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Layers or elements of the scene, or plain content moved as a single layer.
-     ********************************************************/
+    /** Layers or elements of the scene, or plain content moved as a single layer. */
     default?: () => any
 }
 
@@ -198,52 +169,26 @@ export interface IParallaxProvide {
  * separate to avoid coupling the two APIs).
  */
 export interface IParallaxLayerProvide {
-    /*********************************************************
-     * direction
-     *
-     * @description
-     * Direction of the movement set on the host.
-     ********************************************************/
+    /** Direction of the movement set on the host. */
     direction: Ref<TParallaxDirection>
-    /*********************************************************
-     * easing
-     *
-     * @description
-     * Easing set on the host.
-     ********************************************************/
+    /** Easing set on the host. */
     easing: Ref<TParallaxEasing | TAnyString>
-    /*********************************************************
-     * disabled
-     *
-     * @description
-     * Whether the effect is turned off on the host.
-     ********************************************************/
+    /** Whether the effect is turned off on the host. */
     disabled: Ref<boolean>
-    /*********************************************************
-     * progress
-     *
-     * @description
+    /**
      * Scroll progress from 0 (host entering the viewport) to 1 (host leaving
      * it).
-     ********************************************************/
+     */
     progress: Ref<number>
-    /*********************************************************
-     * mouseRatio
-     *
-     * @description
-     * Pointer position over the host, each axis from 0 to 1.
-     ********************************************************/
+    /** Pointer position over the host, each axis from 0 to 1. */
     mouseRatio: Ref<{ x: number, y: number }>
-    /*********************************************************
-     * cssScrollDriven
-     *
-     * @description
+    /**
      * Whether the CSS scroll-driven path is running instead of the JavaScript
      * loop.
      *
      * @remarks
      * Layers may skip their JavaScript work while it is true.
-     ********************************************************/
+     */
     cssScrollDriven: Ref<boolean>
     /*********************************************************
      * cssEligible (#1603)
@@ -255,31 +200,13 @@ export interface IParallaxLayerProvide {
      * browser feature test.
      ********************************************************/
     cssEligible: Ref<boolean>
-    /*********************************************************
-     * reducedMotion
-     *
-     * @description
-     * Whether the user prefers reduced motion; layers then stay still.
-     ********************************************************/
+    /** Whether the user prefers reduced motion; layers then stay still. */
     reducedMotion: Ref<boolean>
-    /*********************************************************
-     * register
-     *
-     * @description
-     * Adds a layer to the host.
-     ********************************************************/
+    /** Adds a layer to the host. */
     register: (layer: IParallaxLayerRegistry) => void
-    /*********************************************************
-     * unregister
-     *
-     * @description
-     * Removes a layer from the host.
-     ********************************************************/
+    /** Removes a layer from the host. */
     unregister: (id: symbol) => void
-    /*********************************************************
-     * update
-     *
-     * @description
+    /**
      * Updates the speed, offsets and pointer amplitudes of a registered layer in
      * place.
      *
@@ -288,7 +215,7 @@ export interface IParallaxLayerProvide {
      * animation read the registry entry directly, not through Vue
      * reactivity: without `update()` a later prop change would never reach
      * them.
-     ********************************************************/
+     */
     update: (id: symbol, patch: Pick<IParallaxLayerRegistry, 'speed' | 'offsetX' | 'offsetY' | 'mouseX' | 'mouseY'>) => void
 }
 
@@ -296,80 +223,32 @@ export interface IParallaxLayerProvide {
  * Options consumed by `useParallaxRuntime`.
  ********************************************************/
 export interface IUseParallaxRuntimeOptions {
-    /*********************************************************
-     * target
-     *
-     * @description
-     * Host element being observed.
-     ********************************************************/
+    /** Host element being observed. */
     target: Ref<HTMLElement | undefined>
-    /*********************************************************
-     * direction
-     *
-     * @description
-     * Direction of the movement.
-     ********************************************************/
+    /** Direction of the movement. */
     direction: Ref<TParallaxDirection>
-    /*********************************************************
-     * easing
-     *
-     * @description
-     * Easing of the movement.
-     ********************************************************/
+    /** Easing of the movement. */
     easing: Ref<TParallaxEasing | TAnyString>
-    /*********************************************************
-     * threshold
-     *
-     * @description
-     * Share of the host (0 to 1) that must be visible before the effect starts.
-     ********************************************************/
+    /** Share of the host (0 to 1) that must be visible before the effect starts. */
     threshold: Ref<number>
-    /*********************************************************
-     * disabled
-     *
-     * @description
-     * Turns the effect off.
-     ********************************************************/
+    /** Turns the effect off. */
     disabled: Ref<boolean>
-    /*********************************************************
-     * origin
-     *
-     * @description
-     * Point the scroll offset is measured from. Defaults to `viewport`.
-     ********************************************************/
+    /** Point the scroll offset is measured from. Defaults to `viewport`. */
     origin?: Ref<TParallaxOrigin>
-    /*********************************************************
-     * wantsProgress
-     *
-     * @description
+    /**
      * Tells whether a `@scroll-progress` listener is attached, which keeps the
      * scroll listeners active under reduced motion.
-     ********************************************************/
+     */
     wantsProgress?: () => boolean
     /**
      * Fallback speed used when `slot=default` carries raw content (no
      * `<OrigamParallaxLayer>`). Mirrors `IParallaxProps.speed`.
      */
     speed: Ref<number>
-    /*********************************************************
-     * onEnter
-     *
-     * @description
-     * Called when the host enters the viewport.
-     ********************************************************/
+    /** Called when the host enters the viewport. */
     onEnter?: () => void
-    /*********************************************************
-     * onLeave
-     *
-     * @description
-     * Called when the host leaves the viewport.
-     ********************************************************/
+    /** Called when the host leaves the viewport. */
     onLeave?: () => void
-    /*********************************************************
-     * onProgress
-     *
-     * @description
-     * Called with the scroll progress, from 0 to 1.
-     ********************************************************/
+    /** Called with the scroll progress, from 0 to 1. */
     onProgress?: (progress: number) => void
 }

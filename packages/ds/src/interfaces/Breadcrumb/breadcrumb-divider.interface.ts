@@ -15,12 +15,7 @@ import type { TIcon } from '../../types/Icon/icon.type'
 
 /** Slot signatures for `<OrigamBreadcrumbDivider>`. */
 export interface IBreadcrumbDividerSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Replaces the divider.
-     ********************************************************/
+    /** Replaces the divider. */
     default?: () => any
 }
 

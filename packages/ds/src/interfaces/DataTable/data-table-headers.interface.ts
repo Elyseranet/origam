@@ -49,27 +49,14 @@ export interface IDataTableHeadersSlotProps {
  * owns the `<slot>`. `loader` has no scope.
  ********************************************************/
 export interface IDataTableHeadersSlots {
-    /*****************************************************
-     * mobile
-     *
-     * @description
-     * Replaces `default` when the headers switch to the mobile layout.
-     ****************************************************/
+    /** Replaces `default` when the headers switch to the mobile layout. */
     mobile?: (props: IDataTableHeadersSlotProps) => any
-    /*****************************************************
-     * default
-     *
-     * @description
+    /**
      * Replaces the header rows; receives the columns and the sort and selection
      * helpers.
-     ****************************************************/
+     */
     default?: (props: IDataTableHeadersSlotProps) => any
-    /*****************************************************
-     * loader
-     *
-     * @description
-     * Replaces the loading indicator row of the header.
-     ****************************************************/
+    /** Replaces the loading indicator row of the header. */
     loader?: () => any
     [key: `header.${string}`]: ((props: IDataTableHeaderCellColumnSlot) => any) | undefined
 }

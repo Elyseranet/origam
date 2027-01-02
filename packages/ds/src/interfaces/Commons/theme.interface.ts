@@ -15,33 +15,13 @@ import type { IDefault } from '../DefaultsProvider/defaults-provider.interface'
  * concurrent requests). See `theme.composable.ts` for the full rationale.
  */
 export interface IOrigamThemeSingletonState {
-    /*********************************************************
-     * theme
-     *
-     * @description
-     * Active theme name.
-     ********************************************************/
+    /** Active theme name. */
     theme: Ref<TTheme> | null
-    /*********************************************************
-     * mode
-     *
-     * @description
-     * Selected colour mode.
-     ********************************************************/
+    /** Selected colour mode. */
     mode: Ref<TMode> | null
-    /*********************************************************
-     * systemPrefersDark
-     *
-     * @description
-     * Whether the system asks for a dark colour scheme.
-     ********************************************************/
+    /** Whether the system asks for a dark colour scheme. */
     systemPrefersDark: Ref<boolean> | null
-    /*********************************************************
-     * mediaInitDone
-     *
-     * @description
-     * Set once the system colour-scheme listener is installed.
-     ********************************************************/
+    /** Set once the system colour-scheme listener is installed. */
     mediaInitDone: boolean
 }
 
@@ -171,10 +151,7 @@ export interface IOrigamTheme {
      */
     components?: IDefault
 
-    /*********************************************************
-     * variants
-     *
-     * @description
+    /**
      * What each `variant` value means, expressed as props, per component then per
      * variant: `{ 'origam-btn': { outlined: { border: 3 } } }`. Values override the
      * built-in preset prop by prop, and any prop written on the component or set by
@@ -186,7 +163,7 @@ export interface IOrigamTheme {
      * 'origam-btn': { outlined: … } }` ambiguous with a prop named
      * `outlined`. Follows the active theme and mode, as `components`
      * does.
-     ********************************************************/
+     */
     variants?: TVariantPresetRegistry
 }
 
@@ -200,19 +177,11 @@ export interface IOrigamTheme {
  * `@media (prefers-color-scheme: dark)`.
  ********************************************************/
 export interface IRenderThemeCssOptions {
-    /*********************************************************
-     * theme
-     *
-     * @description
-     * Theme the page is served with. Absent or `'auto'` means the default theme.
-     ********************************************************/
+    /** Theme the page is served with. Absent or `'auto'` means the default theme. */
     theme?: TTheme
-    /*********************************************************
-     * mode
-     *
-     * @description
+    /**
      * Colour mode the page is served with. Absent or `'auto'` renders both modes and
      * follows the system preference.
-     ********************************************************/
+     */
     mode?: TMode
 }

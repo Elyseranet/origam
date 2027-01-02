@@ -16,33 +16,13 @@ import type { ITextareaRichActiveState } from './textarea-field-rich.interface'
  * slots), so its API can change without breaking consumers.
  ********************************************************/
 export interface ITextareaFieldRichToolbarProps {
-    /*********************************************************
-     * items
-     *
-     * @description
-     * Formatting commands to show, in order.
-     ********************************************************/
+    /** Formatting commands to show, in order. */
     items: ReadonlyArray<TTextareaToolbarCommand>
-    /*********************************************************
-     * active
-     *
-     * @description
-     * Formats active at the caret, used to mark the buttons as pressed.
-     ********************************************************/
+    /** Formats active at the caret, used to mark the buttons as pressed. */
     active: ITextareaRichActiveState
-    /*********************************************************
-     * position
-     *
-     * @description
-     * Position of the toolbar. Defaults to `top`.
-     ********************************************************/
+    /** Position of the toolbar. Defaults to `top`. */
     position?: TTextareaToolbarPosition
-    /*********************************************************
-     * disabled
-     *
-     * @description
-     * Disables the toolbar buttons.
-     ********************************************************/
+    /** Disables the toolbar buttons. */
     disabled?: boolean
 }
 
@@ -51,12 +31,7 @@ export interface ITextareaFieldRichToolbarProps {
  * and, for link insertion, the URL the user typed.
  */
 export interface ITextareaFieldRichToolbarEmits {
-    /*********************************************************
-     * format
-     *
-     * @description
-     * A toolbar formatting command was chosen.
-     ********************************************************/
+    /** A toolbar formatting command was chosen. */
     (e: 'format', command: TTextareaToolbarCommand, value?: string): void
 }
 
@@ -67,12 +42,7 @@ export interface ITextareaFieldRichToolbarEmits {
  * `#toolbar-item` replaces each button of the row; the link popover stays.
  ********************************************************/
 export interface ITextareaFieldRichToolbarSlots {
-    /*********************************************************
-     * toolbar-item
-     *
-     * @description
-     * Replaces one toolbar button. `icon` is the button's SVG path.
-     ********************************************************/
+    /** Replaces one toolbar button. `icon` is the button's SVG path. */
     'toolbar-item'?: (data: {
         command: TTextareaToolbarCommand
         label: string

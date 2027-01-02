@@ -1,24 +1,9 @@
 export enum TRANSITION_MODE {
-    /*********************************************************
-     * IN_OUT
-     *
-     * @description
-     * New element transitions in first, then the current element transitions out.
-     ********************************************************/
+    /** New element transitions in first, then the current element transitions out. */
     IN_OUT = 'in-out',
-    /*********************************************************
-     * OUT_IN
-     *
-     * @description
-     * Current element transitions out first, then the new element transitions in.
-     ********************************************************/
+    /** Current element transitions out first, then the new element transitions in. */
     OUT_IN = 'out-in',
-    /*********************************************************
-     * DEFAULT
-     *
-     * @description
-     * Both enter and leave transitions happen simultaneously (Vue default).
-     ********************************************************/
+    /** Both enter and leave transitions happen simultaneously (Vue default). */
     DEFAULT = 'default'
 }
 

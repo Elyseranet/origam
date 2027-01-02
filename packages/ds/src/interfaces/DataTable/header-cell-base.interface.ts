@@ -16,47 +16,19 @@ import type { TIcon } from '../../types/Icon/icon.type'
  * than living inside one of the four sibling files.
  ********************************************************/
 export interface IHeaderCellProps extends ICommonsComponentProps, IColorProps {
-    /*****************************************************
-     * disableSort
-     *
-     * @description
-     * Disables sorting from the column headers.
-     ****************************************************/
+    /** Disables sorting from the column headers. */
     disableSort?: boolean
-    /*****************************************************
-     * headerProps
-     *
-     * @description
-     * Extra attributes bound on the header cells.
-     ****************************************************/
+    /** Extra attributes bound on the header cells. */
     headerProps?: any
-    /*****************************************************
-     * sticky
-     *
-     * @description
-     * Keeps the header cells visible while the table scrolls vertically.
-     ****************************************************/
+    /** Keeps the header cells visible while the table scrolls vertically. */
     sticky?: boolean
-    /*****************************************************
-     * multiSort
-     *
-     * @description
-     * Allows sorting by several columns at once and shows their sort order.
-     ****************************************************/
+    /** Allows sorting by several columns at once and shows their sort order. */
     multiSort?: boolean
-    /*****************************************************
-     * sortAscIcon
-     *
-     * @description
+    /**
      * Sort icon for an ascending column, also shown on unsorted sortable
      * columns.
-     ****************************************************/
+     */
     sortAscIcon?: TIcon
-    /*****************************************************
-     * sortDescIcon
-     *
-     * @description
-     * Sort icon for a descending column.
-     ****************************************************/
+    /** Sort icon for a descending column. */
     sortDescIcon?: TIcon
 }

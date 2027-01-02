@@ -21,27 +21,14 @@ import type { TBlock } from '../../types/Commons/anchor.type'
  * Everything else comes from the Commons interfaces; nothing is redeclared.
  ********************************************************/
 export interface IFigureProps extends ICommonsComponentProps, IDimensionProps, IMarginProps, IPaddingProps, IRoundedProps, IBorderProps, IElevationProps, IColorProps, IBgColorProps {
-    /*****************************************************
-     * caption
-     *
-     * @description
-     * Caption text, replaced by the `caption` slot.
-     ****************************************************/
+    /** Caption text, replaced by the `caption` slot. */
     caption?: string
-    /*****************************************************
-     * credit
-     *
-     * @description
+    /**
      * Attribution shown in small text under the caption, replaced by the
      * `credit` slot.
-     ****************************************************/
+     */
     credit?: string
-    /*****************************************************
-     * captionPosition
-     *
-     * @description
-     * Places the caption above (`top`) or below (`bottom`, default) the media.
-     ****************************************************/
+    /** Places the caption above (`top`) or below (`bottom`, default) the media. */
     captionPosition?: TBlock
 }
 
@@ -60,25 +47,10 @@ export interface IFigureEmits {}
  * Slots of `<OrigamFigure>`: the media, its caption and its credit.
  ********************************************************/
 export interface IFigureSlots {
-    /*****************************************************
-     * default
-     *
-     * @description
-     * The media: any element or component.
-     ****************************************************/
+    /** The media: any element or component. */
     default?: () => any
-    /*****************************************************
-     * caption
-     *
-     * @description
-     * Replaces the caption text.
-     ****************************************************/
+    /** Replaces the caption text. */
     caption?: () => any
-    /*****************************************************
-     * credit
-     *
-     * @description
-     * Replaces the credit text.
-     ****************************************************/
+    /** Replaces the credit text. */
     credit?: () => any
 }

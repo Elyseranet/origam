@@ -44,32 +44,12 @@ export interface IAvatarEmits extends IActiveEmits, IHoverEmits {}
  *  auto-rendered content (image / icon / text), `default` overrides the
  *  whole image/icon/text switch. */
 export interface IAvatarSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Replaces the whole image, icon or text content.
-     ********************************************************/
+    /** Replaces the whole image, icon or text content. */
     default?: () => any
-    /*********************************************************
-     * avatar
-     *
-     * @description
-     * Replaces the image.
-     ********************************************************/
+    /** Replaces the image. */
     avatar?: () => any
-    /*********************************************************
-     * icon
-     *
-     * @description
-     * Replaces the icon.
-     ********************************************************/
+    /** Replaces the icon. */
     icon?: () => any
-    /*********************************************************
-     * text
-     *
-     * @description
-     * Replaces the text.
-     ********************************************************/
+    /** Replaces the text. */
     text?: () => any
 }

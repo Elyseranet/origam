@@ -40,46 +40,16 @@ export interface IAppBarEmits extends ICommonsComponentEmits {}
  * the app bar renders in the `prepend` area.
  ********************************************************/
 export interface IAppBarSlots {
-    /*********************************************************
-     * append
-     *
-     * @description
-     * Content at the end of the bar.
-     ********************************************************/
+    /** Content at the end of the bar. */
     append?: () => any
-    /*********************************************************
-     * prepend
-     *
-     * @description
-     * Content at the start of the bar.
-     ********************************************************/
+    /** Content at the start of the bar. */
     prepend?: () => any
-    /*********************************************************
-     * img
-     *
-     * @description
-     * Replaces the image built from the `image` prop.
-     ********************************************************/
+    /** Replaces the image built from the `image` prop. */
     img?: () => any
-    /*********************************************************
-     * title
-     *
-     * @description
-     * Replaces the `title` prop.
-     ********************************************************/
+    /** Replaces the `title` prop. */
     title?: () => any
-    /*********************************************************
-     * content
-     *
-     * @description
-     * Replaces the content area of the toolbar.
-     ********************************************************/
+    /** Replaces the content area of the toolbar. */
     content?: () => any
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Free content of the bar.
-     ********************************************************/
+    /** Free content of the bar. */
     default?: () => any
 }

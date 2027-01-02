@@ -90,21 +90,8 @@ export interface IBracketCompetitorProps extends ICommonsComponentProps, ITagPro
 
 /** Emits fired by `<OrigamBracketCompetitor>` — click (mouse) / activation
  *  (Enter / Space when `interactive`) on the row. */
-/* `useActive(props)` écrit dans le v-model `active` depuis `onActive()`,
- * câblé sur le clic du composant. L'émission `update:active` partait donc
- * sans être déclarée — Vue avertissait à chaque clic et le handler
- * `onUpdate:active` restait dans `$attrs`, posé sur l'élément racine par
- * `inheritAttrs`. Prouvé au runtime dans
- * `packages/tests/TU/origam/relay-emits-declaration.spec.ts`.
- * ⛔ #1152 — idem pour `update:hover` : `set()` / `unset()` cables sur
- * `@mouseenter` / `@mouseleave`, prouve dans le meme fichier. */
 export interface IBracketCompetitorEmits extends IActiveEmits, IHoverEmits {
-    /*********************************************************
-     * click
-     *
-     * @description
-     * The element was clicked.
-     ********************************************************/
+    /** The element was clicked. */
     (e: 'click', domEvent: MouseEvent | KeyboardEvent): void
 }
 

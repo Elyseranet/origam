@@ -24,19 +24,9 @@ export interface IDataTableRowProps extends ICommonsComponentProps, IDisplayProp
 
 /** Emits fired by `<OrigamDataTableRow>` — row-level expand / select. */
 export interface IDataTableRowEmits {
-    /*********************************************************
-     * expand
-     *
-     * @description
-     * A row was expanded or collapsed.
-     ********************************************************/
+    /** A row was expanded or collapsed. */
     (e: 'expand', payload?: { item: IDataTableItem, value: boolean }): void
-    /*********************************************************
-     * select
-     *
-     * @description
-     * A row was selected or unselected.
-     ********************************************************/
+    /** A row was selected or unselected. */
     (e: 'select', payload?: { item: IDataTableItem, value: boolean }): void
 }
 
@@ -48,19 +38,9 @@ export interface IDataTableRowEmits {
  *  explicitly for IDE discoverability — both already satisfy the
  *  `item.${string}` pattern. */
 export interface IDataTableRowSlots {
-    /*********************************************************
-     * item.data-table-select
-     *
-     * @description
-     * Replaces the selection cell of the row.
-     ********************************************************/
+    /** Replaces the selection cell of the row. */
     'item.data-table-select'?: (props: IDataTableItemKey) => any
-    /*********************************************************
-     * item.data-table-expand
-     *
-     * @description
-     * Replaces the expand cell of the row.
-     ********************************************************/
+    /** Replaces the expand cell of the row. */
     'item.data-table-expand'?: (props: IDataTableItemKey) => any
     [key: `item.${string}`]: ((props: IDataTableItemKey) => any) | undefined
     [key: `header.${string}`]: ((props: IDataTableHeaderCellColumnSlot) => any) | undefined

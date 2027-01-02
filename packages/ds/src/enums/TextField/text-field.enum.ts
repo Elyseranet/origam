@@ -152,203 +152,66 @@ export const PATTERN_VALIDATOR = {
  * `any` (`*`) consume one typed character; `literal` is written as is.
  ********************************************************/
 export enum MASK_TOKEN_KIND {
-    /*********************************************************
-     * DIGIT
-     *
-     * @description
-     * `#`: consumes one digit.
-     ********************************************************/
+    /** `#`: consumes one digit. */
     DIGIT = 'digit',
-    /*********************************************************
-     * LETTER
-     *
-     * @description
-     * `A`: consumes one letter.
-     ********************************************************/
+    /** `A`: consumes one letter. */
     LETTER = 'letter',
-    /*********************************************************
-     * ANY
-     *
-     * @description
-     * `*`: consumes any character.
-     ********************************************************/
+    /** `*`: consumes any character. */
     ANY = 'any',
-    /*********************************************************
-     * LITERAL
-     *
-     * @description
-     * Character written as is.
-     ********************************************************/
+    /** Character written as is. */
     LITERAL = 'literal'
 }
 
 export enum TEXT_FIELD_TYPE {
-    /*********************************************************
-     * TEXT
-     *
-     * @description
-     * Single-line plain text input.
-     ********************************************************/
+    /** Single-line plain text input. */
     TEXT = 'text',
-    /*********************************************************
-     * NUMBER
-     *
-     * @description
-     * Numeric input with optional stepper controls.
-     ********************************************************/
+    /** Numeric input with optional stepper controls. */
     NUMBER = 'number',
-    /*********************************************************
-     * EMAIL
-     *
-     * @description
-     * Email address input — browser validates basic format.
-     ********************************************************/
+    /** Email address input — browser validates basic format. */
     EMAIL = 'email',
-    /*********************************************************
-     * PASSWORD
-     *
-     * @description
-     * Password input — characters are masked.
-     ********************************************************/
+    /** Password input — characters are masked. */
     PASSWORD = 'password',
-    /*********************************************************
-     * HIDDEN
-     *
-     * @description
-     * Hidden input — not rendered visually, used for form data.
-     ********************************************************/
+    /** Hidden input — not rendered visually, used for form data. */
     HIDDEN = 'hidden',
-    /*********************************************************
-     * SEARCH
-     *
-     * @description
-     * Search input — may display a clear button in some browsers.
-     ********************************************************/
+    /** Search input — may display a clear button in some browsers. */
     SEARCH = 'search',
-    /*********************************************************
-     * TEL
-     *
-     * @description
-     * Telephone number input — shows numeric keyboard on mobile.
-     ********************************************************/
+    /** Telephone number input — shows numeric keyboard on mobile. */
     TEL = 'tel',
-    /*********************************************************
-     * URL
-     *
-     * @description
-     * URL input — browser may validate format.
-     ********************************************************/
+    /** URL input — browser may validate format. */
     URL = 'url',
 
-    // IMAGE
-    /*********************************************************
-     * IMAGE
-     *
-     * @description
-     * Image submit button.
-     ********************************************************/
+    /** Image submit button. */
     IMAGE = 'image',
 
-    // RANGE
-    /*********************************************************
-     * RANGE
-     *
-     * @description
-     * Range slider input.
-     ********************************************************/
+    /** Range slider input. */
     RANGE = 'range',
 
-    // FILE
-    /*********************************************************
-     * FILE
-     *
-     * @description
-     * File picker input.
-     ********************************************************/
+    /** File picker input. */
     FILE = 'file',
 
-    // COLOR
-    /*********************************************************
-     * COLOR
-     *
-     * @description
-     * Colour picker input.
-     ********************************************************/
+    /** Colour picker input. */
     COLOR = 'color',
 
-    // BUTTONS
-    /*********************************************************
-     * SUBMIT
-     *
-     * @description
-     * Form submit button.
-     ********************************************************/
+    /** Form submit button. */
     SUBMIT = 'submit',
-    /*********************************************************
-     * BUTTON
-     *
-     * @description
-     * Generic button (no default behaviour).
-     ********************************************************/
+    /** Generic button (no default behaviour). */
     BUTTON = 'button',
-    /*********************************************************
-     * RESET
-     *
-     * @description
-     * Form reset button — clears all fields to their default values.
-     ********************************************************/
+    /** Form reset button — clears all fields to their default values. */
     RESET = 'reset',
 
-    // CHECKBOX & RADIO
-    /*********************************************************
-     * CHECKBOX
-     *
-     * @description
-     * Checkbox toggle input.
-     ********************************************************/
+    /** Checkbox toggle input. */
     CHECKBOX = 'checkbox',
-    /*********************************************************
-     * RADIO
-     *
-     * @description
-     * Radio button input.
-     ********************************************************/
+    /** Radio button input. */
     RADIO = 'radio',
 
-    // DATE & TIME
-    /*********************************************************
-     * TIME
-     *
-     * @description
-     * Time input (HH:MM).
-     ********************************************************/
+    /** Time input (HH:MM). */
     TIME = 'time',
-    /*********************************************************
-     * DATETIME
-     *
-     * @description
-     * Date-and-time input (datetime-local).
-     ********************************************************/
+    /** Date-and-time input (datetime-local). */
     DATETIME = 'datetime-local',
-    /*********************************************************
-     * DATE
-     *
-     * @description
-     * Date input (YYYY-MM-DD).
-     ********************************************************/
+    /** Date input (YYYY-MM-DD). */
     DATE = 'date',
-    /*********************************************************
-     * MONTH
-     *
-     * @description
-     * Month and year input.
-     ********************************************************/
+    /** Month and year input. */
     MONTH = 'month',
-    /*********************************************************
-     * WEEK
-     *
-     * @description
-     * ISO week number input.
-     ********************************************************/
+    /** ISO week number input. */
     WEEK = 'week'
 }

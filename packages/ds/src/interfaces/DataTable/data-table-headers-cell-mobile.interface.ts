@@ -33,12 +33,7 @@ export interface IDataTableHeadersCellMobileProps extends ICommonsComponentProps
 /** Emits fired by `<OrigamDataTableHeadersCellMobile>` — clear button +
  *  prepend / append slot clicks. */
 export interface IDataTableHeadersCellMobileEmits extends IAdjacentEmits {
-    /*********************************************************
-     * click:clear
-     *
-     * @description
-     * The clear button was clicked.
-     ********************************************************/
+    /** The clear button was clicked. */
     (e: 'click:clear', domEvent: MouseEvent): void
 }
 
@@ -47,26 +42,11 @@ export interface IDataTableHeadersCellMobileEmits extends IAdjacentEmits {
  *  render would receive (spread them to keep the built-in click/close
  *  wiring when only restyling the chip). */
 export interface IDataTableHeadersCellMobileChipSlot {
-    /*********************************************************
-     * item
-     *
-     * @description
-     * Selected sort column the chip stands for.
-     ********************************************************/
+    /** Selected sort column the chip stands for. */
     item: IInternalListItem
-    /*********************************************************
-     * index
-     *
-     * @description
-     * Position of the chip.
-     ********************************************************/
+    /** Position of the chip. */
     index: number
-    /*********************************************************
-     * chipProps
-     *
-     * @description
-     * Props to bind to the chip.
-     ********************************************************/
+    /** Props to bind to the chip. */
     chipProps: Record<string, unknown>
 }
 
@@ -75,151 +55,46 @@ export interface IDataTableHeadersCellMobileChipSlot {
  *  `<origam-chip>` it renders (mobile "sort by" picker), so most slots
  *  carry no scope of their own; only `select.chip` exposes one. */
 export interface IDataTableHeadersCellMobileSlots {
-    /*********************************************************
-     * select.prepend
-     *
-     * @description
-     * Content before the sort select.
-     ********************************************************/
+    /** Content before the sort select. */
     'select.prepend'?: () => any
-    /*********************************************************
-     * select.loader
-     *
-     * @description
-     * Loading indicator of the sort select.
-     ********************************************************/
+    /** Loading indicator of the sort select. */
     'select.loader'?: () => any
-    /*********************************************************
-     * select.prependInner
-     *
-     * @description
-     * Content at the start, inside the sort select.
-     ********************************************************/
+    /** Content at the start, inside the sort select. */
     'select.prependInner'?: () => any
-    /*********************************************************
-     * select.floatingLabel
-     *
-     * @description
-     * Floating label of the sort select.
-     ********************************************************/
+    /** Floating label of the sort select. */
     'select.floatingLabel'?: () => any
-    /*********************************************************
-     * select.label
-     *
-     * @description
-     * Label of the sort select.
-     ********************************************************/
+    /** Label of the sort select. */
     'select.label'?: () => any
-    /*********************************************************
-     * select.prefix
-     *
-     * @description
-     * Prefix of the sort select.
-     ********************************************************/
+    /** Prefix of the sort select. */
     'select.prefix'?: () => any
-    /*********************************************************
-     * select.chip
-     *
-     * @description
-     * Replaces a chip of the sort select.
-     ********************************************************/
+    /** Replaces a chip of the sort select. */
     'select.chip'?: (props: IDataTableHeadersCellMobileChipSlot) => any
-    /*********************************************************
-     * select.selection
-     *
-     * @description
-     * Replaces a selected value of the sort select.
-     ********************************************************/
+    /** Replaces a selected value of the sort select. */
     'select.selection'?: (props: { item: IInternalListItem, index: number }) => any
-    /*********************************************************
-     * select.noData
-     *
-     * @description
-     * Content of the menu when there is no column.
-     ********************************************************/
+    /** Content of the menu when there is no column. */
     'select.noData'?: () => any
-    /*********************************************************
-     * select.prependItem
-     *
-     * @description
-     * Content before the menu items.
-     ********************************************************/
+    /** Content before the menu items. */
     'select.prependItem'?: () => any
-    /*********************************************************
-     * select.item
-     *
-     * @description
-     * Replaces a menu item.
-     ********************************************************/
+    /** Replaces a menu item. */
     'select.item'?: () => any
-    /*********************************************************
-     * select.appendItem
-     *
-     * @description
-     * Content after the menu items.
-     ********************************************************/
+    /** Content after the menu items. */
     'select.appendItem'?: () => any
-    /*********************************************************
-     * select.suffix
-     *
-     * @description
-     * Suffix of the sort select.
-     ********************************************************/
+    /** Suffix of the sort select. */
     'select.suffix'?: () => any
-    /*********************************************************
-     * select.appendInner
-     *
-     * @description
-     * Content at the end, inside the sort select.
-     ********************************************************/
+    /** Content at the end, inside the sort select. */
     'select.appendInner'?: () => any
-    /*********************************************************
-     * clear
-     *
-     * @description
-     * Replaces the clear button.
-     ********************************************************/
+    /** Replaces the clear button. */
     clear?: () => any
-    /*********************************************************
-     * select.append
-     *
-     * @description
-     * Content after the sort select.
-     ********************************************************/
+    /** Content after the sort select. */
     'select.append'?: () => any
-    /*********************************************************
-     * chip:prepend
-     *
-     * @description
-     * Content before the text of a chip.
-     ********************************************************/
+    /** Content before the text of a chip. */
     'chip:prepend'?: () => any
-    /*********************************************************
-     * chip:default
-     *
-     * @description
-     * Text of a chip.
-     ********************************************************/
+    /** Text of a chip. */
     'chip:default'?: () => any
-    /*********************************************************
-     * chip:append
-     *
-     * @description
-     * Content after the text of a chip.
-     ********************************************************/
+    /** Content after the text of a chip. */
     'chip:append'?: () => any
-    /*********************************************************
-     * chip:close
-     *
-     * @description
-     * Replaces the close icon of a chip.
-     ********************************************************/
+    /** Replaces the close icon of a chip. */
     'chip:close'?: () => any
-    /*********************************************************
-     * chip:filter
-     *
-     * @description
-     * Replaces the selection mark of a chip.
-     ********************************************************/
+    /** Replaces the selection mark of a chip. */
     'chip:filter'?: () => any
 }

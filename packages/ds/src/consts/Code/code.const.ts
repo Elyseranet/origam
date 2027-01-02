@@ -69,10 +69,6 @@ export const CODE_DEFAULTS = Object.freeze({
     copyable: true,
     wrap: false,
     format: false,
-    /**
-     * Feedback duration for the "Copied!" pill, in ms. Matches the
-     * snackbar default so the visual rhythm stays consistent.
-     */
     copyFeedbackDurationMs: 2000
 } as const)
 

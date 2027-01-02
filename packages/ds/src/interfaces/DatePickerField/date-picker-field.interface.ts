@@ -14,62 +14,24 @@ import type { ITransitionComponentProps } from '../Commons/transition-component.
  * in a menu.
  ********************************************************/
 export interface IDatePickerFieldProps extends ITextFieldProps, ITransitionComponentProps {
-    /*****************************************************
-     * menu
-     *
-     * @description
-     * Whether the picker menu is open (`v-model:menu`).
-     ****************************************************/
+    /** Whether the picker menu is open (`v-model:menu`). */
     menu?: boolean,
-    /*****************************************************
-     * menuProps
-     *
-     * @description
-     * Extra props for the menu that holds the picker.
-     ****************************************************/
+    /** Extra props for the menu that holds the picker. */
     menuProps?: IMenuProps,
-    /*****************************************************
-     * range
-     *
-     * @description
-     * Selects a date range instead of a single date.
-     ****************************************************/
+    /** Selects a date range instead of a single date. */
     range?: boolean
-    /*****************************************************
-     * multiple
-     *
-     * @description
-     * Allows selecting several dates.
-     ****************************************************/
+    /** Allows selecting several dates. */
     multiple?: boolean
-    /*****************************************************
-     * openOnClear
-     *
-     * @description
-     * Opens the menu after the field is cleared.
-     ****************************************************/
+    /** Opens the menu after the field is cleared. */
     openOnClear?: boolean
-    /*****************************************************
-     * closeOnSelect
-     *
-     * @description
+    /**
      * Closes the menu once a date is picked (default `true`); ignored with
      * `multiple` or `range`.
-     ****************************************************/
+     */
     closeOnSelect?: boolean
-    /*****************************************************
-     * chipProps
-     *
-     * @description
-     * Extra props for the selected-date chips.
-     ****************************************************/
+    /** Extra props for the selected-date chips. */
     chipProps?: IChipProps
-    /*****************************************************
-     * closableChips
-     *
-     * @description
-     * Adds a close button to the selected-date chips.
-     ****************************************************/
+    /** Adds a close button to the selected-date chips. */
     closableChips?: boolean
 }
 
@@ -82,12 +44,7 @@ export interface IDatePickerFieldProps extends ITextFieldProps, ITransitionCompo
  * `emit(...)` calls in the component body.
  ********************************************************/
 export interface IDatePickerFieldEmits extends ICommonsComponentEmits {
-    /*********************************************************
-     * update:menu
-     *
-     * @description
-     * The menu was opened or closed.
-     ********************************************************/
+    /** The menu was opened or closed. */
     (e: 'update:menu', value: boolean): void
 }
 

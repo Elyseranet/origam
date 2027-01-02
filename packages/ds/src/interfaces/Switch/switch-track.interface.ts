@@ -80,12 +80,7 @@ export interface ISwitchTrackProps extends ICommonsComponentProps, IColorProps, 
  * swallowed by a declaration that lied about firing it.
  ********************************************************/
 export interface ISwitchTrackEmits {
-    /*********************************************************
-     * click
-     *
-     * @description
-     * The element was clicked.
-     ********************************************************/
+    /** The element was clicked. */
     (e: 'click', domEvent: MouseEvent): void
 }
 
@@ -107,31 +102,16 @@ export interface ISwitchTrackEmits {
  * precisely so slot content can react to it.
  ********************************************************/
 export interface ISwitchTrackSlotsProps {
-    /*********************************************************
-     * color
-     *
-     * @description
-     * Color of the thumb and track.
-     ********************************************************/
+    /** Color of the thumb and track. */
     color?: TColor
     model: boolean
     isValid: boolean | null
 }
 
 export interface ISwitchTrackSlots {
-    /*********************************************************
-     * track.true
-     *
-     * @description
-     * Content of the track for the on state.
-     ********************************************************/
+    /** Content of the track for the on state. */
     'track.true'?: (props: ISwitchTrackSlotsProps) => any
-    /*********************************************************
-     * track.false
-     *
-     * @description
-     * Content of the track for the off state.
-     ********************************************************/
+    /** Content of the track for the off state. */
     'track.false'?: (props: ISwitchTrackSlotsProps) => any
     /**
      * Free-form overlay rendered inside the track AFTER the

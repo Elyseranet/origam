@@ -113,10 +113,7 @@ export interface IBlockquoteProps extends ICommonsComponentProps, ITagProps, ICo
      * @default 'left' — plancher `withDefaults`, que le preset de `pull` bat
      */
     align?: TBlockquoteAlign
-    /*********************************************************
-     * quoteMark
-     *
-     * @description
+    /**
      * Draws a large decorative quote mark behind the text, with the glyphs chosen by
      * `lang`. The `quoted` variant turns it on; other variants need `padding-top` to
      * leave it room.
@@ -129,7 +126,7 @@ export interface IBlockquoteProps extends ICommonsComponentProps, ITagProps, ICo
      * to this prop.
      *
      * @default false
-     ********************************************************/
+     */
     quoteMark?: boolean
 }
 

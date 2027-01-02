@@ -15,12 +15,7 @@ import type { IInternalDataTableHeader } from './data-table-header.interface'
  * file.
  ********************************************************/
 export interface IDataTableHeadersCellProps extends ICommonsComponentProps, IColorProps, IHeaderCellProps {
-    /*****************************************************
-     * headers
-     *
-     * @description
-     * Header rows to render, each one a list of column definitions.
-     ****************************************************/
+    /** Header rows to render, each one a list of column definitions. */
     headers: Array<Array<IInternalDataTableHeader>>
 }
 

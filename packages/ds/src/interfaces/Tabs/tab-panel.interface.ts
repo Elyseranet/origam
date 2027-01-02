@@ -32,11 +32,6 @@ export interface ITabPanelEmits extends IGroupEmits {}
 
 /** Slot signatures for `<OrigamTabPanel>`. */
 export interface ITabPanelSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Content of the panel.
-     ********************************************************/
+    /** Content of the panel. */
     default?: () => any
 }

@@ -21,50 +21,22 @@ import type { ComputedRef, Ref } from 'vue'
 
 export interface IWindowProps extends ICommonsComponentProps, ITagProps, IDirectionProps, IBorderProps, IPaddingProps, IMarginProps, IRoundedProps, IElevationProps, IBgColorProps, IColorProps, IHoverProps, IActiveProps {
     continuous?: boolean,
-    /*********************************************************
-     * nextIcon
-     *
-     * @description
-     * Icon of the "next" arrow.
-     ********************************************************/
+    /** Icon of the "next" arrow. */
     nextIcon?: TIcon
-    /*********************************************************
-     * prevIcon
-     *
-     * @description
-     * Icon of the "previous" arrow.
-     ********************************************************/
+    /** Icon of the "previous" arrow. */
     prevIcon?: TIcon
-    /*********************************************************
-     * reverse
-     *
-     * @description
-     * Reverses the direction of the slide transition.
-     ********************************************************/
+    /** Reverses the direction of the slide transition. */
     reverse?: boolean,
     showArrows?: string | boolean
-    /*********************************************************
-     * touch
-     *
-     * @description
+    /**
      * Swipe navigation: `false` disables it, an object overrides the gesture
      * handlers.
-     ********************************************************/
+     */
     touch?: boolean | ITouchHandlers
     modelValue?: any
-    /*********************************************************
-     * disabled
-     *
-     * @description
-     * Disables every slide of the window.
-     ********************************************************/
+    /** Disables every slide of the window. */
     disabled?: boolean
-    /*********************************************************
-     * selectedClass
-     *
-     * @description
-     * Class added to the active slide.
-     ********************************************************/
+    /** Class added to the active slide. */
     selectedClass?: string
     mandatory?: boolean
 }
@@ -83,33 +55,13 @@ export interface IWindowEmits extends ICommonsComponentEmits {}
 /** Navigation button props forwarded by `<OrigamWindow>` to its
  *  prev/next `<origam-btn>` (spread via `v-bind`). */
 export interface IWindowNavBtnProps {
-    /*********************************************************
-     * icon
-     *
-     * @description
-     * Icon of the button.
-     ********************************************************/
+    /** Icon of the button. */
     icon: TIcon
-    /*********************************************************
-     * class
-     *
-     * @description
-     * CSS class of the button.
-     ********************************************************/
+    /** CSS class of the button. */
     class: string
-    /*********************************************************
-     * onClick
-     *
-     * @description
-     * Moves to the previous or next slide.
-     ********************************************************/
+    /** Moves to the previous or next slide. */
     onClick: () => void
-    /*********************************************************
-     * aria-label
-     *
-     * @description
-     * Accessible name of the button.
-     ********************************************************/
+    /** Accessible name of the button. */
     'aria-label': string
 }
 
@@ -118,40 +70,17 @@ export interface IWindowNavBtnProps {
  *  return value); `arrows` / `prev` / `next` receive the pre-built
  *  navigation button props. */
 export interface IWindowSlots {
-    /*********************************************************
-     * default
-     *
-     * @description
-     * Slides; receives the selection API of the window.
-     ********************************************************/
+    /** Slides; receives the selection API of the window. */
     default?: (group: IGroupProvide) => any
-    /*********************************************************
-     * arrows
-     *
-     * @description
+    /**
      * Replaces both arrows; receives their props and whether each direction is
      * possible.
-     ********************************************************/
+     */
     arrows?: (data: { prevProps: IWindowNavBtnProps, nextProps: IWindowNavBtnProps, canMoveBack: boolean, canMoveForward: boolean }) => any
-    /*********************************************************
-     * prev
-     *
-     * @description
-     * Replaces the "previous" arrow; receives its props and `canMove`.
-     ********************************************************/
+    /** Replaces the "previous" arrow; receives its props and `canMove`. */
     prev?: (data: { props: IWindowNavBtnProps, canMove: boolean }) => any
-    /*********************************************************
-     * next
-     *
-     * @description
-     * Replaces the "next" arrow; receives its props and `canMove`.
-     ********************************************************/
+    /** Replaces the "next" arrow; receives its props and `canMove`. */
     next?: (data: { props: IWindowNavBtnProps, canMove: boolean }) => any
-    /*********************************************************
-     * additional
-     *
-     * @description
-     * Content after the slides, such as indicators; receives the selection API.
-     ********************************************************/
+    /** Content after the slides, such as indicators; receives the selection API. */
     additional?: (group: IGroupProvide) => any
 }

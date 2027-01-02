@@ -1,24 +1,9 @@
 export enum LINES {
-    /*********************************************************
-     * ONE
-     *
-     * @description
-     * Display only one line of text per item.
-     ********************************************************/
+    /** Display only one line of text per item. */
     ONE = 'one',
-    /*********************************************************
-     * TWO
-     *
-     * @description
-     * Display up to two lines of text per item.
-     ********************************************************/
+    /** Display up to two lines of text per item. */
     TWO = 'two',
-    /*********************************************************
-     * THREE
-     *
-     * @description
-     * Display up to three lines of text per item.
-     ********************************************************/
+    /** Display up to three lines of text per item. */
     THREE = 'three'
 }
 
@@ -37,25 +22,10 @@ export enum LINES {
  * rows can never disagree.
  ********************************************************/
 export enum LIST_ROLE {
-    /*********************************************************
-     * LIST
-     *
-     * @description
-     * Plain list.
-     ********************************************************/
+    /** Plain list. */
     LIST = 'list',
-    /*********************************************************
-     * LISTBOX
-     *
-     * @description
-     * Selection list.
-     ********************************************************/
+    /** Selection list. */
     LISTBOX = 'listbox',
-    /*********************************************************
-     * GROUP
-     *
-     * @description
-     * Group of related rows.
-     ********************************************************/
+    /** Group of related rows. */
     GROUP = 'group'
 }
