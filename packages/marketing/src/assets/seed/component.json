@@ -1,7 +1,7 @@
 {
   "kind": "component",
-  "exportedAt": "2027-01-01T21:59:46.648Z",
-  "sourceCommit": "6346f53e7",
+  "exportedAt": "2027-01-02T15:07:06.477Z",
+  "sourceCommit": "14c478a25",
   "entryCount": 220,
   "entries": [
     {
@@ -376,11 +376,11 @@
               {
                 "cls": ".origam-alert",
                 "num": 1,
-                "descriptionKey": "components.alert.anatomy.root",
-                "descriptionFallback": "Root element. CSS grid with 4 columns: prepend / content / append / close. <code>role=\"alert\"</code> (assertive) for warning/error, <code>role=\"status\"</code> (polite) for info/success.",
                 "slots": [
                   "wrapper"
-                ]
+                ],
+                "descriptionKey": "components.alert.anatomy.root",
+                "descriptionFallback": "Root element. CSS grid with 4 columns: prepend / content / append / close. <code>role=\"alert\"</code> (assertive) for warning/error, <code>role=\"status\"</code> (polite) for info/success."
               },
               {
                 "cls": ".origam-alert__prepend",
@@ -2168,11 +2168,11 @@
               {
                 "cls": ".origam-layout__wrapper",
                 "num": 3,
-                "descriptionKey": "components.app.anatomy.wrapper_zone",
-                "descriptionFallback": "Wrapper of the layout holding the page content.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.app.anatomy.wrapper_zone",
+                "descriptionFallback": "Wrapper of the layout holding the page content."
               }
             ],
             "classes": [
@@ -2582,39 +2582,39 @@
               {
                 "cls": ".origam-bar__img / .origam-toolbar__prepend",
                 "num": 1,
-                "descriptionKey": "components.app_bar.anatomy.prepend",
-                "descriptionFallback": "Prepend area. Hosts navigation icon, logo, or optional background image via #img slot.",
                 "slots": [
                   "prepend",
                   "img"
-                ]
+                ],
+                "descriptionKey": "components.app_bar.anatomy.prepend",
+                "descriptionFallback": "Prepend area. Hosts navigation icon, logo, or optional background image via #img slot."
               },
               {
                 "cls": "#default",
                 "num": 2,
-                "descriptionKey": "components.app_bar.anatomy.default",
-                "descriptionFallback": "Main content area forwarded to OrigamToolbar. Typically holds title text and spacers.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.app_bar.anatomy.default",
+                "descriptionFallback": "Main content area forwarded to OrigamToolbar. Typically holds title text and spacers."
               },
               {
                 "cls": "#append",
                 "num": 3,
-                "descriptionKey": "components.app_bar.anatomy.append",
-                "descriptionFallback": "Trailing zone. Action icons, account avatar, search trigger.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.app_bar.anatomy.append",
+                "descriptionFallback": "Trailing zone. Action icons, account avatar, search trigger."
               },
               {
                 "cls": "#content",
                 "num": 4,
-                "descriptionKey": "components.app_bar.anatomy.content",
-                "descriptionFallback": "Optional full-width content slot rendered below the bar row (e.g. a progress indicator).",
                 "slots": [
                   "content"
-                ]
+                ],
+                "descriptionKey": "components.app_bar.anatomy.content",
+                "descriptionFallback": "Optional full-width content slot rendered below the bar row (e.g. a progress indicator)."
               },
               {
                 "cls": ".origam-app-bar",
@@ -2625,11 +2625,11 @@
               {
                 "cls": ".origam-toolbar__title",
                 "num": 6,
-                "descriptionKey": "components.app_bar.anatomy.title_zone",
-                "descriptionFallback": "Title area of the bar.",
                 "slots": [
                   "title"
-                ]
+                ],
+                "descriptionKey": "components.app_bar.anatomy.title_zone",
+                "descriptionFallback": "Title area of the bar."
               }
             ],
             "classes": [
@@ -4222,20 +4222,20 @@
               {
                 "cls": ".origam-audio__loading",
                 "num": 7,
-                "descriptionKey": "components.audio.anatomy.loading_zone",
-                "descriptionFallback": "Shown while the audio loads.",
                 "slots": [
                   "loading"
-                ]
+                ],
+                "descriptionKey": "components.audio.anatomy.loading_zone",
+                "descriptionFallback": "Shown while the audio loads."
               },
               {
                 "cls": ".origam-audio__error",
                 "num": 8,
-                "descriptionKey": "components.audio.anatomy.error_zone",
-                "descriptionFallback": "Shown when playback fails.",
                 "slots": [
                   "error"
-                ]
+                ],
+                "descriptionKey": "components.audio.anatomy.error_zone",
+                "descriptionFallback": "Shown when playback fails."
               }
             ],
             "svgDesc": "Schematic of the Audio component with 8 numbered internal parts.",
@@ -13130,11 +13130,11 @@
               {
                 "cls": ".origam-bracket__match",
                 "num": 3,
-                "descriptionKey": "components.bracket.anatomy.match",
-                "descriptionFallback": "Individual match card rendered by OrigamBracketMatch. Has hover state and focus ring when interactive=true.",
                 "slots": [
                   "match"
-                ]
+                ],
+                "descriptionKey": "components.bracket.anatomy.match",
+                "descriptionFallback": "Individual match card rendered by OrigamBracketMatch. Has hover state and focus ring when interactive=true."
               },
               {
                 "cls": ".origam-bracket__connectors",
@@ -13148,20 +13148,20 @@
               {
                 "cls": ".origam-bracket__competitor",
                 "num": 5,
-                "descriptionKey": "components.bracket.anatomy.competitor",
-                "descriptionFallback": "Competitor row rendered by OrigamBracketCompetitor. Carries winner/loser/pending state classes.",
                 "slots": [
                   "competitor"
-                ]
+                ],
+                "descriptionKey": "components.bracket.anatomy.competitor",
+                "descriptionFallback": "Competitor row rendered by OrigamBracketCompetitor. Carries winner/loser/pending state classes."
               },
               {
                 "cls": ".origam-bracket__round",
                 "num": 6,
-                "descriptionKey": "components.bracket.anatomy.round_zone",
-                "descriptionFallback": "One round column with its title and matches.",
                 "slots": [
                   "round-title"
-                ]
+                ],
+                "descriptionKey": "components.bracket.anatomy.round_zone",
+                "descriptionFallback": "One round column with its title and matches."
               }
             ],
             "svgDesc": "Schematic of the Bracket component with 6 numbered internal parts.",
@@ -16129,11 +16129,11 @@
               {
                 "cls": ".origam-bracket-match__body",
                 "num": 6,
-                "descriptionKey": "components.bracket_match.anatomy.body_zone",
-                "descriptionFallback": "Body holding both competitor rows.",
                 "slots": [
                   "competitor"
-                ]
+                ],
+                "descriptionKey": "components.bracket_match.anatomy.body_zone",
+                "descriptionFallback": "Body holding both competitor rows."
               }
             ],
             "classes": [
@@ -26627,20 +26627,20 @@
               {
                 "cls": ".origam-calendar__day-header",
                 "num": 6,
-                "descriptionKey": "components.calendar.anatomy.day_header_zone",
-                "descriptionFallback": "Header of a day column.",
                 "slots": [
                   "dayHeader"
-                ]
+                ],
+                "descriptionKey": "components.calendar.anatomy.day_header_zone",
+                "descriptionFallback": "Header of a day column."
               },
               {
                 "cls": ".origam-calendar__agenda-empty",
                 "num": 7,
-                "descriptionKey": "components.calendar.anatomy.agenda_empty_zone",
-                "descriptionFallback": "Shown when the agenda has no events.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.calendar.anatomy.agenda_empty_zone",
+                "descriptionFallback": "Shown when the agenda has no events."
               }
             ],
             "svgDesc": "Schematic of the Calendar component with 7 numbered internal parts.",
@@ -30126,11 +30126,11 @@
               {
                 "cls": ".origam-card-header__append",
                 "num": 7,
-                "descriptionKey": "components.card_header.anatomy.append_zone",
-                "descriptionFallback": "Area after the title block.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.card_header.anatomy.append_zone",
+                "descriptionFallback": "Area after the title block."
               }
             ],
             "classes": [
@@ -32729,31 +32729,31 @@
               {
                 "cls": ".origam-window__container",
                 "num": 6,
-                "descriptionKey": "components.carousel.anatomy.container_zone",
-                "descriptionFallback": "Container of the slides.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.carousel.anatomy.container_zone",
+                "descriptionFallback": "Container of the slides."
               },
               {
                 "cls": ".origam-window__controls",
                 "num": 7,
-                "descriptionKey": "components.carousel.anatomy.controls_zone",
-                "descriptionFallback": "Previous and next arrows.",
                 "slots": [
                   "prev",
                   "next",
                   "arrows"
-                ]
+                ],
+                "descriptionKey": "components.carousel.anatomy.controls_zone",
+                "descriptionFallback": "Previous and next arrows."
               },
               {
                 "cls": ".origam-carousel__play-pause",
                 "num": 8,
-                "descriptionKey": "components.carousel.anatomy.play_pause_zone",
-                "descriptionFallback": "Play / pause button.",
                 "slots": [
                   "play-pause"
-                ]
+                ],
+                "descriptionKey": "components.carousel.anatomy.play_pause_zone",
+                "descriptionFallback": "Play / pause button."
               }
             ],
             "classes": [
@@ -34269,38 +34269,38 @@
               {
                 "cls": "origam-img (embedded)",
                 "num": 2,
-                "descriptionKey": "components.carousel_item.anatomy.img",
-                "descriptionFallback": "OrigamImg instance filling the slide area. Props (src, cover, alt, srcset, eager…) are forwarded automatically. Skipped when the default slot is used.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.carousel_item.anatomy.img",
+                "descriptionFallback": "OrigamImg instance filling the slide area. Props (src, cover, alt, srcset, eager…) are forwarded automatically. Skipped when the default slot is used."
               },
               {
                 "cls": "#content slot",
                 "num": 3,
-                "descriptionKey": "components.carousel_item.anatomy.content_slot",
-                "descriptionFallback": "Projected into OrigamImg's default slot. Use for overlay captions, badges, or action buttons positioned over the image.",
                 "slots": [
                   "content"
-                ]
+                ],
+                "descriptionKey": "components.carousel_item.anatomy.content_slot",
+                "descriptionFallback": "Projected into OrigamImg's default slot. Use for overlay captions, badges, or action buttons positioned over the image."
               },
               {
                 "cls": ".origam-img__placeholder",
                 "num": 4,
-                "descriptionKey": "components.carousel_item.anatomy.placeholder_zone",
-                "descriptionFallback": "Shown while the image loads.",
                 "slots": [
                   "placeholder"
-                ]
+                ],
+                "descriptionKey": "components.carousel_item.anatomy.placeholder_zone",
+                "descriptionFallback": "Shown while the image loads."
               },
               {
                 "cls": ".origam-img__error",
                 "num": 5,
-                "descriptionKey": "components.carousel_item.anatomy.error_zone",
-                "descriptionFallback": "Shown when the image fails.",
                 "slots": [
                   "error"
-                ]
+                ],
+                "descriptionKey": "components.carousel_item.anatomy.error_zone",
+                "descriptionFallback": "Shown when the image fails."
               }
             ],
             "classes": [
@@ -37930,20 +37930,20 @@
               {
                 "cls": ".origam-chart-box-plot__header",
                 "num": 6,
-                "descriptionKey": "components.chart_box_plot.anatomy.header",
-                "descriptionFallback": "Header above the chart. Shows `title` and `subtitle`; the `#title` slot replaces both.",
                 "slots": [
                   "title"
-                ]
+                ],
+                "descriptionKey": "components.chart_box_plot.anatomy.header",
+                "descriptionFallback": "Header above the chart. Shows `title` and `subtitle`; the `#title` slot replaces both."
               },
               {
                 "cls": ".origam-chart-box-plot__empty",
                 "num": 7,
-                "descriptionKey": "components.chart_box_plot.anatomy.empty",
-                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.chart_box_plot.anatomy.empty",
+                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text."
               }
             ],
             "classes": [
@@ -39396,11 +39396,11 @@
               {
                 "cls": ".origam-chart-bullet__empty",
                 "num": 7,
-                "descriptionKey": "components.chart_bullet.anatomy.empty",
-                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.chart_bullet.anatomy.empty",
+                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text."
               }
             ],
             "classes": [
@@ -45775,11 +45775,11 @@
               {
                 "cls": ".origam-chart-heatmap__empty",
                 "num": 7,
-                "descriptionKey": "components.chart_heatmap.anatomy.empty",
-                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.chart_heatmap.anatomy.empty",
+                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text."
               }
             ],
             "classes": [
@@ -47356,11 +47356,11 @@
               {
                 "cls": ".origam-chart-honeycomb__empty",
                 "num": 6,
-                "descriptionKey": "components.chart_honeycomb.anatomy.empty",
-                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.chart_honeycomb.anatomy.empty",
+                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text."
               }
             ],
             "classes": [
@@ -48921,11 +48921,11 @@
               {
                 "cls": ".origam-chart__legend-item",
                 "num": 5,
-                "descriptionKey": "components.chart_legend.anatomy.legend_item_zone",
-                "descriptionFallback": "One legend entry: swatch and label.",
                 "slots": [
                   "legend-item"
-                ]
+                ],
+                "descriptionKey": "components.chart_legend.anatomy.legend_item_zone",
+                "descriptionFallback": "One legend entry: swatch and label."
               }
             ],
             "classes": [
@@ -49240,20 +49240,20 @@
               {
                 "cls": ".origam-chart-map__header",
                 "num": 8,
-                "descriptionKey": "components.chart_map.anatomy.header",
-                "descriptionFallback": "Header above the chart. Shows `title` and `subtitle`; the `#title` slot replaces both.",
                 "slots": [
                   "title"
-                ]
+                ],
+                "descriptionKey": "components.chart_map.anatomy.header",
+                "descriptionFallback": "Header above the chart. Shows `title` and `subtitle`; the `#title` slot replaces both."
               },
               {
                 "cls": ".origam-chart-map__empty",
                 "num": 9,
-                "descriptionKey": "components.chart_map.anatomy.empty",
-                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.chart_map.anatomy.empty",
+                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text."
               }
             ],
             "classes": [
@@ -50853,11 +50853,11 @@
               {
                 "cls": ".origam-chart-pareto__header",
                 "num": 2,
-                "descriptionKey": "components.chart_pareto.anatomy.header",
-                "descriptionFallback": "Optional title + subtitle block (grid-area: header). Hidden when neither title nor subtitle is set.",
                 "slots": [
                   "title"
-                ]
+                ],
+                "descriptionKey": "components.chart_pareto.anatomy.header",
+                "descriptionFallback": "Optional title + subtitle block (grid-area: header). Hidden when neither title nor subtitle is set."
               },
               {
                 "cls": ".origam-chart-pareto__body",
@@ -50907,11 +50907,11 @@
               {
                 "cls": ".origam-chart-pareto__empty",
                 "num": 10,
-                "descriptionKey": "components.chart_pareto.anatomy.empty",
-                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.chart_pareto.anatomy.empty",
+                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text."
               }
             ],
             "classes": [
@@ -52549,11 +52549,11 @@
               {
                 "cls": ".origam-chart-pictorial__header",
                 "num": 2,
-                "descriptionKey": "components.chart_pictorial.anatomy.header",
-                "descriptionFallback": "Optional title + subtitle block.",
                 "slots": [
                   "title"
-                ]
+                ],
+                "descriptionKey": "components.chart_pictorial.anatomy.header",
+                "descriptionFallback": "Optional title + subtitle block."
               },
               {
                 "cls": ".origam-chart-pictorial__body",
@@ -52597,11 +52597,11 @@
               {
                 "cls": ".origam-chart-pictorial__empty",
                 "num": 9,
-                "descriptionKey": "components.chart_pictorial.anatomy.empty",
-                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.chart_pictorial.anatomy.empty",
+                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text."
               }
             ],
             "classes": [
@@ -55668,11 +55668,11 @@
               {
                 "cls": ".origam-chart-polar-bar__header",
                 "num": 2,
-                "descriptionKey": "components.chart_polar_bar.anatomy.header",
-                "descriptionFallback": "Optional title + subtitle block.",
                 "slots": [
                   "title"
-                ]
+                ],
+                "descriptionKey": "components.chart_polar_bar.anatomy.header",
+                "descriptionFallback": "Optional title + subtitle block."
               },
               {
                 "cls": ".origam-chart-polar-bar__body",
@@ -55710,11 +55710,11 @@
               {
                 "cls": ".origam-chart-polar-bar__empty",
                 "num": 8,
-                "descriptionKey": "components.chart_polar_bar.anatomy.empty",
-                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text.",
                 "slots": [
                   "empty"
-                ]
+                ],
+                "descriptionKey": "components.chart_polar_bar.anatomy.empty",
+                "descriptionFallback": "Replaces the chart when `series` has no data. The `#empty` slot replaces the default \"no data\" text."
               }
             ],
             "classes": [
@@ -69103,11 +69103,11 @@
               {
                 "cls": ".origam-selection-control__label",
                 "num": 3,
-                "descriptionKey": "components.checkbox.anatomy.label",
-                "descriptionFallback": "Text label. Bound via htmlFor to the hidden native <input>.",
                 "slots": [
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.checkbox.anatomy.label",
+                "descriptionFallback": "Text label. Bound via htmlFor to the hidden native <input>."
               },
               {
                 "cls": ".origam-input__details",
@@ -69118,11 +69118,11 @@
               {
                 "cls": ".origam-selection-control__input",
                 "num": 5,
-                "descriptionKey": "components.checkbox.anatomy.input",
-                "descriptionFallback": "Hidden native <input type=\"checkbox\"> that carries the value for form submissions.",
                 "slots": [
                   "input"
-                ]
+                ],
+                "descriptionKey": "components.checkbox.anatomy.input",
+                "descriptionFallback": "Hidden native <input type=\"checkbox\"> that carries the value for form submissions."
               },
               {
                 "cls": ".origam-input__control",
@@ -70967,20 +70967,20 @@
               {
                 "cls": "icon (via #input slot)",
                 "num": 3,
-                "descriptionKey": "components.checkbox_btn.anatomy.icon",
-                "descriptionFallback": "Checkbox icon: falseIcon (unchecked) → trueIcon (checked) → indeterminateIcon (mixed). Swappable via the #input slot.",
                 "slots": [
                   "input"
-                ]
+                ],
+                "descriptionKey": "components.checkbox_btn.anatomy.icon",
+                "descriptionFallback": "Checkbox icon: falseIcon (unchecked) → trueIcon (checked) → indeterminateIcon (mixed). Swappable via the #input slot."
               },
               {
                 "cls": ".origam-selection-control__label",
                 "num": 4,
-                "descriptionKey": "components.checkbox_btn.anatomy.label",
-                "descriptionFallback": "Label text area. Replaces the label prop when the #label slot is used.",
                 "slots": [
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.checkbox_btn.anatomy.label",
+                "descriptionFallback": "Label text area. Replaces the label prop when the #label slot is used."
               },
               {
                 "cls": ".origam-selection-control__wrapper",
@@ -73924,11 +73924,11 @@
               {
                 "cls": ".origam-chip__append",
                 "num": 8,
-                "descriptionKey": "components.chip.anatomy.append_zone",
-                "descriptionFallback": "Area after the chip content.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.chip.anatomy.append_zone",
+                "descriptionFallback": "Area after the chip content."
               }
             ],
             "classes": [
@@ -75832,11 +75832,11 @@
               {
                 "cls": ".origam-slide-group__content",
                 "num": 5,
-                "descriptionKey": "components.chip_group.anatomy.content_zone",
-                "descriptionFallback": "Scrolling content holding the chips.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.chip_group.anatomy.content_zone",
+                "descriptionFallback": "Scrolling content holding the chips."
               }
             ],
             "classes": [
@@ -83432,29 +83432,29 @@
               {
                 "cls": ".origam-picker__title",
                 "num": 7,
-                "descriptionKey": "components.color_picker.anatomy.title_zone",
-                "descriptionFallback": "Title line of the picker.",
                 "slots": [
                   "title"
-                ]
+                ],
+                "descriptionKey": "components.color_picker.anatomy.title_zone",
+                "descriptionFallback": "Title line of the picker."
               },
               {
                 "cls": ".origam-picker__header",
                 "num": 8,
-                "descriptionKey": "components.color_picker.anatomy.header_zone",
-                "descriptionFallback": "Header of the picker.",
                 "slots": [
                   "header"
-                ]
+                ],
+                "descriptionKey": "components.color_picker.anatomy.header_zone",
+                "descriptionFallback": "Header of the picker."
               },
               {
                 "cls": ".origam-picker__actions",
                 "num": 9,
-                "descriptionKey": "components.color_picker.anatomy.actions_zone",
-                "descriptionFallback": "Actions row of the picker.",
                 "slots": [
                   "actions"
-                ]
+                ],
+                "descriptionKey": "components.color_picker.anatomy.actions_zone",
+                "descriptionFallback": "Actions row of the picker."
               }
             ],
             "classes": [
@@ -86071,101 +86071,101 @@
               {
                 "cls": ".origam-input__prepend",
                 "num": 5,
-                "descriptionKey": "components.color_picker_field.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 6,
-                "descriptionKey": "components.color_picker_field.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-field__prepend-inner",
                 "num": 7,
-                "descriptionKey": "components.color_picker_field.anatomy.prepend_inner_zone",
-                "descriptionFallback": "Start of the field, inside its border.",
                 "slots": [
                   "prependInner"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.prepend_inner_zone",
+                "descriptionFallback": "Start of the field, inside its border."
               },
               {
                 "cls": ".origam-field__prefix",
                 "num": 8,
-                "descriptionKey": "components.color_picker_field.anatomy.prefix_zone",
-                "descriptionFallback": "Text shown just before the value.",
                 "slots": [
                   "prefix"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.prefix_zone",
+                "descriptionFallback": "Text shown just before the value."
               },
               {
                 "cls": ".origam-field__outline",
                 "num": 9,
-                "descriptionKey": "components.color_picker_field.anatomy.outline_zone",
-                "descriptionFallback": "Outline of the field. The floating label sits on its top border.",
                 "slots": [
                   "floatingLabel"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.outline_zone",
+                "descriptionFallback": "Outline of the field. The floating label sits on its top border."
               },
               {
                 "cls": ".origam-field__loader",
                 "num": 10,
-                "descriptionKey": "components.color_picker_field.anatomy.loader_zone",
-                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.loader_zone",
+                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`."
               },
               {
                 "cls": ".origam-field__suffix",
                 "num": 11,
-                "descriptionKey": "components.color_picker_field.anatomy.suffix_zone",
-                "descriptionFallback": "Text shown just after the value.",
                 "slots": [
                   "suffix"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.suffix_zone",
+                "descriptionFallback": "Text shown just after the value."
               },
               {
                 "cls": ".origam-field__clearable",
                 "num": 12,
-                "descriptionKey": "components.color_picker_field.anatomy.clearable_zone",
-                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value.",
                 "slots": [
                   "clear"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.clearable_zone",
+                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value."
               },
               {
                 "cls": ".origam-field__append-inner",
                 "num": 13,
-                "descriptionKey": "components.color_picker_field.anatomy.append_inner_zone",
-                "descriptionFallback": "End of the field, inside its border.",
                 "slots": [
                   "appendInner"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.append_inner_zone",
+                "descriptionFallback": "End of the field, inside its border."
               },
               {
                 "cls": ".origam-field__field",
                 "num": 14,
-                "descriptionKey": "components.color_picker_field.anatomy.field_zone",
-                "descriptionFallback": "Value area of the field: the control itself, with its label.",
                 "slots": [
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.field_zone",
+                "descriptionFallback": "Value area of the field: the control itself, with its label."
               },
               {
                 "cls": ".origam-color-picker-field__selection-text",
                 "num": 15,
-                "descriptionKey": "components.color_picker_field.anatomy.selection_text_zone",
-                "descriptionFallback": "Text of the selected colour.",
                 "slots": [
                   "colorSelection"
-                ]
+                ],
+                "descriptionKey": "components.color_picker_field.anatomy.selection_text_zone",
+                "descriptionFallback": "Text of the selected colour."
               }
             ],
             "classes": [
@@ -89451,11 +89451,11 @@
               {
                 "cls": ".origam-command-palette__item",
                 "num": 4,
-                "descriptionKey": "components.command_palette.anatomy.item",
-                "descriptionFallback": "Command row (<code>role=\"option\"</code>). Active row receives the active background token. Hosts icon, label, description and kbd hint.",
                 "slots": [
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.command_palette.anatomy.item",
+                "descriptionFallback": "Command row (<code>role=\"option\"</code>). Active row receives the active background token. Hosts icon, label, description and kbd hint."
               },
               {
                 "cls": ".origam-command-palette__empty",
@@ -89478,11 +89478,11 @@
               {
                 "cls": ".origam-command-palette__loading",
                 "num": 8,
-                "descriptionKey": "components.command_palette.anatomy.loading_zone",
-                "descriptionFallback": "Shown while results load.",
                 "slots": [
                   "loading"
-                ]
+                ],
+                "descriptionKey": "components.command_palette.anatomy.loading_zone",
+                "descriptionFallback": "Shown while results load."
               }
             ],
             "classes": [
@@ -96248,13 +96248,13 @@
               {
                 "cls": ".origam-data-list__text (first)",
                 "num": 3,
-                "descriptionKey": "components.data_list.anatomy.text",
-                "descriptionFallback": "<code>&lt;dd&gt;</code> elements. Each text row rendered by <code>OrigamDataText</code>. Stacked below the title in avatar mode.",
                 "slots": [
                   "item.text",
                   "item.text.append",
                   "item.text.prepend"
-                ]
+                ],
+                "descriptionKey": "components.data_list.anatomy.text",
+                "descriptionFallback": "<code>&lt;dd&gt;</code> elements. Each text row rendered by <code>OrigamDataText</code>. Stacked below the title in avatar mode."
               },
               {
                 "cls": ".origam-data-list__text (nth)",
@@ -97713,21 +97713,21 @@
               {
                 "cls": ".origam-data-table-header-cell (<th>)",
                 "num": 2,
-                "descriptionKey": "components.data_table.anatomy.header_cell",
-                "descriptionFallback": "Column header cell (OrigamDataTableHeaderCell). Dark background from header.background-color token. Sortable headers show a sort icon (opacity-based reveal on hover/active).",
                 "slots": [
                   "header",
                   "header.mobile"
-                ]
+                ],
+                "descriptionKey": "components.data_table.anatomy.header_cell",
+                "descriptionFallback": "Column header cell (OrigamDataTableHeaderCell). Dark background from header.background-color token. Sortable headers show a sort icon (opacity-based reveal on hover/active)."
               },
               {
                 "cls": ".origam-data-table-row (<tr>)",
                 "num": 3,
-                "descriptionKey": "components.data_table.anatomy.row",
-                "descriptionFallback": "Body row (OrigamDataTableRow). Alternating background for striped variant. Hover background from row.hover-background-color token. Selected rows use row.selected-background-color.",
                 "slots": [
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.data_table.anatomy.row",
+                "descriptionFallback": "Body row (OrigamDataTableRow). Alternating background for striped variant. Hover background from row.hover-background-color token. Selected rows use row.selected-background-color."
               },
               {
                 "cls": ".origam-data-table-footer",
@@ -97738,49 +97738,49 @@
               {
                 "cls": ".origam-data-table-headers__progress-cell",
                 "num": 5,
-                "descriptionKey": "components.data_table.anatomy.progress_cell_zone",
-                "descriptionFallback": "Loading bar row under the headers.",
                 "slots": [
                   "header.loader"
-                ]
+                ],
+                "descriptionKey": "components.data_table.anatomy.progress_cell_zone",
+                "descriptionFallback": "Loading bar row under the headers."
               },
               {
                 "cls": ".origam-data-table-group-header-row",
                 "num": 6,
-                "descriptionKey": "components.data_table.anatomy.origam_data_table_group_header_row_zone",
-                "descriptionFallback": "Group header row.",
                 "slots": [
                   "group-header",
                   "data-table-group",
                   "data-table-select"
-                ]
+                ],
+                "descriptionKey": "components.data_table.anatomy.origam_data_table_group_header_row_zone",
+                "descriptionFallback": "Group header row."
               },
               {
                 "cls": "tbody (expanded-row)",
                 "num": 7,
-                "descriptionKey": "components.data_table.anatomy.tbody_zone",
-                "descriptionFallback": "Extra row under an expanded item.",
                 "slots": [
                   "expanded-row"
-                ]
+                ],
+                "descriptionKey": "components.data_table.anatomy.tbody_zone",
+                "descriptionFallback": "Extra row under an expanded item."
               },
               {
                 "cls": ".origam-data-table-rows--loading",
                 "num": 8,
-                "descriptionKey": "components.data_table.anatomy.loading_zone",
-                "descriptionFallback": "Row shown while loading.",
                 "slots": [
                   "loading"
-                ]
+                ],
+                "descriptionKey": "components.data_table.anatomy.loading_zone",
+                "descriptionFallback": "Row shown while loading."
               },
               {
                 "cls": ".origam-data-table-rows--no-data",
                 "num": 9,
-                "descriptionKey": "components.data_table.anatomy.no_data_zone",
-                "descriptionFallback": "Row shown when there is no data.",
                 "slots": [
                   "no-data"
-                ]
+                ],
+                "descriptionKey": "components.data_table.anatomy.no_data_zone",
+                "descriptionFallback": "Row shown when there is no data."
               }
             ],
             "classes": [
@@ -102183,11 +102183,11 @@
               {
                 "cls": ".origam-data-table-headers--progress",
                 "num": 3,
-                "descriptionKey": "components.data_table_headers.anatomy.progress",
-                "descriptionFallback": "Additional <code>&lt;tr&gt;</code> row rendered conditionally when <code>loading</code> is active and loader kind is not \"skeleton\". Contains a full-width <code>&lt;th&gt;</code> with <code>OrigamProgress</code>.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.data_table_headers.anatomy.progress",
+                "descriptionFallback": "Additional <code>&lt;tr&gt;</code> row rendered conditionally when <code>loading</code> is active and loader kind is not \"skeleton\". Contains a full-width <code>&lt;th&gt;</code> with <code>OrigamProgress</code>."
               }
             ],
             "classes": [
@@ -103530,40 +103530,40 @@
               {
                 "cls": "OrigamDataTableRow",
                 "num": 1,
-                "descriptionKey": "components.data_table_rows.anatomy.data_row",
-                "descriptionFallback": "Standard <code>OrigamDataTableRow</code> rendered for each flat data item. Receives computed <code>itemSlotProps.props</code> including key, onClick, mobileBreakpoint and aria-rowindex.",
                 "slots": [
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.data_table_rows.anatomy.data_row",
+                "descriptionFallback": "Standard <code>OrigamDataTableRow</code> rendered for each flat data item. Receives computed <code>itemSlotProps.props</code> including key, onClick, mobileBreakpoint and aria-rowindex."
               },
               {
                 "cls": "OrigamDataTableGroupHeaderRow",
                 "num": 2,
-                "descriptionKey": "components.data_table_rows.anatomy.group_row",
-                "descriptionFallback": "<code>OrigamDataTableGroupHeaderRow</code> rendered for group items (type === \"group\"). Receives toggleGroup, isGroupOpen and selection/expand context.",
                 "slots": [
                   "group-header",
                   "data-table-group",
                   "data-table-select"
-                ]
+                ],
+                "descriptionKey": "components.data_table_rows.anatomy.group_row",
+                "descriptionFallback": "<code>OrigamDataTableGroupHeaderRow</code> rendered for group items (type === \"group\"). Receives toggleGroup, isGroupOpen and selection/expand context."
               },
               {
                 "cls": ".origam-data-table-rows--no-data",
                 "num": 3,
-                "descriptionKey": "components.data_table_rows.anatomy.no_data",
-                "descriptionFallback": "Single full-width row rendered when items is empty and hideNoData=false. Text aligned center via --origam-data-table-empty---text-align.",
                 "slots": [
                   "no-data"
-                ]
+                ],
+                "descriptionKey": "components.data_table_rows.anatomy.no_data",
+                "descriptionFallback": "Single full-width row rendered when items is empty and hideNoData=false. Text aligned center via --origam-data-table-empty---text-align."
               },
               {
                 "cls": ".origam-data-table-rows--skeleton / --loading",
                 "num": 4,
-                "descriptionKey": "components.data_table_rows.anatomy.skeleton",
-                "descriptionFallback": "Loading state rows. Skeleton mode: 5 <code>&lt;tr aria-busy=\"true\"&gt;</code> rows with one <code>OrigamSkeleton</code> per cell. Text mode: single row with localised loading text.",
                 "slots": [
                   "loading"
-                ]
+                ],
+                "descriptionKey": "components.data_table_rows.anatomy.skeleton",
+                "descriptionFallback": "Loading state rows. Skeleton mode: 5 <code>&lt;tr aria-busy=\"true\"&gt;</code> rows with one <code>OrigamSkeleton</code> per cell. Text mode: single row with localised loading text."
               },
               {
                 "cls": ".origam-data-table-rows",
@@ -105923,11 +105923,11 @@
               {
                 "cls": "OrigamDatePickerHeader",
                 "num": 2,
-                "descriptionKey": "components.date_picker.anatomy.header",
-                "descriptionFallback": "Coloured header strip (background from header.background-color token = color.action.primary.bg). Shows the selected date. Hidden via hideHeader prop. Replaced by the #header slot.",
                 "slots": [
                   "header"
-                ]
+                ],
+                "descriptionKey": "components.date_picker.anatomy.header",
+                "descriptionFallback": "Coloured header strip (background from header.background-color token = color.action.primary.bg). Shows the selected date. Hidden via hideHeader prop. Replaced by the #header slot."
               },
               {
                 "cls": "OrigamDatePickerControls",
@@ -105944,29 +105944,29 @@
               {
                 "cls": ".origam-picker__actions",
                 "num": 5,
-                "descriptionKey": "components.date_picker.anatomy.actions",
-                "descriptionFallback": "Optional action buttons row. Use for Cancel / OK confirmation pattern. Only rendered when the #actions slot is provided.",
                 "slots": [
                   "actions"
-                ]
+                ],
+                "descriptionKey": "components.date_picker.anatomy.actions",
+                "descriptionFallback": "Optional action buttons row. Use for Cancel / OK confirmation pattern. Only rendered when the #actions slot is provided."
               },
               {
                 "cls": ".origam-picker__title",
                 "num": 6,
-                "descriptionKey": "components.date_picker.anatomy.title_zone",
-                "descriptionFallback": "Title line of the picker.",
                 "slots": [
                   "title"
-                ]
+                ],
+                "descriptionKey": "components.date_picker.anatomy.title_zone",
+                "descriptionFallback": "Title line of the picker."
               },
               {
                 "cls": ".origam-picker__body",
                 "num": 7,
-                "descriptionKey": "components.date_picker.anatomy.body_zone",
-                "descriptionFallback": "Body holding the controls and the month.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.date_picker.anatomy.body_zone",
+                "descriptionFallback": "Body holding the controls and the month."
               }
             ],
             "classes": [
@@ -111864,11 +111864,11 @@
               {
                 "cls": ".origam-date-picker-month__row",
                 "num": 5,
-                "descriptionKey": "components.date_picker_month.anatomy.row_zone",
-                "descriptionFallback": "One week row of day buttons.",
                 "slots": [
                   "days"
-                ]
+                ],
+                "descriptionKey": "components.date_picker_month.anatomy.row_zone",
+                "descriptionFallback": "One week row of day buttons."
               }
             ],
             "classes": [
@@ -113796,20 +113796,20 @@
               {
                 "cls": ".origam-card__asset",
                 "num": 6,
-                "descriptionKey": "components.dialog.anatomy.asset_zone",
-                "descriptionFallback": "Media area of the inner card.",
                 "slots": [
                   "asset"
-                ]
+                ],
+                "descriptionKey": "components.dialog.anatomy.asset_zone",
+                "descriptionFallback": "Media area of the inner card."
               },
               {
                 "cls": ".origam-card__skeleton",
                 "num": 7,
-                "descriptionKey": "components.dialog.anatomy.skeleton_zone",
-                "descriptionFallback": "Loading state of the inner card.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.dialog.anatomy.skeleton_zone",
+                "descriptionFallback": "Loading state of the inner card."
               }
             ],
             "classes": [
@@ -119083,11 +119083,11 @@
               {
                 "cls": ".origam-drawer__wrapper",
                 "num": 5,
-                "descriptionKey": "components.drawer.anatomy.wrapper_zone",
-                "descriptionFallback": "Wrapper of the drawer content.",
                 "slots": [
                   "wrapper"
-                ]
+                ],
+                "descriptionKey": "components.drawer.anatomy.wrapper_zone",
+                "descriptionFallback": "Wrapper of the drawer content."
               }
             ],
             "classes": [
@@ -122106,12 +122106,12 @@
               {
                 "cls": ".origam-expansion-panel__header / origam-expansion-panel-header",
                 "num": 3,
-                "descriptionKey": "components.expansion_panel.anatomy.header",
-                "descriptionFallback": "Rendered as a <button> with aria-expanded and aria-controls. Carries the overlay, wrapper, prepend, title, append and expand icon.",
                 "slots": [
                   "header",
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.expansion_panel.anatomy.header",
+                "descriptionFallback": "Rendered as a <button> with aria-expanded and aria-controls. Carries the overlay, wrapper, prepend, title, append and expand icon."
               },
               {
                 "cls": ".origam-expansion-panel__content / origam-expansion-panel-content",
@@ -122122,11 +122122,11 @@
               {
                 "cls": ".origam-expansion-panel__loader",
                 "num": 5,
-                "descriptionKey": "components.expansion_panel.anatomy.loader_zone",
-                "descriptionFallback": "Loading bar of the panel.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.expansion_panel.anatomy.loader_zone",
+                "descriptionFallback": "Loading bar of the panel."
               }
             ],
             "classes": [
@@ -126448,32 +126448,32 @@
               {
                 "cls": ".origam-expansion-panel (child)",
                 "num": 2,
-                "descriptionKey": "components.expansion_panels.anatomy.panel_child",
-                "descriptionFallback": "Each OrigamExpansionPanel child. Border-radius is managed by the parent's CSS selectors (:first-child, :last-child) for mode-specific shapes.",
                 "slots": [
                   "wrapper"
-                ]
+                ],
+                "descriptionKey": "components.expansion_panels.anatomy.panel_child",
+                "descriptionFallback": "Each OrigamExpansionPanel child. Border-radius is managed by the parent's CSS selectors (:first-child, :last-child) for mode-specific shapes."
               },
               {
                 "cls": ".origam-expansion-panel__header",
                 "num": 3,
-                "descriptionKey": "components.expansion_panels.anatomy.header_zone",
-                "descriptionFallback": "Header of each child panel.",
                 "slots": [
                   "header",
                   "prepend",
                   "title",
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.expansion_panels.anatomy.header_zone",
+                "descriptionFallback": "Header of each child panel."
               },
               {
                 "cls": ".origam-expansion-panel__content",
                 "num": 4,
-                "descriptionKey": "components.expansion_panels.anatomy.content_zone",
-                "descriptionFallback": "Content of each child panel.",
                 "slots": [
                   "content"
-                ]
+                ],
+                "descriptionKey": "components.expansion_panels.anatomy.content_zone",
+                "descriptionFallback": "Content of each child panel."
               }
             ],
             "classes": [
@@ -128283,75 +128283,75 @@
               {
                 "cls": ".origam-field__prepend-inner",
                 "num": 3,
-                "descriptionKey": "components.field.anatomy.prepend_inner",
-                "descriptionFallback": "Leading icon/avatar zone inside the field border.",
                 "slots": [
                   "prependInner"
-                ]
+                ],
+                "descriptionKey": "components.field.anatomy.prepend_inner",
+                "descriptionFallback": "Leading icon/avatar zone inside the field border."
               },
               {
                 "cls": ".origam-field__field",
                 "num": 4,
-                "descriptionKey": "components.field.anatomy.field",
-                "descriptionFallback": "Input area containing label, prefix, #default slot and suffix.",
                 "slots": [
                   "default",
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.field.anatomy.field",
+                "descriptionFallback": "Input area containing label, prefix, #default slot and suffix."
               },
               {
                 "cls": ".origam-field__clearable",
                 "num": 5,
-                "descriptionKey": "components.field.anatomy.clearable",
-                "descriptionFallback": "Clear icon button. Shown when clearable=true and field is dirty/focused.",
                 "slots": [
                   "clear"
-                ]
+                ],
+                "descriptionKey": "components.field.anatomy.clearable",
+                "descriptionFallback": "Clear icon button. Shown when clearable=true and field is dirty/focused."
               },
               {
                 "cls": ".origam-field__append-inner",
                 "num": 6,
-                "descriptionKey": "components.field.anatomy.append_inner",
-                "descriptionFallback": "Trailing icon/avatar zone inside the field border.",
                 "slots": [
                   "appendInner"
-                ]
+                ],
+                "descriptionKey": "components.field.anatomy.append_inner",
+                "descriptionFallback": "Trailing icon/avatar zone inside the field border."
               },
               {
                 "cls": ".origam-field__loader",
                 "num": 7,
-                "descriptionKey": "components.field.anatomy.loader",
-                "descriptionFallback": "Progress bar at the bottom of the field. Rendered when loading is active and kind !== skeleton.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.field.anatomy.loader",
+                "descriptionFallback": "Progress bar at the bottom of the field. Rendered when loading is active and kind !== skeleton."
               },
               {
                 "cls": ".origam-field__prefix",
                 "num": 8,
-                "descriptionKey": "components.field.anatomy.prefix_zone",
-                "descriptionFallback": "Text shown just before the value.",
                 "slots": [
                   "prefix"
-                ]
+                ],
+                "descriptionKey": "components.field.anatomy.prefix_zone",
+                "descriptionFallback": "Text shown just before the value."
               },
               {
                 "cls": ".origam-field__outline",
                 "num": 9,
-                "descriptionKey": "components.field.anatomy.outline_zone",
-                "descriptionFallback": "Outline of the field. The floating label sits on its top border.",
                 "slots": [
                   "floatingLabel"
-                ]
+                ],
+                "descriptionKey": "components.field.anatomy.outline_zone",
+                "descriptionFallback": "Outline of the field. The floating label sits on its top border."
               },
               {
                 "cls": ".origam-field__suffix",
                 "num": 10,
-                "descriptionKey": "components.field.anatomy.suffix_zone",
-                "descriptionFallback": "Text shown just after the value.",
                 "slots": [
                   "suffix"
-                ]
+                ],
+                "descriptionKey": "components.field.anatomy.suffix_zone",
+                "descriptionFallback": "Text shown just after the value."
               }
             ],
             "classes": [
@@ -131517,20 +131517,20 @@
               {
                 "cls": ".origam-file-field__dropzone",
                 "num": 3,
-                "descriptionKey": "components.file_field.anatomy.dropzone",
-                "descriptionFallback": "<label> element acting as the drop target. Accepts drag events, triggers the hidden file input on click. Has --dragging modifier on dragover.",
                 "slots": [
                   "dropzone"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.dropzone",
+                "descriptionFallback": "<label> element acting as the drop target. Accepts drag events, triggers the hidden file input on click. Has --dragging modifier on dragover."
               },
               {
                 "cls": ".origam-file-field__list",
                 "num": 4,
-                "descriptionKey": "components.file_field.anatomy.list",
-                "descriptionFallback": "Vertical list of OrigamFileFieldListItem cards shown below the field in list display mode.",
                 "slots": [
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.list",
+                "descriptionFallback": "Vertical list of OrigamFileFieldListItem cards shown below the field in list display mode."
               },
               {
                 "cls": ".origam-file-field__dropzone-icon / __dropzone-title / __dropzone-subtitle",
@@ -131541,148 +131541,148 @@
               {
                 "cls": ".origam-input__prepend",
                 "num": 6,
-                "descriptionKey": "components.file_field.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 7,
-                "descriptionKey": "components.file_field.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-field__prepend-inner",
                 "num": 8,
-                "descriptionKey": "components.file_field.anatomy.prepend_inner_zone",
-                "descriptionFallback": "Start of the field, inside its border.",
                 "slots": [
                   "prependInner"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.prepend_inner_zone",
+                "descriptionFallback": "Start of the field, inside its border."
               },
               {
                 "cls": ".origam-field__prefix",
                 "num": 9,
-                "descriptionKey": "components.file_field.anatomy.prefix_zone",
-                "descriptionFallback": "Text shown just before the value.",
                 "slots": [
                   "prefix"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.prefix_zone",
+                "descriptionFallback": "Text shown just before the value."
               },
               {
                 "cls": ".origam-field__outline",
                 "num": 10,
-                "descriptionKey": "components.file_field.anatomy.outline_zone",
-                "descriptionFallback": "Outline of the field. The floating label sits on its top border.",
                 "slots": [
                   "floatingLabel"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.outline_zone",
+                "descriptionFallback": "Outline of the field. The floating label sits on its top border."
               },
               {
                 "cls": ".origam-field__loader",
                 "num": 11,
-                "descriptionKey": "components.file_field.anatomy.loader_zone",
-                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.loader_zone",
+                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`."
               },
               {
                 "cls": ".origam-field__suffix",
                 "num": 12,
-                "descriptionKey": "components.file_field.anatomy.suffix_zone",
-                "descriptionFallback": "Text shown just after the value.",
                 "slots": [
                   "suffix"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.suffix_zone",
+                "descriptionFallback": "Text shown just after the value."
               },
               {
                 "cls": ".origam-field__clearable",
                 "num": 13,
-                "descriptionKey": "components.file_field.anatomy.clearable_zone",
-                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value.",
                 "slots": [
                   "clear"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.clearable_zone",
+                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value."
               },
               {
                 "cls": ".origam-field__append-inner",
                 "num": 14,
-                "descriptionKey": "components.file_field.anatomy.append_inner_zone",
-                "descriptionFallback": "End of the field, inside its border.",
                 "slots": [
                   "appendInner"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.append_inner_zone",
+                "descriptionFallback": "End of the field, inside its border."
               },
               {
                 "cls": ".origam-field__field",
                 "num": 15,
-                "descriptionKey": "components.file_field.anatomy.field_zone",
-                "descriptionFallback": "Value area of the field: the control itself, with its label.",
                 "slots": [
                   "label",
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.field_zone",
+                "descriptionFallback": "Value area of the field: the control itself, with its label."
               },
               {
                 "cls": ".origam-file-field__selection",
                 "num": 16,
-                "descriptionKey": "components.file_field.anatomy.selection_zone",
-                "descriptionFallback": "One selected file, as a chip or a text item.",
                 "slots": [
                   "chip"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.selection_zone",
+                "descriptionFallback": "One selected file, as a chip or a text item."
               },
               {
                 "cls": ".origam-file-field__selection-text",
                 "num": 17,
-                "descriptionKey": "components.file_field.anatomy.selection_text_zone",
-                "descriptionFallback": "Text of the selected files.",
                 "slots": [
                   "selection"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.selection_text_zone",
+                "descriptionFallback": "Text of the selected files."
               },
               {
                 "cls": ".origam-input__details",
                 "num": 18,
-                "descriptionKey": "components.file_field.anatomy.details_zone",
-                "descriptionFallback": "Row under the field for messages and extra details.",
                 "slots": [
                   "details",
                   "messages"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.details_zone",
+                "descriptionFallback": "Row under the field for messages and extra details."
               },
               {
                 "cls": ".origam-messages__message",
                 "num": 19,
-                "descriptionKey": "components.file_field.anatomy.message_zone",
-                "descriptionFallback": "One message of the details row.",
                 "slots": [
                   "message"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.message_zone",
+                "descriptionFallback": "One message of the details row."
               },
               {
                 "cls": ".origam-input__control",
                 "num": 20,
-                "descriptionKey": "components.file_field.anatomy.control_zone",
-                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it.",
                 "slots": [
                   "field"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.control_zone",
+                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it."
               },
               {
                 "cls": ".origam-counter",
                 "num": 21,
-                "descriptionKey": "components.file_field.anatomy.counter_zone",
-                "descriptionFallback": "Character or file counter in the details row.",
                 "slots": [
                   "counter"
-                ]
+                ],
+                "descriptionKey": "components.file_field.anatomy.counter_zone",
+                "descriptionFallback": "Character or file counter in the details row."
               }
             ],
             "classes": [
@@ -134748,11 +134748,11 @@
               {
                 "cls": ".origam-file-field-list-item__icon",
                 "num": 2,
-                "descriptionKey": "components.file_field_list_item.anatomy.icon",
-                "descriptionFallback": "OrigamIcon rendered from the fileIcon prop. flex-shrink: 0; color from --origam-file-field-list-item__icon---color.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.file_field_list_item.anatomy.icon",
+                "descriptionFallback": "OrigamIcon rendered from the fileIcon prop. flex-shrink: 0; color from --origam-file-field-list-item__icon---color."
               },
               {
                 "cls": ".origam-file-field-list-item__content",
@@ -135401,11 +135401,11 @@
               {
                 "cls": ".origam-form__actions",
                 "num": 4,
-                "descriptionKey": "components.form.anatomy.actions",
-                "descriptionFallback": "Actions row. Rendered only when the #actions slot is provided. Flex container with gap and top margin.",
                 "slots": [
                   "actions"
-                ]
+                ],
+                "descriptionKey": "components.form.anatomy.actions",
+                "descriptionFallback": "Actions row. Rendered only when the #actions slot is provided. Flex container with gap and top margin."
               }
             ],
             "classes": [
@@ -138734,11 +138734,11 @@
               {
                 "cls": ".origam-img__error",
                 "num": 4,
-                "descriptionKey": "components.img.anatomy.error",
-                "descriptionFallback": "Shown when the image fails to load and the #error slot is provided.",
                 "slots": [
                   "error"
-                ]
+                ],
+                "descriptionKey": "components.img.anatomy.error",
+                "descriptionFallback": "Shown when the image fails to load and the #error slot is provided."
               },
               {
                 "cls": ".origam-img__gradient",
@@ -148764,12 +148764,12 @@
               {
                 "cls": ".origam-list-children__item",
                 "num": 6,
-                "descriptionKey": "components.list.anatomy.item_zone",
-                "descriptionFallback": "Child row rendered as a divider or a subheader.",
                 "slots": [
                   "divider",
                   "subheader"
-                ]
+                ],
+                "descriptionKey": "components.list.anatomy.item_zone",
+                "descriptionFallback": "Child row rendered as a divider or a subheader."
               }
             ],
             "classes": [
@@ -150557,11 +150557,11 @@
               {
                 "cls": ".origam-list-group",
                 "num": 1,
-                "descriptionKey": "components.list_group.anatomy.root",
-                "descriptionFallback": "Root element. Carries modifier classes: <code>--prepend</code>, <code>--append</code>, <code>--fluid</code>, <code>--open</code>. Uses <code>v-contrast</code> directive for automatic contrast correction.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.list_group.anatomy.root",
+                "descriptionFallback": "Root element. Carries modifier classes: <code>--prepend</code>, <code>--append</code>, <code>--fluid</code>, <code>--open</code>. Uses <code>v-contrast</code> directive for automatic contrast correction."
               },
               {
                 "cls": ".origam-list-group__activator",
@@ -151842,11 +151842,11 @@
               {
                 "cls": ".origam-list-item",
                 "num": 1,
-                "descriptionKey": "components.list_item.anatomy.root",
-                "descriptionFallback": "Root element. Renders as <code>&lt;div&gt;</code> by default, <code>&lt;a&gt;</code> when href/to is set. Grid container: 3 columns (prepend / content / append).",
                 "slots": [
                   "wrapper"
-                ]
+                ],
+                "descriptionKey": "components.list_item.anatomy.root",
+                "descriptionFallback": "Root element. Renders as <code>&lt;div&gt;</code> by default, <code>&lt;a&gt;</code> when href/to is set. Grid container: 3 columns (prepend / content / append)."
               },
               {
                 "cls": ".origam-list-item__prepend",
@@ -162937,102 +162937,102 @@
               {
                 "cls": ".origam-input__prepend",
                 "num": 7,
-                "descriptionKey": "components.number_field.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 8,
-                "descriptionKey": "components.number_field.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-field__prefix",
                 "num": 9,
-                "descriptionKey": "components.number_field.anatomy.prefix_zone",
-                "descriptionFallback": "Text shown just before the value.",
                 "slots": [
                   "prefix"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.prefix_zone",
+                "descriptionFallback": "Text shown just before the value."
               },
               {
                 "cls": ".origam-field__outline",
                 "num": 10,
-                "descriptionKey": "components.number_field.anatomy.outline_zone",
-                "descriptionFallback": "Outline of the field. The floating label sits on its top border.",
                 "slots": [
                   "floatingLabel"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.outline_zone",
+                "descriptionFallback": "Outline of the field. The floating label sits on its top border."
               },
               {
                 "cls": ".origam-field__loader",
                 "num": 11,
-                "descriptionKey": "components.number_field.anatomy.loader_zone",
-                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.loader_zone",
+                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`."
               },
               {
                 "cls": ".origam-field__suffix",
                 "num": 12,
-                "descriptionKey": "components.number_field.anatomy.suffix_zone",
-                "descriptionFallback": "Text shown just after the value.",
                 "slots": [
                   "suffix"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.suffix_zone",
+                "descriptionFallback": "Text shown just after the value."
               },
               {
                 "cls": ".origam-field__clearable",
                 "num": 13,
-                "descriptionKey": "components.number_field.anatomy.clearable_zone",
-                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value.",
                 "slots": [
                   "clear"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.clearable_zone",
+                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value."
               },
               {
                 "cls": ".origam-field__field",
                 "num": 14,
-                "descriptionKey": "components.number_field.anatomy.field_zone",
-                "descriptionFallback": "Value area of the field: the control itself, with its label.",
                 "slots": [
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.field_zone",
+                "descriptionFallback": "Value area of the field: the control itself, with its label."
               },
               {
                 "cls": ".origam-input__details",
                 "num": 15,
-                "descriptionKey": "components.number_field.anatomy.details_zone",
-                "descriptionFallback": "Row under the field for messages and extra details.",
                 "slots": [
                   "details",
                   "messages"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.details_zone",
+                "descriptionFallback": "Row under the field for messages and extra details."
               },
               {
                 "cls": ".origam-messages__message",
                 "num": 16,
-                "descriptionKey": "components.number_field.anatomy.message_zone",
-                "descriptionFallback": "One message of the details row.",
                 "slots": [
                   "message"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.message_zone",
+                "descriptionFallback": "One message of the details row."
               },
               {
                 "cls": ".origam-input__control",
                 "num": 17,
-                "descriptionKey": "components.number_field.anatomy.control_zone",
-                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it.",
                 "slots": [
                   "field"
-                ]
+                ],
+                "descriptionKey": "components.number_field.anatomy.control_zone",
+                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it."
               }
             ],
             "classes": [
@@ -174015,120 +174015,120 @@
               {
                 "cls": ".origam-input__prepend",
                 "num": 8,
-                "descriptionKey": "components.password_field.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 9,
-                "descriptionKey": "components.password_field.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-field__prepend-inner",
                 "num": 10,
-                "descriptionKey": "components.password_field.anatomy.prepend_inner_zone",
-                "descriptionFallback": "Start of the field, inside its border.",
                 "slots": [
                   "prependInner"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.prepend_inner_zone",
+                "descriptionFallback": "Start of the field, inside its border."
               },
               {
                 "cls": ".origam-field__prefix",
                 "num": 11,
-                "descriptionKey": "components.password_field.anatomy.prefix_zone",
-                "descriptionFallback": "Text shown just before the value.",
                 "slots": [
                   "prefix"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.prefix_zone",
+                "descriptionFallback": "Text shown just before the value."
               },
               {
                 "cls": ".origam-field__outline",
                 "num": 12,
-                "descriptionKey": "components.password_field.anatomy.outline_zone",
-                "descriptionFallback": "Outline of the field. The floating label sits on its top border.",
                 "slots": [
                   "floatingLabel"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.outline_zone",
+                "descriptionFallback": "Outline of the field. The floating label sits on its top border."
               },
               {
                 "cls": ".origam-field__loader",
                 "num": 13,
-                "descriptionKey": "components.password_field.anatomy.loader_zone",
-                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.loader_zone",
+                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`."
               },
               {
                 "cls": ".origam-field__suffix",
                 "num": 14,
-                "descriptionKey": "components.password_field.anatomy.suffix_zone",
-                "descriptionFallback": "Text shown just after the value.",
                 "slots": [
                   "suffix"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.suffix_zone",
+                "descriptionFallback": "Text shown just after the value."
               },
               {
                 "cls": ".origam-field__clearable",
                 "num": 15,
-                "descriptionKey": "components.password_field.anatomy.clearable_zone",
-                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value.",
                 "slots": [
                   "clear"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.clearable_zone",
+                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value."
               },
               {
                 "cls": ".origam-field__field",
                 "num": 16,
-                "descriptionKey": "components.password_field.anatomy.field_zone",
-                "descriptionFallback": "Value area of the field: the control itself, with its label.",
                 "slots": [
                   "label",
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.field_zone",
+                "descriptionFallback": "Value area of the field: the control itself, with its label."
               },
               {
                 "cls": ".origam-input__details",
                 "num": 17,
-                "descriptionKey": "components.password_field.anatomy.details_zone",
-                "descriptionFallback": "Row under the field for messages and extra details.",
                 "slots": [
                   "messages"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.details_zone",
+                "descriptionFallback": "Row under the field for messages and extra details."
               },
               {
                 "cls": ".origam-messages__message",
                 "num": 18,
-                "descriptionKey": "components.password_field.anatomy.message_zone",
-                "descriptionFallback": "One message of the details row.",
                 "slots": [
                   "message"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.message_zone",
+                "descriptionFallback": "One message of the details row."
               },
               {
                 "cls": ".origam-input__control",
                 "num": 19,
-                "descriptionKey": "components.password_field.anatomy.control_zone",
-                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it.",
                 "slots": [
                   "field"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.control_zone",
+                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it."
               },
               {
                 "cls": ".origam-counter",
                 "num": 20,
-                "descriptionKey": "components.password_field.anatomy.counter_zone",
-                "descriptionFallback": "Character or file counter in the details row.",
                 "slots": [
                   "counter"
-                ]
+                ],
+                "descriptionKey": "components.password_field.anatomy.counter_zone",
+                "descriptionFallback": "Character or file counter in the details row."
               },
               {
                 "cls": ".origam-password-field__info",
@@ -183184,11 +183184,11 @@
               {
                 "cls": ".origam-selection-control__input",
                 "num": 3,
-                "descriptionKey": "components.radio.anatomy.input",
-                "descriptionFallback": "Circular input zone with the ripple directive. Contains the native <input type=\"radio\">.",
                 "slots": [
                   "input"
-                ]
+                ],
+                "descriptionKey": "components.radio.anatomy.input",
+                "descriptionFallback": "Circular input zone with the ripple directive. Contains the native <input type=\"radio\">."
               },
               {
                 "cls": ".origam-radio__dot (via MDI icon)",
@@ -183199,57 +183199,57 @@
               {
                 "cls": ".origam-selection-control__label",
                 "num": 5,
-                "descriptionKey": "components.radio.anatomy.label",
-                "descriptionFallback": "Label container. Renders OrigamLabel with color and for wiring.",
                 "slots": [
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.radio.anatomy.label",
+                "descriptionFallback": "Label container. Renders OrigamLabel with color and for wiring."
               },
               {
                 "cls": ".origam-input__prepend",
                 "num": 6,
-                "descriptionKey": "components.radio.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.radio.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 7,
-                "descriptionKey": "components.radio.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.radio.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-input__details",
                 "num": 8,
-                "descriptionKey": "components.radio.anatomy.details_zone",
-                "descriptionFallback": "Row under the field for messages and extra details.",
                 "slots": [
                   "details",
                   "messages"
-                ]
+                ],
+                "descriptionKey": "components.radio.anatomy.details_zone",
+                "descriptionFallback": "Row under the field for messages and extra details."
               },
               {
                 "cls": ".origam-messages__message",
                 "num": 9,
-                "descriptionKey": "components.radio.anatomy.message_zone",
-                "descriptionFallback": "One message of the details row.",
                 "slots": [
                   "message"
-                ]
+                ],
+                "descriptionKey": "components.radio.anatomy.message_zone",
+                "descriptionFallback": "One message of the details row."
               },
               {
                 "cls": ".origam-input__control",
                 "num": 10,
-                "descriptionKey": "components.radio.anatomy.control_zone",
-                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.radio.anatomy.control_zone",
+                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it."
               }
             ],
             "classes": [
@@ -185119,11 +185119,11 @@
               {
                 "cls": ".origam-selection-control__input (ring)",
                 "num": 2,
-                "descriptionKey": "components.radio_btn.anatomy.ring",
-                "descriptionFallback": "Circular ring. Border-color transitions from border.default → action.primary.bg when checked. 20 × 20 px, border-radius: full.",
                 "slots": [
                   "input"
-                ]
+                ],
+                "descriptionKey": "components.radio_btn.anatomy.ring",
+                "descriptionFallback": "Circular ring. Border-color transitions from border.default → action.primary.bg when checked. 20 × 20 px, border-radius: full."
               },
               {
                 "cls": ".origam-selection-control__input (dot)",
@@ -185134,11 +185134,11 @@
               {
                 "cls": ".origam-selection-control__label",
                 "num": 4,
-                "descriptionKey": "components.radio_btn.anatomy.label",
-                "descriptionFallback": "Label text area. Color: text.primary. Renders the label prop or #default slot.",
                 "slots": [
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.radio_btn.anatomy.label",
+                "descriptionFallback": "Label text area. Color: text.primary. Renders the label prop or #default slot."
               },
               {
                 "cls": ".origam-selection-control__wrapper",
@@ -186290,11 +186290,11 @@
               {
                 "cls": ".origam-radio-group__label",
                 "num": 2,
-                "descriptionKey": "components.radio_group.anatomy.label",
-                "descriptionFallback": "Group-level label rendered via OrigamLabel with the label prop. Hidden when label is absent.",
                 "slots": [
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.radio_group.anatomy.label",
+                "descriptionFallback": "Group-level label rendered via OrigamLabel with the label prop. Hidden when label is absent."
               },
               {
                 "cls": ".origam-selection-control-group",
@@ -186305,11 +186305,11 @@
               {
                 "cls": ".origam-radio (per item)",
                 "num": 4,
-                "descriptionKey": "components.radio_group.anatomy.radio_item",
-                "descriptionFallback": "Each individual OrigamRadio rendered from the items array or the #item slot.",
                 "slots": [
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.radio_group.anatomy.radio_item",
+                "descriptionFallback": "Each individual OrigamRadio rendered from the items array or the #item slot."
               },
               {
                 "cls": ".origam-messages",
@@ -188058,48 +188058,48 @@
               {
                 "cls": ".origam-input__prepend",
                 "num": 6,
-                "descriptionKey": "components.rating_field.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.rating_field.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 7,
-                "descriptionKey": "components.rating_field.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.rating_field.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-input__details",
                 "num": 8,
-                "descriptionKey": "components.rating_field.anatomy.details_zone",
-                "descriptionFallback": "Row under the field for messages and extra details.",
                 "slots": [
                   "details",
                   "messages"
-                ]
+                ],
+                "descriptionKey": "components.rating_field.anatomy.details_zone",
+                "descriptionFallback": "Row under the field for messages and extra details."
               },
               {
                 "cls": ".origam-messages__message",
                 "num": 9,
-                "descriptionKey": "components.rating_field.anatomy.message_zone",
-                "descriptionFallback": "One message of the details row.",
                 "slots": [
                   "message"
-                ]
+                ],
+                "descriptionKey": "components.rating_field.anatomy.message_zone",
+                "descriptionFallback": "One message of the details row."
               },
               {
                 "cls": ".origam-input__control",
                 "num": 10,
-                "descriptionKey": "components.rating_field.anatomy.control_zone",
-                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.rating_field.anatomy.control_zone",
+                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it."
               }
             ],
             "classes": [
@@ -189863,11 +189863,11 @@
               {
                 "cls": ".origam-btn (variant=\"text\" icon)",
                 "num": 3,
-                "descriptionKey": "components.rating_field_item.anatomy.btn",
-                "descriptionFallback": "Inner OrigamBtn rendered in variant=\"text\" icon mode. Displays fullIcon or emptyIcon depending on filled/hovered state. The #item slot overrides this.",
                 "slots": [
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.rating_field_item.anatomy.btn",
+                "descriptionFallback": "Inner OrigamBtn rendered in variant=\"text\" icon mode. Displays fullIcon or emptyIcon depending on filled/hovered state. The #item slot overrides this."
               },
               {
                 "cls": ".origam-rating-field-item__hidden (input)",
@@ -195151,12 +195151,12 @@
               {
                 "cls": ".origam-select__selection",
                 "num": 3,
-                "descriptionKey": "components.select.anatomy.selection_text",
-                "descriptionFallback": "Selected value text displayed inside the field when not in chip mode.",
                 "slots": [
                   "chip",
                   "selection"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.selection_text",
+                "descriptionFallback": "Selected value text displayed inside the field when not in chip mode."
               },
               {
                 "cls": ".origam-select__menu-icon",
@@ -195170,14 +195170,14 @@
               {
                 "cls": ".origam-select__content (inside OrigamMenu)",
                 "num": 5,
-                "descriptionKey": "components.select.anatomy.content",
-                "descriptionFallback": "Dropdown container rendered by OrigamMenu. Contains the OrigamList of items.",
                 "slots": [
                   "items.prepend",
                   "noData",
                   "items.append",
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.content",
+                "descriptionFallback": "Dropdown container rendered by OrigamMenu. Contains the OrigamList of items."
               },
               {
                 "cls": ".origam-select__text / .origam-select__mask",
@@ -195188,101 +195188,101 @@
               {
                 "cls": ".origam-input__prepend",
                 "num": 7,
-                "descriptionKey": "components.select.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 8,
-                "descriptionKey": "components.select.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-field__prepend-inner",
                 "num": 9,
-                "descriptionKey": "components.select.anatomy.prepend_inner_zone",
-                "descriptionFallback": "Start of the field, inside its border.",
                 "slots": [
                   "prependInner"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.prepend_inner_zone",
+                "descriptionFallback": "Start of the field, inside its border."
               },
               {
                 "cls": ".origam-field__prefix",
                 "num": 10,
-                "descriptionKey": "components.select.anatomy.prefix_zone",
-                "descriptionFallback": "Text shown just before the value.",
                 "slots": [
                   "prefix"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.prefix_zone",
+                "descriptionFallback": "Text shown just before the value."
               },
               {
                 "cls": ".origam-field__outline",
                 "num": 11,
-                "descriptionKey": "components.select.anatomy.outline_zone",
-                "descriptionFallback": "Outline of the field. The floating label sits on its top border.",
                 "slots": [
                   "floatingLabel"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.outline_zone",
+                "descriptionFallback": "Outline of the field. The floating label sits on its top border."
               },
               {
                 "cls": ".origam-field__loader",
                 "num": 12,
-                "descriptionKey": "components.select.anatomy.loader_zone",
-                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.loader_zone",
+                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`."
               },
               {
                 "cls": ".origam-field__suffix",
                 "num": 13,
-                "descriptionKey": "components.select.anatomy.suffix_zone",
-                "descriptionFallback": "Text shown just after the value.",
                 "slots": [
                   "suffix"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.suffix_zone",
+                "descriptionFallback": "Text shown just after the value."
               },
               {
                 "cls": ".origam-field__clearable",
                 "num": 14,
-                "descriptionKey": "components.select.anatomy.clearable_zone",
-                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value.",
                 "slots": [
                   "clear"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.clearable_zone",
+                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value."
               },
               {
                 "cls": ".origam-field__field",
                 "num": 15,
-                "descriptionKey": "components.select.anatomy.field_zone",
-                "descriptionFallback": "Value area of the field: the control itself, with its label.",
                 "slots": [
                   "label"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.field_zone",
+                "descriptionFallback": "Value area of the field: the control itself, with its label."
               },
               {
                 "cls": ".origam-input__details",
                 "num": 16,
-                "descriptionKey": "components.select.anatomy.details_zone",
-                "descriptionFallback": "Row under the field for messages and extra details.",
                 "slots": [
                   "messages"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.details_zone",
+                "descriptionFallback": "Row under the field for messages and extra details."
               },
               {
                 "cls": ".origam-messages__message",
                 "num": 17,
-                "descriptionKey": "components.select.anatomy.message_zone",
-                "descriptionFallback": "One message of the details row.",
                 "slots": [
                   "message"
-                ]
+                ],
+                "descriptionKey": "components.select.anatomy.message_zone",
+                "descriptionFallback": "One message of the details row."
               }
             ],
             "classes": [
@@ -203725,57 +203725,57 @@
               {
                 "cls": ".origam-input__prepend",
                 "num": 6,
-                "descriptionKey": "components.slider_field.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.slider_field.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 7,
-                "descriptionKey": "components.slider_field.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.slider_field.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-slider-field__track",
                 "num": 8,
-                "descriptionKey": "components.slider_field.anatomy.track_zone",
-                "descriptionFallback": "Track of the slider, with its fill and ticks.",
                 "slots": [
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.slider_field.anatomy.track_zone",
+                "descriptionFallback": "Track of the slider, with its fill and ticks."
               },
               {
                 "cls": ".origam-input__details",
                 "num": 9,
-                "descriptionKey": "components.slider_field.anatomy.details_zone",
-                "descriptionFallback": "Row under the field for messages and extra details.",
                 "slots": [
                   "details",
                   "messages"
-                ]
+                ],
+                "descriptionKey": "components.slider_field.anatomy.details_zone",
+                "descriptionFallback": "Row under the field for messages and extra details."
               },
               {
                 "cls": ".origam-messages__message",
                 "num": 10,
-                "descriptionKey": "components.slider_field.anatomy.message_zone",
-                "descriptionFallback": "One message of the details row.",
                 "slots": [
                   "message"
-                ]
+                ],
+                "descriptionKey": "components.slider_field.anatomy.message_zone",
+                "descriptionFallback": "One message of the details row."
               },
               {
                 "cls": ".origam-input__control",
                 "num": 11,
-                "descriptionKey": "components.slider_field.anatomy.control_zone",
-                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.slider_field.anatomy.control_zone",
+                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it."
               }
             ],
             "classes": [
@@ -205674,11 +205674,11 @@
               {
                 "cls": ".origam-slider-field-track__ticks",
                 "num": 4,
-                "descriptionKey": "components.slider_field_track.anatomy.ticks",
-                "descriptionFallback": "Tick container. Rendered only when showTicks is truthy and parsedTicks is non-empty. Children are .origam-slider-field-track__tick elements.",
                 "slots": [
                   "item"
-                ]
+                ],
+                "descriptionKey": "components.slider_field_track.anatomy.ticks",
+                "descriptionFallback": "Tick container. Rendered only when showTicks is truthy and parsedTicks is non-empty. Children are .origam-slider-field-track__tick elements."
               }
             ],
             "classes": [
@@ -220399,12 +220399,12 @@
               {
                 "cls": ".origam-rich-toolbar",
                 "num": 3,
-                "descriptionKey": "components.textarea_field.anatomy.toolbar",
-                "descriptionFallback": "Formatting toolbar (rich mode only). Position top/bottom driven by toolbarPosition prop.",
                 "slots": [
                   "toolbar",
                   "toolbar-item"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.toolbar",
+                "descriptionFallback": "Formatting toolbar (rich mode only). Position top/bottom driven by toolbarPosition prop."
               },
               {
                 "cls": ".origam-textarea-field__surface",
@@ -220421,130 +220421,130 @@
               {
                 "cls": ".origam-textarea-field__counter",
                 "num": 6,
-                "descriptionKey": "components.textarea_field.anatomy.counter",
-                "descriptionFallback": "Character counter shown when counter prop is set.",
                 "slots": [
                   "counter"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.counter",
+                "descriptionFallback": "Character counter shown when counter prop is set."
               },
               {
                 "cls": ".origam-input__prepend",
                 "num": 7,
-                "descriptionKey": "components.textarea_field.anatomy.prepend_zone",
-                "descriptionFallback": "Area before the field, outside its border.",
                 "slots": [
                   "prepend"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.prepend_zone",
+                "descriptionFallback": "Area before the field, outside its border."
               },
               {
                 "cls": ".origam-input__append",
                 "num": 8,
-                "descriptionKey": "components.textarea_field.anatomy.append_zone",
-                "descriptionFallback": "Area after the field, outside its border.",
                 "slots": [
                   "append"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.append_zone",
+                "descriptionFallback": "Area after the field, outside its border."
               },
               {
                 "cls": ".origam-field__prepend-inner",
                 "num": 9,
-                "descriptionKey": "components.textarea_field.anatomy.prepend_inner_zone",
-                "descriptionFallback": "Start of the field, inside its border.",
                 "slots": [
                   "prependInner"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.prepend_inner_zone",
+                "descriptionFallback": "Start of the field, inside its border."
               },
               {
                 "cls": ".origam-field__prefix",
                 "num": 10,
-                "descriptionKey": "components.textarea_field.anatomy.prefix_zone",
-                "descriptionFallback": "Text shown just before the value.",
                 "slots": [
                   "prefix"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.prefix_zone",
+                "descriptionFallback": "Text shown just before the value."
               },
               {
                 "cls": ".origam-field__outline",
                 "num": 11,
-                "descriptionKey": "components.textarea_field.anatomy.outline_zone",
-                "descriptionFallback": "Outline of the field. The floating label sits on its top border.",
                 "slots": [
                   "floatingLabel"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.outline_zone",
+                "descriptionFallback": "Outline of the field. The floating label sits on its top border."
               },
               {
                 "cls": ".origam-field__loader",
                 "num": 12,
-                "descriptionKey": "components.textarea_field.anatomy.loader_zone",
-                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`.",
                 "slots": [
                   "loader"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.loader_zone",
+                "descriptionFallback": "Progress bar on the bottom border, shown while `loading`."
               },
               {
                 "cls": ".origam-field__suffix",
                 "num": 13,
-                "descriptionKey": "components.textarea_field.anatomy.suffix_zone",
-                "descriptionFallback": "Text shown just after the value.",
                 "slots": [
                   "suffix"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.suffix_zone",
+                "descriptionFallback": "Text shown just after the value."
               },
               {
                 "cls": ".origam-field__clearable",
                 "num": 14,
-                "descriptionKey": "components.textarea_field.anatomy.clearable_zone",
-                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value.",
                 "slots": [
                   "clear"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.clearable_zone",
+                "descriptionFallback": "Clear button, shown when `clearable` and the field has a value."
               },
               {
                 "cls": ".origam-field__append-inner",
                 "num": 15,
-                "descriptionKey": "components.textarea_field.anatomy.append_inner_zone",
-                "descriptionFallback": "End of the field, inside its border.",
                 "slots": [
                   "appendInner"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.append_inner_zone",
+                "descriptionFallback": "End of the field, inside its border."
               },
               {
                 "cls": ".origam-field__field",
                 "num": 16,
-                "descriptionKey": "components.textarea_field.anatomy.field_zone",
-                "descriptionFallback": "Value area of the field: the control itself, with its label.",
                 "slots": [
                   "label",
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.field_zone",
+                "descriptionFallback": "Value area of the field: the control itself, with its label."
               },
               {
                 "cls": ".origam-input__details",
                 "num": 17,
-                "descriptionKey": "components.textarea_field.anatomy.details_zone",
-                "descriptionFallback": "Row under the field for messages and extra details.",
                 "slots": [
                   "details",
                   "messages"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.details_zone",
+                "descriptionFallback": "Row under the field for messages and extra details."
               },
               {
                 "cls": ".origam-messages__message",
                 "num": 18,
-                "descriptionKey": "components.textarea_field.anatomy.message_zone",
-                "descriptionFallback": "One message of the details row.",
                 "slots": [
                   "message"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.message_zone",
+                "descriptionFallback": "One message of the details row."
               },
               {
                 "cls": ".origam-input__control",
                 "num": 19,
-                "descriptionKey": "components.textarea_field.anatomy.control_zone",
-                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it.",
                 "slots": [
                   "field"
-                ]
+                ],
+                "descriptionKey": "components.textarea_field.anatomy.control_zone",
+                "descriptionFallback": "The whole field, without prepend, append and details. The slot replaces it."
               }
             ],
             "svgDesc": "Schematic of the TextareaField component with 19 numbered internal parts.",
@@ -226021,11 +226021,11 @@
               {
                 "cls": ".origam-timeline__track-wrapper",
                 "num": 5,
-                "descriptionKey": "components.timeline.anatomy.track_wrapper_zone",
-                "descriptionFallback": "Wrapper of the track holding the items.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.timeline.anatomy.track_wrapper_zone",
+                "descriptionFallback": "Wrapper of the track holding the items."
               }
             ],
             "classes": [
@@ -228430,11 +228430,11 @@
               {
                 "cls": ".origam-toolbar__wrapper",
                 "num": 6,
-                "descriptionKey": "components.toolbar.anatomy.wrapper_zone",
-                "descriptionFallback": "Wrapper of the whole toolbar row.",
                 "slots": [
                   "default"
-                ]
+                ],
+                "descriptionKey": "components.toolbar.anatomy.wrapper_zone",
+                "descriptionFallback": "Wrapper of the whole toolbar row."
               }
             ],
             "classes": [
@@ -233089,20 +233089,20 @@
               {
                 "cls": ".origam-video__poster",
                 "num": 2,
-                "descriptionKey": "components.video.anatomy.poster",
-                "descriptionFallback": "Poster overlay rendered before playback starts. Hides on play. The #poster slot replaces it.",
                 "slots": [
                   "poster"
-                ]
+                ],
+                "descriptionKey": "components.video.anatomy.poster",
+                "descriptionFallback": "Poster overlay rendered before playback starts. Hides on play. The #poster slot replaces it."
               },
               {
                 "cls": ".origam-video__controls",
                 "num": 3,
-                "descriptionKey": "components.video.anatomy.controls",
-                "descriptionFallback": "Control bar. Overlaid (inset=true, default) or always-visible (inset=false). The #controls slot replaces the entire bar.",
                 "slots": [
                   "controls"
-                ]
+                ],
+                "descriptionKey": "components.video.anatomy.controls",
+                "descriptionFallback": "Control bar. Overlaid (inset=true, default) or always-visible (inset=false). The #controls slot replaces the entire bar."
               },
               {
                 "cls": ".origam-video__scrubber",
@@ -233119,20 +233119,20 @@
               {
                 "cls": ".origam-video__loading",
                 "num": 6,
-                "descriptionKey": "components.video.anatomy.loading_zone",
-                "descriptionFallback": "Shown while the video loads.",
                 "slots": [
                   "loading"
-                ]
+                ],
+                "descriptionKey": "components.video.anatomy.loading_zone",
+                "descriptionFallback": "Shown while the video loads."
               },
               {
                 "cls": ".origam-video__error",
                 "num": 7,
-                "descriptionKey": "components.video.anatomy.error_zone",
-                "descriptionFallback": "Shown when playback fails.",
                 "slots": [
                   "error"
-                ]
+                ],
+                "descriptionKey": "components.video.anatomy.error_zone",
+                "descriptionFallback": "Shown when playback fails."
               }
             ],
             "classes": [
@@ -234813,12 +234813,12 @@
               {
                 "cls": ".origam-virtual-scroll__item",
                 "num": 4,
-                "descriptionKey": "components.virtual_scroll.anatomy.item_zone",
-                "descriptionFallback": "One rendered row of the list.",
                 "slots": [
                   "item",
                   "item.renderless"
-                ]
+                ],
+                "descriptionKey": "components.virtual_scroll.anatomy.item_zone",
+                "descriptionFallback": "One rendered row of the list."
               }
             ],
             "classes": [

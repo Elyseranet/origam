@@ -1,7 +1,7 @@
 {
   "kind": "composable",
-  "exportedAt": "2027-01-01T21:59:46.709Z",
-  "sourceCommit": "6346f53e7",
+  "exportedAt": "2027-01-02T15:07:06.533Z",
+  "sourceCommit": "14c478a25",
   "entryCount": 148,
   "entries": [
     {
@@ -7037,11 +7037,11 @@
                   "type": "ComputedRefImpl<any>"
                 },
                 {
-                  "name": "__@ComputedRefSymbol@2308",
+                  "name": "__@ComputedRefSymbol@5324",
                   "type": "true"
                 },
                 {
-                  "name": "__@RefSymbol@1126",
+                  "name": "__@RefSymbol@4142",
                   "type": "true"
                 }
               ],
@@ -7066,7 +7066,7 @@
                   "type": "IDefault"
                 },
                 {
-                  "name": "__@RefSymbol@1126",
+                  "name": "__@RefSymbol@4142",
                   "type": "true"
                 }
               ],
@@ -27139,11 +27139,11 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@31",
+                  "name": "__@iterator@3047",
                   "type": "() => ArrayIterator<string>"
                 },
                 {
-                  "name": "__@unscopables@88",
+                  "name": "__@unscopables@3104",
                   "type": "{ [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: boolean; pop?: boolean; push?: boolean; concat?: boolean; join?: boolean; reverse?: boolean; shift?: boolean; slice?: boolean; sort?: boolean; ... 23 more ...; readonly [Symbol.unscopables]?: boolean; }"
                 }
               ],
@@ -29529,7 +29529,7 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@31",
+                  "name": "__@iterator@3047",
                   "type": "() => StringIterator<string>"
                 }
               ],
@@ -29739,7 +29739,7 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@31",
+                  "name": "__@iterator@3047",
                   "type": "() => StringIterator<string>"
                 }
               ],
@@ -29913,7 +29913,7 @@
                   "type": "boolean"
                 },
                 {
-                  "name": "__@RefSymbol@1126",
+                  "name": "__@RefSymbol@4142",
                   "type": "true"
                 }
               ],
@@ -30129,7 +30129,7 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@31",
+                  "name": "__@iterator@3047",
                   "type": "() => StringIterator<string>"
                 }
               ],
@@ -30345,7 +30345,7 @@
                   "type": "(index: number) => string"
                 },
                 {
-                  "name": "__@iterator@31",
+                  "name": "__@iterator@3047",
                   "type": "() => StringIterator<string>"
                 }
               ],
