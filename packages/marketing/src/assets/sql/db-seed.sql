@@ -42585,7 +42585,7 @@ XyztoLab(RgbtoXyz({ r: 255, g: 255, b: 255 }))
 -- Data for Name: doc_meta; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.doc_meta (id, created_at, updated_at, key, value) VALUES ('8bd3a478-2aa1-41c3-b85a-b69cb011ea73', '2027-01-02 15:06:20.734525+00', '2027-01-02 15:06:20.734525+00', 'seed_fixture_hash', 'b088376a8c4806c8c8fc5a407ce408d4b4a28321db86fbc031fd400423dc5082');
+INSERT INTO public.doc_meta (id, created_at, updated_at, key, value) VALUES ('8bd3a478-2aa1-41c3-b85a-b69cb011ea73', '2027-01-02 15:06:20.734525+00', '2027-01-02 15:06:20.734525+00', 'seed_fixture_hash', 'be5b589905585f790b90d3758f663571be5caca32335772a46d2440a849e5916');
 INSERT INTO public.doc_meta (id, created_at, updated_at, key, value) VALUES ('4d196463-f024-4683-8aa8-b138280c3eef', '2027-01-02 15:06:20.736539+00', '2027-01-02 15:06:20.736539+00', 'seed_sample_percent', '100');
 
 
